@@ -4,9 +4,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "frontend": "node server.js",
-    "dev": "node index.js & node server.js"
+    "start": "node server-unified.js",
+    "dev": "node server-unified.js"
   },
   "dependencies": {
     "body-parser": "^1.20.0",

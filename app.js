@@ -43,7 +43,7 @@ async function sendMessage() {
     const loadingDiv = showLoading();
     
     try {
-        const response = await fetch('http://localhost:3000/yonoo/chat', {
+        const response = await fetch('/yonoo/chat', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

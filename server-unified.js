@@ -1,25 +1,25 @@
-// index.js  (Yonoo backend v0)
 import express from "express";
-import cors from "cors";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
 import OpenAI from "openai";
+import path from "path";
+import { fileURLToPath } from "url";
 
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
-const port = process.env.PORT || 3000;
+const PORT = 5000;
 
-// Middleware
-app.use(cors());
 app.use(bodyParser.json());
+app.use(express.static(__dirname));
 
-// OpenAI client
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
-// Simple routing logic based on taskType
 function buildSystemPrompt(taskType) {
   switch (taskType) {
     case "write":
@@ -43,7 +43,6 @@ function buildSystemPrompt(taskType) {
   }
 }
 
-// Main chat endpoint
 app.post("/yonoo/chat", async (req, res) => {
   try {
     const { message, taskType } = req.body;
@@ -71,11 +70,10 @@ app.post("/yonoo/chat", async (req, res) => {
   }
 });
 
-// Simple root check
-app.get("/", (req, res) => {
-  res.send("Yonoo backend is running ✅");
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(port, () => {
-  console.log(`Yonoo backend running on port ${port}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Yonoo app running on http://0.0.0.0:${PORT}`);
 });
