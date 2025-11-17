@@ -21,8 +21,16 @@ localPort = 3000
 externalPort = 3000
 
 [[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
 localPort = 42421
 externalPort = 80
+
+[[ports]]
+localPort = 43635
+externalPort = 3001
 
 [workflows]
 runButton = "Project"
@@ -34,16 +42,16 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "backend"
+args = "yonoo"
 
 [[workflows.workflow]]
-name = "backend"
+name = "yonoo"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm start"
-waitForPort = 3000
+args = "npm run dev"
+waitForPort = 5000
 
 [workflows.workflow.metadata]
-outputType = "console"
+outputType = "webview"

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonoo AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Yonoo AI Assistant</h1>
+            <p>Your friendly AI helper for any task</p>
+        </header>
+
+        <div class="task-selector">
+            <button class="task-btn active" data-task="default">General</button>
+            <button class="task-btn" data-task="write">Write</button>
+            <button class="task-btn" data-task="learn">Learn</button>
+            <button class="task-btn" data-task="ask">Ask</button>
+            <button class="task-btn" data-task="create">Create</button>
+            <button class="task-btn" data-task="translate">Translate</button>
+            <button class="task-btn" data-task="plan">Plan</button>
+            <button class="task-btn" data-task="fix">Fix</button>
+            <button class="task-btn" data-task="kids">Kids</button>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="welcome-message">
+                <h2>Welcome to Yonoo! 👋</h2>
+                <p>Select a task type above and start chatting with me.</p>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <textarea 
+                id="messageInput" 
+                placeholder="Type your message here..."
+                rows="3"
+            ></textarea>
+            <button id="sendBtn" class="send-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
