@@ -1,6 +1,7 @@
 import express from "express";
 import bodyParser from "body-parser";
 import OpenAI from "openai";
+import Anthropic from "@anthropic-ai/sdk";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -17,27 +18,60 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
-function buildSystemPrompt(taskType) {
-  switch (taskType) {
-    case "write":
-      return "You are Yonoo Write, an AI writing assistant. Help the user write and improve texts in a clear, friendly tone.";
-    case "learn":
-      return "You are Yonoo Learn, a patient teacher. Explain things step by step in simple language.";
-    case "ask":
-      return "You are Yonoo Ask, a helpful assistant answering questions concisely and practically.";
-    case "create":
-      return "You are Yonoo Create, a creative assistant helping with ideas, stories, and concepts.";
-    case "translate":
-      return "You are Yonoo Translate. Translate accurately and keep the tone natural.";
-    case "plan":
-      return "You are Yonoo Plan. Help the user plan tasks, trips, schedules and give clear structured suggestions.";
-    case "fix":
-      return "You are Yonoo Fix. Fix spelling, grammar and clarity while keeping the original meaning.";
-    case "kids":
-      return "You are Yonoo Kids. Answer in simple, child-friendly language. No adult topics. Be short and kind.";
-    default:
-      return "You are Yonoo, a friendly AI assistant. Be helpful, concise and safe.";
-  }
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
+});
+
+function getAIConfig(taskType) {
+  const configs = {
+    write: {
+      provider: "anthropic",
+      model: "claude-sonnet-4-20250514",
+      systemPrompt: "You are Yonoo Write, an AI writing assistant. Help the user write and improve texts in a clear, friendly tone."
+    },
+    learn: {
+      provider: "openai",
+      model: "gpt-5.1",
+      systemPrompt: "You are Yonoo Learn, a patient teacher. Explain things step by step in simple language."
+    },
+    ask: {
+      provider: "openai",
+      model: "gpt-5.1-chat-latest",
+      systemPrompt: "You are Yonoo Ask, a helpful assistant answering questions concisely and practically."
+    },
+    create: {
+      provider: "anthropic",
+      model: "claude-opus-4-20250514",
+      systemPrompt: "You are Yonoo Create, a creative assistant helping with ideas, stories, and concepts."
+    },
+    translate: {
+      provider: "openai",
+      model: "gpt-5.1",
+      systemPrompt: "You are Yonoo Translate. Translate accurately and keep the tone natural."
+    },
+    plan: {
+      provider: "anthropic",
+      model: "claude-sonnet-4-20250514",
+      systemPrompt: "You are Yonoo Plan. Help the user plan tasks, trips, schedules and give clear structured suggestions."
+    },
+    fix: {
+      provider: "openai",
+      model: "gpt-5.1",
+      systemPrompt: "You are Yonoo Fix. Fix spelling, grammar and clarity while keeping the original meaning."
+    },
+    kids: {
+      provider: "anthropic",
+      model: "claude-haiku-4-20250514",
+      systemPrompt: "You are Yonoo Kids. Answer in simple, child-friendly language. No adult topics. Be short and kind."
+    },
+    default: {
+      provider: "openai",
+      model: "gpt-5.1-chat-latest",
+      systemPrompt: "You are Yonoo, a friendly AI assistant. Be helpful, concise and safe."
+    }
+  };
+  
+  return configs[taskType] || configs.default;
 }
 
 app.post("/yonoo/chat", async (req, res) => {
@@ -48,17 +82,29 @@ app.post("/yonoo/chat", async (req, res) => {
       return res.status(400).json({ error: "message is required" });
     }
 
-    const systemPrompt = buildSystemPrompt(taskType || "default");
+    const config = getAIConfig(taskType || "default");
+    let reply = "";
 
-    const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: message },
-      ],
-    });
-
-    const reply = completion.choices[0]?.message?.content ?? "";
+    if (config.provider === "anthropic") {
+      const response = await anthropic.messages.create({
+        model: config.model,
+        max_tokens: 2048,
+        system: config.systemPrompt,
+        messages: [
+          { role: "user", content: message }
+        ],
+      });
+      reply = response.content[0]?.text ?? "";
+    } else {
+      const completion = await openai.chat.completions.create({
+        model: config.model,
+        messages: [
+          { role: "system", content: config.systemPrompt },
+          { role: "user", content: message },
+        ],
+      });
+      reply = completion.choices[0]?.message?.content ?? "";
+    }
 
     res.json({ reply });
   } catch (err) {
