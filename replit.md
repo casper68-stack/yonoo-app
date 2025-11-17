@@ -6,6 +6,21 @@ Yonoo is a web-based AI chat assistant that provides specialized help across dif
 
 ## Recent Changes
 
+**November 17, 2025 - Multi-AI Provider Integration**
+- Integrated both OpenAI and Anthropic AI providers for optimal performance
+- Assigned specific AI models to each task type based on strengths:
+  - Write: Claude Sonnet 4 (when available) / GPT-5.1 (fallback)
+  - Learn: GPT-5.1 (excellent at step-by-step explanations)
+  - Ask: GPT-5.1 Instant via gpt-5.1-chat-latest (fast, conversational responses)
+  - Create: Claude Opus 4 (when available) / GPT-5.1 (fallback)
+  - Translate: GPT-5.1 (strong multilingual capabilities)
+  - Plan: Claude Sonnet 4 (when available) / GPT-5.1 (fallback)
+  - Fix: GPT-5.1 (excellent grammar and clarity)
+  - Kids: Claude Haiku 4 (when available) / GPT-5.1 (fallback)
+  - General: GPT-5.1 Instant via gpt-5.1-chat-latest (default)
+- Implemented intelligent fallback system: uses OpenAI if Anthropic key unavailable
+- Successfully deployed with autoscale configuration
+
 **November 17, 2025 - Frontend Interface Created**
 - Built complete frontend web interface with modern chat UI
 - Created unified server architecture combining frontend and backend on single port (5000)
@@ -50,13 +65,23 @@ Preferred communication style: Simple, everyday language.
   - Single chat endpoint (`POST /yonoo/chat`)
 
 **AI Integration Pattern:**
-- **Problem:** Need for context-aware responses based on task type
-- **Solution:** Dynamic system prompt generation
-- **Implementation:** `buildSystemPrompt()` function maps task types to specialized AI personas
-- **Rationale:** Single OpenAI client with configurable behavior vs. multiple specialized endpoints
+- **Problem:** Need for context-aware responses with best-in-class AI models for each task
+- **Solution:** Multi-provider architecture with intelligent model routing
+- **Implementation:** `getAIConfig()` function maps task types to optimal AI provider and model
+- **Rationale:** Leverage strengths of both OpenAI (GPT-5.1) and Anthropic (Claude 4) models
+
+**Multi-Provider AI Architecture:**
+- Dual AI provider integration: OpenAI and Anthropic
+- Intelligent fallback system: automatically uses OpenAI if Anthropic key is missing
+- Model selection based on task requirements:
+  - Writing tasks → Claude Sonnet 4 (creative, natural language)
+  - Learning/Educational → GPT-5.1 (excellent explanations)
+  - Creative tasks → Claude Opus 4 (strongest creative reasoning)
+  - Quick Q&A → GPT-5.1 Instant via gpt-5.1-chat-latest (fast, conversational)
+  - Kids mode → Claude Haiku 4 (simple, safe, concise)
 
 **Task Type System:**
-Nine specialized modes (write, learn, ask, create, translate, plan, fix, kids, default), each with unique system prompts that define the AI's personality and response style.
+Nine specialized modes (write, learn, ask, create, translate, plan, fix, kids, default), each with unique system prompts and optimized AI models.
 
 ### Module System
 
@@ -99,9 +124,17 @@ Nine specialized modes (write, learn, ask, create, translate, plan, fix, kids, d
 ### Third-Party Services
 
 **OpenAI API**
-- Primary AI service for chat completions
+- AI service for GPT-5.1 and GPT-5.1 Instant models
 - Requires `OPENAI_API_KEY` environment variable
 - SDK: `openai` npm package (v4.0.0+)
+- Models used: gpt-5.1, gpt-5.1-chat-latest
+
+**Anthropic API (Optional)**
+- AI service for Claude 4 models (Opus, Sonnet, Haiku)
+- Requires `ANTHROPIC_API_KEY` environment variable (optional)
+- SDK: `@anthropic-ai/sdk` npm package
+- Models used: claude-opus-4-20250514, claude-sonnet-4-20250514, claude-haiku-4-20250514
+- Falls back to OpenAI models if not configured
 
 ### NPM Packages
 
@@ -109,15 +142,16 @@ Nine specialized modes (write, learn, ask, create, translate, plan, fix, kids, d
 - `express` (^4.18.0) - Web server framework
 - `body-parser` (^1.20.0) - Request body parsing middleware
 - `openai` (^4.0.0) - OpenAI API client
-- `dotenv` (^16.0.0) - Environment variable management
-- `cors` (^2.8.5) - Cross-origin resource sharing (listed but not explicitly used in provided code)
+- `@anthropic-ai/sdk` (latest) - Anthropic Claude API client
+- `cors` (^2.8.5) - Cross-origin resource sharing
 
 ### Environment Configuration
 
 **Required Environment Variables:**
-- `OPENAI_API_KEY` - Authentication for OpenAI API calls
+- `OPENAI_API_KEY` - Authentication for OpenAI API (required)
 
-**Configuration File:** `.env` file in root directory (loaded via dotenv)
+**Optional Environment Variables:**
+- `ANTHROPIC_API_KEY` - Authentication for Anthropic Claude API (optional, enables Claude models)
 
 ### Development Setup
 

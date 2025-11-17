@@ -23,10 +23,12 @@ const anthropic = new Anthropic({
 });
 
 function getAIConfig(taskType) {
+  const hasAnthropicKey = process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_API_KEY.startsWith('sk-ant-');
+  
   const configs = {
     write: {
-      provider: "anthropic",
-      model: "claude-sonnet-4-20250514",
+      provider: hasAnthropicKey ? "anthropic" : "openai",
+      model: hasAnthropicKey ? "claude-sonnet-4-20250514" : "gpt-5.1",
       systemPrompt: "You are Yonoo Write, an AI writing assistant. Help the user write and improve texts in a clear, friendly tone."
     },
     learn: {
@@ -40,8 +42,8 @@ function getAIConfig(taskType) {
       systemPrompt: "You are Yonoo Ask, a helpful assistant answering questions concisely and practically."
     },
     create: {
-      provider: "anthropic",
-      model: "claude-opus-4-20250514",
+      provider: hasAnthropicKey ? "anthropic" : "openai",
+      model: hasAnthropicKey ? "claude-opus-4-20250514" : "gpt-5.1",
       systemPrompt: "You are Yonoo Create, a creative assistant helping with ideas, stories, and concepts."
     },
     translate: {
@@ -50,8 +52,8 @@ function getAIConfig(taskType) {
       systemPrompt: "You are Yonoo Translate. Translate accurately and keep the tone natural."
     },
     plan: {
-      provider: "anthropic",
-      model: "claude-sonnet-4-20250514",
+      provider: hasAnthropicKey ? "anthropic" : "openai",
+      model: hasAnthropicKey ? "claude-sonnet-4-20250514" : "gpt-5.1",
       systemPrompt: "You are Yonoo Plan. Help the user plan tasks, trips, schedules and give clear structured suggestions."
     },
     fix: {
@@ -60,8 +62,8 @@ function getAIConfig(taskType) {
       systemPrompt: "You are Yonoo Fix. Fix spelling, grammar and clarity while keeping the original meaning."
     },
     kids: {
-      provider: "anthropic",
-      model: "claude-haiku-4-20250514",
+      provider: hasAnthropicKey ? "anthropic" : "openai",
+      model: hasAnthropicKey ? "claude-haiku-4-20250514" : "gpt-5.1",
       systemPrompt: "You are Yonoo Kids. Answer in simple, child-friendly language. No adult topics. Be short and kind."
     },
     default: {
