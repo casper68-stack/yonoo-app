@@ -6,6 +6,19 @@ Yonoo is a web-based AI chat assistant that provides specialized help across dif
 
 ## Recent Changes
 
+**November 18, 2025 - Complete Chat History Management System**
+- Added collapsible sidebar with ChatGPT-style interface
+- "New Chat" button creates fresh conversations in current task type
+- Search functionality filters chats by title and message content
+- Chat history list shows recent conversations with auto-generated titles (50 char max from first message)
+- Separate chat histories per task type (Write chats, Learn chats, etc.)
+- localStorage persistence - all chats saved locally and persist across sessions
+- Message action buttons on every AI response: Copy, Regenerate, Thumbs Up/Down, Share
+- Full conversation context sent to AI for context-aware responses
+- Responsive design: sidebar overlay on mobile (<1024px), persistent on desktop
+- Google Material Design aesthetic with smooth animations
+- Fixed critical bugs: chat loading, state management, regeneration, persistence
+
 **November 18, 2025 - Manual AI Model Switching Feature**
 - Added manual AI model selector toggle in header for GPT-5.1 vs Claude Sonnet 4.5
 - Users can now manually override automatic task-based AI routing
