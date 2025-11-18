@@ -246,47 +246,13 @@ header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-header h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 2.5em;
+.header-logo {
+    height: 45px;
+    width: auto;
     margin-bottom: 6px;
-    font-weight: 600;
-    letter-spacing: -1.5px;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    color: var(--yonoo-white);
-}
-
-.logo-text {
-    color: var(--yonoo-white);
-}
-
-.logo-o {
-    position: relative;
-    display: inline-block;
-    color: var(--yonoo-white);
-    font-weight: 700;
-}
-
-.logo-o::before {
-    content: '••';
-    position: absolute;
-    top: 28%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 0.2em;
-    color: var(--yonoo-mint);
-    letter-spacing: 0.5em;
-    animation: blink 3s infinite;
-}
-
-@keyframes blink {
-    0%, 92%, 100% { opacity: 1; }
-    94%, 96% { opacity: 0; }
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 header p {
@@ -727,8 +693,8 @@ header p {
         max-width: 100%;
     }
     
-    header h1 {
-        font-size: 1.8em;
+    .header-logo {
+        height: 35px;
     }
     
     header p {

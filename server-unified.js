@@ -12,6 +12,7 @@ const app = express();
 const PORT = 5000;
 
 app.use(bodyParser.json());
+app.use('/static', express.static(path.join(__dirname, 'static')));
 app.use(express.static(__dirname));
 
 const openai = new OpenAI({
