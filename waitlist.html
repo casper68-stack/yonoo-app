@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Join the Yonoo Waitlist - Lock in Free Forever Access</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/yonoo-icon-16x16.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/static/images/yonoo-icon-512x512.png">
+    <style>
+        :root {
+            --yonoo-deep-black: #050507;
+            --yonoo-midnight: #0A0D10;
+            --yonoo-white: #FFFFFF;
+            --yonoo-mist: #A9B3C1;
+            --yonoo-mint: #3DF8C6;
+            --yonoo-sky: #74D0FF;
+            --yonoo-violet: #B197FF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--yonoo-deep-black);
+            color: var(--yonoo-white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 640px;
+            width: 100%;
+            background: var(--yonoo-midnight);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 60px rgba(61, 248, 198, 0.1);
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 40px;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--yonoo-white);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .headline-accent {
+            background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-sky));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subheadline {
+            font-size: 1.3em;
+            color: var(--yonoo-mist);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .benefits {
+            list-style: none;
+            margin: 40px 0;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .benefits li {
+            padding: 12px 0;
+            font-size: 1.1em;
+            color: var(--yonoo-white);
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .benefits li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--yonoo-mint);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .form-container {
+            margin: 40px 0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            font-size: 1.05em;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--yonoo-deep-black);
+            color: var(--yonoo-white);
+        }
+
+        input::placeholder {
+            color: var(--yonoo-mist);
+        }
+
+        input:focus {
+            border-color: var(--yonoo-mint);
+            box-shadow: 0 0 20px rgba(61, 248, 198, 0.2);
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 20px 32px;
+            background: var(--yonoo-mint);
+            color: var(--yonoo-deep-black);
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2em;
+            letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Space Grotesk', sans-serif;
+            margin-top: 8px;
+        }
+
+        .cta-button:hover {
+            background: var(--yonoo-sky);
+            box-shadow: 0 0 30px rgba(61, 248, 198, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .cta-button:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--yonoo-mist);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .privacy-notice {
+            font-size: 0.9em;
+            color: var(--yonoo-mist);
+            margin-top: 16px;
+        }
+
+        .social-proof {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .counter {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--yonoo-mint);
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .counter-label {
+            font-size: 1.1em;
+            color: var(--yonoo-mist);
+        }
+
+        .message {
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(61, 248, 198, 0.1);
+            border: 1px solid var(--yonoo-mint);
+            color: var(--yonoo-mint);
+        }
+
+        .message.error {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+        }
+
+        .message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-link {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .back-link a {
+            color: var(--yonoo-mint);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .back-link a:hover {
+            color: var(--yonoo-sky);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+                border-radius: 24px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subheadline {
+                font-size: 1.1em;
+            }
+
+            .logo img {
+                height: 48px;
+            }
+
+            .benefits li {
+                font-size: 1em;
+            }
+
+            .counter {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .subheadline {
+                font-size: 1em;
+            }
+
+            .benefits li {
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="/static/images/yonoo-logo-primary-medium.png" alt="Yonoo - You Only Need One AI">
+        </div>
+
+        <h1>Lock in <span class="headline-accent">Free Forever</span> Access</h1>
+        <p class="subheadline">Join the waitlist and get lifetime free access to Yonoo AI</p>
+
+        <ul class="benefits">
+            <li>Be first to experience the future of AI</li>
+            <li>Lifetime free access - no credit card required</li>
+            <li>Access to all 9 AI tools</li>
+            <li>Priority support for early adopters</li>
+        </ul>
+
+        <div id="message" class="message"></div>
+
+        <form id="waitlistForm" class="form-container">
+            <div class="form-group">
+                <input 
+                    type="text" 
+                    id="nameInput" 
+                    placeholder="First name (optional)"
+                    autocomplete="given-name"
+                >
+            </div>
+            <div class="form-group">
+                <input 
+                    type="email" 
+                    id="emailInput" 
+                    placeholder="Enter your email address"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+            <button type="submit" class="cta-button" id="submitBtn">Join Free Forever</button>
+            <p class="privacy-notice">We respect your privacy. Unsubscribe anytime.</p>
+        </form>
+
+        <div class="social-proof">
+            <div class="counter" id="signupCounter">-</div>
+            <p class="counter-label">people already on the waitlist</p>
+        </div>
+
+        <div class="back-link">
+            <a href="/">← Back to Yonoo App</a>
+        </div>
+    </div>
+
+    <script src="waitlist.js"></script>
+</body>
+</html>

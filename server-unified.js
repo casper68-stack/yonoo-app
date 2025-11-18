@@ -4,6 +4,7 @@ import OpenAI from "openai";
 import Anthropic from "@anthropic-ai/sdk";
 import path from "path";
 import { fileURLToPath } from "url";
+import { initializeDatabase, createPool } from "./db/init.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,6 +23,30 @@ const openai = new OpenAI({
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
+
+const dbPool = createPool();
+
+const rateLimitMap = new Map();
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const oneHour = 60 * 60 * 1000;
+  
+  if (!rateLimitMap.has(ip)) {
+    rateLimitMap.set(ip, []);
+  }
+  
+  const attempts = rateLimitMap.get(ip).filter(timestamp => now - timestamp < oneHour);
+  rateLimitMap.set(ip, attempts);
+  
+  if (attempts.length >= 5) {
+    return false;
+  }
+  
+  attempts.push(now);
+  rateLimitMap.set(ip, attempts);
+  return true;
+}
 
 function getAIConfig(taskType) {
   const hasAnthropicKey = process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_API_KEY.startsWith('sk-ant-');
@@ -137,10 +162,76 @@ app.post("/yonoo/chat", async (req, res) => {
   }
 });
 
+app.post("/api/waitlist/signup", async (req, res) => {
+  try {
+    const { email, name } = req.body;
+    const clientIp = req.ip || req.connection.remoteAddress;
+
+    if (!email) {
+      return res.status(400).json({ error: "Email is required" });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ error: "Invalid email format" });
+    }
+
+    if (!checkRateLimit(clientIp)) {
+      return res.status(429).json({ error: "Too many signup attempts. Please try again later." });
+    }
+
+    const query = `
+      INSERT INTO waitlist_signups (email, name, status, created_at)
+      VALUES ($1, $2, 'active', NOW())
+      RETURNING id, email, created_at
+    `;
+    
+    const result = await dbPool.query(query, [email.toLowerCase().trim(), name?.trim() || null]);
+    
+    res.json({ 
+      success: true, 
+      message: "You're in! Check your email for confirmation.",
+      signup: result.rows[0]
+    });
+  } catch (err) {
+    if (err.code === '23505') {
+      return res.status(400).json({ error: "This email is already registered" });
+    }
+    console.error("Waitlist signup error:", err);
+    res.status(500).json({ error: "Something went wrong. Please try again." });
+  }
+});
+
+app.get("/api/waitlist/count", async (req, res) => {
+  try {
+    const result = await dbPool.query('SELECT COUNT(*) FROM waitlist_signups WHERE status = $1', ['active']);
+    res.json({ count: parseInt(result.rows[0].count) });
+  } catch (err) {
+    console.error("Waitlist count error:", err);
+    res.status(500).json({ error: "Failed to get signup count" });
+  }
+});
+
+app.get('/waitlist', (req, res) => {
+  res.sendFile(path.join(__dirname, 'waitlist.html'));
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Yonoo app running on http://0.0.0.0:${PORT}`);
-});
+async function startServer() {
+  try {
+    await initializeDatabase();
+    
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Yonoo app running on http://0.0.0.0:${PORT}`);
+      console.log(`Waitlist page available at http://0.0.0.0:${PORT}/waitlist`);
+    });
+  } catch (err) {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  }
+}
+
+startServer();
