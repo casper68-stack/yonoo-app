@@ -5,10 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yonoo AI Assistant</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body>
     <div class="container">
-        <header>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+            <span class="material-icons">menu</span>
+        </button>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <span class="material-icons">add</span>
+                    <span>New Chat</span>
+                </button>
+            </div>
+            
+            <div class="sidebar-search">
+                <span class="material-icons search-icon">search</span>
+                <input type="text" id="chatSearch" placeholder="Search chats..." />
+            </div>
+            
+            <div class="chat-list" id="chatList">
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header>
             <h1>
                 <span class="logo-text">Yon</span><span class="logo-o">o</span><span class="logo-o">o</span>
             </h1>
@@ -80,13 +103,14 @@
             </div>
         </div>
 
-        <div class="input-area">
-            <textarea 
-                id="messageInput" 
-                placeholder="Type your message here..."
-                rows="3"
-            ></textarea>
-            <button id="sendBtn" class="send-btn">Send</button>
+            <div class="input-area">
+                <textarea 
+                    id="messageInput" 
+                    placeholder="Type your message here..."
+                    rows="3"
+                ></textarea>
+                <button id="sendBtn" class="send-btn">Send</button>
+            </div>
         </div>
     </div>
 

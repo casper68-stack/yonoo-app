@@ -1,11 +1,159 @@
+const ChatState = {
+    STORAGE_KEY: 'yonoo_chats',
+    FEEDBACK_KEY: 'yonoo_feedback',
+    
+    getChats() {
+        const data = localStorage.getItem(this.STORAGE_KEY);
+        return data ? JSON.parse(data) : {};
+    },
+    
+    saveChats(chats) {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(chats));
+    },
+    
+    getFeedback() {
+        const data = localStorage.getItem(this.FEEDBACK_KEY);
+        return data ? JSON.parse(data) : {};
+    },
+    
+    saveFeedback(feedback) {
+        localStorage.setItem(this.FEEDBACK_KEY, JSON.stringify(feedback));
+    },
+    
+    newChat(taskType) {
+        const chats = this.getChats();
+        if (!chats[taskType]) {
+            chats[taskType] = [];
+        }
+        
+        const chatId = `chat_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+        const newChat = {
+            id: chatId,
+            taskType: taskType,
+            title: 'New Chat',
+            messages: [],
+            createdAt: Date.now(),
+            updatedAt: Date.now()
+        };
+        
+        chats[taskType].unshift(newChat);
+        this.saveChats(chats);
+        return newChat;
+    },
+    
+    saveChat(chatId, taskType, messages) {
+        const chats = this.getChats();
+        if (!chats[taskType]) {
+            chats[taskType] = [];
+        }
+        
+        const chatIndex = chats[taskType].findIndex(c => c.id === chatId);
+        
+        if (chatIndex >= 0) {
+            chats[taskType][chatIndex].messages = messages;
+            chats[taskType][chatIndex].updatedAt = Date.now();
+            
+            if (messages.length > 0 && chats[taskType][chatIndex].title === 'New Chat') {
+                const firstUserMsg = messages.find(m => m.role === 'user');
+                if (firstUserMsg) {
+                    chats[taskType][chatIndex].title = this.generateTitle(firstUserMsg.content);
+                }
+            }
+        }
+        
+        this.saveChats(chats);
+    },
+    
+    loadChat(chatId, taskType) {
+        const chats = this.getChats();
+        if (!chats[taskType]) return null;
+        return chats[taskType].find(c => c.id === chatId);
+    },
+    
+    deleteChat(chatId, taskType) {
+        const chats = this.getChats();
+        if (!chats[taskType]) return;
+        
+        chats[taskType] = chats[taskType].filter(c => c.id !== chatId);
+        this.saveChats(chats);
+    },
+    
+    getChatsForTask(taskType) {
+        const chats = this.getChats();
+        return chats[taskType] || [];
+    },
+    
+    generateTitle(text) {
+        const cleaned = text.trim().replace(/\s+/g, ' ');
+        return cleaned.length > 50 ? cleaned.substring(0, 47) + '...' : cleaned;
+    },
+    
+    searchChats(taskType, query) {
+        const chats = this.getChatsForTask(taskType);
+        if (!query) return chats;
+        
+        const lowerQuery = query.toLowerCase();
+        return chats.filter(chat => {
+            if (chat.title.toLowerCase().includes(lowerQuery)) return true;
+            return chat.messages.some(msg => 
+                msg.content.toLowerCase().includes(lowerQuery)
+            );
+        });
+    }
+};
+
 let currentTaskType = 'default';
-let selectedAIModel = 'gpt'; // Default to GPT-5.1
+let selectedAIModel = 'gpt';
+let currentChatId = null;
+let conversationHistory = [];
 
 const chatContainer = document.getElementById('chatContainer');
 const messageInput = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendBtn');
 const taskButtons = document.querySelectorAll('.task-btn');
 const aiOptions = document.querySelectorAll('.ai-option');
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebar = document.getElementById('sidebar');
+const newChatBtn = document.getElementById('newChatBtn');
+const chatList = document.getElementById('chatList');
+const chatSearch = document.getElementById('chatSearch');
+
+function initializeApp() {
+    if (window.innerWidth <= 1024) {
+        sidebar.classList.add('collapsed');
+    }
+    
+    const existingChats = ChatState.getChatsForTask(currentTaskType);
+    if (existingChats.length === 0) {
+        const newChat = ChatState.newChat(currentTaskType);
+        currentChatId = newChat.id;
+        conversationHistory = [];
+        clearChatContainer();
+    } else {
+        loadChatById(existingChats[0].id);
+    }
+    
+    renderChatList();
+}
+
+sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('collapsed');
+});
+
+newChatBtn.addEventListener('click', () => {
+    const newChat = ChatState.newChat(currentTaskType);
+    currentChatId = newChat.id;
+    conversationHistory = [];
+    clearChatContainer();
+    renderChatList();
+    messageInput.focus();
+});
+
+chatSearch.addEventListener('input', (e) => {
+    const query = e.target.value;
+    const filtered = ChatState.searchChats(currentTaskType, query);
+    renderChatList(filtered);
+});
 
 taskButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -13,14 +161,21 @@ taskButtons.forEach(btn => {
         btn.classList.add('active');
         currentTaskType = btn.dataset.task;
         
-        const welcomeMsg = document.querySelector('.welcome-message');
-        if (welcomeMsg) {
-            welcomeMsg.remove();
+        const existingChats = ChatState.getChatsForTask(currentTaskType);
+        if (existingChats.length === 0) {
+            const newChat = ChatState.newChat(currentTaskType);
+            currentChatId = newChat.id;
+            conversationHistory = [];
+            clearChatContainer();
+        } else {
+            loadChatById(existingChats[0].id);
         }
+        
+        chatSearch.value = '';
+        renderChatList();
     });
 });
 
-// AI Model selector
 aiOptions.forEach(option => {
     option.addEventListener('click', () => {
         aiOptions.forEach(o => o.classList.remove('active'));
@@ -47,6 +202,7 @@ async function sendMessage() {
         welcomeMsg.remove();
     }
     
+    conversationHistory.push({ role: 'user', content: message });
     addMessage('user', message);
     messageInput.value = '';
     sendBtn.disabled = true;
@@ -62,7 +218,8 @@ async function sendMessage() {
             body: JSON.stringify({
                 message: message,
                 taskType: currentTaskType,
-                aiModel: selectedAIModel
+                aiModel: selectedAIModel,
+                conversationHistory: conversationHistory.slice(0, -1)
             })
         });
         
@@ -73,10 +230,15 @@ async function sendMessage() {
         const data = await response.json();
         
         loadingDiv.remove();
+        conversationHistory.push({ role: 'assistant', content: data.reply });
         addMessage('assistant', data.reply);
+        
+        ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
+        renderChatList();
         
     } catch (error) {
         loadingDiv.remove();
+        conversationHistory.pop();
         addMessage('assistant', 'Sorry, I encountered an error. Please make sure the backend is running and try again.');
         console.error('Error:', error);
     } finally {
@@ -89,14 +251,291 @@ function addMessage(role, content) {
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${role}`;
     
+    const wrapperDiv = document.createElement('div');
+    wrapperDiv.className = 'message-wrapper';
+    
     const contentDiv = document.createElement('div');
     contentDiv.className = 'message-content';
     contentDiv.textContent = content;
     
-    messageDiv.appendChild(contentDiv);
+    wrapperDiv.appendChild(contentDiv);
+    
+    if (role === 'assistant') {
+        const actionsDiv = createMessageActions(content);
+        wrapperDiv.appendChild(actionsDiv);
+    }
+    
+    messageDiv.appendChild(wrapperDiv);
     chatContainer.appendChild(messageDiv);
     
     chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+function createMessageActions(content) {
+    const actionsDiv = document.createElement('div');
+    actionsDiv.className = 'message-actions';
+    
+    const copyBtn = createActionButton('content_copy', 'Copy', () => copyToClipboard(content));
+    const regenerateBtn = createActionButton('refresh', 'Regenerate', () => regenerateResponse());
+    const thumbsUpBtn = createActionButton('thumb_up', 'Thumbs Up', (e) => toggleFeedback(content, 'up', e.currentTarget));
+    thumbsUpBtn.classList.add('thumbs-up');
+    const thumbsDownBtn = createActionButton('thumb_down', 'Thumbs Down', (e) => toggleFeedback(content, 'down', e.currentTarget));
+    thumbsDownBtn.classList.add('thumbs-down');
+    const shareBtn = createActionButton('share', 'Share', () => shareMessage(content));
+    
+    actionsDiv.appendChild(copyBtn);
+    actionsDiv.appendChild(regenerateBtn);
+    actionsDiv.appendChild(thumbsUpBtn);
+    actionsDiv.appendChild(thumbsDownBtn);
+    actionsDiv.appendChild(shareBtn);
+    
+    const feedback = ChatState.getFeedback();
+    const contentHash = hashString(content);
+    if (feedback[contentHash] === 'up') {
+        thumbsUpBtn.classList.add('active');
+    } else if (feedback[contentHash] === 'down') {
+        thumbsDownBtn.classList.add('active');
+    }
+    
+    return actionsDiv;
+}
+
+function createActionButton(icon, title, onClick) {
+    const btn = document.createElement('button');
+    btn.className = 'message-action-btn';
+    btn.title = title;
+    btn.innerHTML = `<span class="material-icons">${icon}</span>`;
+    btn.addEventListener('click', onClick);
+    return btn;
+}
+
+async function copyToClipboard(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied to clipboard!');
+    } catch (err) {
+        console.error('Failed to copy:', err);
+        showToast('Failed to copy');
+    }
+}
+
+async function regenerateResponse() {
+    if (conversationHistory.length < 2) return;
+    
+    const oldAssistantMessage = conversationHistory.pop();
+    
+    const lastUserMessage = conversationHistory[conversationHistory.length - 1];
+    if (lastUserMessage && lastUserMessage.role === 'user') {
+        const messages = chatContainer.querySelectorAll('.message');
+        if (messages.length >= 2) {
+            messages[messages.length - 1].remove();
+        }
+        
+        sendBtn.disabled = true;
+        const loadingDiv = showLoading();
+        
+        try {
+            const response = await fetch('/yonoo/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: lastUserMessage.content,
+                    taskType: currentTaskType,
+                    aiModel: selectedAIModel,
+                    conversationHistory: conversationHistory.slice(0, -1)
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error('Failed to regenerate response');
+            }
+            
+            const data = await response.json();
+            
+            loadingDiv.remove();
+            conversationHistory.push({ role: 'assistant', content: data.reply });
+            addMessage('assistant', data.reply);
+            
+            ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
+            
+        } catch (error) {
+            loadingDiv.remove();
+            conversationHistory.push(oldAssistantMessage);
+            addMessage('assistant', 'Sorry, I encountered an error while regenerating.');
+            console.error('Error:', error);
+            
+            ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
+        } finally {
+            sendBtn.disabled = false;
+        }
+    }
+}
+
+function toggleFeedback(content, type, button) {
+    const feedback = ChatState.getFeedback();
+    const contentHash = hashString(content);
+    
+    const currentFeedback = feedback[contentHash];
+    
+    const parent = button.parentElement;
+    const thumbsUpBtn = parent.querySelector('.thumbs-up');
+    const thumbsDownBtn = parent.querySelector('.thumbs-down');
+    
+    thumbsUpBtn.classList.remove('active');
+    thumbsDownBtn.classList.remove('active');
+    
+    if (currentFeedback === type) {
+        delete feedback[contentHash];
+    } else {
+        feedback[contentHash] = type;
+        if (type === 'up') {
+            thumbsUpBtn.classList.add('active');
+        } else {
+            thumbsDownBtn.classList.add('active');
+        }
+    }
+    
+    ChatState.saveFeedback(feedback);
+}
+
+async function shareMessage(text) {
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: 'Yonoo AI Response',
+                text: text
+            });
+        } catch (err) {
+            if (err.name !== 'AbortError') {
+                console.error('Share failed:', err);
+            }
+        }
+    } else {
+        await copyToClipboard(text);
+        showToast('Copied to clipboard (share not supported)');
+    }
+}
+
+function hashString(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+    }
+    return hash.toString(36);
+}
+
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.textContent = message;
+    toast.style.cssText = `
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #202124;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 24px;
+        font-size: 0.9em;
+        z-index: 10000;
+        animation: slideUp 0.3s ease;
+    `;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.animation = 'fadeOut 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+    }, 2000);
+}
+
+function renderChatList(chats = null) {
+    const chatsToRender = chats || ChatState.getChatsForTask(currentTaskType);
+    chatList.innerHTML = '';
+    
+    chatsToRender.forEach(chat => {
+        const chatItem = document.createElement('div');
+        chatItem.className = `chat-item ${chat.id === currentChatId ? 'active' : ''}`;
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'chat-item-content';
+        
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'chat-item-title';
+        titleDiv.textContent = chat.title;
+        
+        const previewDiv = document.createElement('div');
+        previewDiv.className = 'chat-item-preview';
+        const lastMsg = chat.messages[chat.messages.length - 1];
+        previewDiv.textContent = lastMsg ? (lastMsg.content.substring(0, 40) + '...') : 'No messages yet';
+        
+        contentDiv.appendChild(titleDiv);
+        contentDiv.appendChild(previewDiv);
+        
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'chat-item-delete';
+        deleteBtn.innerHTML = '<span class="material-icons">delete</span>';
+        deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteChat(chat.id);
+        });
+        
+        chatItem.appendChild(contentDiv);
+        chatItem.appendChild(deleteBtn);
+        
+        chatItem.addEventListener('click', () => {
+            switchToChat(chat.id);
+        });
+        
+        chatList.appendChild(chatItem);
+    });
+}
+
+function switchToChat(chatId) {
+    loadChatById(chatId);
+    renderChatList();
+    
+    if (window.innerWidth <= 1024) {
+        sidebar.classList.add('collapsed');
+    }
+}
+
+function loadChatById(chatId) {
+    const chat = ChatState.loadChat(chatId, currentTaskType);
+    if (!chat) return;
+    
+    currentChatId = chatId;
+    conversationHistory = chat.messages;
+    clearChatContainer();
+    
+    chat.messages.forEach(msg => {
+        addMessage(msg.role, msg.content);
+    });
+}
+
+function deleteChat(chatId) {
+    ChatState.deleteChat(chatId, currentTaskType);
+    
+    const remainingChats = ChatState.getChatsForTask(currentTaskType);
+    if (chatId === currentChatId) {
+        if (remainingChats.length > 0) {
+            loadChatById(remainingChats[0].id);
+        } else {
+            const newChat = ChatState.newChat(currentTaskType);
+            currentChatId = newChat.id;
+            conversationHistory = [];
+            clearChatContainer();
+        }
+    }
+    
+    renderChatList();
+}
+
+function clearChatContainer() {
+    chatContainer.innerHTML = '';
 }
 
 function showLoading() {
@@ -118,3 +557,25 @@ function showLoading() {
     
     return messageDiv;
 }
+
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+initializeApp();

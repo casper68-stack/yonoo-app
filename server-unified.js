@@ -78,16 +78,14 @@ function getAIConfig(taskType) {
 
 app.post("/yonoo/chat", async (req, res) => {
   try {
-    const { message, taskType, aiModel } = req.body;
+    const { message, taskType, aiModel, conversationHistory = [] } = req.body;
 
     if (!message) {
       return res.status(400).json({ error: "message is required" });
     }
 
-    // Clone the config to avoid mutating the shared object
     const config = { ...getAIConfig(taskType || "default") };
     
-    // Override provider and model if manual selection is specified
     if (aiModel === 'claude') {
       config.provider = "anthropic";
       config.model = "claude-sonnet-4-20250514";
@@ -95,27 +93,38 @@ app.post("/yonoo/chat", async (req, res) => {
       config.provider = "openai";
       config.model = "gpt-5.1";
     }
-    // If aiModel is not specified, use the automatic task-based config
+    
+    const MAX_HISTORY_MESSAGES = 20;
+    let truncatedHistory = conversationHistory;
+    if (conversationHistory.length > MAX_HISTORY_MESSAGES) {
+      truncatedHistory = conversationHistory.slice(-MAX_HISTORY_MESSAGES);
+    }
     
     let reply = "";
 
     if (config.provider === "anthropic") {
+      const messages = [
+        ...truncatedHistory,
+        { role: "user", content: message }
+      ];
+      
       const response = await anthropic.messages.create({
         model: config.model,
         max_tokens: 2048,
         system: config.systemPrompt,
-        messages: [
-          { role: "user", content: message }
-        ],
+        messages: messages,
       });
       reply = response.content[0]?.text ?? "";
     } else {
+      const messages = [
+        { role: "system", content: config.systemPrompt },
+        ...truncatedHistory,
+        { role: "user", content: message },
+      ];
+      
       const completion = await openai.chat.completions.create({
         model: config.model,
-        messages: [
-          { role: "system", content: config.systemPrompt },
-          { role: "user", content: message },
-        ],
+        messages: messages,
       });
       reply = completion.choices[0]?.message?.content ?? "";
     }
