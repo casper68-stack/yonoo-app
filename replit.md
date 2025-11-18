@@ -6,6 +6,20 @@ Yonoo is a web-based AI chat assistant that provides specialized help across dif
 
 ## Recent Changes
 
+**November 18, 2025 - Official Yonoo Brand Kit & Logo Integration**
+- Applied official Yonoo Brand Kit design system with approved color palette
+- Integrated official PNG logos: primary logo (small/medium/large), icon set (16×16 to 512×512), minimal marks
+- Header displays official logo with glowing OO-eyes (300×90px, responsive)
+- Favicon support with multi-size icons (16×16, 32×32, 512×512)
+- Static file serving configured at /static/ for logo assets
+- All 12 logo files organized in static/images/ directory
+- Colors: Deep Space Black (#050507), Midnight Graphite (#0A0D10), Neon Mint (#3DF8C6), Soft Violet (#B197FF), Sky Blue (#74D0FF)
+- Typography: Space Grotesk (headers), Inter (body text)
+- 3×3 tile grid dashboard: 280×160px tiles, 24px gaps, 24px radius, neon mint hover glow
+- Chat messages: outline style (Neon Mint for user, Soft Violet for assistant), 16px padding/radius
+- Buttons: Neon Mint background with 22px radius, responsive hover states
+- Deployment ready for production (yonoo.ai, yonoo.it, yonoo.me)
+
 **November 18, 2025 - Complete Chat History Management System**
 - Added collapsible sidebar with ChatGPT-style interface
 - "New Chat" button creates fresh conversations in current task type
