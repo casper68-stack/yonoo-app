@@ -24,6 +24,7 @@ body {
     align-items: center;
     padding: 20px;
     position: relative;
+    font-size: 14px;
 }
 
 .container {
@@ -48,8 +49,8 @@ body {
     background: var(--yonoo-midnight);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -240,7 +241,7 @@ body {
 header {
     background: var(--yonoo-midnight);
     color: var(--yonoo-white);
-    padding: 16px 24px 12px;
+    padding: 10px 20px 8px;
     text-align: center;
     position: relative;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -250,23 +251,23 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .header-logo {
-    height: 50px;
+    height: 40px;
     width: auto;
     display: block;
 }
 
 header p {
-    font-size: 0.95em;
+    font-size: 0.9em;
     position: relative;
     z-index: 1;
     font-weight: 400;
     color: var(--yonoo-mist);
     letter-spacing: 0.5px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .ai-selector {
@@ -274,7 +275,7 @@ header p {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    margin-top: 8px;
+    margin-top: 4px;
 }
 
 .ai-label {
@@ -325,8 +326,8 @@ header p {
 .task-selector {
     display: grid;
     grid-template-columns: repeat(9, minmax(90px, 1fr));
-    gap: 16px;
-    padding: 16px 24px;
+    gap: 12px;
+    padding: 10px 20px;
     background: var(--yonoo-deep-black);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     overflow-x: auto;
@@ -346,12 +347,12 @@ header p {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
     position: relative;
     overflow: hidden;
     min-width: 100px;
-    height: 100px;
-    padding: 12px;
+    height: 80px;
+    padding: 10px;
 }
 
 .task-btn:hover {
@@ -376,22 +377,31 @@ header p {
 }
 
 .task-btn .task-icon img {
-    width: 36px;
-    height: 36px;
+    width: 60px;
+    height: 60px;
     display: block;
-    opacity: 0.8;
+    opacity: 1;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    /* filter: brightness(0) invert(1); - REMOVED: Icons are already white on transparent background */
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    filter: drop-shadow(0 4px 12px rgba(61, 248, 198, 0.2));
 }
 
 .task-btn.active .task-icon img {
     opacity: 1;
-    /* filter: brightness(0) invert(1); - REMOVED: Icons are already white on transparent background */
+    background: rgba(61, 248, 198, 0.15);
+    border-color: var(--yonoo-mint);
+    filter: drop-shadow(0 6px 16px rgba(61, 248, 198, 0.4));
 }
 
 .task-btn:hover .task-icon img {
     opacity: 1;
-    transform: scale(1.1);
+    transform: scale(1.05);
+    background: rgba(61, 248, 198, 0.1);
+    border-color: var(--yonoo-mint);
+    filter: drop-shadow(0 6px 16px rgba(61, 248, 198, 0.3));
 }
 
 .chat-container {
@@ -676,16 +686,32 @@ header p {
         display: flex;
     }
     
+    header {
+        padding: 8px 16px 6px;
+    }
+    
+    .header-logo {
+        height: 36px;
+    }
+    
     .task-selector {
         grid-template-columns: repeat(9, 1fr);
-        gap: 16px;
-        padding: 12px 16px;
+        gap: 10px;
+        padding: 8px 12px;
     }
     
     .task-btn {
-        min-width: 100px;
-        height: 90px;
+        min-width: 90px;
+        height: 75px;
         font-size: 0.85em;
+        gap: 4px;
+        padding: 8px;
+    }
+    
+    .task-btn .task-icon img {
+        width: 52px;
+        height: 52px;
+        padding: 10px;
     }
 }
 
@@ -696,43 +722,94 @@ header p {
 }
 
 @media (max-width: 768px) {
+    body {
+        padding: 10px;
+        font-size: 14px;
+    }
+    
     .container {
-        height: 95vh;
+        height: 96vh;
         border-radius: 20px;
         max-width: 100%;
     }
     
+    header {
+        padding: 8px 12px 6px;
+    }
+    
     .header-logo {
-        height: 40px;
+        height: 32px;
     }
     
     header p {
-        font-size: 0.85em;
+        font-size: 0.8em;
+        margin-bottom: 6px;
+    }
+    
+    .ai-selector {
+        margin-top: 2px;
+    }
+    
+    .ai-option {
+        padding: 6px 10px;
+        font-size: 0.7em;
     }
     
     .task-selector {
         grid-template-columns: repeat(9, 1fr);
-        gap: 12px;
-        padding: 12px;
+        gap: 8px;
+        padding: 8px;
+        overflow-x: scroll;
+        -webkit-overflow-scrolling: touch;
     }
     
     .task-btn {
-        min-width: 90px;
-        height: 80px;
-        font-size: 0.8em;
+        min-width: 85px;
+        height: 70px;
+        font-size: 0.75em;
+        gap: 4px;
+        padding: 6px;
+        min-height: 44px;
     }
     
     .task-btn .task-icon img {
-        width: 28px;
-        height: 28px;
+        width: 48px;
+        height: 48px;
+        padding: 9px;
     }
     
-    .message-content,
+    .message-content {
+        max-width: 90%;
+        font-size: 1em;
+        padding: 14px;
+    }
+    
     .message-wrapper {
-        max-width: 85%;
+        max-width: 90%;
     }
     
     .sidebar {
         width: 260px;
+    }
+    
+    .input-area {
+        padding: 16px 12px;
+    }
+    
+    #messageInput {
+        font-size: 1em;
+        padding: 12px 16px;
+    }
+    
+    .send-btn {
+        padding: 12px 20px;
+        font-size: 0.9em;
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .new-chat-btn {
+        min-height: 44px;
+        padding: 12px 16px;
     }
 }
