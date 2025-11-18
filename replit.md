@@ -6,11 +6,21 @@ Yonoo is a web-based AI chat assistant that provides specialized help across dif
 
 ## Recent Changes
 
-**November 18, 2025 - Google-Inspired Modern UI with Fine-Tuning**
+**November 18, 2025 - Manual AI Model Switching Feature**
+- Added manual AI model selector toggle in header for GPT-5.1 vs Claude Sonnet 4.5
+- Users can now manually override automatic task-based AI routing
+- Clean Google Material Design toggle with colored icons (OpenAI green, Anthropic tan)
+- Backend properly clones config to prevent shared state mutation
+- Frontend sends selected AI model with each chat request
+- Use cases: Pitch decks with GPT-5.1, HTML/PDF generation with Claude Sonnet 4.5, corporate identity materials
+- Preserves task-specific system prompts while allowing model override
+
+**November 18, 2025 - Smiling Face Eyes & UI Fine-Tuning**
+- Repositioned blinking dots to look like smiling face eyes in the "oo" letters
+- Dots now positioned higher (28% from top) with wider spacing (0.5em letter-spacing)
 - Complete redesign with Google Material Design aesthetic
 - Clean white background with subtle gray surfaces (#f8f9fa)
 - Generated 9 colorful icons in Google's multi-color palette (blue, red, yellow, green, purple, cyan, orange, pink)
-- Playful blinking eyes added to the two "o" letters in Yonoo logo (animated dots every 3 seconds)
 - Logo displays "Yonoo" standalone with tagline "You Only Need One AI" below
 - Compact horizontal layout: all 9 category buttons on single line (flex-wrap: nowrap)
 - Each task button has unique active color matching its icon color
