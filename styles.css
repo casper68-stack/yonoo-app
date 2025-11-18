@@ -160,6 +160,22 @@ header p {
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
 }
 
+.task-btn .task-icon img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    filter: brightness(0.8);
+    transition: filter 0.3s ease;
+}
+
+.task-btn.active .task-icon img {
+    filter: brightness(1.5) saturate(1.2);
+}
+
+.task-btn:hover .task-icon img {
+    filter: brightness(1.1);
+}
+
 .chat-container {
     flex: 1;
     overflow-y: auto;
