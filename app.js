@@ -1,9 +1,11 @@
 let currentTaskType = 'default';
+let selectedAIModel = 'gpt'; // Default to GPT-5.1
 
 const chatContainer = document.getElementById('chatContainer');
 const messageInput = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendBtn');
 const taskButtons = document.querySelectorAll('.task-btn');
+const aiOptions = document.querySelectorAll('.ai-option');
 
 taskButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -15,6 +17,15 @@ taskButtons.forEach(btn => {
         if (welcomeMsg) {
             welcomeMsg.remove();
         }
+    });
+});
+
+// AI Model selector
+aiOptions.forEach(option => {
+    option.addEventListener('click', () => {
+        aiOptions.forEach(o => o.classList.remove('active'));
+        option.classList.add('active');
+        selectedAIModel = option.dataset.model;
     });
 });
 
@@ -50,7 +61,8 @@ async function sendMessage() {
             },
             body: JSON.stringify({
                 message: message,
-                taskType: currentTaskType
+                taskType: currentTaskType,
+                aiModel: selectedAIModel
             })
         });
         

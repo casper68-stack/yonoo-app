@@ -78,13 +78,25 @@ function getAIConfig(taskType) {
 
 app.post("/yonoo/chat", async (req, res) => {
   try {
-    const { message, taskType } = req.body;
+    const { message, taskType, aiModel } = req.body;
 
     if (!message) {
       return res.status(400).json({ error: "message is required" });
     }
 
-    const config = getAIConfig(taskType || "default");
+    // Clone the config to avoid mutating the shared object
+    const config = { ...getAIConfig(taskType || "default") };
+    
+    // Override provider and model if manual selection is specified
+    if (aiModel === 'claude') {
+      config.provider = "anthropic";
+      config.model = "claude-sonnet-4-20250514";
+    } else if (aiModel === 'gpt') {
+      config.provider = "openai";
+      config.model = "gpt-5.1";
+    }
+    // If aiModel is not specified, use the automatic task-based config
+    
     let reply = "";
 
     if (config.provider === "anthropic") {
