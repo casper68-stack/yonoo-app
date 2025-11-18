@@ -6,20 +6,30 @@ Yonoo is a web-based AI chat assistant that provides specialized help across dif
 
 ## Recent Changes
 
-**November 18, 2025 - Official Yonoo Brand Kit & Logo Integration (FINAL)**
+**November 18, 2025 - Mobile Responsiveness & Bold Icon UX Enhancement (FINAL)**
+- Fixed iPhone scaling issues with proper viewport meta tag (maximum-scale=1.0, user-scalable=no)
+- Icons dramatically enlarged: 60px desktop, 48px mobile (67-71% larger than before)
+- Added circular backgrounds with borders and drop shadows for instant icon recognition
+- Icons are now dominant visual element in each tile with high contrast
+- Maximized chat area to 75-80% of viewport height (even bigger than before)
+- Reduced header to 40px logo height (32px mobile) for more chat space
+- Reduced task tiles to 80px height (70px mobile) for maximum chat visibility
+- Touch-friendly design: 44px minimum touch targets, smooth scrolling on mobile
+- Responsive breakpoints optimized for iPhone, tablet, and desktop
+- Production-ready and architect-approved for deployment
+
+**November 18, 2025 - Official Yonoo Brand Kit & Logo Integration**
 - Applied official Yonoo Brand Kit design system with approved color palette
 - Integrated official PNG logos: primary logo (small/medium/large), icon set (16×16 to 512×512), minimal marks
-- Header displays official Yonoo PNG logo with glowing OO-eyes (50px height, responsive to 40px mobile)
+- Header displays official Yonoo PNG logo with glowing OO-eyes
 - Favicon support with multi-size icons (16×16, 32×32, 512×512)
 - Static file serving configured at /static/ for logo assets
 - All 12 logo files organized in static/images/ directory
 - Colors: Deep Space Black (#050507), Midnight Graphite (#0A0D10), Neon Mint (#3DF8C6), Soft Violet (#B197FF), Sky Blue (#74D0FF)
 - Typography: Space Grotesk (headers), Inter (body text)
-- Single horizontal row dashboard: All 9 tiles in one row (100px × 100px, 16px gaps, 24px radius, neon mint hover glow)
-- Maximized chat message area: ~65-70% of viewport height for optimal conversation visibility
+- Single horizontal row dashboard: All 9 tiles in one row (80px height, 12px gaps, 24px radius, neon mint hover glow)
 - Chat messages: outline style (Neon Mint for user, Soft Violet for assistant), 16px padding/radius
 - Buttons: Neon Mint background with 22px radius, responsive hover states
-- Production-ready and architect-approved for deployment (yonoo.ai, yonoo.it, yonoo.me)
 
 **November 18, 2025 - Complete Chat History Management System**
 - Added collapsible sidebar with ChatGPT-style interface
