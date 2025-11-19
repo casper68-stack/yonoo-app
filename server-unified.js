@@ -502,6 +502,7 @@ async function startServer() {
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`Yonoo app running on http://0.0.0.0:${PORT}`);
       console.log(`Waitlist page available at http://0.0.0.0:${PORT}/waitlist`);
+      console.log(`Admin dashboard available at http://0.0.0.0:${PORT}/admin`);
     });
   } catch (err) {
     console.error('Failed to start server:', err);
