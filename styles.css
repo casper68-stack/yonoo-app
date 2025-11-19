@@ -1135,3 +1135,33 @@ body {
         padding: 12px 16px;
     }
 }
+.features-section {
+  max-width: 1000px;
+  margin: 4rem auto;
+  padding: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.features-section h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+  color: #00e7af; /* dein Yonoo-Grün */
+}
+
+.features-section p {
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.features-section ul {
+  list-style: none;
+  padding-left: 0;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.features-section ul li {
+  padding-left: 0.5rem;
+  margin-bottom: 0.4rem;
+}
