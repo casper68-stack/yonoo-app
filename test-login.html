@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonoo Login Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(61, 248, 198, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #3DF8C6 0%, #00D4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(61, 248, 198, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3DF8C6;
+            box-shadow: 0 0 12px rgba(61, 248, 198, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #3DF8C6 0%, #00D4FF 100%);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(61, 248, 198, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .response {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(61, 248, 198, 0.1);
+            border: 1px solid rgba(61, 248, 198, 0.3);
+            border-radius: 12px;
+            display: none;
+        }
+
+        .response.show {
+            display: block;
+        }
+
+        .response.error {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .response h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #3DF8C6;
+        }
+
+        .response.error h3 {
+            color: #EF4444;
+        }
+
+        .response-data {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            color: #3DF8C6;
+        }
+
+        .response.error .response-data {
+            color: #EF4444;
+        }
+
+        .info {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #00D4FF;
+        }
+
+        .info strong {
+            color: #fff;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3DF8C6;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s ease;
+        }
+
+        .back-link:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 Login Test</h1>
+        <p class="subtitle">Test the /api/register endpoint</p>
+
+        <form id="login-form" onsubmit="registerUser(event)">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    placeholder="your@email.com" 
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <button type="submit" id="submit-btn">
+                Continue
+            </button>
+        </form>
+
+        <div id="response" class="response">
+            <h3 id="response-title">✅ Success!</h3>
+            <div class="response-data" id="response-data"></div>
+        </div>
+
+        <div class="info">
+            <strong>📊 What happens:</strong><br>
+            1. Creates or fetches user from PostgreSQL<br>
+            2. Returns userId, email, token, tier<br>
+            3. User is now registered in the system
+        </div>
+
+        <a href="/" class="back-link">← Back to Yonoo</a>
+        <a href="/analytics.html" class="back-link" style="margin-left: 20px;">📊 Analytics Dashboard</a>
+    </div>
+
+    <script>
+        async function registerUser(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById("email").value.trim();
+            const submitBtn = document.getElementById("submit-btn");
+            const responseDiv = document.getElementById("response");
+            const responseTitle = document.getElementById("response-title");
+            const responseData = document.getElementById("response-data");
+
+            if (!email) {
+                showError("Please enter an email address");
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError("Please enter a valid email address");
+                return;
+            }
+
+            // Disable button during request
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Loading...";
+
+            try {
+                const res = await fetch("/api/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error || `HTTP ${res.status}`);
+                }
+
+                if (data.userId) {
+                    // Success
+                    showSuccess(data);
+                    
+                    // Store in localStorage (like the real app)
+                    localStorage.setItem('yonoo_user_id', data.userId);
+                    localStorage.setItem('yonoo_user_email', data.email);
+                    localStorage.setItem('yonoo_user_token', data.token);
+                    localStorage.setItem('yonoo_user_tier', data.tier);
+                    
+                    console.log("✅ User registered and saved to localStorage:", data);
+                } else {
+                    throw new Error("No userId in response");
+                }
+
+            } catch (err) {
+                console.error("Registration error:", err);
+                showError(err.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Continue";
+            }
+        }
+
+        function showSuccess(data) {
+            const responseDiv = document.getElementById("response");
+            const responseTitle = document.getElementById("response-title");
+            const responseData = document.getElementById("response-data");
+
+            responseDiv.classList.remove("error");
+            responseDiv.classList.add("show");
+            
+            responseTitle.textContent = "✅ Registration Successful!";
+            responseData.textContent = JSON.stringify(data, null, 2);
+        }
+
+        function showError(message) {
+            const responseDiv = document.getElementById("response");
+            const responseTitle = document.getElementById("response-title");
+            const responseData = document.getElementById("response-data");
+
+            responseDiv.classList.add("error");
+            responseDiv.classList.add("show");
+            
+            responseTitle.textContent = "❌ Error";
+            responseData.textContent = message;
+        }
+
+        // Pre-fill email from localStorage if available
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedEmail = localStorage.getItem('yonoo_user_email');
+            if (savedEmail) {
+                document.getElementById('email').value = savedEmail;
+                console.log('📧 Pre-filled email from localStorage:', savedEmail);
+            }
+        });
+    </script>
+</body>
+</html>
