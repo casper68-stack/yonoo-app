@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Preise - Yonoo | You Only Need One AI</title>
+    <title data-i18n="pricingPageTitle">Prices - Yonoo | You Only Need One AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -64,6 +64,12 @@
             font-size: 1.5rem;
         }
 
+        .header-nav {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
         .nav-link {
             color: var(--warm-white);
             text-decoration: none;
@@ -77,6 +83,40 @@
 
         .nav-link:hover {
             opacity: 0.9;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lang-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lang-btn:hover {
+            background: rgba(61, 248, 198, 0.1);
+            border-color: var(--neon-mint);
+        }
+
+        .lang-btn.active {
+            background: var(--neon-mint);
+            border-color: var(--neon-mint);
+            box-shadow: 0 0 12px rgba(61, 248, 198, 0.3);
         }
 
         .hero {
@@ -254,6 +294,11 @@
             color: rgba(245, 245, 245, 0.5);
         }
 
+        .footer a {
+            color: var(--neon-mint);
+            text-decoration: none;
+        }
+
         @media (max-width: 768px) {
             .hero h1 {
                 font-size: 2rem;
@@ -276,131 +321,170 @@
             <a href="/" class="logo">
                 Yonoo <span class="logo-eyes">👁️👁️</span>
             </a>
-            <a href="/" class="nav-link">Zur App</a>
+            <nav class="header-nav">
+                <a href="/" class="nav-link" data-i18n="pricingBackToApp">Back to App</a>
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="en">🇬🇧</button>
+                    <button class="lang-btn" data-lang="de">🇩🇪</button>
+                    <button class="lang-btn" data-lang="it">🇮🇹</button>
+                </div>
+            </nav>
         </div>
     </header>
 
     <section class="hero">
-        <h1>Preise, die zu dir passen</h1>
-        <p>Ein Zugang für alle AIs. Starte kostenlos. Upgrade erst, wenn Yonoo dein täglicher AI-Begleiter geworden ist.</p>
+        <h1 data-i18n="pricingHeroTitle">Pricing that fits you</h1>
+        <p data-i18n="pricingHeroSubtitle">One access for all AIs. Start for free. Upgrade only when Yonoo becomes your daily AI companion.</p>
     </section>
 
     <section class="pricing-section">
         <div class="pricing-grid">
             <!-- FREE PLAN -->
             <div class="plan-card">
-                <h3>Free</h3>
-                <div class="price">€0</div>
-                <div class="period">Für immer kostenlos</div>
-                <div class="description">Perfekt zum Ausprobieren und für gelegentliche Nutzung</div>
+                <h3 data-i18n="freePlan">Free</h3>
+                <div class="price" data-i18n="freePrice">€0</div>
+                <div class="period" data-i18n="freePeriod">Forever free</div>
+                <div class="description" data-i18n="freeDesc">Perfect for trying out and occasional use</div>
                 <ul class="features">
-                    <li>50 Nachrichten pro Tag</li>
-                    <li>GPT-4o Mini Modell</li>
-                    <li>Alle 9 Task-Modi</li>
-                    <li>Chat-Verlauf</li>
-                    <li>Keine Kreditkarte nötig</li>
+                    <li data-i18n="feature50Messages">50 messages per day</li>
+                    <li data-i18n="featureGPTMini">GPT-4o Mini model</li>
+                    <li data-i18n="featureAllTasks">All 9 task modes</li>
+                    <li data-i18n="featureChatHistory">Chat history</li>
+                    <li data-i18n="featureNoCard">No credit card needed</li>
                 </ul>
-                <button class="upgrade-btn outline" onclick="window.location.href='/'">Jetzt kostenlos starten</button>
+                <button class="upgrade-btn outline" onclick="window.location.href='/'" data-i18n="btnStartFree">Start for free now</button>
             </div>
 
             <!-- STUDENT PLAN -->
             <div class="plan-card">
-                <h3>Student</h3>
-                <div class="price">€4,99</div>
-                <div class="period">pro Monat</div>
-                <div class="description">Premium-Power für Studierende. Validierung per .edu Email erforderlich.</div>
+                <h3 data-i18n="studentPlanTitle">Student</h3>
+                <div class="price" data-i18n="studentPlanPrice">€4.99</div>
+                <div class="period" data-i18n="studentPlanPeriod">per month</div>
+                <div class="description" data-i18n="studentPlanDesc">Premium power for students. .edu email validation required.</div>
                 <ul class="features">
-                    <li>Unbegrenzte Nachrichten</li>
-                    <li>GPT-4o & Claude Sonnet 4</li>
-                    <li>Alle 9 Task-Modi</li>
-                    <li>Priority Support</li>
-                    <li>Chat-Export (PDF)</li>
-                    <li>.edu Email erforderlich</li>
+                    <li data-i18n="featureUnlimited">Unlimited messages</li>
+                    <li data-i18n="featureModels">GPT-4o & Claude Sonnet 4</li>
+                    <li data-i18n="featureAllModes">All 9 task modes</li>
+                    <li data-i18n="featurePriority">Priority support</li>
+                    <li data-i18n="featureExport">Chat export</li>
+                    <li data-i18n="featureEduRequired">.edu email required</li>
                 </ul>
-                <button class="upgrade-btn" data-plan="student">Student Plan wählen</button>
+                <button class="upgrade-btn" data-plan="student" data-i18n="btnChooseStudent">Choose Student Plan</button>
             </div>
 
             <!-- ONE PLAN (MOST POPULAR) -->
             <div class="plan-card popular">
-                <span class="popular-badge">Beliebtester Plan</span>
-                <h3>One</h3>
-                <div class="price">€9,99</div>
-                <div class="period">pro Monat</div>
-                <div class="description">Unbegrenzte KI-Power für Einzelnutzer. Beste Wahl für tägliche Nutzung.</div>
+                <span class="popular-badge" data-i18n="popularBadge">Most Popular Plan</span>
+                <h3 data-i18n="onePlanTitle">One</h3>
+                <div class="price" data-i18n="onePlanPrice">€9.99</div>
+                <div class="period" data-i18n="onePlanPeriod">per month</div>
+                <div class="description" data-i18n="onePlanDesc">Unlimited AI power for individuals. Best choice for daily use.</div>
                 <ul class="features">
-                    <li>Unbegrenzte Nachrichten</li>
-                    <li>GPT-4o & Claude Sonnet 4</li>
-                    <li>Alle 9 Task-Modi</li>
-                    <li>Priority Support</li>
-                    <li>Chat-Export (PDF)</li>
-                    <li>30-Tage Geld-zurück</li>
+                    <li data-i18n="featureUnlimited">Unlimited messages</li>
+                    <li data-i18n="featureModels">GPT-4o & Claude Sonnet 4</li>
+                    <li data-i18n="featureAllModes">All 9 task modes</li>
+                    <li data-i18n="featurePriority">Priority support</li>
+                    <li data-i18n="featureExport">Chat export</li>
+                    <li data-i18n="feature30DayMoney">30-day money back</li>
                 </ul>
-                <button class="upgrade-btn" data-plan="one">Jetzt upgraden</button>
+                <button class="upgrade-btn" data-plan="one" data-i18n="btnUpgradeNow">Upgrade now</button>
             </div>
 
             <!-- FAMILY PLAN -->
             <div class="plan-card">
-                <h3>Family</h3>
-                <div class="price">€14,99</div>
-                <div class="period">pro Monat</div>
-                <div class="description">Bis zu 5 Accounts unter einem Dach. Nur €2,99 pro Person!</div>
+                <h3 data-i18n="familyPlanTitle">Family</h3>
+                <div class="price" data-i18n="familyPlanPrice">€14.99</div>
+                <div class="period" data-i18n="familyPlanPeriod">per month</div>
+                <div class="description" data-i18n="familyPlanDesc">Up to 5 accounts under one roof. Only €2.99 per person!</div>
                 <ul class="features">
-                    <li>Alles aus One Plan</li>
-                    <li>Bis zu 5 Accounts</li>
-                    <li>Unbegrenzte Nachrichten</li>
-                    <li>Gemeinsamer Chat-Verlauf</li>
-                    <li>Family Admin Dashboard</li>
-                    <li>Beste Value (€2,99/Person)</li>
+                    <li data-i18n="featureAllFromOne">Everything from One Plan</li>
+                    <li data-i18n="feature5Accounts">Up to 5 accounts</li>
+                    <li data-i18n="featureUnlimited">Unlimited messages</li>
+                    <li data-i18n="featureSharedHistory">Shared chat history</li>
+                    <li data-i18n="featureFamilyDashboard">Family admin dashboard</li>
+                    <li data-i18n="featureValue">Best value (€2.99/person)</li>
                 </ul>
-                <button class="upgrade-btn" data-plan="family">Family Plan wählen</button>
+                <button class="upgrade-btn" data-plan="family" data-i18n="btnChooseFamily">Choose Family Plan</button>
             </div>
         </div>
     </section>
 
     <section class="faq-section">
-        <h2>Häufige Fragen</h2>
+        <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
         
         <div class="faq-item">
-            <h3>Kann ich jederzeit kündigen?</h3>
-            <p>Ja! Alle Pläne können monatlich gekündigt werden. Keine Vertragsbindung.</p>
+            <h3 data-i18n="faqCancelTitle">Can I cancel anytime?</h3>
+            <p data-i18n="faqCancelAnswer">Yes! All plans can be cancelled monthly. No contract commitment.</p>
         </div>
 
         <div class="faq-item">
-            <h3>Was passiert mit meinen Daten bei Downgrade?</h3>
-            <p>Dein kompletter Chat-Verlauf bleibt erhalten. Du hast weiterhin Zugriff auf alle bisherigen Konversationen.</p>
+            <h3 data-i18n="faqDataTitle">What happens to my data on downgrade?</h3>
+            <p data-i18n="faqDataAnswer">Your complete chat history is retained. You will still have access to all previous conversations.</p>
         </div>
 
         <div class="faq-item">
-            <h3>Welche Zahlungsmethoden akzeptiert ihr?</h3>
-            <p>Wir akzeptieren alle gängigen Kreditkarten (Visa, Mastercard, American Express) sowie SEPA-Lastschrift über Stripe.</p>
+            <h3 data-i18n="faqPaymentTitle">What payment methods do you accept?</h3>
+            <p data-i18n="faqPaymentAnswer">We accept all major credit cards (Visa, Mastercard, American Express) and SEPA direct debit via Stripe.</p>
         </div>
 
         <div class="faq-item">
-            <h3>Gibt es einen Unterschied zwischen den AI-Modellen?</h3>
-            <p>Ja! Free nutzt GPT-4o Mini (schnell, effizient). Premium-Pläne nutzen GPT-4o und Claude Sonnet 4 (höchste Qualität, bessere Antworten).</p>
+            <h3 data-i18n="faqModelsTitle">Is there a difference between the AI models?</h3>
+            <p data-i18n="faqModelsAnswer">Yes! Free uses GPT-4o Mini (fast, efficient). Premium plans use GPT-4o and Claude Sonnet 4 (highest quality, better responses).</p>
         </div>
 
         <div class="faq-item">
-            <h3>Kann ich vom Student Plan zu One upgraden?</h3>
-            <p>Jederzeit! Der Wechsel zwischen Plänen ist flexibel. Die Berechnung erfolgt anteilig.</p>
+            <h3 data-i18n="faqUpgradeTitle">Can I upgrade from Student Plan to One?</h3>
+            <p data-i18n="faqUpgradeAnswer">Anytime! Switching between plans is flexible. Billing is prorated.</p>
         </div>
 
         <div class="faq-item">
-            <h3>Was ist im Family Plan enthalten?</h3>
-            <p>Der Family Plan bietet bis zu 5 separate Accounts mit eigenen Chat-Verläufen. Ideal für Familien, WGs oder kleine Teams.</p>
+            <h3 data-i18n="faqFamilyTitle">What's included in the Family Plan?</h3>
+            <p data-i18n="faqFamilyAnswer">The Family Plan offers up to 5 separate accounts with their own chat histories. Ideal for families, shared apartments or small teams.</p>
         </div>
     </section>
 
     <footer class="footer">
-        <p>&copy; 2025 Yonoo AI. You Only Need One AI.</p>
+        <p data-i18n="footerCopyright">© 2025 Yonoo AI. You Only Need One AI.</p>
         <p style="margin-top: 0.5rem;">
-            <a href="/" style="color: var(--neon-mint); text-decoration: none;">Zur App</a> · 
-            <a href="/waitlist" style="color: var(--neon-mint); text-decoration: none;">Waitlist</a>
+            <a href="/" data-i18n="footerAppLink">Back to App</a> · 
+            <a href="/waitlist" data-i18n="footerWaitlist">Waitlist</a>
         </p>
     </footer>
 
-    <script>
+    <script type="module">
+        import { i18n } from './translations.js';
+
+        function updateLanguage() {
+            const lang = i18n.currentLang;
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = i18n.t(key);
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+            
+            document.documentElement.lang = lang;
+            document.title = i18n.t('pricingPageTitle');
+        }
+
+        function setupLanguageSwitcher() {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.getAttribute('data-lang');
+                    if (i18n.setLanguage(lang)) {
+                        updateLanguage();
+                    }
+                });
+            });
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
+            updateLanguage();
+            setupLanguageSwitcher();
+
             const buttons = document.querySelectorAll(".upgrade-btn[data-plan]");
 
             buttons.forEach((btn) => {
@@ -411,12 +495,13 @@
                     const userToken = localStorage.getItem('userToken');
 
                     if (!userEmail || !userToken) {
-                        alert('Bitte melde dich zuerst in der App an, um einen Plan zu wählen.');
+                        alert(i18n.t('loginRequired'));
                         window.location.href = '/';
                         return;
                     }
 
-                    btn.textContent = 'Laden...';
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Loading...';
                     btn.disabled = true;
 
                     try {
@@ -437,14 +522,14 @@
                         if (data.url) {
                             window.location.href = data.url;
                         } else {
-                            alert("Upgrade fehlgeschlagen: " + (data.error || "Unbekannter Fehler"));
-                            btn.textContent = btn.getAttribute('data-original-text') || 'Upgraden';
+                            alert(i18n.t('upgradeError') + ": " + (data.error || i18n.t('errorGeneric')));
+                            btn.textContent = originalText;
                             btn.disabled = false;
                         }
                     } catch (err) {
                         console.error(err);
-                        alert("Netzwerkfehler bei Upgrade");
-                        btn.textContent = btn.getAttribute('data-original-text') || 'Upgraden';
+                        alert(i18n.t('errorNetwork'));
+                        btn.textContent = originalText;
                         btn.disabled = false;
                     }
                 });

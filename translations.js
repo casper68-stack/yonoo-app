@@ -69,7 +69,75 @@ export const translations = {
         
         // Errors
         errorGeneric: "An error occurred. Please try again.",
-        errorNetwork: "Network error. Please check your connection."
+        errorNetwork: "Network error. Please check your connection.",
+        
+        // Pricing Page
+        pricingPageTitle: "Prices - Yonoo | You Only Need One AI",
+        pricingBackToApp: "Back to App",
+        pricingHeroTitle: "Pricing that fits you",
+        pricingHeroSubtitle: "One access for all AIs. Start for free. Upgrade only when Yonoo becomes your daily AI companion.",
+        
+        // Plans
+        freePlan: "Free",
+        freePrice: "€0",
+        freePeriod: "Forever free",
+        freeDesc: "Perfect for trying out and occasional use",
+        
+        studentPlanTitle: "Student",
+        studentPlanPrice: "€4.99",
+        studentPlanPeriod: "per month",
+        studentPlanDesc: "Premium power for students. .edu email validation required.",
+        
+        onePlanTitle: "One",
+        onePlanPrice: "€9.99",
+        onePlanPeriod: "per month",
+        onePlanDesc: "Unlimited AI power for individuals. Best choice for daily use.",
+        
+        familyPlanTitle: "Family",
+        familyPlanPrice: "€14.99",
+        familyPlanPeriod: "per month",
+        familyPlanDesc: "Up to 5 accounts under one roof. Only €2.99 per person!",
+        
+        // Plan Features
+        feature50Messages: "50 messages per day",
+        featureGPTMini: "GPT-4o Mini model",
+        featureAllTasks: "All 9 task modes",
+        featureChatHistory: "Chat history",
+        featureNoCard: "No credit card needed",
+        featureEduRequired: ".edu email required",
+        featureAllFromOne: "Everything from One Plan",
+        feature5Accounts: "Up to 5 accounts",
+        featureSharedHistory: "Shared chat history",
+        featureFamilyDashboard: "Family admin dashboard",
+        featureValue: "Best value (€2.99/person)",
+        feature30DayMoney: "30-day money back",
+        
+        // Buttons
+        btnStartFree: "Start for free now",
+        btnChooseStudent: "Choose Student Plan",
+        btnUpgradeNow: "Upgrade now",
+        btnChooseFamily: "Choose Family Plan",
+        popularBadge: "Most Popular Plan",
+        
+        // FAQ Section
+        faqTitle: "Frequently Asked Questions",
+        faqCancelTitle: "Can I cancel anytime?",
+        faqCancelAnswer: "Yes! All plans can be cancelled monthly. No contract commitment.",
+        faqDataTitle: "What happens to my data on downgrade?",
+        faqDataAnswer: "Your complete chat history is retained. You will still have access to all previous conversations.",
+        faqPaymentTitle: "What payment methods do you accept?",
+        faqPaymentAnswer: "We accept all major credit cards (Visa, Mastercard, American Express) and SEPA direct debit via Stripe.",
+        faqModelsTitle: "Is there a difference between the AI models?",
+        faqModelsAnswer: "Yes! Free uses GPT-4o Mini (fast, efficient). Premium plans use GPT-4o and Claude Sonnet 4 (highest quality, better responses).",
+        faqUpgradeTitle: "Can I upgrade from Student Plan to One?",
+        faqUpgradeAnswer: "Anytime! Switching between plans is flexible. Billing is prorated.",
+        faqFamilyTitle: "What's included in the Family Plan?",
+        faqFamilyAnswer: "The Family Plan offers up to 5 separate accounts with their own chat histories. Ideal for families, shared apartments or small teams.",
+        
+        // Footer
+        footerCopyright: "© 2025 Yonoo AI. You Only Need One AI.",
+        footerAppLink: "Back to App",
+        footerWaitlist: "Waitlist"
     },
     de: {
         // Header
@@ -140,7 +208,75 @@ export const translations = {
         
         // Errors
         errorGeneric: "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
-        errorNetwork: "Netzwerkfehler. Bitte prüfe deine Verbindung."
+        errorNetwork: "Netzwerkfehler. Bitte prüfe deine Verbindung.",
+        
+        // Pricing Page
+        pricingPageTitle: "Preise - Yonoo | Du brauchst nur eine KI",
+        pricingBackToApp: "Zur App",
+        pricingHeroTitle: "Preise, die zu dir passen",
+        pricingHeroSubtitle: "Ein Zugang für alle AIs. Starte kostenlos. Upgrade erst, wenn Yonoo dein täglicher AI-Begleiter geworden ist.",
+        
+        // Plans
+        freePlan: "Free",
+        freePrice: "€0",
+        freePeriod: "Für immer kostenlos",
+        freeDesc: "Perfekt zum Ausprobieren und für gelegentliche Nutzung",
+        
+        studentPlanTitle: "Student",
+        studentPlanPrice: "€4,99",
+        studentPlanPeriod: "pro Monat",
+        studentPlanDesc: "Premium-Power für Studierende. Validierung per .edu Email erforderlich.",
+        
+        onePlanTitle: "One",
+        onePlanPrice: "€9,99",
+        onePlanPeriod: "pro Monat",
+        onePlanDesc: "Unbegrenzte KI-Power für Einzelnutzer. Beste Wahl für tägliche Nutzung.",
+        
+        familyPlanTitle: "Family",
+        familyPlanPrice: "€14,99",
+        familyPlanPeriod: "pro Monat",
+        familyPlanDesc: "Bis zu 5 Accounts unter einem Dach. Nur €2,99 pro Person!",
+        
+        // Plan Features
+        feature50Messages: "50 Nachrichten pro Tag",
+        featureGPTMini: "GPT-4o Mini Modell",
+        featureAllTasks: "Alle 9 Task-Modi",
+        featureChatHistory: "Chat-Verlauf",
+        featureNoCard: "Keine Kreditkarte nötig",
+        featureEduRequired: ".edu Email erforderlich",
+        featureAllFromOne: "Alles aus One Plan",
+        feature5Accounts: "Bis zu 5 Accounts",
+        featureSharedHistory: "Gemeinsamer Chat-Verlauf",
+        featureFamilyDashboard: "Family Admin Dashboard",
+        featureValue: "Beste Value (€2,99/Person)",
+        feature30DayMoney: "30-Tage Geld-zurück",
+        
+        // Buttons
+        btnStartFree: "Jetzt kostenlos starten",
+        btnChooseStudent: "Student Plan wählen",
+        btnUpgradeNow: "Jetzt upgraden",
+        btnChooseFamily: "Family Plan wählen",
+        popularBadge: "Beliebtester Plan",
+        
+        // FAQ Section
+        faqTitle: "Häufige Fragen",
+        faqCancelTitle: "Kann ich jederzeit kündigen?",
+        faqCancelAnswer: "Ja! Alle Pläne können monatlich gekündigt werden. Keine Vertragsbindung.",
+        faqDataTitle: "Was passiert mit meinen Daten bei Downgrade?",
+        faqDataAnswer: "Dein kompletter Chat-Verlauf bleibt erhalten. Du hast weiterhin Zugriff auf alle bisherigen Konversationen.",
+        faqPaymentTitle: "Welche Zahlungsmethoden akzeptiert ihr?",
+        faqPaymentAnswer: "Wir akzeptieren alle gängigen Kreditkarten (Visa, Mastercard, American Express) sowie SEPA-Lastschrift über Stripe.",
+        faqModelsTitle: "Gibt es einen Unterschied zwischen den AI-Modellen?",
+        faqModelsAnswer: "Ja! Free nutzt GPT-4o Mini (schnell, effizient). Premium-Pläne nutzen GPT-4o und Claude Sonnet 4 (höchste Qualität, bessere Antworten).",
+        faqUpgradeTitle: "Kann ich vom Student Plan zu One upgraden?",
+        faqUpgradeAnswer: "Jederzeit! Der Wechsel zwischen Plänen ist flexibel. Die Berechnung erfolgt anteilig.",
+        faqFamilyTitle: "Was ist im Family Plan enthalten?",
+        faqFamilyAnswer: "Der Family Plan bietet bis zu 5 separate Accounts mit eigenen Chat-Verläufen. Ideal für Familien, WGs oder kleine Teams.",
+        
+        // Footer
+        footerCopyright: "© 2025 Yonoo AI. Du brauchst nur eine KI.",
+        footerAppLink: "Zur App",
+        footerWaitlist: "Waitlist"
     },
     it: {
         // Header
@@ -211,7 +347,75 @@ export const translations = {
         
         // Errors
         errorGeneric: "Si è verificato un errore. Riprova.",
-        errorNetwork: "Errore di rete. Controlla la connessione."
+        errorNetwork: "Errore di rete. Controlla la connessione.",
+        
+        // Pricing Page
+        pricingPageTitle: "Prezzi - Yonoo | Hai bisogno solo di un'IA",
+        pricingBackToApp: "Torna all'app",
+        pricingHeroTitle: "Prezzi su misura per te",
+        pricingHeroSubtitle: "Un accesso per tutte le IA. Inizia gratis. Aggiorna solo quando Yonoo diventa il tuo compagno IA quotidiano.",
+        
+        // Plans
+        freePlan: "Free",
+        freePrice: "€0",
+        freePeriod: "Gratis per sempre",
+        freeDesc: "Perfetto per provare e per uso occasionale",
+        
+        studentPlanTitle: "Studente",
+        studentPlanPrice: "€4,99",
+        studentPlanPeriod: "al mese",
+        studentPlanDesc: "Potenza premium per studenti. Richiesta validazione email .edu.",
+        
+        onePlanTitle: "One",
+        onePlanPrice: "€9,99",
+        onePlanPeriod: "al mese",
+        onePlanDesc: "Potenza IA illimitata per singoli utenti. Migliore scelta per uso quotidiano.",
+        
+        familyPlanTitle: "Famiglia",
+        familyPlanPrice: "€14,99",
+        familyPlanPeriod: "al mese",
+        familyPlanDesc: "Fino a 5 account sotto lo stesso tetto. Solo €2,99 per persona!",
+        
+        // Plan Features
+        feature50Messages: "50 messaggi al giorno",
+        featureGPTMini: "Modello GPT-4o Mini",
+        featureAllTasks: "Tutte le 9 modalità",
+        featureChatHistory: "Cronologia chat",
+        featureNoCard: "Nessuna carta di credito necessaria",
+        featureEduRequired: "Email .edu richiesta",
+        featureAllFromOne: "Tutto dal Piano One",
+        feature5Accounts: "Fino a 5 account",
+        featureSharedHistory: "Cronologia chat condivisa",
+        featureFamilyDashboard: "Dashboard admin famiglia",
+        featureValue: "Miglior valore (€2,99/persona)",
+        feature30DayMoney: "Rimborso entro 30 giorni",
+        
+        // Buttons
+        btnStartFree: "Inizia gratis ora",
+        btnChooseStudent: "Scegli Piano Studente",
+        btnUpgradeNow: "Aggiorna ora",
+        btnChooseFamily: "Scegli Piano Famiglia",
+        popularBadge: "Piano più popolare",
+        
+        // FAQ Section
+        faqTitle: "Domande frequenti",
+        faqCancelTitle: "Posso annullare in qualsiasi momento?",
+        faqCancelAnswer: "Sì! Tutti i piani possono essere cancellati mensilmente. Nessun vincolo contrattuale.",
+        faqDataTitle: "Cosa succede ai miei dati con il downgrade?",
+        faqDataAnswer: "La tua cronologia chat completa viene conservata. Avrai ancora accesso a tutte le conversazioni precedenti.",
+        faqPaymentTitle: "Quali metodi di pagamento accettate?",
+        faqPaymentAnswer: "Accettiamo tutte le principali carte di credito (Visa, Mastercard, American Express) e addebito diretto SEPA tramite Stripe.",
+        faqModelsTitle: "C'è differenza tra i modelli IA?",
+        faqModelsAnswer: "Sì! Free utilizza GPT-4o Mini (veloce, efficiente). I piani Premium utilizzano GPT-4o e Claude Sonnet 4 (massima qualità, risposte migliori).",
+        faqUpgradeTitle: "Posso passare dal Piano Studente a One?",
+        faqUpgradeAnswer: "In qualsiasi momento! Il passaggio tra piani è flessibile. La fatturazione è proporzionale.",
+        faqFamilyTitle: "Cosa è incluso nel Piano Famiglia?",
+        faqFamilyAnswer: "Il Piano Famiglia offre fino a 5 account separati con le proprie cronologie chat. Ideale per famiglie, coinquilini o piccoli team.",
+        
+        // Footer
+        footerCopyright: "© 2025 Yonoo AI. Hai bisogno solo di un'IA.",
+        footerAppLink: "Torna all'app",
+        footerWaitlist: "Lista d'attesa"
     }
 };
 
