@@ -1,0 +1,267 @@
+Webhook & Subscription LIVE testen (ohne UI)
+
+Erst checken wir, ob dein Stripe-Webhook wirklich sauber durchgeht.
+
+Schritt 1: Replit Logs öffnen
+
+In yonoo-backend → Tab Logs öffnen
+
+Server laufen lassen (npm start / „Run“ in Replit)
+
+Schritt 2: Testkunde & Abo in Stripe anlegen
+
+Stripe Dashboard → links Kunden
+
+Klick auf „+ Kunde hinzufügen“ → Testdaten eintragen → speichern
+
+Auf den neuen Kunden klicken
+
+Rechts oben oder bei „Abos“: „Abonnement hinzufügen“
+
+Wähle Produkt Yonoo One (oder Student/Family/Pro)
+
+Testkarte wird von Stripe automatisch simuliert (Sandbox)
+
+Schritt 3: In Replit Logs schauen
+
+Wenn dein Webhook + Code richtig ist, solltest du im Log so etwas sehen wie:
+
+User <userId> upgraded to one
+
+
+Falls du das Logging noch nicht eingebaut hast, kannst du in deinem Webhook-Handler (da wo du updateUserTier aufrufst) z. B. so loggen:
+
+console.log("Stripe webhook completed for user:", userId, "new tier:", tier);
+
+
+Dann weißt du: Stripe → Webhook → Replit → DB → Tier-Update funktioniert.
+
+2️⃣ Backend: finale /api/create-checkout-session Route
+
+Hier jetzt die saubere, finale Version, die mit deinen Secrets STRIPE_PRICE_* arbeitet.
+
+In deiner index.js (oder Hauptserverdatei), stelle sicher, dass du diese Route hast:
+
+app.post("/api/create-checkout-session", requireUser, async (req, res) => {
+  const { plan } = req.body; // "one" | "student" | "family" | "pro"
+  const userId = req.userId;
+
+  let priceId;
+  if (plan === "one")     priceId = process.env.STRIPE_PRICE_ONE;
+  if (plan === "student") priceId = process.env.STRIPE_PRICE_STUDENT;
+  if (plan === "family")  priceId = process.env.STRIPE_PRICE_FAMILY;
+  if (plan === "pro")     priceId = process.env.STRIPE_PRICE_PRO;
+
+  if (!priceId) {
+    return res.status(400).json({ error: "Unknown plan" });
+  }
+
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      line_items: [{ price: priceId, quantity: 1 }],
+      success_url: "https://yonoo.ai/app?checkout=success",
+      cancel_url: "https://yonoo.ai/app?checkout=cancel",
+      metadata: { userId, plan },
+    });
+
+    res.json({ url: session.url });
+  } catch (err) {
+    console.error("Checkout error:", err);
+    res.status(400).json({ error: err.message });
+  }
+});
+
+
+🔧 Für Tests kannst du success_url/cancel_url auch auf deine Replit-Domain setzen (z. B. https://yonoo-backend-…replit.app/app.html), bis die finale yonoo.ai-App steht.
+
+3️⃣ Frontend: Pricing-Sektion + Upgrade-Buttons
+
+Du scheinst ein klassisches HTML/JS-Frontend zu haben (index.html, app.js etc.).
+Ich gebe dir einen generischen Block, den du z. B. in deine App-Seite einbauen kannst.
+
+3.1 HTML-Block (Pricing) – in index.html oder deiner App-Seite
+
+Füge irgendwo unterhalb deines Haupt-UI ein (z. B. kurz vor </body>):
+
+<section id="pricing" class="pricing-section">
+  <h2>Wähle deinen Yonoo-Plan</h2>
+  <p class="pricing-subtitle">Starte kostenlos & upgrade nur, wenn du mehr Power brauchst.</p>
+
+  <div class="pricing-grid">
+    <div class="plan-card">
+      <h3>Yonoo One</h3>
+      <p class="price">€9,99 / Monat</p>
+      <p class="desc">Unlimitierter Zugang zu mehreren AIs (z. B. GPT & Claude) für eine Person.</p>
+      <button data-plan="one" class="upgrade-btn">Upgrade zu Yonoo One</button>
+    </div>
+
+    <div class="plan-card">
+      <h3>Yonoo Student</h3>
+      <p class="price">€4,99 / Monat</p>
+      <p class="desc">Voller AI-Zugang für Studierende zum reduzierten Preis.</p>
+      <button data-plan="student" class="upgrade-btn">Student-Plan aktivieren</button>
+    </div>
+
+    <div class="plan-card">
+      <h3>Yonoo Family</h3>
+      <p class="price">€14,99 / Monat</p>
+      <p class="desc">Bis zu 5 Profile, Kinder- & Hausaufgaben-Modus inklusive.</p>
+      <button data-plan="family" class="upgrade-btn">Familien-Plan starten</button>
+    </div>
+
+    <div class="plan-card">
+      <h3>Yonoo Pro</h3>
+      <p class="price">ab €19,99 / Monat</p>
+      <p class="desc">Alle verfügbaren AIs, maximale Kapazität, ideal für Power-User & Creator.</p>
+      <button data-plan="pro" class="upgrade-btn">Yonoo Pro freischalten</button>
+    </div>
+  </div>
+</section>
+
+
+Optional bisschen CSS:
+
+<style>
+  .pricing-section {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 1rem;
+    text-align: center;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .plan-card {
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  }
+  .plan-card h3 { margin-bottom: 0.5rem; }
+  .plan-card .price { font-size: 1.3rem; font-weight: bold; margin-bottom: 0.5rem; }
+  .plan-card .desc { font-size: 0.9rem; margin-bottom: 1rem; }
+  .upgrade-btn {
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: #00b894; /* Yonoo-Grün placeholder */
+    color: white;
+  }
+  .upgrade-btn:hover { opacity: 0.9; }
+</style>
+
+3.2 JavaScript-Logik – in app.js (oder einer globalen JS-Datei)
+
+Ganz unten im JS:
+
+document.addEventListener("DOMContentLoaded", () => {
+  const buttons = document.querySelectorAll(".upgrade-btn");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const plan = btn.getAttribute("data-plan");
+
+      // TODO: hier deinen echten User-Id Mechanismus einbauen
+      // Für erste Tests kannst du hart etwas setzen:
+      const userId = window.yonooUserId || "test-user-123";
+
+      try {
+        const res = await fetch("/api/create-checkout-session", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-user-id": userId,
+          },
+          body: JSON.stringify({ plan }),
+        });
+
+        const data = await res.json();
+        if (data.url) {
+          window.location.href = data.url; // Stripe Checkout öffnen
+        } else {
+          alert("Upgrade fehlgeschlagen: " + (data.error || "Unbekannter Fehler"));
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Netzwerkfehler bei Upgrade");
+      }
+    });
+  });
+});
+
+
+Später ersetzen wir test-user-123 durch deinen Supabase-Auth Nutzer. Für den allerersten Flow-Test reicht ein Dummy-User, solange dein Webhook‐Code mit dieser ID umgehen kann.
+
+4️⃣ Pricing-Texte (für Website / App / Landingpage)
+Deutsche Version (Website-Sektion „Preise“)
+
+Überschrift:
+
+Preise, die zu dir passen – ein Zugang für alle AIs.
+
+Untertitel:
+
+Starte kostenlos. Upgrade erst, wenn Yonoo dein täglicher AI-Begleiter geworden ist.
+
+Free
+
+Yonoo Free – 0 €
+• 20 Anfragen pro Tag
+• Basis-AI-Modell
+• Kids-Modus inklusive
+• Kein Kreditkarte nötig
+
+Yonoo One
+
+Yonoo One – 9,99 €/Monat
+• Unlimitierte Anfragen
+• Zugriff auf mehrere AIs (z. B. GPT & Claude)
+• Smart Routing: Yonoo wählt das passende Modell
+• Bildgenerierung inklusive
+• Ideal für Alltagsnutzer
+
+Yonoo Student
+
+Yonoo Student – 4,99 €/Monat
+• Voller Zugriff zum reduzierten Preis
+• Perfekt für Schule & Uni
+• Fokus auf Lernen, Erklären, Zusammenfassen
+
+Yonoo Family
+
+Yonoo Family – 14,99 €/Monat
+• Bis zu 5 Profile
+• Kinder- & Hausaufgaben-Modus
+• Gemeinsame Nutzung für die ganze Familie
+
+Yonoo Pro
+
+Yonoo Pro – ab 19,99 €/Monat
+• Alle integrierten AIs
+• Maximale Limits
+• Ideal für Creator, Knowledge-Worker und Unternehmer
+
+Englische Kurzversion (für internationale Seite / Pitch)
+
+Yonoo Free – €0
+20 requests/day, basic model, kids mode, no credit card.
+
+Yonoo One – €9.99/mo
+Unlimited requests, multiple AIs (GPT, Claude), smart routing, images.
+
+Yonoo Student – €4.99/mo
+Full power at a reduced price, built for school and university.
+
+Yonoo Family – €14.99/mo
+Up to 5 profiles, kids & homework mode, AI for the whole family.
+
+Yonoo Pro – from €19.99/mo
+All available models, highest limits, for creators and power users.
+
+5️⃣ Claude Prompt – Pitch-Des
