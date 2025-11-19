@@ -293,6 +293,40 @@ app.post('/api/auth/signup', async (req, res) => {
   }
 });
 
+app.get('/api/me', async (req, res) => {
+  const { email, token } = req.query;
+  
+  try {
+    if (!email || !token) {
+      return res.status(401).json({ 
+        error: 'missing_auth',
+        tier: 'free' 
+      });
+    }
+    
+    const user = await verifyUserToken(email, token);
+    
+    if (!user) {
+      return res.status(401).json({ 
+        error: 'invalid_token',
+        tier: 'free' 
+      });
+    }
+    
+    res.json({
+      id: user.id,
+      email: user.email,
+      tier: user.tier || 'free'
+    });
+  } catch (error) {
+    console.error('Get user info error:', error);
+    res.status(500).json({ 
+      error: 'cant_load_user',
+      tier: 'free' 
+    });
+  }
+});
+
 app.post("/yonoo/chat", async (req, res) => {
   const { message, taskType, aiModel, conversationHistory = [], userEmail, userToken } = req.body;
 

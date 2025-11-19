@@ -709,9 +709,39 @@ function setupLanguageSwitcher() {
     });
 }
 
+async function loadUserTier() {
+    const userEmail = localStorage.getItem('userEmail');
+    const userToken = localStorage.getItem('userToken');
+    const badge = document.getElementById('yonoo-tier-badge');
+    
+    if (!badge) return;
+    
+    if (!userEmail || !userToken) {
+        badge.textContent = 'Plan: FREE';
+        badge.className = 'tier-badge';
+        return;
+    }
+    
+    try {
+        const res = await fetch(`/api/me?email=${encodeURIComponent(userEmail)}&token=${encodeURIComponent(userToken)}`);
+        const data = await res.json();
+        
+        if (data.tier) {
+            const tierName = data.tier.toUpperCase();
+            badge.textContent = `Plan: ${tierName}`;
+            badge.className = `tier-badge tier-${data.tier.toLowerCase()}`;
+        }
+    } catch (e) {
+        console.warn('Could not load user tier', e);
+        badge.textContent = 'Plan: FREE';
+        badge.className = 'tier-badge';
+    }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     updateLanguage();
     setupLanguageSwitcher();
+    loadUserTier();
 });
 
 initializeApp();
