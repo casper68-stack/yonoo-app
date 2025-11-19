@@ -31,47 +31,131 @@ app.post(
         process.env.STRIPE_WEBHOOK_SECRET
       );
     } catch (err) {
-      console.error('Webhook error:', err.message);
+      console.error('⚠️  Webhook signature verification failed:', err.message);
       return res.status(400).send(`Webhook Error: ${err.message}`);
     }
 
-    if (event.type === 'checkout.session.completed') {
-      const session = event.data.object;
-      const userId = session.metadata?.userId;
-      const priceId = session.metadata?.priceId;
+    console.log(`📨 Webhook received: ${event.type} (${event.id})`);
 
-      if (!userId) {
-        console.error('Webhook error: Missing userId in metadata', session.id);
-        return res.status(400).json({ error: 'Missing userId in metadata' });
+    try {
+      switch (event.type) {
+        case 'checkout.session.completed': {
+          const session = event.data.object;
+          const userId = session.metadata?.userId;
+          const priceId = session.metadata?.priceId;
+          const email = session.metadata?.email || session.customer_email;
+
+          if (!userId) {
+            console.error('❌ Webhook error: Missing userId in metadata', session.id);
+            return res.status(400).json({ 
+              error: 'Missing userId in metadata',
+              sessionId: session.id 
+            });
+          }
+
+          if (!priceId) {
+            console.error('❌ Webhook error: Missing priceId in metadata', session.id);
+            return res.status(400).json({ 
+              error: 'Missing priceId in metadata',
+              sessionId: session.id 
+            });
+          }
+
+          const tierMap = {
+            [process.env.STRIPE_PRICE_ONE]: 'one',
+            [process.env.STRIPE_PRICE_FAMILY]: 'family',
+            [process.env.STRIPE_PRICE_STUDENT]: 'student',
+            [process.env.STRIPE_PRICE_PRO]: 'pro'
+          };
+
+          const tier = tierMap[priceId] || 'free';
+
+          await updateUserTier(parseInt(userId), tier);
+          
+          await dbPool.query(
+            `INSERT INTO subscriptions (user_id, stripe_subscription_id, stripe_price_id, status, current_period_start, current_period_end)
+             VALUES ($1, $2, $3, 'active', NOW(), NOW() + INTERVAL '1 month')
+             ON CONFLICT (stripe_subscription_id) 
+             DO UPDATE SET status = 'active', current_period_end = NOW() + INTERVAL '1 month'`,
+            [parseInt(userId), session.subscription, priceId]
+          );
+          
+          console.log(`✅ User ${userId} (${email}) upgraded to ${tier} - Subscription: ${session.subscription}`);
+          break;
+        }
+
+        case 'customer.subscription.updated': {
+          const subscription = event.data.object;
+          const userId = subscription.metadata?.userId;
+
+          if (!userId) {
+            console.log('ℹ️  Subscription update without userId metadata, skipping');
+            break;
+          }
+
+          await dbPool.query(
+            `UPDATE subscriptions 
+             SET status = $1, current_period_end = to_timestamp($2)
+             WHERE stripe_subscription_id = $3`,
+            [subscription.status, subscription.current_period_end, subscription.id]
+          );
+
+          console.log(`✅ Subscription updated for user ${userId} - Status: ${subscription.status}`);
+          break;
+        }
+
+        case 'customer.subscription.deleted': {
+          const subscription = event.data.object;
+          const userId = subscription.metadata?.userId;
+
+          if (!userId) {
+            console.log('ℹ️  Subscription deletion without userId metadata, skipping');
+            break;
+          }
+
+          await updateUserTier(parseInt(userId), 'free');
+
+          await dbPool.query(
+            `UPDATE subscriptions 
+             SET status = 'canceled', current_period_end = NOW()
+             WHERE stripe_subscription_id = $1`,
+            [subscription.id]
+          );
+
+          console.log(`✅ User ${userId} downgraded to free - Subscription canceled: ${subscription.id}`);
+          break;
+        }
+
+        case 'invoice.payment_failed': {
+          const invoice = event.data.object;
+          const subscriptionId = invoice.subscription;
+
+          if (subscriptionId) {
+            await dbPool.query(
+              `UPDATE subscriptions 
+               SET status = 'past_due'
+               WHERE stripe_subscription_id = $1`,
+              [subscriptionId]
+            );
+
+            console.log(`⚠️  Payment failed for subscription ${subscriptionId}`);
+          }
+          break;
+        }
+
+        default:
+          console.log(`ℹ️  Unhandled webhook event type: ${event.type}`);
       }
 
-      let tier = 'free';
-      if (priceId === process.env.STRIPE_PRICE_ONE) tier = 'one';
-      else if (priceId === process.env.STRIPE_PRICE_FAMILY) tier = 'family';
-      else if (priceId === process.env.STRIPE_PRICE_STUDENT) tier = 'student';
-      else if (priceId === process.env.STRIPE_PRICE_PRO) tier = 'pro';
+      res.json({ received: true, type: event.type });
 
-      try {
-        // Update user tier
-        await updateUserTier(parseInt(userId), tier);
-        
-        // Create subscription record
-        await dbPool.query(
-          `INSERT INTO subscriptions (user_id, stripe_subscription_id, stripe_price_id, status, current_period_start, current_period_end)
-           VALUES ($1, $2, $3, 'active', NOW(), NOW() + INTERVAL '1 month')
-           ON CONFLICT (stripe_subscription_id) 
-           DO UPDATE SET status = 'active', current_period_end = NOW() + INTERVAL '1 month'`,
-          [parseInt(userId), session.subscription, priceId]
-        );
-        
-        console.log(`✓ User ${userId} upgraded to ${tier} via Stripe`);
-      } catch (e) {
-        console.error('Error updating tier:', e);
-        return res.status(500).json({ error: 'Failed to update user tier' });
-      }
+    } catch (err) {
+      console.error('❌ Webhook processing error:', err);
+      return res.status(500).json({ 
+        error: 'Webhook processing failed',
+        type: event.type 
+      });
     }
-
-    res.json({ received: true });
   }
 );
 
@@ -451,35 +535,122 @@ app.post('/api/create-checkout-session', async (req, res) => {
   const { priceId, email } = req.body;
 
   try {
-    // Validate inputs
+    // 1. Validate inputs
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return res.status(400).json({ error: 'Valid email required' });
+      return res.status(400).json({ 
+        error: 'Valid email required',
+        code: 'INVALID_EMAIL'
+      });
     }
     
-    if (!priceId) {
-      return res.status(400).json({ error: 'Price ID required' });
+    if (!priceId || !priceId.startsWith('price_')) {
+      return res.status(400).json({ 
+        error: 'Valid Stripe Price ID required',
+        code: 'INVALID_PRICE_ID'
+      });
     }
 
-    // Get or create user FIRST
+    // 2. Validate Price ID is one of our configured tiers
+    const validPriceIds = [
+      process.env.STRIPE_PRICE_ONE,
+      process.env.STRIPE_PRICE_FAMILY,
+      process.env.STRIPE_PRICE_STUDENT,
+      process.env.STRIPE_PRICE_PRO
+    ].filter(Boolean);
+
+    if (!validPriceIds.includes(priceId)) {
+      return res.status(400).json({ 
+        error: 'Invalid pricing tier',
+        code: 'INVALID_TIER'
+      });
+    }
+
+    // 3. Get or create user
     const user = await getOrCreateUser(email);
 
-    // Create Stripe checkout session with CORRECT metadata
+    // 4. Check if user already has active subscription
+    const existingSub = await dbPool.query(
+      `SELECT id, stripe_price_id, status FROM subscriptions 
+       WHERE user_id = $1 AND status = 'active'
+       ORDER BY created_at DESC LIMIT 1`,
+      [user.id]
+    );
+
+    if (existingSub.rows.length > 0) {
+      const currentSub = existingSub.rows[0];
+      
+      if (currentSub.stripe_price_id === priceId) {
+        return res.status(400).json({ 
+          error: 'You already have an active subscription to this plan',
+          code: 'ALREADY_SUBSCRIBED'
+        });
+      }
+    }
+
+    // 5. Get base URL
+    const baseUrl = process.env.REPLIT_DOMAINS 
+      ? `https://${process.env.REPLIT_DOMAINS.split(',')[0]}`
+      : 'http://localhost:5000';
+
+    // 6. Map tier name for better UX
+    let tierName = 'Premium';
+    if (priceId === process.env.STRIPE_PRICE_ONE) tierName = 'One';
+    else if (priceId === process.env.STRIPE_PRICE_FAMILY) tierName = 'Family';
+    else if (priceId === process.env.STRIPE_PRICE_STUDENT) tierName = 'Student';
+    else if (priceId === process.env.STRIPE_PRICE_PRO) tierName = 'Pro';
+
+    // 7. Create Stripe checkout session
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${process.env.REPLIT_DOMAINS ? 'https://' + process.env.REPLIT_DOMAINS.split(',')[0] : 'http://localhost:5000'}/app?checkout=success`,
-      cancel_url: `${process.env.REPLIT_DOMAINS ? 'https://' + process.env.REPLIT_DOMAINS.split(',')[0] : 'http://localhost:5000'}/app?checkout=cancel`,
+      success_url: `${baseUrl}/?checkout=success&session_id={CHECKOUT_SESSION_ID}&tier=${tierName}`,
+      cancel_url: `${baseUrl}/?checkout=cancel&tier=${tierName}`,
       customer_email: email,
       metadata: { 
-        userId: user.id.toString(),  // FIX: Include actual user.id
-        priceId: priceId              // Keep priceId for tier mapping
+        userId: user.id.toString(),
+        priceId: priceId,
+        tierName: tierName,
+        email: email
+      },
+      allow_promotion_codes: true,
+      billing_address_collection: 'auto',
+      subscription_data: {
+        metadata: {
+          userId: user.id.toString(),
+          email: email
+        }
       }
     });
 
-    res.json({ url: session.url });
+    console.log(`✓ Checkout created for ${email} - ${tierName} (${session.id})`);
+
+    res.json({ 
+      url: session.url,
+      sessionId: session.id,
+      tier: tierName
+    });
+
   } catch (err) {
-    console.error('Checkout error:', err);
-    res.status(400).json({ error: err.message });
+    console.error('Checkout creation error:', err);
+    
+    if (err.type === 'StripeCardError') {
+      return res.status(400).json({ 
+        error: 'Payment failed. Please check your card details.',
+        code: 'PAYMENT_ERROR'
+      });
+    }
+    
+    if (err.type === 'StripeInvalidRequestError') {
+      return res.status(400).json({ 
+        error: 'Invalid payment request. Please try again.',
+        code: 'STRIPE_ERROR'
+      });
+    }
+
+    res.status(500).json({ 
+      error: 'Failed to create checkout session. Please try again.',
+      code: 'CHECKOUT_ERROR'
+    });
   }
 });
 

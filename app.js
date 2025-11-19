@@ -620,7 +620,7 @@ function displayUpgradePrompt() {
     `;
     upgradeMsg.innerHTML = `
         <p style="margin: 0 0 12px 0;">🚀 Want unlimited messages and better AI models?</p>
-        <a href="/pricing" style="background: #000; color: #3DF8C6; padding: 10px 24px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: 600;">Upgrade Now</a>
+        <button onclick="showUpgradeModal()" style="background: #000; color: #3DF8C6; padding: 10px 24px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 15px;">Upgrade Now</button>
     `;
     chatContainer.appendChild(upgradeMsg);
     chatContainer.scrollTop = chatContainer.scrollHeight;

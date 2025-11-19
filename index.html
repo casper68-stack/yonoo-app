@@ -137,6 +137,70 @@
         </div>
     </div>
 
+    <!-- Upgrade Modal (appears when limit reached or user clicks upgrade) -->
+    <div id="upgrade-modal" class="upgrade-modal">
+        <div class="upgrade-modal-content">
+            <button class="modal-close" onclick="closeUpgradeModal()">&times;</button>
+            <h2>Upgrade to Premium</h2>
+            <p class="upgrade-subtitle">Choose the plan that fits your needs</p>
+            
+            <div class="pricing-grid">
+                <!-- Student Plan -->
+                <div class="pricing-card pricing-card-student">
+                    <div class="pricing-header">
+                        <h3>Student</h3>
+                        <div class="price">€4.99<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Unlimited messages</li>
+                        <li>✓ GPT-4o & Claude Sonnet 4</li>
+                        <li>✓ All 9 task modes</li>
+                        <li>✓ Priority support</li>
+                        <li>✓ Requires .edu email</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="upgradeToPlan('student')">Choose Student</button>
+                </div>
+
+                <!-- One Plan -->
+                <div class="pricing-card pricing-card-one">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>One</h3>
+                        <div class="price">€9.99<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Unlimited messages</li>
+                        <li>✓ GPT-4o & Claude Sonnet 4</li>
+                        <li>✓ All 9 task modes</li>
+                        <li>✓ Priority support</li>
+                        <li>✓ Chat history export</li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-primary" onclick="upgradeToPlan('one')">Choose One</button>
+                </div>
+
+                <!-- Family Plan -->
+                <div class="pricing-card pricing-card-family">
+                    <div class="pricing-header">
+                        <h3>Family</h3>
+                        <div class="price">€14.99<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Everything in One</li>
+                        <li>✓ Up to 5 accounts</li>
+                        <li>✓ Shared chat history</li>
+                        <li>✓ Family admin dashboard</li>
+                        <li>✓ Best value per person</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="upgradeToPlan('family')">Choose Family</button>
+                </div>
+            </div>
+
+            <div class="pricing-footer">
+                <p>🔒 Secure payment by Stripe • Cancel anytime • 30-day money-back guarantee</p>
+            </div>
+        </div>
+    </div>
+
     <style>
         .email-modal {
             display: none;
@@ -227,6 +291,197 @@
             border-color: #666;
             color: #aaa;
         }
+
+        .upgrade-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10001;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .upgrade-modal-content {
+            background: #1a1a1a;
+            border: 1px solid #3DF8C6;
+            border-radius: 24px;
+            padding: 48px 32px;
+            max-width: 1000px;
+            width: 95%;
+            margin: 20px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: #888;
+            font-size: 32px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #3DF8C6;
+        }
+
+        .upgrade-modal-content h2 {
+            color: #3DF8C6;
+            text-align: center;
+            margin: 0 0 8px 0;
+            font-size: 32px;
+        }
+
+        .upgrade-subtitle {
+            text-align: center;
+            color: #aaa;
+            margin: 0 0 40px 0;
+            font-size: 16px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .pricing-card {
+            background: #2a2a2a;
+            border: 2px solid #444;
+            border-radius: 16px;
+            padding: 32px 24px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            border-color: #3DF8C6;
+            transform: translateY(-4px);
+        }
+
+        .pricing-card-one {
+            border-color: #3DF8C6;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3DF8C6;
+            color: #000;
+            padding: 4px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .pricing-header h3 {
+            color: #fff;
+            font-size: 24px;
+            margin: 0 0 12px 0;
+        }
+
+        .price {
+            color: #3DF8C6;
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .price span {
+            color: #aaa;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px 0;
+        }
+
+        .pricing-features li {
+            color: #e0e0e0;
+            padding: 12px 0;
+            border-bottom: 1px solid #333;
+            font-size: 15px;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: transparent;
+            border: 2px solid #3DF8C6;
+            color: #3DF8C6;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pricing-btn:hover {
+            background: #3DF8C6;
+            color: #000;
+        }
+
+        .pricing-btn-primary {
+            background: #3DF8C6;
+            color: #000;
+        }
+
+        .pricing-btn-primary:hover {
+            background: #2de7b5;
+        }
+
+        .pricing-footer {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #333;
+        }
+
+        .pricing-footer p {
+            color: #888;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .upgrade-modal-content {
+                padding: 32px 20px;
+            }
+
+            .upgrade-modal-content h2 {
+                font-size: 24px;
+            }
+
+            .price {
+                font-size: 32px;
+            }
+        }
     </style>
 
     <script>
@@ -288,6 +543,99 @@
         if (!localStorage.getItem('yonoo_user_email') && !localStorage.getItem('yonoo_skip_email')) {
             document.getElementById('email-modal').style.display = 'flex';
         }
+
+        // Upgrade Modal Functions
+        const PRICE_IDS = {
+            student: 'price_1SVA20HlAgPR21srsDGo34cx',
+            one: 'price_1SV9uaHlAgPR21srNQgOaX8Y',
+            family: 'price_1SVA5NHlAgPR21srCTBV9urE',
+            pro: 'price_1SVA8AHlAgPR21srAzirZT2R'
+        };
+
+        function showUpgradeModal() {
+            document.getElementById('upgrade-modal').style.display = 'flex';
+        }
+
+        function closeUpgradeModal() {
+            document.getElementById('upgrade-modal').style.display = 'none';
+        }
+
+        async function upgradeToPlan(tier) {
+            const email = localStorage.getItem('yonoo_user_email');
+            
+            if (!email) {
+                alert('Please sign up with your email first!');
+                document.getElementById('upgrade-modal').style.display = 'none';
+                document.getElementById('email-modal').style.display = 'flex';
+                return;
+            }
+
+            const priceId = PRICE_IDS[tier];
+            
+            if (!priceId) {
+                alert('Invalid plan selected');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/create-checkout-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, priceId })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    if (data.code === 'ALREADY_SUBSCRIBED') {
+                        alert('You already have an active subscription to this plan! 🎉');
+                    } else {
+                        alert('Error: ' + (data.error || 'Failed to create checkout session'));
+                    }
+                    return;
+                }
+
+                window.location.href = data.url;
+
+            } catch (error) {
+                console.error('Checkout error:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        // Handle Stripe Checkout Success/Cancel
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            
+            if (params.get('checkout') === 'success') {
+                const tier = params.get('tier') || 'Premium';
+                const sessionId = params.get('session_id');
+                
+                console.log(`✅ Payment successful! Welcome to Yonoo ${tier}`);
+                
+                setTimeout(() => {
+                    alert(`🎉 Welcome to Yonoo ${tier}!\n\nYour payment was successful. You now have unlimited access to all features!`);
+                    
+                    window.history.replaceState({}, document.title, "/");
+                }, 500);
+            }
+            
+            if (params.get('checkout') === 'cancel') {
+                const tier = params.get('tier') || 'Premium';
+                
+                console.log(`❌ Checkout canceled for ${tier}`);
+                
+                setTimeout(() => {
+                    alert(`Payment canceled. No worries - you can upgrade anytime! 😊`);
+                    
+                    window.history.replaceState({}, document.title, "/");
+                }, 500);
+            }
+        });
+
+        window.showUpgradeModal = showUpgradeModal;
+        window.closeUpgradeModal = closeUpgradeModal;
+        window.upgradeToPlan = upgradeToPlan;
     </script>
 
     <script src="app.js"></script>
