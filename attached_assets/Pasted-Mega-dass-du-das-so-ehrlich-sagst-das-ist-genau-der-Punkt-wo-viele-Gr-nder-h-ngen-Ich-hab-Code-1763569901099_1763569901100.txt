@@ -1,0 +1,357 @@
+Mega, dass du das so ehrlich sagst – das ist genau der Punkt, wo viele Gründer hängen:
+„Ich hab Code, ich hab Tools, aber **was GENAU mache ich jetzt, Schritt für Schritt?**“
+
+Ich sortiere das für dich ganz sauber.
+
+---
+
+## 0. Wer muss wann was machen?
+
+* **DU + ICH (ChatGPT)** → alles, was **Code, Logik, Header, Login, Supabase, Stripe** ist.
+* **Claude** → später: Pitchdeck, Carousels, Website-Texte, Branding.
+* **Runway** → später: Videos für Social / Launch.
+
+👉 **Jetzt gerade** ist NUR Replit + Supabase wichtig.
+Also: nur mit mir reden, Replit offen haben, Schritt für Schritt.
+
+---
+
+## 1. Ziel: Header + Login-Modal + Plan-Badge
+
+Wir machen jetzt drei Dinge:
+
+1. Einen klaren Header (Logo, Preise, Plan, Sprache, Login).
+2. Ein Login-Modal mit E-Mail-Feld → `/api/register` → Supabase `users`.
+3. Ein Plan-Badge, das den aktuellen Plan zeigt (FREE, ONE, STUDENT, PRO).
+
+Du musst dafür nur:
+
+* in Replit dein Frontend öffnen (wo `index.html`, `styles.css`, `app.js` o.ä. liegen),
+* copy/paste an drei Stellen machen,
+* deployen.
+
+Ich gebe dir den Code so, dass du ihn 1:1 übernehmen kannst.
+
+---
+
+## 2. Schritt-für-Schritt in Replit
+
+### 📍 Schritt 1: `index.html` – Header + Modal einbauen
+
+Öffne in Replit deine Haupt-App-Datei (meist `index.html` oder `app.html`).
+GANZ oben im `<body>` fügst du – direkt nach `<body>` oder anstelle des bisherigen Headers – das hier ein:
+
+```html
+<header class="yonoo-header">
+  <div class="yonoo-logo">Yonoo</div>
+
+  <div class="yonoo-header-center">
+    <span class="yonoo-tagline">Du brauchst nur eine KI.</span>
+  </div>
+
+  <div class="yonoo-header-right">
+    <button id="yonoo-pricing-btn" class="yonoo-ghost-btn">Preise</button>
+
+    <span id="yonoo-plan-badge" class="yonoo-plan-badge">PLAN: FREE</span>
+
+    <div class="yonoo-lang-switcher">
+      <button type="button" data-lang="en">🇬🇧</button>
+      <button type="button" data-lang="de">🇩🇪</button>
+      <button type="button" data-lang="it">🇮🇹</button>
+    </div>
+
+    <button id="yonoo-login-btn" class="yonoo-primary-btn">Login / Konto</button>
+  </div>
+</header>
+```
+
+> Hinweis: Wenn du schon einen Header hast (vom anderen Agenten), kannst du dessen Inhalt später mergen. Für jetzt darfst du ihn auch kurz auskommentieren und durch diesen ersetzen, damit es **einfach** bleibt.
+
+### ➕ Login-Modal direkt ans Ende vom `<body>` einfügen:
+
+```html
+<!-- Login Modal -->
+<div id="yonoo-login-modal" class="yonoo-modal hidden">
+  <div class="yonoo-modal-backdrop"></div>
+  <div class="yonoo-modal-content">
+    <h2>Bei Yonoo anmelden</h2>
+    <p>Gib deine E-Mail ein, um deinen Zugang zu speichern.</p>
+    <input id="yonoo-login-email" type="email" placeholder="your@email.com">
+    <div class="yonoo-modal-actions">
+      <button id="yonoo-login-cancel">Abbrechen</button>
+      <button id="yonoo-login-submit">Weiter</button>
+    </div>
+    <p id="yonoo-login-message" class="yonoo-login-message"></p>
+  </div>
+</div>
+```
+
+---
+
+### 📍 Schritt 2: `styles.css` – Basis-Styling
+
+In deiner `styles.css` (oder wo dein globales CSS liegt) diesen Block ergänzen:
+
+```css
+.yonoo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: #050b12; /* oder dein Dark-Background */
+}
+
+.yonoo-logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.yonoo-header-center .yonoo-tagline {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.yonoo-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yonoo-ghost-btn,
+.yonoo-primary-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: #fff;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.yonoo-primary-btn {
+  background: #00c08b; /* Yonoo-Grün */
+  border-color: #00c08b;
+  color: #000;
+  font-weight: 600;
+}
+
+.yonoo-plan-badge {
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.yonoo-lang-switcher button {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Modal */
+.yonoo-modal.hidden {
+  display: none;
+}
+
+.yonoo-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.yonoo-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.yonoo-modal-content {
+  position: relative;
+  background: #10161f;
+  padding: 24px;
+  border-radius: 16px;
+  max-width: 360px;
+  width: 90%;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.yonoo-modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+
+.yonoo-modal-content input {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #050b12;
+  color: #fff;
+}
+
+.yonoo-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.yonoo-login-message {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+```
+
+---
+
+### 📍 Schritt 3: `app.js` (oder globale JS-Datei) – Login-Logik + Plan-Badge
+
+In deiner Haupt-JS-Datei (z. B. `app.js`) füge unten diesen Code hinzu:
+
+```js
+function getYonooUserId() {
+  return localStorage.getItem("yonooUserId");
+}
+
+function setYonooUser(userId, tier) {
+  localStorage.setItem("yonooUserId", userId);
+  if (tier) localStorage.setItem("yonooTier", tier);
+  updatePlanBadge(tier || "free");
+}
+
+function updatePlanBadge(tier) {
+  const badge = document.getElementById("yonoo-plan-badge");
+  if (!badge) return;
+  const label = (tier || "free").toUpperCase();
+  badge.textContent = "PLAN: " + label;
+}
+
+async function fetchCurrentUser() {
+  const userId = getYonooUserId();
+  if (!userId) return;
+  try {
+    const res = await fetch("/api/me", {
+      headers: { "x-user-id": userId }
+    });
+    const data = await res.json();
+    if (data && data.tier) {
+      setYonooUser(data.id || userId, data.tier);
+    }
+  } catch (e) {
+    console.warn("Could not load user profile", e);
+  }
+}
+
+function initYonooHeader() {
+  const loginBtn = document.getElementById("yonoo-login-btn");
+  const modal = document.getElementById("yonoo-login-modal");
+  const cancelBtn = document.getElementById("yonoo-login-cancel");
+  const submitBtn = document.getElementById("yonoo-login-submit");
+  const msg = document.getElementById("yonoo-login-message");
+  const emailInput = document.getElementById("yonoo-login-email");
+  const pricingBtn = document.getElementById("yonoo-pricing-btn");
+
+  if (pricingBtn) {
+    pricingBtn.addEventListener("click", () => {
+      window.location.href = "/pricing.html"; // anpassen falls anderer Pfad
+    });
+  }
+
+  if (loginBtn && modal && cancelBtn && submitBtn) {
+    loginBtn.addEventListener("click", () => {
+      modal.classList.remove("hidden");
+      msg.textContent = "";
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      modal.classList.add("hidden");
+    });
+
+    submitBtn.addEventListener("click", async () => {
+      const email = emailInput.value.trim();
+      if (!email) {
+        msg.textContent = "Bitte eine gültige E-Mail eingeben.";
+        return;
+      }
+      try {
+        msg.textContent = "Sende Daten…";
+        const res = await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data.userId) {
+          setYonooUser(data.userId, data.tier);
+          msg.textContent = "Erfolgreich! Du bist jetzt eingeloggt.";
+          setTimeout(() => modal.classList.add("hidden"), 800);
+        } else {
+          msg.textContent = "Fehler beim Login: " + (data.error || "Unbekannter Fehler");
+        }
+      } catch (e) {
+        console.error(e);
+        msg.textContent = "Netzwerkfehler. Bitte später erneut versuchen.";
+      }
+    });
+  }
+
+  // initial badge
+  const storedTier = localStorage.getItem("yonooTier");
+  if (storedTier) updatePlanBadge(storedTier);
+  else updatePlanBadge("free");
+
+  // optional: aktuellen User vom Server laden (z.B. nach Upgrade)
+  fetchCurrentUser();
+}
+
+document.addEventListener("DOMContentLoaded", initYonooHeader);
+```
+
+> Das setzt voraus, dass du (wie vorhin skizziert) einen `/api/register` und `/api/me` Endpoint im Backend hast. Wenn nicht, können wir die gleich nachziehen.
+
+---
+
+## 3. Wer muss jetzt was tun?
+
+👉 **Du:**
+
+1. In Replit:
+
+   * `index.html` öffnen → Header + Modal einfügen
+   * `styles.css` öffnen → CSS-Block einfügen
+   * `app.js` (oder deine Haupt-JS-Datei) → JS-Block einfügen
+2. Speichern
+3. Replit „Republish / Deploy“ klicken
+4. Browser aktualisieren → Yonoo neu laden
+
+👉 **Ich (ChatGPT):**
+
+* Wenn Fehler in Replit auftauchen (rote Meldung), schickst du mir ein Foto.
+  → Ich sage dir exakt, was zu korrigieren ist.
+* Wenn das UI nicht so aussieht wie gewünscht, justieren wir CSS/HTML.
+
+👉 **Claude & Runway:**
+Im Moment gar nix.
+Die kommen ins Spiel, wenn:
+
+* UI & Flow stabil sind
+* Wir Social & Pitch bauen (Slides, Videos, Carousels)
+
+---
+
+Wenn du möchtest, machen wir als Nächstes:
+
+1. Kurz checken, ob `/api/register` und `/api/me` im Backend schon existieren (falls nicht, gebe ich dir auch da den fertigen Code).
+2. Dann deinen ersten Login testen & im Supabase-Dashboard den neuen User sehen.
+
+Sag einfach:
+
+**„Check backend für /api/register“** oder schick ein Foto vom Code, dann schließe ich die Lücke.
