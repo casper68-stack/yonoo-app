@@ -1,0 +1,126 @@
+1️⃣ REPLIT-TRACK – TECH CHECKLISTE & FEINSCHLIFF
+
+Aus deinen Screenshots sehe ich:
+
+✅ Stripe Testmode voll integriert
+
+✅ Webhook aktiv (/api/stripe-webhook)
+
+✅ STRIPE_PRICE_ONE/STUDENT/FAMILY/PRO
+
+✅ Multilingual (EN/DE/IT) für Main App + Pricing
+
+✅ 4-Tier Subscription System (Free/Student/One/Family + Pro intern)
+
+✅ Token-Auth vorbereitet
+
+Du bist im Prinzip fertig – jetzt geht’s um Testen, Logging und ein bisschen Politur.
+
+1. Webhook Logging ergänzen
+
+In deinem Webhook-Handler (in index.js oder server.js – dort wo stripe.webhooks.constructEvent steht), direkt nachdem du tier berechnest und updateUserTier aufrufst:
+
+if (event.type === "checkout.session.completed") {
+  const session = event.data.object;
+
+  const userId = session.metadata.userId;
+  const priceId = session.metadata.priceId || session.metadata.plan;
+
+  let tier = "free";
+  if (priceId === process.env.STRIPE_PRICE_ONE)    tier = "one";
+  if (priceId === process.env.STRIPE_PRICE_STUDENT) tier = "student";
+  if (priceId === process.env.STRIPE_PRICE_FAMILY)  tier = "family";
+  if (priceId === process.env.STRIPE_PRICE_PRO)     tier = "pro";
+
+  try {
+    await updateUserTier(userId, tier);
+    console.log("[WEBHOOK] User", userId, "upgraded to tier:", tier, "via price:", priceId);
+  } catch (e) {
+    console.error("[WEBHOOK ERROR] Failed to update tier for user", userId, e);
+  }
+}
+
+
+Dann siehst du in den Logs genau, was passiert.
+
+2. Test-Checkout über deine Pricing Page
+
+Da dein anderer Agent dir schon eine pricing.html + Upgrade Buttons gebaut hat, reicht jetzt:
+
+In Replit auf „Run“ / „Republish“
+
+Im Browser https://yonoo.ai/pricing (oder deine Replit-URL /pricing.html) aufrufen
+
+Einen Plan anklicken (z. B. Student Plan wählen – der Code sollte /api/create-checkout-session aufrufen)
+
+Stripe Checkout öffnet sich → Testkarte verwenden (4242 4242 4242 4242 etc.)
+
+Nach Abschluss → in Replit-Logs schauen
+
+Du solltest die Logzeile sehen:
+User <id> upgraded to tier: student
+
+Wenn du das siehst: Game over, alles funktioniert.
+
+3. Kleine „Tier-Anzeige“ in der App
+
+Damit du spürst, dass dein Tier sich wirklich ändert, kannst du im Backend eine kleine Route ergänzen:
+
+app.get("/api/me", requireUser, async (req, res) => {
+  try {
+    const user = await getUser(req.userId);
+    res.json({
+      id: user.id,
+      tier: user.tier || "free"
+    });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "cant_load_user" });
+  }
+});
+
+
+Frontend (index.html / app.js):
+
+Beim Laden:
+
+async function loadUserTier() {
+  try {
+    const res = await fetch("/api/me", {
+      headers: { "x-user-id": window.yonooUserId || "test-user-123" }
+    });
+    const data = await res.json();
+    const badge = document.getElementById("yonoo-tier-badge");
+    if (badge && data.tier) {
+      badge.textContent = "Plan: " + data.tier.toUpperCase();
+    }
+  } catch (e) {
+    console.warn("Could not load user tier", e);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadUserTier);
+
+
+Und in deinem HTML irgendwo im Header:
+
+<div id="yonoo-tier-badge" style="font-size:0.8rem; padding:4px 8px; border-radius:999px; border:1px solid #ddd;">
+  Plan: FREE
+</div>
+
+
+So siehst du sofort: nach Upgrade wechselt der Plan.
+
+4. Testmatrix, die du einmal durchspielen kannst
+
+Nur für dich (oder mit deinen Jungs):
+
+ Free: 20 Requests Limit testen → Nachricht „Limit erreicht – upgrade“
+
+ Upgrade auf Student → Stripe Checkout → Webhook → Tier-Badge zeigt STUDENT
+
+ Upgrade auf One → neues Abo → Tier-Badge: ONE
+
+ Family & Pro genauso
+
+Damit hast du die komplette Subscription Engine einmal „gefühlt“.
