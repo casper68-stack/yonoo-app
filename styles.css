@@ -1201,3 +1201,38 @@ body {
   0%, 60%, 100% { opacity: 1; }
   65%, 75% { opacity: 0.2; }
 }
+/* Landing vs App Mode */
+
+/* Standard: wir gehen erstmal von Landing aus */
+body.landing .main-content {
+  display: none;
+}
+
+body.landing .features-section {
+  display: block;
+}
+
+/* App Mode: nach Login */
+body.app .main-content {
+  display: block; /* oder flex, je nach deinem Layout */
+}
+
+body.app .features-section {
+  display: none;
+}
+/* Landing vs App Mode */
+body.landing .main-content {
+  display: none;
+}
+
+body.landing .features-section {
+  display: block;
+}
+
+body.app .main-content {
+  display: block;
+}
+
+body.app .features-section {
+  display: none;
+}

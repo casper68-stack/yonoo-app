@@ -10,7 +10,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/static/images/yonoo-icon-16x16.png">
     <link rel="apple-touch-icon" sizes="512x512" href="/static/images/yonoo-icon-512x512.png">
 </head>
-<body>
+   
+    <body class="landing">
     <div class="container">
         <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
             <span class="material-icons">menu</span>
@@ -33,7 +34,7 @@
             </div>
         </aside>
 
-        <div class="main-content">
+            <div id="app-mode">
             <header class="yonoo-header">
                 <div class="header-container">
                     
@@ -676,8 +677,25 @@
         window.showUpgradeModal = showUpgradeModal;
         window.closeUpgradeModal = closeUpgradeModal;
         window.upgradeToPlan = upgradeToPlan;
+        
     </script>
+        <script>
+          document.addEventListener('DOMContentLoaded', () => {
+            const email = localStorage.getItem('yonoo_user_email');
+            const body = document.body;
+
+            if (email) {
+              // eingeloggt -> App Mode
+              body.classList.remove('landing');
+              body.classList.add('app');
+            } else {
+              // nicht eingeloggt -> Landing Mode
+              body.classList.remove('app');
+              body.classList.add('landing');
+            }
+          });
+        </script>
 
     <script type="module" src="app.js"></script>
-</body>
+    </body>
 </html>
