@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonoo Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <style>
+        :root {
+            --yonoo-deep-black: #050507;
+            --yonoo-midnight: #0A0D10;
+            --yonoo-white: #FFFFFF;
+            --yonoo-mist: #A9B3C1;
+            --yonoo-mint: #3DF8C6;
+            --yonoo-sky: #74D0FF;
+            --yonoo-violet: #B197FF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--yonoo-deep-black);
+            color: var(--yonoo-white);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--yonoo-midnight);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--yonoo-white);
+            letter-spacing: 1px;
+        }
+
+        .logo-eyes {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .eye {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--yonoo-mint);
+            box-shadow: 
+                0 0 10px var(--yonoo-mint),
+                0 0 20px var(--yonoo-mint);
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--yonoo-mist);
+            font-size: 0.95em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--yonoo-midnight);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-label {
+            color: var(--yonoo-mist);
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--yonoo-mint);
+        }
+
+        .section {
+            background: var(--yonoo-midnight);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .export-btn {
+            background: var(--yonoo-mint);
+            color: var(--yonoo-deep-black);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95em;
+        }
+
+        .export-btn:hover {
+            background: var(--yonoo-sky);
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(61, 248, 198, 0.1);
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 16px;
+            font-weight: 600;
+            color: var(--yonoo-mint);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-free {
+            background: rgba(61, 248, 198, 0.2);
+            color: var(--yonoo-mint);
+        }
+
+        .badge-one {
+            background: rgba(116, 208, 255, 0.2);
+            color: var(--yonoo-sky);
+        }
+
+        .badge-family {
+            background: rgba(177, 151, 255, 0.2);
+            color: var(--yonoo-violet);
+        }
+
+        .badge-active {
+            background: rgba(61, 248, 198, 0.2);
+            color: var(--yonoo-mint);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--yonoo-mist);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--yonoo-mist);
+        }
+
+        .empty-state-icon {
+            font-size: 3em;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px 12px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .export-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <div class="logo">
+                    <span class="logo-text">Yonoo</span>
+                    <div class="logo-eyes">
+                        <span class="eye"></span>
+                        <span class="eye"></span>
+                    </div>
+                </div>
+                <div class="subtitle" style="margin-top: 8px;">Admin Dashboard</div>
+            </div>
+            <button class="export-btn" onclick="exportAllToCSV()">📥 Export All to CSV</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Signups</div>
+                <div class="stat-value" id="totalSignups">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Waitlist</div>
+                <div class="stat-value" id="waitlistCount">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">App Users</div>
+                <div class="stat-value" id="appUsersCount">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Premium Users</div>
+                <div class="stat-value" id="premiumCount">-</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">💌 Waitlist Signups</h2>
+                <button class="export-btn" onclick="exportWaitlistToCSV()">Export Waitlist</button>
+            </div>
+            <div id="waitlistTable">
+                <div class="loading">Loading waitlist data...</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">👥 App Users</h2>
+                <button class="export-btn" onclick="exportUsersToCSV()">Export Users</button>
+            </div>
+            <div id="usersTable">
+                <div class="loading">Loading users data...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let waitlistData = [];
+        let usersData = [];
+
+        async function loadData() {
+            try {
+                const response = await fetch('/api/admin/emails');
+                const data = await response.json();
+
+                waitlistData = data.waitlist || [];
+                usersData = data.users || [];
+
+                updateStats(data.stats);
+                renderWaitlistTable();
+                renderUsersTable();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('waitlistTable').innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>Error loading data</p></div>';
+                document.getElementById('usersTable').innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>Error loading data</p></div>';
+            }
+        }
+
+        function updateStats(stats) {
+            document.getElementById('totalSignups').textContent = stats.total;
+            document.getElementById('waitlistCount').textContent = stats.waitlist;
+            document.getElementById('appUsersCount').textContent = stats.appUsers;
+            document.getElementById('premiumCount').textContent = stats.premium;
+        }
+
+        function renderWaitlistTable() {
+            const container = document.getElementById('waitlistTable');
+            
+            if (waitlistData.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No waitlist signups yet</p></div>';
+                return;
+            }
+
+            const table = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Signup Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${waitlistData.map(item => `
+                            <tr>
+                                <td>${item.email}</td>
+                                <td>${item.name || '-'}</td>
+                                <td><span class="badge badge-active">${item.status}</span></td>
+                                <td>${new Date(item.created_at).toLocaleDateString()}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = table;
+        }
+
+        function renderUsersTable() {
+            const container = document.getElementById('usersTable');
+            
+            if (usersData.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">👤</div><p>No app users yet</p></div>';
+                return;
+            }
+
+            const table = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Tier</th>
+                            <th>Signup Date</th>
+                            <th>Token</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${usersData.map(user => `
+                            <tr>
+                                <td>${user.email}</td>
+                                <td><span class="badge badge-${user.tier}">${user.tier.toUpperCase()}</span></td>
+                                <td>${new Date(user.created_at).toLocaleDateString()}</td>
+                                <td style="font-family: monospace; font-size: 0.85em; color: var(--yonoo-mist);">${user.token ? user.token.substring(0, 8) + '...' : 'N/A'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = table;
+        }
+
+        function exportWaitlistToCSV() {
+            const csv = convertToCSV(waitlistData, ['email', 'name', 'status', 'created_at']);
+            downloadCSV(csv, 'yonoo-waitlist.csv');
+        }
+
+        function exportUsersToCSV() {
+            const csv = convertToCSV(usersData, ['email', 'tier', 'created_at', 'token']);
+            downloadCSV(csv, 'yonoo-users.csv');
+        }
+
+        function exportAllToCSV() {
+            const allData = [
+                ...waitlistData.map(item => ({
+                    email: item.email,
+                    name: item.name || '',
+                    source: 'waitlist',
+                    tier: '',
+                    status: item.status,
+                    signup_date: item.created_at
+                })),
+                ...usersData.map(user => ({
+                    email: user.email,
+                    name: '',
+                    source: 'app',
+                    tier: user.tier,
+                    status: 'active',
+                    signup_date: user.created_at
+                }))
+            ];
+
+            const csv = convertToCSV(allData, ['email', 'name', 'source', 'tier', 'status', 'signup_date']);
+            downloadCSV(csv, 'yonoo-all-emails.csv');
+        }
+
+        function convertToCSV(data, headers) {
+            if (data.length === 0) return '';
+
+            const csvHeaders = headers.join(',');
+            const csvRows = data.map(row => {
+                return headers.map(field => {
+                    let value = row[field] || '';
+                    if (value.toString().includes(',') || value.toString().includes('"')) {
+                        value = `"${value.toString().replace(/"/g, '""')}"`;
+                    }
+                    return value;
+                }).join(',');
+            });
+
+            return [csvHeaders, ...csvRows].join('\n');
+        }
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', filename);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        loadData();
+    </script>
+</body>
+</html>

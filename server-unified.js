@@ -419,6 +419,34 @@ app.get("/api/waitlist/count", async (req, res) => {
   }
 });
 
+app.get("/api/admin/emails", async (req, res) => {
+  try {
+    const waitlistResult = await dbPool.query(
+      'SELECT email, name, status, created_at FROM waitlist_signups ORDER BY created_at DESC'
+    );
+    
+    const usersResult = await dbPool.query(
+      'SELECT email, tier, token, created_at FROM users ORDER BY created_at DESC'
+    );
+    
+    const premiumCount = usersResult.rows.filter(u => u.tier !== 'free').length;
+    
+    res.json({
+      waitlist: waitlistResult.rows,
+      users: usersResult.rows,
+      stats: {
+        total: waitlistResult.rows.length + usersResult.rows.length,
+        waitlist: waitlistResult.rows.length,
+        appUsers: usersResult.rows.length,
+        premium: premiumCount
+      }
+    });
+  } catch (err) {
+    console.error("Admin emails error:", err);
+    res.status(500).json({ error: "Failed to fetch emails" });
+  }
+});
+
 app.post('/api/create-checkout-session', async (req, res) => {
   const { priceId, email } = req.body;
 
@@ -457,6 +485,10 @@ app.post('/api/create-checkout-session', async (req, res) => {
 
 app.get('/waitlist', (req, res) => {
   res.sendFile(path.join(__dirname, 'waitlist.html'));
+});
+
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
 app.get('*', (req, res) => {
