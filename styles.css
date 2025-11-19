@@ -273,11 +273,11 @@ header {
 }
 
 .eye {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    background: var(--yonoo-mint);
-    border: 2px solid var(--yonoo-mint);
+    background: transparent;
+    border: 2.5px solid var(--yonoo-mint);
     box-shadow: 
         0 0 10px var(--yonoo-mint),
         0 0 20px var(--yonoo-mint),
