@@ -120,6 +120,172 @@
         </div>
     </div>
 
+    <!-- Email capture modal for tracking usage -->
+    <div id="email-modal" class="email-modal">
+        <div class="email-modal-content">
+            <h2>Welcome to Yonoo!</h2>
+            <p>Enter your email to track your free tier usage (50 messages/day) and unlock the ability to upgrade to premium plans.</p>
+            <input type="email" id="user-email-input" placeholder="your@email.com">
+            <div class="email-modal-buttons">
+                <button id="save-email-btn" class="primary-btn">Continue</button>
+                <button id="skip-email-btn" class="secondary-btn">Skip (anonymous)</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .email-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .email-modal-content {
+            background: #1a1a1a;
+            border: 1px solid #3DF8C6;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .email-modal-content h2 {
+            color: #3DF8C6;
+            margin: 0 0 16px 0;
+            font-size: 24px;
+        }
+
+        .email-modal-content p {
+            color: #e0e0e0;
+            margin: 0 0 24px 0;
+            line-height: 1.5;
+        }
+
+        .email-modal-content input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #2a2a2a;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+        }
+
+        .email-modal-content input:focus {
+            outline: none;
+            border-color: #3DF8C6;
+        }
+
+        .email-modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .email-modal-buttons .primary-btn {
+            background: #3DF8C6;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .email-modal-buttons .primary-btn:hover {
+            opacity: 0.9;
+        }
+
+        .email-modal-buttons .secondary-btn {
+            background: transparent;
+            color: #888;
+            border: 1px solid #444;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .email-modal-buttons .secondary-btn:hover {
+            border-color: #666;
+            color: #aaa;
+        }
+    </style>
+
+    <script>
+        async function saveEmail() {
+            const emailInput = document.getElementById('user-email-input');
+            const email = emailInput.value.trim();
+            
+            if (!email) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    localStorage.setItem('yonoo_user_email', data.user.email);
+                    localStorage.setItem('yonoo_user_token', data.user.token);
+                    localStorage.setItem('yonoo_user_tier', data.user.tier);
+                    
+                    document.getElementById('email-modal').style.display = 'none';
+                    
+                    console.log(`Welcome! You're on the ${data.user.tier} tier with 50 messages/day.`);
+                } else {
+                    alert('Failed to register. Please try again.');
+                }
+            } catch (error) {
+                console.error('Signup error:', error);
+                alert('Failed to register. Please try again.');
+            }
+        }
+
+        function skipEmail() {
+            localStorage.setItem('yonoo_skip_email', 'true');
+            document.getElementById('email-modal').style.display = 'none';
+        }
+
+        document.getElementById('save-email-btn').addEventListener('click', saveEmail);
+        document.getElementById('skip-email-btn').addEventListener('click', skipEmail);
+        
+        document.getElementById('user-email-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                saveEmail();
+            }
+        });
+
+        if (!localStorage.getItem('yonoo_user_email') && !localStorage.getItem('yonoo_skip_email')) {
+            document.getElementById('email-modal').style.display = 'flex';
+        }
+    </script>
+
     <script src="app.js"></script>
 </body>
 </html>

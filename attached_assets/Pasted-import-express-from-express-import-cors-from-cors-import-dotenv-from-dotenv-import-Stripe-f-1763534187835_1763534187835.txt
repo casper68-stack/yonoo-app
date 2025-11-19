@@ -1,0 +1,139 @@
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import Stripe from "stripe";
+
+import { supabase, getUser, updateUserTier, getOrCreateUsage, incrementUsage } from "./supabaseClient.js";
+import { routeAI, getLimitsForTier } from "./aiRouter.js";
+
+dotenv.config();
+
+const app = express();
+const stripe = new Stripe(process.env.STRIPE_SECRET);
+
+// 1) Stripe webhook needs raw body:
+app.post(
+  "/api/stripe-webhook",
+  express.raw({ type: "application/json" }),
+  async (req, res) => {
+    const sig = req.headers["stripe-signature"];
+    let event;
+
+    try {
+      event = stripe.webhooks.constructEvent(
+        req.body,
+        sig,
+        process.env.STRIPE_WEBHOOK_SECRET
+      );
+    } catch (err) {
+      console.error("Webhook error:", err.message);
+      return res.status(400).send(`Webhook Error: ${err.message}`);
+    }
+
+    if (event.type === "checkout.session.completed") {
+      const session = event.data.object;
+
+      const userId = session.metadata.userId;
+      const priceId = session.metadata.priceId;
+
+      let tier = "free";
+      if (priceId === process.env.PRICE_ONE) tier = "one";
+      if (priceId === process.env.PRICE_FAMILY) tier = "family";
+      if (priceId === process.env.PRICE_STUDENT) tier = "student";
+      if (priceId === process.env.PRICE_PRO) tier = "pro";
+
+      try {
+        await updateUserTier(userId, tier);
+        console.log(`User ${userId} upgraded to ${tier}`);
+      } catch (e) {
+        console.error("Error updating tier:", e);
+      }
+    }
+
+    res.json({ received: true });
+  }
+);
+
+// 2) AFTER webhook route, enable JSON body & CORS:
+app.use(cors());
+app.use(express.json());
+
+// simple health check
+app.get("/", (req, res) => {
+  res.send("Yonoo backend running");
+});
+
+// auth stub – in MVP you may use Supabase auth or your own
+// Here we assume frontend sends userId in headers for simplicity
+function requireUser(req, res, next) {
+  const userId = req.headers["x-user-id"];
+  if (!userId) return res.status(401).json({ error: "Missing user id" });
+  req.userId = userId;
+  next();
+}
+
+// create Stripe checkout session
+app.post("/api/create-checkout-session", requireUser, async (req, res) => {
+  const { priceId } = req.body;
+  const userId = req.userId;
+
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      line_items: [{ price: priceId, quantity: 1 }],
+      success_url: "https://yonoo.ai/app?checkout=success",
+      cancel_url: "https://yonoo.ai/app?checkout=cancel",
+      metadata: { userId, priceId }
+    });
+
+    res.json({ url: session.url });
+  } catch (err) {
+    console.error("Checkout error:", err);
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// MAIN CHAT ENDPOINT
+app.post("/api/chat", requireUser, async (req, res) => {
+  const userId = req.userId;
+  const { message, taskType } = req.body;
+
+  try {
+    const user = await getUser(userId);
+    const tier = user.tier || "free";
+    const limits = getLimitsForTier(tier);
+
+    // check usage
+    const usage = await getOrCreateUsage(userId);
+    if (usage.messages_used >= limits.messagesPerDay) {
+      return res.status(403).json({
+        error: "limit_reached",
+        message: "You reached today's free limit. Upgrade your plan to keep Yonooing."
+      });
+    }
+
+    // call AI router
+    const result = await routeAI({
+      tier,
+      taskType: taskType || "default",
+      content: message
+    });
+
+    // increment usage
+    await incrementUsage(userId, {
+      messages: 1,
+      tokens: result.tokens || 0
+    });
+
+    res.json({ reply: result.text, tier });
+  } catch (err) {
+    console.error("Chat error:", err);
+    res.status(500).json({ error: "internal_error", message: err.message });
+  }
+});
+
+// PORT & start
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Yonoo backend listening on port ${port}`);
+});

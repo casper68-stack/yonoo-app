@@ -210,6 +210,9 @@ async function sendMessage() {
     const loadingDiv = showLoading();
     
     try {
+        const userEmail = localStorage.getItem('yonoo_user_email') || null;
+        const userToken = localStorage.getItem('yonoo_user_token') || null;
+        
         const response = await fetch('/yonoo/chat', {
             method: 'POST',
             headers: {
@@ -219,15 +222,36 @@ async function sendMessage() {
                 message: message,
                 taskType: currentTaskType,
                 aiModel: selectedAIModel,
-                conversationHistory: conversationHistory.slice(0, -1)
+                conversationHistory: conversationHistory.slice(0, -1),
+                userEmail: userEmail,
+                userToken: userToken
             })
         });
+        
+        const data = await response.json();
+        
+        if (response.status === 401) {
+            loadingDiv.remove();
+            conversationHistory.pop();
+            localStorage.removeItem('yonoo_user_email');
+            localStorage.removeItem('yonoo_user_token');
+            localStorage.removeItem('yonoo_user_tier');
+            document.getElementById('email-modal').style.display = 'flex';
+            addMessage('assistant', 'Please log in again to continue chatting.');
+            return;
+        }
+        
+        if (response.status === 403 && data.error === 'limit_reached') {
+            loadingDiv.remove();
+            conversationHistory.pop();
+            addMessage('assistant', data.message);
+            displayUpgradePrompt();
+            return;
+        }
         
         if (!response.ok) {
             throw new Error('Failed to get response from Yonoo');
         }
-        
-        const data = await response.json();
         
         loadingDiv.remove();
         conversationHistory.push({ role: 'assistant', content: data.reply });
@@ -335,6 +359,9 @@ async function regenerateResponse() {
         const loadingDiv = showLoading();
         
         try {
+            const userEmail = localStorage.getItem('yonoo_user_email') || null;
+            const userToken = localStorage.getItem('yonoo_user_token') || null;
+            
             const response = await fetch('/yonoo/chat', {
                 method: 'POST',
                 headers: {
@@ -344,15 +371,36 @@ async function regenerateResponse() {
                     message: lastUserMessage.content,
                     taskType: currentTaskType,
                     aiModel: selectedAIModel,
-                    conversationHistory: conversationHistory.slice(0, -1)
+                    conversationHistory: conversationHistory.slice(0, -1),
+                    userEmail: userEmail,
+                    userToken: userToken
                 })
             });
+            
+            const data = await response.json();
+            
+            if (response.status === 401) {
+                loadingDiv.remove();
+                conversationHistory.push(oldAssistantMessage);
+                localStorage.removeItem('yonoo_user_email');
+                localStorage.removeItem('yonoo_user_token');
+                localStorage.removeItem('yonoo_user_tier');
+                document.getElementById('email-modal').style.display = 'flex';
+                addMessage('assistant', 'Please log in again to continue chatting.');
+                return;
+            }
+            
+            if (response.status === 403 && data.error === 'limit_reached') {
+                loadingDiv.remove();
+                conversationHistory.push(oldAssistantMessage);
+                addMessage('assistant', data.message);
+                displayUpgradePrompt();
+                return;
+            }
             
             if (!response.ok) {
                 throw new Error('Failed to regenerate response');
             }
-            
-            const data = await response.json();
             
             loadingDiv.remove();
             conversationHistory.push({ role: 'assistant', content: data.reply });
@@ -556,6 +604,26 @@ function showLoading() {
     chatContainer.scrollTop = chatContainer.scrollHeight;
     
     return messageDiv;
+}
+
+function displayUpgradePrompt() {
+    const upgradeMsg = document.createElement('div');
+    upgradeMsg.className = 'upgrade-prompt';
+    upgradeMsg.style.cssText = `
+        background: linear-gradient(135deg, #3DF8C6 0%, #00D4FF 100%);
+        color: #000;
+        padding: 16px 24px;
+        border-radius: 12px;
+        margin: 16px 0;
+        text-align: center;
+        font-weight: 500;
+    `;
+    upgradeMsg.innerHTML = `
+        <p style="margin: 0 0 12px 0;">🚀 Want unlimited messages and better AI models?</p>
+        <a href="/pricing" style="background: #000; color: #3DF8C6; padding: 10px 24px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: 600;">Upgrade Now</a>
+    `;
+    chatContainer.appendChild(upgradeMsg);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
 }
 
 const style = document.createElement('style');

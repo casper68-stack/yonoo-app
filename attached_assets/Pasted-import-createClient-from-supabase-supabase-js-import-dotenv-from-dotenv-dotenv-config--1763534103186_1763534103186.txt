@@ -1,0 +1,94 @@
+import { createClient } from "@supabase/supabase-js";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_KEY;
+
+export const supabase = createClient(supabaseUrl, supabaseKey);
+
+// helper to get user by id
+export async function getUser(userId) {
+  const { data, error } = await supabase
+    .from("users")
+    .select("*")
+    .eq("id", userId)
+    .single();
+
+  if (error) throw error;
+  return data;
+}
+
+// helper to update user tier
+export async function updateUserTier(userId, tier) {
+  const { error } = await supabase
+    .from("users")
+    .update({ tier })
+    .eq("id", userId);
+
+  if (error) throw error;
+}
+
+// helper to get today's usage row or create it
+export async function getOrCreateUsage(userId) {
+  const today = new Date().toISOString().slice(0, 10);
+
+  let { data, error } = await supabase
+    .from("usage")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("date", today)
+    .single();
+
+  if (error && error.code !== "PGRST116") throw error;
+
+  if (!data) {
+    const { data: created, error: insertError } = await supabase
+      .from("usage")
+      .insert({
+        user_id: userId,
+        date: today,
+        messages_used: 0,
+        tokens_used: 0,
+        images_generated: 0
+      })
+      .select()
+      .single();
+
+    if (insertError) throw insertError;
+    data = created;
+  }
+
+  return data;
+}
+
+// helper to increment usage
+export async function incrementUsage(userId, { messages = 0, tokens = 0, images = 0 }) {
+  const today = new Date().toISOString().slice(0, 10);
+
+  const { data, error } = await supabase
+    .from("usage")
+    .update({
+      messages_used: supabase.rpc
+        ? undefined
+        : undefined, // ignore, we’ll patch like below
+    })
+    .eq("user_id", userId)
+    .eq("date", today);
+
+  // easier: do a select then update manually (already have row from getOrCreateUsage)
+  const usage = await getOrCreateUsage(userId);
+
+  const { error: updErr } = await supabase
+    .from("usage")
+    .update({
+      messages_used: usage.messages_used + messages,
+      tokens_used: usage.tokens_used + tokens,
+      images_generated: usage.images_generated + images
+    })
+    .eq("user_id", userId)
+    .eq("date", today);
+
+  if (updErr) throw updErr;
+}

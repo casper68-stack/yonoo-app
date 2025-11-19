@@ -2,6 +2,7 @@ import pg from 'pg';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { backfillTokens } from './subscription-helpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,14 +16,23 @@ export async function initializeDatabase() {
   });
 
   try {
-    const schemaPath = path.join(__dirname, 'schema.sql');
-    const schema = fs.readFileSync(schemaPath, 'utf8');
+    const waitlistSchemaPath = path.join(__dirname, 'schema.sql');
+    const waitlistSchema = fs.readFileSync(waitlistSchemaPath, 'utf8');
+    await pool.query(waitlistSchema);
+    console.log('✓ Waitlist schema initialized');
     
-    await pool.query(schema);
-    console.log('✓ Database schema initialized successfully');
+    const subscriptionSchemaPath = path.join(__dirname, 'subscription-schema.sql');
+    const subscriptionSchema = fs.readFileSync(subscriptionSchemaPath, 'utf8');
+    await pool.query(subscriptionSchema);
+    console.log('✓ Subscription schema initialized');
+    
+    // Backfill tokens for existing users
+    await backfillTokens();
     
     const result = await pool.query('SELECT COUNT(*) FROM waitlist_signups');
     console.log(`✓ Current waitlist signups: ${result.rows[0].count}`);
+    
+    console.log('✓ Database initialization complete');
     
   } catch (error) {
     console.error('✗ Database initialization error:', error.message);

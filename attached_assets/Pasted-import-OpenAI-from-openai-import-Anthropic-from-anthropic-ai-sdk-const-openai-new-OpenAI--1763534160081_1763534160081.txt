@@ -1,0 +1,82 @@
+import OpenAI from "openai";
+import Anthropic from "@anthropic-ai/sdk";
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+
+// define daily limits per tier
+const LIMITS = {
+  free: { messagesPerDay: 20, imagesPerMonth: 0 },
+  one: { messagesPerDay: 500, imagesPerMonth: 50 },
+  family: { messagesPerDay: 800, imagesPerMonth: 80 },
+  student: { messagesPerDay: 500, imagesPerMonth: 30 },
+  pro: { messagesPerDay: 2000, imagesPerMonth: 200 }
+};
+
+export function getLimitsForTier(tier) {
+  return LIMITS[tier] || LIMITS.free;
+}
+
+// decide which model to call based on tier + task_type
+export async function routeAI({ tier, taskType, content }) {
+  // basic routing logic for MVP
+  
+  if (taskType === "translate") {
+    // cheap translation: use gpt-4o-mini
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        { role: "system", content: "You are a translation assistant." },
+        { role: "user", content }
+      ]
+    });
+    return {
+      text: completion.choices[0].message.content,
+      tokens: completion.usage.total_tokens || 0
+    };
+  }
+
+  if (tier === "free") {
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        { role: "system", content: "You are Yonoo Free, answer briefly and simply." },
+        { role: "user", content }
+      ]
+    });
+    return {
+      text: completion.choices[0].message.content,
+      tokens: completion.usage.total_tokens || 0
+    };
+  }
+
+  // premium tiers – smarter routing
+  if (taskType === "learn" || taskType === "reason") {
+    // Claude Sonnet for deep reasoning
+    const msg = await anthropic.messages.create({
+      model: "claude-3-5-sonnet-latest",
+      max_tokens: 1200,
+      messages: [
+        { role: "user", content }
+      ]
+    });
+
+    const text = msg.content[0].text;
+    // anthropic doesn't always return tokens in same shape, we can approximate later
+    return { text, tokens: 0 };
+  }
+
+  // default: GPT-4o
+  const completion = await openai.chat.completions.create({
+    model: "gpt-4o",
+    messages: [
+      { role: "system", content: "You are Yonoo, a helpful multi-AI assistant." },
+      { role: "user", content }
+    ]
+  });
+
+  return {
+    text: completion.choices[0].message.content,
+    tokens: completion.usage.total_tokens || 0
+  };
+}

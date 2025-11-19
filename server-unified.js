@@ -2,15 +2,78 @@ import express from "express";
 import bodyParser from "body-parser";
 import OpenAI from "openai";
 import Anthropic from "@anthropic-ai/sdk";
+import Stripe from "stripe";
 import path from "path";
 import { fileURLToPath } from "url";
 import { initializeDatabase, createPool } from "./db/init.js";
+import { getOrCreateUser, updateUserTier, getOrCreateUsage, incrementUsage, verifyUserToken } from './db/subscription-helpers.js';
+import { routeAI, getLimitsForTier } from './ai-router.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = 5000;
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_dummy');
+
+app.post(
+  '/api/stripe-webhook',
+  express.raw({ type: 'application/json' }),
+  async (req, res) => {
+    const sig = req.headers['stripe-signature'];
+    let event;
+
+    try {
+      event = stripe.webhooks.constructEvent(
+        req.body,
+        sig,
+        process.env.STRIPE_WEBHOOK_SECRET
+      );
+    } catch (err) {
+      console.error('Webhook error:', err.message);
+      return res.status(400).send(`Webhook Error: ${err.message}`);
+    }
+
+    if (event.type === 'checkout.session.completed') {
+      const session = event.data.object;
+      const userId = session.metadata?.userId;
+      const priceId = session.metadata?.priceId;
+
+      if (!userId) {
+        console.error('Webhook error: Missing userId in metadata', session.id);
+        return res.status(400).json({ error: 'Missing userId in metadata' });
+      }
+
+      let tier = 'free';
+      if (priceId === process.env.STRIPE_PRICE_ONE) tier = 'one';
+      else if (priceId === process.env.STRIPE_PRICE_FAMILY) tier = 'family';
+      else if (priceId === process.env.STRIPE_PRICE_STUDENT) tier = 'student';
+      else if (priceId === process.env.STRIPE_PRICE_PRO) tier = 'pro';
+
+      try {
+        // Update user tier
+        await updateUserTier(parseInt(userId), tier);
+        
+        // Create subscription record
+        await dbPool.query(
+          `INSERT INTO subscriptions (user_id, stripe_subscription_id, stripe_price_id, status, current_period_start, current_period_end)
+           VALUES ($1, $2, $3, 'active', NOW(), NOW() + INTERVAL '1 month')
+           ON CONFLICT (stripe_subscription_id) 
+           DO UPDATE SET status = 'active', current_period_end = NOW() + INTERVAL '1 month'`,
+          [parseInt(userId), session.subscription, priceId]
+        );
+        
+        console.log(`✓ User ${userId} upgraded to ${tier} via Stripe`);
+      } catch (e) {
+        console.error('Error updating tier:', e);
+        return res.status(500).json({ error: 'Failed to update user tier' });
+      }
+    }
+
+    res.json({ received: true });
+  }
+);
 
 app.use(bodyParser.json());
 app.use('/static', express.static(path.join(__dirname, 'static')));
@@ -27,6 +90,25 @@ const anthropic = new Anthropic({
 const dbPool = createPool();
 
 const rateLimitMap = new Map();
+
+// Helper function to verify Stripe subscription status (MVP version)
+// For production: query Stripe API to check active subscription
+async function hasActiveSubscription(userId) {
+  const client = await dbPool.connect();
+  try {
+    const result = await client.query(
+      `SELECT * FROM subscriptions 
+       WHERE user_id = $1 
+       AND status = 'active' 
+       AND current_period_end > NOW()`,
+      [userId]
+    );
+    
+    return result.rows.length > 0;
+  } finally {
+    client.release();
+  }
+}
 
 function checkRateLimit(ip) {
   const now = Date.now();
@@ -102,65 +184,190 @@ function getAIConfig(taskType) {
   return configs[taskType] || configs.default;
 }
 
-app.post("/yonoo/chat", async (req, res) => {
+app.post('/api/auth/signup', async (req, res) => {
+  const { email } = req.body;
+  
   try {
-    const { message, taskType, aiModel, conversationHistory = [] } = req.body;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Invalid email format' });
+    }
+    
+    const user = await getOrCreateUser(email);
+    
+    res.json({
+      success: true,
+      user: {
+        id: user.id,
+        email: user.email,
+        tier: user.tier,
+        token: user.token
+      }
+    });
+  } catch (error) {
+    console.error('Signup error:', error);
+    res.status(500).json({ error: 'Failed to register user' });
+  }
+});
 
+app.post("/yonoo/chat", async (req, res) => {
+  const { message, taskType, aiModel, conversationHistory = [], userEmail, userToken } = req.body;
+
+  try {
     if (!message) {
       return res.status(400).json({ error: "message is required" });
     }
 
-    const config = { ...getAIConfig(taskType || "default") };
-    
-    if (aiModel === 'claude') {
-      config.provider = "anthropic";
-      config.model = "claude-sonnet-4-20250514";
-    } else if (aiModel === 'gpt') {
-      config.provider = "openai";
-      config.model = "gpt-5.1";
-    }
-    
-    const MAX_HISTORY_MESSAGES = 20;
-    let truncatedHistory = conversationHistory;
-    if (conversationHistory.length > MAX_HISTORY_MESSAGES) {
-      truncatedHistory = conversationHistory.slice(-MAX_HISTORY_MESSAGES);
-    }
-    
-    let reply = "";
-
-    if (config.provider === "anthropic") {
-      const messages = [
-        ...truncatedHistory,
-        { role: "user", content: message }
-      ];
+    // 1. Authenticate user by verifying token
+    let user;
+    if (userEmail && userToken) {
+      user = await verifyUserToken(userEmail, userToken);
       
-      const response = await anthropic.messages.create({
-        model: config.model,
-        max_tokens: 2048,
-        system: config.systemPrompt,
-        messages: messages,
+      if (!user) {
+        return res.status(401).json({ 
+          error: 'invalid_token',
+          message: 'Invalid authentication. Please log in again.' 
+        });
+      }
+    } else if (userEmail && !userToken) {
+      return res.status(401).json({ 
+        error: 'missing_token',
+        message: 'Authentication required. Please log in.' 
       });
-      reply = response.content[0]?.text ?? "";
     } else {
-      const messages = [
-        { role: "system", content: config.systemPrompt },
-        ...truncatedHistory,
-        { role: "user", content: message },
-      ];
-      
-      const completion = await openai.chat.completions.create({
-        model: config.model,
-        messages: messages,
-      });
-      reply = completion.choices[0]?.message?.content ?? "";
+      user = { id: null, tier: 'free', email: 'anonymous' };
     }
 
-    res.json({ reply });
-  } catch (err) {
-    console.error("Yonoo error:", err.response?.data || err.message);
-    res.status(500).json({ error: "Something went wrong on Yonoo backend." });
+    let tier = user.tier || 'free';
+    
+    // 2. For premium tiers, verify active subscription (security check)
+    if (tier !== 'free' && user.id) {
+      const hasSubscription = await hasActiveSubscription(user.id);
+      
+      if (!hasSubscription) {
+        // User has premium tier in DB but no active subscription!
+        // Downgrade them to free tier for this request
+        console.warn(`User ${user.id} has tier ${tier} but no active subscription - downgrading to free`);
+        tier = 'free';
+        
+        // Optionally: Update database to reflect reality
+        // await updateUserTier(user.id, 'free');
+      }
+    }
+    
+    // 3. Check usage limits BEFORE processing request
+    if (user.id) {
+      const limits = getLimitsForTier(tier);
+      const usage = await getOrCreateUsage(user.id);
+      
+      // Enforce daily message limit (only for tiers with limits)
+      if (limits.messagesPerDay !== -1 && usage.messages_used >= limits.messagesPerDay) {
+        return res.status(403).json({
+          error: 'limit_reached',
+          message: `You've reached your daily limit of ${limits.messagesPerDay} messages. Upgrade to continue chatting!`,
+          tier: tier,
+          upgradeUrl: '/pricing'
+        });
+      }
+    }
+
+    // 4. Use tier-based AI routing for ALL authenticated users
+    let aiResponse;
+    
+    if (user.id) {
+      // ALL authenticated users (free + premium): use tier-based routing
+      // - Free tier → GPT-4o-mini (cheap, cost-effective)
+      // - Premium tiers → GPT-4o/Claude (high quality)
+      aiResponse = await routeAI({
+        tier: tier,
+        taskType: taskType || 'default',
+        messages: conversationHistory || [],
+        userMessage: message
+      });
+    } else {
+      // ONLY completely anonymous users (no email): use legacy config
+      const config = { ...getAIConfig(taskType || "default") };
+      
+      if (aiModel === 'claude') {
+        config.provider = "anthropic";
+        config.model = "claude-sonnet-4-20250514";
+      } else if (aiModel === 'gpt') {
+        config.provider = "openai";
+        config.model = "gpt-5.1";
+      }
+      
+      const MAX_HISTORY_MESSAGES = 20;
+      let truncatedHistory = conversationHistory;
+      if (conversationHistory.length > MAX_HISTORY_MESSAGES) {
+        truncatedHistory = conversationHistory.slice(-MAX_HISTORY_MESSAGES);
+      }
+
+      if (config.provider === 'openai') {
+        const messages = [
+          { role: 'system', content: config.systemPrompt },
+          ...truncatedHistory,
+          { role: 'user', content: message }
+        ];
+        
+        const completion = await openai.chat.completions.create({
+          model: config.model,
+          messages: messages,
+        });
+        aiResponse = {
+          text: completion.choices[0].message.content,
+          tokens: completion.usage?.total_tokens || 0
+        };
+      } else if (config.provider === 'anthropic') {
+        const messages = [
+          ...truncatedHistory,
+          { role: 'user', content: message }
+        ];
+        
+        const response = await anthropic.messages.create({
+          model: config.model,
+          max_tokens: 2048,
+          system: config.systemPrompt,
+          messages: messages
+        });
+        aiResponse = {
+          text: response.content[0].text,
+          tokens: 0
+        };
+      }
+    }
+
+    // 5. Increment usage AFTER successful request (only for authenticated users)
+    if (user.id) {
+      await incrementUsage(user.id, {
+        messages: 1,
+        tokens: aiResponse.tokens || 0,
+        images: 0
+      });
+    }
+
+    // 6. Return response with tier info
+    res.json({
+      reply: aiResponse.text,
+      tier: tier,
+      messagesRemaining: user.id ? await getMessagesRemaining(user.id, tier) : null
+    });
+
+  } catch (error) {
+    console.error('Chat error:', error);
+    res.status(500).json({ error: 'Failed to process chat request', details: error.message });
   }
 });
+
+// Helper function to calculate remaining messages
+async function getMessagesRemaining(userId, tier) {
+  const limits = getLimitsForTier(tier);
+  
+  if (limits.messagesPerDay === -1) {
+    return 'unlimited';
+  }
+  
+  const usage = await getOrCreateUsage(userId);
+  return Math.max(0, limits.messagesPerDay - usage.messages_used);
+}
 
 app.post("/api/waitlist/signup", async (req, res) => {
   try {
@@ -209,6 +416,42 @@ app.get("/api/waitlist/count", async (req, res) => {
   } catch (err) {
     console.error("Waitlist count error:", err);
     res.status(500).json({ error: "Failed to get signup count" });
+  }
+});
+
+app.post('/api/create-checkout-session', async (req, res) => {
+  const { priceId, email } = req.body;
+
+  try {
+    // Validate inputs
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Valid email required' });
+    }
+    
+    if (!priceId) {
+      return res.status(400).json({ error: 'Price ID required' });
+    }
+
+    // Get or create user FIRST
+    const user = await getOrCreateUser(email);
+
+    // Create Stripe checkout session with CORRECT metadata
+    const session = await stripe.checkout.sessions.create({
+      mode: 'subscription',
+      line_items: [{ price: priceId, quantity: 1 }],
+      success_url: `${process.env.REPLIT_DOMAINS ? 'https://' + process.env.REPLIT_DOMAINS.split(',')[0] : 'http://localhost:5000'}/app?checkout=success`,
+      cancel_url: `${process.env.REPLIT_DOMAINS ? 'https://' + process.env.REPLIT_DOMAINS.split(',')[0] : 'http://localhost:5000'}/app?checkout=cancel`,
+      customer_email: email,
+      metadata: { 
+        userId: user.id.toString(),  // FIX: Include actual user.id
+        priceId: priceId              // Keep priceId for tier mapping
+      }
+    });
+
+    res.json({ url: session.url });
+  } catch (err) {
+    console.error('Checkout error:', err);
+    res.status(400).json({ error: err.message });
   }
 });
 
