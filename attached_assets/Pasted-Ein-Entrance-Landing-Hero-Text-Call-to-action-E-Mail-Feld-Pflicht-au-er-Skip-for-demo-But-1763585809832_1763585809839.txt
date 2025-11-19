@@ -1,0 +1,304 @@
+Ein Entrance (Landing)
+
+Hero-Text
+
+Call-to-action
+
+E-Mail-Feld (Pflicht, außer „Skip for demo“)
+
+Buttons: „Start for free“, „View pricing“
+
+Ohne E-Mail kein Zugang zu Chat/Features.
+
+App View (nach E-Mail)
+
+Gleicher Look & Feel (Header, Farben)
+
+9 Tiles oben (General, Write, …)
+
+Chat-Fenster
+
+Plan-Badge, Pricing, Login/Profile.
+
+Domains
+
+yonoo.ai = Hauptdomain
+
+yonoo.it & yonoo.me → einfach Redirect oder CNAME auf dieselbe App → dann sehen alle dasselbe. (Das ist schon fast so konfiguriert bei dir.)
+
+🔁 Schritt 0 – Schaden begrenzen: Index zurück auf stabilen Stand
+
+WICHTIGER TIPP, bevor du noch weiter fummelst:
+
+In Replit links siehst du ja schon die Checkpoints:
+
+„Checkpoint made xx minutes ago – Published your App – Rollback here“
+
+Klicke auf einen Checkpoint, von dem du WEISST: „Da lief alles noch“ (z.B. vor unserem <body>/<head>-Gefrickel).
+
+Drücke dort auf „Rollback here“.
+
+Damit:
+
+kriegst du eine saubere, funktionierende index.html zurück
+
+alle Syntaxfehler verschwinden
+
+wir starten von einer stabilen Basis.
+
+Mach das einmal, dann sparst du dir viel Stress.
+
+🧠 Jetzt: Der „ONE BIG INSTRUCTION“ für Replit / Claude
+
+Das hier kannst du 1:1 kopieren und in Replit’s AI-Chat oder Claude werfen.
+Wörtlich.
+Ich schreibe es so, wie man einem Senior-Developer ein Ticket schreiben würde.
+
+💾 YONOO FRONTEND / BACKEND – IMPLEMENTATION BRIEF
+
+You are working on my Replit project yonoo-backend. Please do NOT rewrite the project from scratch and do NOT change the backend logic (Stripe, Supabase, routing).
+We already have a working chat UI with 9 tiles, Stripe subscriptions (Free/Student/One/Pro/Family), a pricing page, and translations.
+I need you to cleanly implement a two-step UX and fix some small issues:
+
+1. Restore index.html to a valid HTML structure
+
+Ensure there is exactly one <head> and one <body> tag.
+
+The top of index.html should look like:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yonoo – You Only Need One AI</title>
+  <!-- keep existing CSS and icon links -->
+</head>
+<body class="landing">
+  <div class="container">
+    <!-- sidebar, header, etc. -->
+
+
+At the bottom of the file, before closing tags, it should look like:
+
+    <!-- existing scripts for upgrade modal, etc. -->
+    <script>
+      // Body class switch based on stored email
+      document.addEventListener('DOMContentLoaded', () => {
+        const email = localStorage.getItem('yonoo_user_email');
+        const body = document.body;
+        if (email) {
+          body.classList.remove('landing');
+          body.classList.add('app');
+        } else {
+          body.classList.remove('app');
+          body.classList.add('landing');
+        }
+      });
+    </script>
+    <script type="module" src="app.js"></script>
+  </div> <!-- container -->
+</body>
+</html>
+
+
+Fix any stray <body> tags or duplicate <head> tags you find.
+
+2. Clean header logo and navigation
+
+In index.html and pricing.html, replace the current logo block in the header with:
+
+<a href="/" class="logo-container">
+  <div class="yonoo-logo">
+    Y O N<span class="yonoo-o">o</span><span class="yonoo-o">o</span>
+  </div>
+</a>
+
+
+In styles.css, at the bottom, add:
+
+.yonoo-logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  display: inline-flex;
+  gap: 2px;
+  color: var(--yonoo-white);
+}
+.yonoo-o {
+  position: relative;
+  display: inline-block;
+}
+.yonoo-o::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  width: 0.33em;
+  height: 0.33em;
+  border-radius: 50%;
+  background: var(--yonoo-success);
+  box-shadow: 0 0 10px rgba(61, 251, 134, 0.9);
+  animation: yonooBlink 2.4s infinite;
+}
+.yonoo-o:nth-of-type(2)::after {
+  animation-delay: 1.2s;
+}
+@keyframes yonooBlink {
+  0%, 60%, 100% { opacity: 1; }
+  65%, 75% { opacity: 0.2; }
+}
+
+
+Keep the existing “Features” and “Pricing” nav links but make sure Features scrolls to the #features section and Pricing links to /pricing.html.
+
+3. Implement a two-step UX: Landing (before email) and App (after email)
+
+Goal:
+
+When a new visitor opens yonoo.ai (or .it or .me), they see:
+
+Header with logo, Features, Pricing, language switch, Login button
+
+A hero/feature section (#features) explaining what Yonoo does
+
+No chat tiles or input area yet (chat is hidden)
+
+A welcome / email modal or email block that asks for their email (with optional “Skip for demo” button)
+
+Only after entering an email (or explicitly skipping) does the full app (tiles + chat) become visible.
+
+The email is stored in localStorage under yonoo_user_email and also sent to the backend /api/register so that Supabase users table is filled.
+
+Tasks:
+
+In styles.css, add styles so that:
+
+In .landing mode (body has class landing), the main chat/app area (the 9 tiles and chat input) is hidden, and only the hero/feature section is visible.
+
+In .app mode (body has class app), the full app (tiles + chat) is visible and the hero/feature section can be moved further down or hidden.
+
+Introduce a simple email modal or inline block in index.html, near the top of the main content, for example:
+
+<div id="email-gate" class="email-gate">
+  <h2>Start using Yonoo for free</h2>
+  <p>Enter your email to track your free tier (50 messages/day) and access all features.</p>
+  <input type="email" id="emailInput" placeholder="you@example.com" />
+  <button id="emailContinueBtn">Continue</button>
+  <button id="emailSkipBtn" class="secondary">Skip for now</button>
+  <p id="emailMessage" class="email-message"></p>
+</div>
+
+
+In app.js (or the main frontend JS file), implement:
+
+A function saveEmail() that:
+
+Reads the value from #emailInput
+
+Validates it (basic check for @)
+
+Calls the backend endpoint POST /api/register with { email }
+
+On success:
+
+stores the email in localStorage.setItem('yonoo_user_email', email)
+
+sets document.body.classList.remove('landing'); document.body.classList.add('app');
+
+hides the #email-gate div
+
+A function skipEmail() that:
+
+Sets a flag like localStorage.setItem('yonoo_skip_email', '1')
+
+Also switches to app mode (so the user can try Yonoo without email)
+
+Event listeners:
+
+document.getElementById('emailContinueBtn')?.addEventListener('click', saveEmail);
+document.getElementById('emailSkipBtn')?.addEventListener('click', skipEmail);
+
+
+On page load (DOMContentLoaded), before showing the app:
+
+If localStorage.getItem('yonoo_user_email') exists OR yonoo_skip_email === '1', set body.classList to app and hide #email-gate.
+
+Otherwise, keep body as landing, show #email-gate, hide the chat/tiles area.
+
+4. Make sure Pro plan is visible and wired to Stripe
+
+In pricing.html, confirm there is a card for the Pro plan with:
+
+<div class="plan-card pro">
+  <h3 data-i18n="proPlanTitle">Pro</h3>
+  <div class="price" data-i18n="proPlanPrice">€19.99</div>
+  <div class="period" data-i18n="proPlanPeriod">per month</div>
+  <div class="description" data-i18n="proPlanDesc">Maximum AI power for advanced users...</div>
+  ...
+  <button class="upgrade-btn" data-plan="pro" data-i18n="btnUpgradeNow">Upgrade now</button>
+</div>
+
+
+In translations.js, add the missing translation keys for proPlanTitle, proPlanPrice, proPlanPeriod, proPlanDesc, proBadge for en, de, and optionally it, similar to the One and Family plans.
+
+Ensure the existing upgrade logic in JS maps plan === 'pro' to STRIPE_PRICE_PRO.
+
+5. Make yonoo.it and yonoo.me behave like yonoo.ai
+
+The frontend itself should NOT depend on the domain name.
+
+Assume DNS/Hostpoint is already configured so that yonoo.it and yonoo.me either:
+
+CNAME/redirect to yonoo.ai, OR
+
+point to the same Replit deployment.
+
+Ensure that no hard-coded links use https://yonoo.ai explicitly; use relative paths (/, /pricing.html) so that all three domains show the same UI.
+
+6. Keep everything else working
+
+Do not remove or break:
+
+The existing 9-mode UI (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids)
+
+The pricing page structure and styling
+
+The multilingual system (EN/DE/IT)
+
+The Stripe checkout + webhook integration
+
+The Supabase hooks
+
+Only make the minimal necessary changes to implement:
+
+Clean logo/HTML structure
+
+Landing vs. App gating by email/skip
+
+Visible Pro plan on pricing
+
+Same UX for .ai / .it / .me
+
+When you are done, briefly list which files you changed and what you changed in each (e.g. index.html, pricing.html, styles.css, app.js, translations.js).
+
+Diesen Block kannst du jetzt:
+
+in Replit AI einfügen (rechts unten „Ask“ o.ä.)
+
+oder in Claude / einen menschlichen Dev geben.
+
+Wichtig: Sag explizit dazu:
+
+„Bitte führe diese Änderungen in meinem bestehenden Code durch, ohne alles neu zu schreiben.“
+
+Was du danach tun kannst
+
+Deployen, testen:
+
+yonoo.ai im Private Window öffnen
+
+Check: Erst Landing & E-Mail-Gate → dann App
+
+Wenn irgendwas nicht stimmt, mach Screenshots und komm zu mir:
+Dann debuggen WIR gemeinsam auf Basis des neuen, von der AI umgesetzten Plans – aber ohne, dass du noch <body>-Tags jonglieren musst.
