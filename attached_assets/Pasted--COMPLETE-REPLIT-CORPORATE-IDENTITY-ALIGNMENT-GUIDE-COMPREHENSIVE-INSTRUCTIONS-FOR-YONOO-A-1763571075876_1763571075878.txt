@@ -1,0 +1,1444 @@
+# 🎨 COMPLETE REPLIT CORPORATE IDENTITY ALIGNMENT GUIDE
+
+## **COMPREHENSIVE INSTRUCTIONS FOR YONOO.AI REDESIGN**
+
+---
+
+## **📋 TABLE OF CONTENTS**
+
+1. Color System (Brand Colors)
+2. Typography System
+3. Logo & Eyes Implementation
+4. Header/Navigation Redesign
+5. Homepage Layout
+6. 9-Tile Dashboard Design
+7. Pricing Page
+8. Button & Form Styles
+9. Spacing & Layout System
+10. Complete Code Files
+
+---
+
+# **1. COLOR SYSTEM**
+
+## **Primary Brand Colors**
+
+```css
+:root {
+  /* Primary Colors */
+  --yonoo-black: #050507;        /* Deep black - backgrounds */
+  --yonoo-midnight: #0A0D10;     /* Midnight - cards */
+  --yonoo-mint: #3DF8C6;         /* Mint green - primary accent */
+  --yonoo-violet: #B197FF;       /* Violet - secondary accent */
+  
+  /* Neutral Colors */
+  --yonoo-white: #FFFFFF;        /* Pure white - text */
+  --yonoo-mist: #A9B3C1;         /* Mist grey - secondary text */
+  --yonoo-dark-grey: #1A1D21;    /* Dark grey - borders */
+  
+  /* Semantic Colors */
+  --yonoo-success: #3DF8C6;      /* Same as mint */
+  --yonoo-error: #FF6B6B;        /* Error red */
+  --yonoo-warning: #FFD93D;      /* Warning yellow */
+}
+```
+
+## **Usage Rules**
+
+- **Backgrounds:** Always `--yonoo-black` or `--yonoo-midnight`
+- **Primary CTAs:** `--yonoo-mint` background with black text
+- **Secondary text:** `--yonoo-mist` 
+- **Accents only:** `--yonoo-violet` (sparingly, for highlights)
+
+---
+
+# **2. TYPOGRAPHY SYSTEM**
+
+## **Font Stack**
+
+```css
+:root {
+  --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Courier, monospace;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--yonoo-white);
+  background-color: var(--yonoo-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+```
+
+## **Typography Scale**
+
+```css
+/* Headings */
+.h1 { font-size: 48px; font-weight: 700; line-height: 1.2; }
+.h2 { font-size: 36px; font-weight: 700; line-height: 1.3; }
+.h3 { font-size: 28px; font-weight: 600; line-height: 1.4; }
+.h4 { font-size: 22px; font-weight: 600; line-height: 1.4; }
+.h5 { font-size: 18px; font-weight: 600; line-height: 1.5; }
+
+/* Body Text */
+.body-large { font-size: 20px; line-height: 1.6; }
+.body { font-size: 16px; line-height: 1.6; }
+.body-small { font-size: 14px; line-height: 1.5; }
+.caption { font-size: 12px; line-height: 1.4; color: var(--yonoo-mist); }
+```
+
+---
+
+# **3. LOGO & EYES IMPLEMENTATION**
+
+## **The Glowing OO-Eyes (CRITICAL)**
+
+### **HTML Structure**
+
+```html
+<div class="yonoo-logo">
+  <span class="yonoo-text">Yonoo</span>
+  <span class="oo-eyes">
+    <span class="eye"></span>
+    <span class="eye"></span>
+  </span>
+</div>
+```
+
+### **CSS Styling**
+
+```css
+.yonoo-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.yonoo-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--yonoo-white);
+  letter-spacing: -0.5px;
+}
+
+.oo-eyes {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.eye {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--yonoo-mint);
+  box-shadow: 
+    0 0 10px rgba(61, 248, 198, 0.6),
+    0 0 20px rgba(61, 248, 198, 0.3),
+    inset 0 0 5px rgba(255, 255, 255, 0.3);
+  animation: eye-glow 3s ease-in-out infinite;
+}
+
+@keyframes eye-glow {
+  0%, 100% { 
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.05);
+    box-shadow: 
+      0 0 15px rgba(61, 248, 198, 0.8),
+      0 0 25px rgba(61, 248, 198, 0.4);
+  }
+}
+
+/* Hover effect */
+.yonoo-logo:hover .eye {
+  animation: eye-pulse 0.6s ease-in-out;
+}
+
+@keyframes eye-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+```
+
+### **Alternative: Using Logo Image**
+
+If you want to use the actual logo PNG:
+
+```html
+<a href="/" class="yonoo-logo-img">
+  <img src="/static/images/logo-primary-small.png" alt="Yonoo" height="40">
+</a>
+```
+
+```css
+.yonoo-logo-img img {
+  height: 40px;
+  width: auto;
+  transition: transform 0.2s ease;
+}
+
+.yonoo-logo-img:hover img {
+  transform: scale(1.05);
+}
+```
+
+---
+
+# **4. HEADER/NAVIGATION REDESIGN**
+
+## **Simplified Header Structure**
+
+### **REMOVE:**
+- ❌ "PLAN: FREE" badge (move to dropdown)
+- ❌ Multiple flag buttons (use dropdown)
+- ❌ "Prices" icon
+- ❌ "You Only Need One AI" tagline in header
+
+### **KEEP:**
+- ✅ Yonoo logo with glowing eyes
+- ✅ Pricing link
+- ✅ Language selector (simplified)
+- ✅ Login/Account button
+
+---
+
+## **HTML Structure**
+
+```html
+<header class="yonoo-header">
+  <div class="header-container">
+    <!-- Left: Logo -->
+    <a href="/" class="yonoo-logo">
+      <span class="yonoo-text">Yonoo</span>
+      <span class="oo-eyes">
+        <span class="eye"></span>
+        <span class="eye"></span>
+      </span>
+    </a>
+    
+    <!-- Center: Navigation (optional) -->
+    <nav class="header-nav">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="/pricing" class="nav-link">Pricing</a>
+    </nav>
+    
+    <!-- Right: Actions -->
+    <div class="header-actions">
+      <!-- Language Selector -->
+      <div class="language-selector">
+        <button class="language-btn" id="languageBtn">
+          EN ▼
+        </button>
+        <div class="language-dropdown" id="languageDropdown">
+          <a href="#" data-lang="en">🇬🇧 English</a>
+          <a href="#" data-lang="de">🇩🇪 Deutsch</a>
+          <a href="#" data-lang="it">🇮🇹 Italiano</a>
+        </div>
+      </div>
+      
+      <!-- Login Button -->
+      <a href="/login" class="btn-login">Login</a>
+    </div>
+  </div>
+</header>
+```
+
+---
+
+## **CSS Styling**
+
+```css
+/* Header Container */
+.yonoo-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(5, 5, 7, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--yonoo-dark-grey);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* Navigation Links */
+.header-nav {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-link {
+  color: var(--yonoo-mist);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--yonoo-mint);
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Language Selector */
+.language-selector {
+  position: relative;
+}
+
+.language-btn {
+  background: transparent;
+  border: 1px solid var(--yonoo-dark-grey);
+  color: var(--yonoo-mist);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.language-btn:hover {
+  border-color: var(--yonoo-mint);
+  color: var(--yonoo-mint);
+}
+
+.language-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--yonoo-midnight);
+  border: 1px solid var(--yonoo-dark-grey);
+  border-radius: 12px;
+  padding: 8px;
+  min-width: 160px;
+  display: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.language-dropdown.active {
+  display: block;
+}
+
+.language-dropdown a {
+  display: block;
+  padding: 10px 12px;
+  color: var(--yonoo-white);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.language-dropdown a:hover {
+  background: var(--yonoo-dark-grey);
+}
+
+/* Login Button */
+.btn-login {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--yonoo-mint);
+  color: var(--yonoo-mint);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+  background: var(--yonoo-mint);
+  color: var(--yonoo-black);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .header-container {
+    padding: 12px 16px;
+  }
+  
+  .header-nav {
+    display: none; /* Show in mobile menu */
+  }
+  
+  .yonoo-text {
+    font-size: 24px;
+  }
+  
+  .eye {
+    width: 12px;
+    height: 12px;
+  }
+}
+```
+
+---
+
+# **5. HOMEPAGE LAYOUT**
+
+## **Hero Section**
+
+```html
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="yonoo-inline-logo">
+          <span>Yonoo</span>
+          <span class="oo-eyes">
+            <span class="eye"></span>
+            <span class="eye"></span>
+          </span>
+        </span>
+      </h1>
+      <p class="hero-subtitle">You Only Need One</p>
+      <p class="hero-description">
+        The simple front door to all AI.<br>
+        One interface. One subscription. All the models.
+      </p>
+      <div class="hero-cta">
+        <a href="/signup" class="btn-primary">Get Started Free</a>
+        <a href="#demo" class="btn-secondary">See How It Works</a>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+## **Hero CSS**
+
+```css
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 32px;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(61, 248, 198, 0.03) 0%, transparent 50%),
+    var(--yonoo-black);
+}
+
+.hero-container {
+  max-width: 900px;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 72px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.yonoo-inline-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-subtitle {
+  font-size: 32px;
+  color: var(--yonoo-mint);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.hero-description {
+  font-size: 20px;
+  color: var(--yonoo-mist);
+  line-height: 1.6;
+  margin-bottom: 48px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 48px;
+  }
+  
+  .hero-subtitle {
+    font-size: 24px;
+  }
+  
+  .hero-description {
+    font-size: 18px;
+  }
+}
+```
+
+---
+
+# **6. 9-TILE DASHBOARD DESIGN**
+
+## **HTML Structure**
+
+```html
+<section class="dashboard-section">
+  <div class="dashboard-container">
+    <h2 class="section-title">Nine Ways to Use AI</h2>
+    <p class="section-subtitle">Everything you need in one place</p>
+    
+    <div class="tiles-grid">
+      <!-- Tile: General/Write -->
+      <div class="tile tile-active">
+        <div class="tile-icon">✍️</div>
+        <div class="tile-label">Write</div>
+      </div>
+      
+      <!-- Tile: Learn -->
+      <div class="tile">
+        <div class="tile-icon">📚</div>
+        <div class="tile-label">Learn</div>
+      </div>
+      
+      <!-- Tile: Ask/Search -->
+      <div class="tile">
+        <div class="tile-icon">🔍</div>
+        <div class="tile-label">Search</div>
+      </div>
+      
+      <!-- Tile: Create -->
+      <div class="tile">
+        <div class="tile-icon">🎨</div>
+        <div class="tile-label">Create</div>
+      </div>
+      
+      <!-- Tile: Translate -->
+      <div class="tile">
+        <div class="tile-icon">🌍</div>
+        <div class="tile-label">Translate</div>
+      </div>
+      
+      <!-- Tile: Plan -->
+      <div class="tile">
+        <div class="tile-icon">📋</div>
+        <div class="tile-label">Plan</div>
+      </div>
+      
+      <!-- Tile: Fix -->
+      <div class="tile">
+        <div class="tile-icon">🔧</div>
+        <div class="tile-label">Fix</div>
+      </div>
+      
+      <!-- Tile: Kids -->
+      <div class="tile">
+        <div class="tile-icon">👶</div>
+        <div class="tile-label">Kids</div>
+      </div>
+      
+      <!-- Tile: Explore -->
+      <div class="tile">
+        <div class="tile-icon">🧭</div>
+        <div class="tile-label">Explore</div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+## **Tiles CSS**
+
+```css
+.dashboard-section {
+  padding: 120px 32px;
+  background: var(--yonoo-black);
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 20px;
+  color: var(--yonoo-mist);
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+/* Tiles Grid */
+.tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tile {
+  background: var(--yonoo-midnight);
+  border: 2px solid var(--yonoo-dark-grey);
+  border-radius: 20px;
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(61, 248, 198, 0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tile:hover {
+  border-color: var(--yonoo-mint);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(61, 248, 198, 0.2);
+}
+
+.tile:hover::before {
+  opacity: 1;
+}
+
+.tile-active {
+  border-color: var(--yonoo-mint);
+  background: linear-gradient(135deg, var(--yonoo-midnight) 0%, rgba(61, 248, 198, 0.05) 100%);
+}
+
+.tile-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  filter: grayscale(0.3);
+  transition: all 0.3s ease;
+}
+
+.tile:hover .tile-icon {
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+.tile-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--yonoo-white);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .tiles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .tile {
+    padding: 32px 16px;
+  }
+  
+  .tile-icon {
+    font-size: 36px;
+  }
+  
+  .tile-label {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tiles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+---
+
+# **7. PRICING PAGE**
+
+## **HTML Structure**
+
+```html
+<section class="pricing-section">
+  <div class="pricing-container">
+    <h1 class="pricing-title">Pricing that fits you</h1>
+    <p class="pricing-subtitle">
+      One access for all AIs. Start for free. Upgrade only when Yonoo becomes your daily AI companion.
+    </p>
+    
+    <div class="pricing-grid">
+      <!-- Free Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">€0<span class="price-period"></span></div>
+        <div class="plan-description">Forever free</div>
+        
+        <ul class="plan-features">
+          <li>✓ 50 messages per day</li>
+          <li>✓ Access to GPT & Claude</li>
+          <li>✓ All 9 tools</li>
+          <li>✓ Basic support</li>
+        </ul>
+        
+        <button class="btn-plan">Start Free</button>
+      </div>
+      
+      <!-- Student Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Student</div>
+        <div class="plan-price">€4.99<span class="price-period">/month</span></div>
+        <div class="plan-description">For students</div>
+        
+        <ul class="plan-features">
+          <li>✓ Unlimited messages</li>
+          <li>✓ All AI models</li>
+          <li>✓ Priority routing</li>
+          <li>✓ Education tools</li>
+          <li>✓ Requires .edu email</li>
+        </ul>
+        
+        <button class="btn-plan">Get Student</button>
+      </div>
+      
+      <!-- One Plan - POPULAR -->
+      <div class="pricing-card pricing-card-popular">
+        <div class="popular-badge">Most Popular</div>
+        <div class="plan-name">One</div>
+        <div class="plan-price">€9.99<span class="price-period">/month</span></div>
+        <div class="plan-description">For individuals</div>
+        
+        <ul class="plan-features">
+          <li>✓ Unlimited messages</li>
+          <li>✓ All AI models</li>
+          <li>✓ Priority routing</li>
+          <li>✓ Advanced features</li>
+          <li>✓ Priority support</li>
+        </ul>
+        
+        <button class="btn-plan btn-plan-primary">Get Started</button>
+      </div>
+      
+      <!-- Family Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Family</div>
+        <div class="plan-price">€14.99<span class="price-period">/month</span></div>
+        <div class="plan-description">Up to 5 accounts</div>
+        
+        <ul class="plan-features">
+          <li>✓ Everything from One Plan</li>
+          <li>✓ Up to 5 accounts</li>
+          <li>✓ Unlimited messages</li>
+          <li>✓ Shared chat history</li>
+          <li>✓ Family admin dashboard</li>
+          <li>✓ Best value (€2.99/person)</li>
+        </ul>
+        
+        <button class="btn-plan">Get Family</button>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+## **Pricing CSS**
+
+```css
+.pricing-section {
+  padding: 120px 32px;
+  background: var(--yonoo-black);
+}
+
+.pricing-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pricing-title {
+  font-size: 56px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+  color: var(--yonoo-mint);
+}
+
+.pricing-subtitle {
+  font-size: 20px;
+  color: var(--yonoo-mist);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 80px;
+  line-height: 1.6;
+}
+
+/* Pricing Grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Pricing Card */
+.pricing-card {
+  background: var(--yonoo-midnight);
+  border: 2px solid var(--yonoo-dark-grey);
+  border-radius: 24px;
+  padding: 40px 32px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--yonoo-mint);
+  box-shadow: 0 12px 48px rgba(61, 248, 198, 0.15);
+}
+
+.pricing-card-popular {
+  border-color: var(--yonoo-mint);
+  background: linear-gradient(135deg, var(--yonoo-midnight) 0%, rgba(61, 248, 198, 0.05) 100%);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--yonoo-mint);
+  color: var(--yonoo-black);
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.plan-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--yonoo-mint);
+  margin-bottom: 12px;
+}
+
+.plan-price {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--yonoo-white);
+  margin-bottom: 8px;
+}
+
+.price-period {
+  font-size: 18px;
+  color: var(--yonoo-mist);
+  font-weight: 400;
+}
+
+.plan-description {
+  font-size: 16px;
+  color: var(--yonoo-mist);
+  margin-bottom: 32px;
+}
+
+/* Features List */
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+}
+
+.plan-features li {
+  font-size: 15px;
+  color: var(--yonoo-white);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--yonoo-dark-grey);
+}
+
+.plan-features li:last-child {
+  border-bottom: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .pricing-title {
+    font-size: 40px;
+  }
+}
+```
+
+---
+
+# **8. BUTTON & FORM STYLES**
+
+## **Button System**
+
+```css
+/* Primary Button (Mint) */
+.btn-primary {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--yonoo-mint);
+  color: var(--yonoo-black);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(61, 248, 198, 0.3);
+}
+
+.btn-primary:hover {
+  background: #2EE7B5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(61, 248, 198, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button (Outline) */
+.btn-secondary {
+  display: inline-block;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--yonoo-mint);
+  border: 2px solid var(--yonoo-mint);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--yonoo-mint);
+  color: var(--yonoo-black);
+}
+
+/* Plan Button */
+.btn-plan {
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--yonoo-dark-grey);
+  color: var(--yonoo-white);
+  border: 2px solid var(--yonoo-dark-grey);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-plan:hover {
+  background: var(--yonoo-mint);
+  color: var(--yonoo-black);
+  border-color: var(--yonoo-mint);
+}
+
+.btn-plan-primary {
+  background: var(--yonoo-mint);
+  color: var(--yonoo-black);
+  border-color: var(--yonoo-mint);
+}
+
+.btn-plan-primary:hover {
+  background: #2EE7B5;
+}
+```
+
+## **Form Elements**
+
+```css
+/* Input Fields */
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--yonoo-midnight);
+  border: 2px solid var(--yonoo-dark-grey);
+  border-radius: 12px;
+  color: var(--yonoo-white);
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--yonoo-mint);
+  box-shadow: 0 0 0 3px rgba(61, 248, 198, 0.1);
+}
+
+.input::placeholder {
+  color: var(--yonoo-mist);
+}
+
+/* Textarea */
+.textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px 16px;
+  background: var(--yonoo-midnight);
+  border: 2px solid var(--yonoo-dark-grey);
+  border-radius: 12px;
+  color: var(--yonoo-white);
+  font-size: 16px;
+  font-family: var(--font-primary);
+  resize: vertical;
+  transition: all 0.2s ease;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--yonoo-mint);
+  box-shadow: 0 0 0 3px rgba(61, 248, 198, 0.1);
+}
+
+/* Select Dropdown */
+.select {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--yonoo-midnight);
+  border: 2px solid var(--yonoo-dark-grey);
+  border-radius: 12px;
+  color: var(--yonoo-white);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--yonoo-mint);
+}
+```
+
+---
+
+# **9. SPACING & LAYOUT SYSTEM**
+
+## **Spacing Scale**
+
+```css
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+}
+```
+
+## **Layout Container**
+
+```css
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.container-narrow {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.container-wide {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+@media (max-width: 768px) {
+  .container,
+  .container-narrow,
+  .container-wide {
+    padding: 0 16px;
+  }
+}
+```
+
+## **Section Spacing**
+
+```css
+.section {
+  padding: 120px 0;
+}
+
+.section-sm {
+  padding: 80px 0;
+}
+
+.section-lg {
+  padding: 160px 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 0;
+  }
+  
+  .section-sm {
+    padding: 60px 0;
+  }
+  
+  .section-lg {
+    padding: 100px 0;
+  }
+}
+```
+
+---
+
+# **10. COMPLETE CODE FILES**
+
+## **File Structure**
+
+```
+/static/
+  /css/
+    - reset.css
+    - variables.css
+    - typography.css
+    - components.css
+    - layout.css
+    - yonoo.css (main)
+  /js/
+    - main.js
+  /images/
+    - logo files (PNGs)
+```
+
+---
+
+## **A. reset.css**
+
+```css
+/* Modern CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+```
+
+---
+
+## **B. variables.css**
+
+```css
+:root {
+  /* Colors */
+  --yonoo-black: #050507;
+  --yonoo-midnight: #0A0D10;
+  --yonoo-mint: #3DF8C6;
+  --yonoo-violet: #B197FF;
+  --yonoo-white: #FFFFFF;
+  --yonoo-mist: #A9B3C1;
+  --yonoo-dark-grey: #1A1D21;
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  
+  /* Typography */
+  --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Courier, monospace;
+  
+  /* Borders */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.3s ease;
+}
+```
+
+---
+
+## **C. main.js**
+
+```javascript
+// Language Selector
+document.addEventListener('DOMContentLoaded', function() {
+  const languageBtn = document.getElementById('languageBtn');
+  const languageDropdown = document.getElementById('languageDropdown');
+  
+  if (languageBtn && languageDropdown) {
+    languageBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      languageDropdown.classList.toggle('active');
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function() {
+      languageDropdown.classList.remove('active');
+    });
+    
+    // Language selection
+    const langLinks = languageDropdown.querySelectorAll('[data-lang]');
+    langLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const lang = this.getAttribute('data-lang');
+        languageBtn.textContent = lang.toUpperCase() + ' ▼';
+        languageDropdown.classList.remove('active');
+        // Add your language switching logic here
+      });
+    });
+  }
+  
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+});
+```
+
+---
+
+## **D. Complete yonoo.css (MASTER FILE)**
+
+Create a file called `yonoo.css` that imports everything:
+
+```css
+/* Import all CSS modules */
+@import url('reset.css');
+@import url('variables.css');
+@import url('typography.css');
+@import url('components.css');
+@import url('layout.css');
+
+/* Base Styles */
+body {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--yonoo-white);
+  background-color: var(--yonoo-black);
+}
+
+/* [ALL THE CSS FROM SECTIONS 3-8 GOES HERE] */
+```
+
+---
+
+# **11. IMPLEMENTATION CHECKLIST**
+
+## **Phase 1: Foundation (Day 1)**
+- [ ] Create `/static/css/` folder structure
+- [ ] Add `reset.css`
+- [ ] Add `variables.css`
+- [ ] Add all color variables
+- [ ] Test basic setup
+
+## **Phase 2: Logo & Header (Day 1-2)**
+- [ ] Implement glowing OO-eyes (CSS version)
+- [ ] Or upload logo PNGs and use images
+- [ ] Build new simplified header
+- [ ] Remove clutter (plan badge, extra flags)
+- [ ] Add language dropdown
+- [ ] Test on mobile
+
+## **Phase 3: Homepage (Day 2-3)**
+- [ ] Build hero section with inline logo
+- [ ] Create 9-tile dashboard grid
+- [ ] Add hover effects
+- [ ] Test responsive layout
+- [ ] Add smooth scrolling
+
+## **Phase 4: Pricing Page (Day 3)**
+- [ ] Build pricing grid
+- [ ] Style all 4 cards
+- [ ] Add "Most Popular" badge
+- [ ] Make buttons functional
+- [ ] Test on mobile
+
+## **Phase 5: Polish (Day 4)**
+- [ ] Add all button styles
+- [ ] Style form elements
+- [ ] Add transitions/animations
+- [ ] Test across browsers
+- [ ] Fix any bugs
+
+## **Phase 6: Deploy (Day 5)**
+- [ ] Final QA check
+- [ ] Test live on yonoo.ai
+- [ ] Monitor performance
+- [ ] Fix any issues
+
+---
+
+# **12. QUICK WIN: IMMEDIATE FIXES**
+
+If you only have 1 hour, fix these 3 things:
+
+## **1. Fix the Eyes (15 min)**
+
+Replace current eye implementation with:
+
+```html
+<span class="oo-eyes">
+  <span class="eye"></span>
+  <span class="eye"></span>
+</span>
+```
+
+```css
+.eye {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #3DF8C6;
+  box-shadow: 0 0 10px rgba(61, 248, 198, 0.6);
+}
+```
+
+## **2. Simplify Header (30 min)**
+
+Remove:
+- "PLAN: FREE" badge
+- Extra flag buttons
+- Prices icon
+
+Keep only:
+- Logo with eyes
+- Pricing link
+- Login button
+
+## **3. Clean Up Colors (15 min)**
+
+Find/replace all colors to use only:
+- `#050507` (black)
+- `#3DF8C6` (mint)
+- `#FFFFFF` (white)
+- `#A9B3C1` (grey)
+
+---
+
+# **FINAL NOTES**
+
+## **Brand Consistency Rules**
+
+1. **Always use the glowing OO-eyes** - Never regular emoji or text
+2. **Mint green (#3DF8C6) is primary** - Use it for all CTAs and highlights
+3. **Keep it minimal** - Less is more, like the pitch deck
+4. **Lots of white space** - Don't cram elements together
+5. **Rounded corners** - 12px-24px radius on all cards/buttons
+
+## **Testing Checklist**
+
+- [ ] Looks good on desktop (1920px)
+- [ ] Looks good on tablet (768px)
+- [ ] Looks good on mobile (375px)
+- [ ] Eyes glow properly
+- [ ] All buttons work
+- [ ] Language selector works
+- [ ] Smooth scrolling works
+- [ ] Fast loading (<3s)
+
+---
+
+**This is your complete guide, Casper!**
+
+Copy these files into Replit, follow the checklist, and your site will match the pitch deck perfectly.
+
+**Just Yonoo it!** 👁️👁️💚
