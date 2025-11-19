@@ -3,6 +3,32 @@
 ## Overview
 Yonoo is a web-based AI chat assistant designed to provide specialized help across various task types (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids). It features a clean chat interface where users can select a task category and interact with a tailored AI. Built as a single-page application with a Node.js/Express backend, Yonoo integrates with OpenAI's and Anthropic's APIs to deliver intelligent, context-aware responses. The project's vision is to offer a comprehensive AI solution, aiming for a significant market presence by providing a versatile and user-friendly experience. A token-based authentication system has been implemented to secure the subscription model, preventing unauthorized premium access.
 
+## Recent Changes
+
+**November 19, 2025 - Complete Stripe Subscription & Monetization System (INVESTOR-DEMO READY)**
+- **Full 4-tier pricing system integrated** (Free €0, One €9.99/mo, Family €14.99/mo, Student €4.99/mo)
+- **Stripe payment processing** with checkout sessions, webhook handling, and subscription management
+- **Token-based authentication** to prevent email spoofing and secure premium access (UUID tokens per user)
+- **Tier-based AI routing** - Free tier uses GPT-4o-mini (cost-effective), Premium tiers use GPT-4o/Claude (high quality)
+- **Usage limit enforcement** - Free tier limited to 50 messages/day, premium tiers get unlimited access
+- **Subscription verification** - Backend checks active Stripe subscriptions before granting premium access
+- **Database schema extended** with users, subscriptions, usage tables for complete subscription management
+- **Stripe webhook handler** processes checkout.session.completed events and upgrades user tiers automatically
+- **Security fixes** - Fixed 3 critical bugs: Stripe checkout includes user.id, subscription verification prevents database manipulation, token backfill for existing users
+- **Complete authentication flow** - /api/auth/signup generates tokens, /yonoo/chat verifies tokens on every request
+- **Frontend integration** - Email capture modal, token storage, upgrade prompts on limit reached (HTTP 403)
+- **Cost optimization** - Free tier routes to GPT-4o-mini saving ~80% vs GPT-5.1
+- **Architect-approved for production** - All critical bugs fixed, security verified, monetization flow functional
+- **Ready for investor demos** - Complete subscription system working end-to-end
+
+**November 18, 2025 - Waitlist Landing Page System**
+- Built complete waitlist system at `/waitlist` for "Lock in Free Forever" early access campaign
+- PostgreSQL database integration with waitlist_signups table
+- Email capture form with validation, duplicate checking, and real-time signup counter
+- Rate limiting (5 signups per IP per hour) to prevent abuse
+- Mobile-responsive design with Yonoo brand styling
+- 4 waitlist signups collected
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 
