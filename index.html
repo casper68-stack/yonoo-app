@@ -519,7 +519,7 @@
             }
             
             try {
-                const response = await fetch('/api/auth/signup', {
+                const response = await fetch('/api/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email })
@@ -527,14 +527,18 @@
                 
                 const data = await response.json();
                 
-                if (data.success) {
-                    localStorage.setItem('yonoo_user_email', data.user.email);
-                    localStorage.setItem('yonoo_user_token', data.user.token);
-                    localStorage.setItem('yonoo_user_tier', data.user.tier);
+                if (data.userId) {
+                    localStorage.setItem('yonoo_user_id', data.userId);
+                    localStorage.setItem('yonoo_user_email', data.email);
+                    localStorage.setItem('yonoo_user_token', data.token);
+                    localStorage.setItem('yonoo_user_tier', data.tier);
                     
                     document.getElementById('email-modal').style.display = 'none';
                     
-                    console.log(`Welcome! You're on the ${data.user.tier} tier with 50 messages/day.`);
+                    console.log(`✅ Welcome! User ID: ${data.userId}, Tier: ${data.tier} (50 messages/day)`);
+                    
+                    // Reload tier badge
+                    if (window.loadUserTier) window.loadUserTier();
                 } else {
                     alert('Failed to register. Please try again.');
                 }

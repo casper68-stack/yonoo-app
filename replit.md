@@ -5,6 +5,20 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 19, 2025 - Email Login & User Analytics System (COMPLETE)**
+- **Full email-based login flow** with automatic user registration (no password required for MVP)
+- **`/api/register` endpoint** creates or fetches users, returns userId + token for tracking
+- **Frontend email capture modal** stores userId in localStorage and sends with every request
+- **`x-user-id` header** automatically sent with all chat requests for analytics tracking
+- **Live Analytics Dashboard** at `/analytics.html` shows:
+  - Total users, free tier users, premium users, today's signups
+  - Recent registrations table with email, tier, created date, and message count
+  - Auto-refreshes every 30 seconds for real-time monitoring
+- **Backend analytics endpoint** (`/api/analytics`) aggregates user stats and usage data
+- **User ID verification** in backend logs warns if header doesn't match authenticated user
+- **Tier badge system** now uses consistent localStorage keys (yonoo_user_id, yonoo_user_email, yonoo_user_token, yonoo_user_tier)
+- **Comprehensive logging** - Backend logs chat requests with User ID for activity tracking
+
 **November 19, 2025 - Production-Ready 5-Package Completion (DEPLOYMENT-READY)**
 
 ### Package 1: Webhook & Subscription Testing ✅

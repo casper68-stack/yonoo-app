@@ -214,12 +214,19 @@ async function sendMessage() {
     try {
         const userEmail = localStorage.getItem('yonoo_user_email') || null;
         const userToken = localStorage.getItem('yonoo_user_token') || null;
+        const userId = localStorage.getItem('yonoo_user_id') || null;
+        
+        const headers = {
+            'Content-Type': 'application/json',
+        };
+        
+        if (userId) {
+            headers['x-user-id'] = userId;
+        }
         
         const response = await fetch('/yonoo/chat', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: headers,
             body: JSON.stringify({
                 message: message,
                 taskType: currentTaskType,
@@ -710,8 +717,9 @@ function setupLanguageSwitcher() {
 }
 
 async function loadUserTier() {
-    const userEmail = localStorage.getItem('userEmail');
-    const userToken = localStorage.getItem('userToken');
+    const userEmail = localStorage.getItem('yonoo_user_email');
+    const userToken = localStorage.getItem('yonoo_user_token');
+    const userId = localStorage.getItem('yonoo_user_id');
     const badge = document.getElementById('yonoo-tier-badge');
     
     if (!badge) return;
@@ -730,6 +738,11 @@ async function loadUserTier() {
             const tierName = data.tier.toUpperCase();
             badge.textContent = `Plan: ${tierName}`;
             badge.className = `tier-badge tier-${data.tier.toLowerCase()}`;
+            
+            // Log user ID for debugging
+            if (userId) {
+                console.log(`📊 User ${userId} on ${tierName} tier`);
+            }
         }
     } catch (e) {
         console.warn('Could not load user tier', e);
@@ -737,6 +750,9 @@ async function loadUserTier() {
         badge.className = 'tier-badge';
     }
 }
+
+// Export function to window for access from index.html
+window.loadUserTier = loadUserTier;
 
 window.addEventListener('DOMContentLoaded', () => {
     updateLanguage();

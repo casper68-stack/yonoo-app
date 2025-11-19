@@ -293,6 +293,30 @@ app.post('/api/auth/signup', async (req, res) => {
   }
 });
 
+// Alias endpoint for /api/register (same functionality)
+app.post('/api/register', async (req, res) => {
+  const { email } = req.body;
+  
+  try {
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Email required' });
+    }
+    
+    const user = await getOrCreateUser(email);
+    
+    // Return simplified response matching the requested format
+    res.json({
+      userId: user.id,
+      tier: user.tier,
+      token: user.token,
+      email: user.email
+    });
+  } catch (error) {
+    console.error('Register error:', error);
+    res.status(500).json({ error: 'Could not register user' });
+  }
+});
+
 app.get('/api/me', async (req, res) => {
   const { email, token } = req.query;
   
@@ -327,12 +351,74 @@ app.get('/api/me', async (req, res) => {
   }
 });
 
+app.get('/api/analytics', async (req, res) => {
+  try {
+    const client = await dbPool.connect();
+    
+    try {
+      // Get total users
+      const totalUsersResult = await client.query('SELECT COUNT(*) FROM users');
+      const totalUsers = parseInt(totalUsersResult.rows[0].count);
+      
+      // Get free tier users
+      const freeUsersResult = await client.query("SELECT COUNT(*) FROM users WHERE tier = 'free'");
+      const freeUsers = parseInt(freeUsersResult.rows[0].count);
+      
+      // Get premium users
+      const premiumUsers = totalUsers - freeUsers;
+      
+      // Get today's signups
+      const todaySignupsResult = await client.query(
+        "SELECT COUNT(*) FROM users WHERE created_at >= NOW() - INTERVAL '24 hours'"
+      );
+      const todaySignups = parseInt(todaySignupsResult.rows[0].count);
+      
+      // Get recent users with usage data
+      const usersResult = await client.query(`
+        SELECT 
+          u.id, 
+          u.email, 
+          u.tier, 
+          u.created_at,
+          COALESCE(SUM(us.messages_used), 0) as messages_used
+        FROM users u
+        LEFT JOIN usage us ON u.id = us.user_id
+        GROUP BY u.id, u.email, u.tier, u.created_at
+        ORDER BY u.created_at DESC
+        LIMIT 50
+      `);
+      
+      res.json({
+        stats: {
+          totalUsers,
+          freeUsers,
+          premiumUsers,
+          todaySignups
+        },
+        users: usersResult.rows
+      });
+      
+    } finally {
+      client.release();
+    }
+  } catch (error) {
+    console.error('Analytics error:', error);
+    res.status(500).json({ error: 'Failed to load analytics' });
+  }
+});
+
 app.post("/yonoo/chat", async (req, res) => {
   const { message, taskType, aiModel, conversationHistory = [], userEmail, userToken } = req.body;
+  const userId = req.headers['x-user-id'];
 
   try {
     if (!message) {
       return res.status(400).json({ error: "message is required" });
+    }
+
+    // Log user ID from header for analytics
+    if (userId) {
+      console.log(`📊 Chat request from User ${userId} (${userEmail || 'unknown'})`);
     }
 
     // 1. Authenticate user by verifying token
@@ -345,6 +431,11 @@ app.post("/yonoo/chat", async (req, res) => {
           error: 'invalid_token',
           message: 'Invalid authentication. Please log in again.' 
         });
+      }
+      
+      // Verify userId header matches authenticated user
+      if (userId && parseInt(userId) !== user.id) {
+        console.warn(`⚠️  User ID mismatch! Header: ${userId}, Auth: ${user.id}`);
       }
     } else if (userEmail && !userToken) {
       return res.status(401).json({ 
