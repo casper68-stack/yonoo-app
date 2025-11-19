@@ -251,13 +251,50 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     margin-bottom: 4px;
 }
 
-.header-logo {
-    height: 40px;
-    width: auto;
-    display: block;
+.logo-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--yonoo-white);
+    letter-spacing: 1px;
+}
+
+.logo-eyes {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.eye {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--yonoo-mint);
+    border: 2px solid var(--yonoo-mint);
+    box-shadow: 
+        0 0 10px var(--yonoo-mint),
+        0 0 20px var(--yonoo-mint),
+        0 0 30px rgba(61, 248, 198, 0.5);
+    animation: eyeGlow 2s ease-in-out infinite;
+}
+
+@keyframes eyeGlow {
+    0%, 100% {
+        box-shadow: 
+            0 0 10px var(--yonoo-mint),
+            0 0 20px var(--yonoo-mint),
+            0 0 30px rgba(61, 248, 198, 0.5);
+    }
+    50% {
+        box-shadow: 
+            0 0 15px var(--yonoo-mint),
+            0 0 30px var(--yonoo-mint),
+            0 0 45px rgba(61, 248, 198, 0.8);
+    }
 }
 
 header p {
@@ -690,8 +727,13 @@ header p {
         padding: 8px 16px 6px;
     }
     
-    .header-logo {
-        height: 36px;
+    .logo-text {
+        font-size: 28px;
+    }
+    
+    .eye {
+        width: 10px;
+        height: 10px;
     }
     
     .task-selector {
@@ -737,8 +779,17 @@ header p {
         padding: 8px 12px 6px;
     }
     
-    .header-logo {
-        height: 32px;
+    .logo-text {
+        font-size: 24px;
+    }
+    
+    .eye {
+        width: 9px;
+        height: 9px;
+    }
+    
+    .logo-eyes {
+        gap: 4px;
     }
     
     header p {
