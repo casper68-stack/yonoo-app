@@ -40,36 +40,16 @@
                     
                     <!-- Left: Logo -->
                     <a href="/" class="logo-container">
-                      <div class="yonoo-logo">
-                          Yon<span class="yonoo-o">o</span><span class="yonoo-o">o</span>
-                      </div>
+                        <div class="yonoo-logo">
+                            Y O N<span class="yonoo-o">o</span><span class="yonoo-o">o</span>
+                        </div>
                     </a>
-
-
-
                     
                     <!-- Center: Navigation -->
                     <nav class="header-nav-center">
                         <a href="#features" class="nav-link-center">Features</a>
                         <a href="/pricing.html" class="nav-link-center">Pricing</a>
                     </nav>
-                    <!-- FEATURES SECTION -->
-                    <section id="features" class="features-section">
-                      <h2>What Yonoo can do for you</h2>
-                      <p>One portal. Multiple AIs. Simple tiles for everything you need.</p>
-
-                      <ul>
-                        <li><strong>General:</strong> smartest default mode</li>
-                        <li><strong>Write:</strong> emails, texts, posts, summaries</li>
-                        <li><strong>Learn:</strong> explain anything step by step</li>
-                        <li><strong>Ask:</strong> quick questions, instant answers</li>
-                        <li><strong>Create:</strong> ideas, outlines, drafts</li>
-                        <li><strong>Translate:</strong> EN/DE/IT and more</li>
-                        <li><strong>Plan:</strong> trips, routines, life admin</li>
-                        <li><strong>Fix:</strong> grammar, code, text, structure</li>
-                        <li><strong>Kids:</strong> gentle mode for children</li>
-                      </ul>
-                    </section>
 
                     <!-- Right: Actions -->
                     <div class="header-actions">
@@ -152,18 +132,36 @@
         </div>
     </div>
 
-    <!-- Email capture modal for tracking usage -->
-    <div id="email-modal" class="email-modal">
-        <div class="email-modal-content">
-            <h2>Welcome to Yonoo!</h2>
-            <p>Enter your email to track your free tier usage (50 messages/day) and unlock the ability to upgrade to premium plans.</p>
-            <input type="email" id="user-email-input" placeholder="your@email.com">
-            <div class="email-modal-buttons">
-                <button id="save-email-btn" class="primary-btn">Continue</button>
-                <button id="skip-email-btn" class="secondary-btn">Skip (anonymous)</button>
+    <!-- Email Gate (Landing Mode) -->
+    <div id="email-gate" class="email-gate">
+        <div class="email-gate-content">
+            <h2>Start using Yonoo for free</h2>
+            <p>Enter your email to track your free tier (50 messages/day) and access all features.</p>
+            <input type="email" id="emailInput" placeholder="you@example.com">
+            <div class="email-gate-buttons">
+                <button id="emailContinueBtn" class="btn-primary">Continue</button>
+                <button id="emailSkipBtn" class="btn-secondary">Skip for demo</button>
             </div>
+            <p id="emailMessage" class="email-message"></p>
         </div>
     </div>
+
+    <!-- Features Section (Landing Mode) -->
+    <section id="features" class="features-section">
+        <h2>What Yonoo can do for you</h2>
+        <p>One portal. Multiple AIs. Simple tiles for everything you need.</p>
+        <ul class="features-list">
+            <li><strong>General:</strong> smartest default mode</li>
+            <li><strong>Write:</strong> emails, texts, posts, summaries</li>
+            <li><strong>Learn:</strong> explain anything step by step</li>
+            <li><strong>Ask:</strong> quick questions, instant answers</li>
+            <li><strong>Create:</strong> ideas, outlines, drafts</li>
+            <li><strong>Translate:</strong> EN/DE/IT and more</li>
+            <li><strong>Plan:</strong> trips, routines, life admin</li>
+            <li><strong>Fix:</strong> grammar, code, text, structure</li>
+            <li><strong>Kids:</strong> gentle mode for children</li>
+        </ul>
+    </section>
 
     <!-- Upgrade Modal (appears when limit reached or user clicks upgrade) -->
     <div id="upgrade-modal" class="upgrade-modal">
@@ -220,6 +218,23 @@
                         <li>✓ Best value per person</li>
                     </ul>
                     <button class="pricing-btn" onclick="upgradeToPlan('family')">Choose Family</button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card pricing-card-pro">
+                    <div class="pricing-badge">Maximum Power</div>
+                    <div class="pricing-header">
+                        <h3>Pro</h3>
+                        <div class="price">€19.99<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Everything in One</li>
+                        <li>✓ Advanced AI models</li>
+                        <li>✓ API access</li>
+                        <li>✓ Custom integrations</li>
+                        <li>✓ Priority support 24/7</li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-pro" onclick="upgradeToPlan('pro')">Choose Pro</button>
                 </div>
             </div>
 
@@ -514,7 +529,7 @@
 
     <script>
         async function saveEmail() {
-            const emailInput = document.getElementById('user-email-input');
+            const emailInput = document.getElementById('emailInput');
             const email = emailInput.value.trim();
             
             if (!email) {
@@ -543,12 +558,16 @@
                     localStorage.setItem('yonoo_user_token', data.token);
                     localStorage.setItem('yonoo_user_tier', data.tier);
                     
-                    document.getElementById('email-modal').style.display = 'none';
+                    document.getElementById('email-gate').style.display = 'none';
                     
                     console.log(`✅ Welcome! User ID: ${data.userId}, Tier: ${data.tier} (50 messages/day)`);
                     
                     // Reload tier badge
                     if (window.loadUserTier) window.loadUserTier();
+                    
+                    // Switch to App Mode
+                    document.body.classList.remove('landing');
+                    document.body.classList.add('app');
                 } else {
                     alert('Failed to register. Please try again.');
                 }
@@ -560,28 +579,40 @@
 
         function skipEmail() {
             localStorage.setItem('yonoo_skip_email', 'true');
-            document.getElementById('email-modal').style.display = 'none';
+            
+            // Switch to App Mode
+            document.body.classList.remove('landing');
+            document.body.classList.add('app');
         }
 
-        document.getElementById('save-email-btn').addEventListener('click', saveEmail);
-        document.getElementById('skip-email-btn').addEventListener('click', skipEmail);
+        // Email Gate Event Listeners (new IDs)
+        const emailContinueBtn = document.getElementById('emailContinueBtn');
+        const emailSkipBtn = document.getElementById('emailSkipBtn');
+        const emailInput = document.getElementById('emailInput');
+        const emailMessage = document.getElementById('emailMessage');
         
-        document.getElementById('user-email-input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                saveEmail();
-            }
-        });
-
-        // Don't auto-open modal - only open on button click
-        // if (!localStorage.getItem('yonoo_user_email') && !localStorage.getItem('yonoo_skip_email')) {
-        //     document.getElementById('email-modal').style.display = 'flex';
-        // }
+        if (emailContinueBtn) {
+            emailContinueBtn.addEventListener('click', saveEmail);
+        }
         
-        // Open modal when Login button is clicked
+        if (emailSkipBtn) {
+            emailSkipBtn.addEventListener('click', skipEmail);
+        }
+        
+        if (emailInput) {
+            emailInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    saveEmail();
+                }
+            });
+        }
+        
+        // Open email-gate when Login button is clicked
         const loginBtn = document.getElementById('login-account-btn');
         if (loginBtn) {
             loginBtn.addEventListener('click', () => {
-                document.getElementById('email-modal').style.display = 'flex';
+                document.body.classList.remove('app');
+                document.body.classList.add('landing');
             });
         }
 
@@ -682,14 +713,15 @@
         <script>
           document.addEventListener('DOMContentLoaded', () => {
             const email = localStorage.getItem('yonoo_user_email');
+            const skipEmail = localStorage.getItem('yonoo_skip_email');
             const body = document.body;
 
-            if (email) {
-              // eingeloggt -> App Mode
+            if (email || skipEmail === 'true') {
+              // Logged in or skipped -> App Mode
               body.classList.remove('landing');
               body.classList.add('app');
             } else {
-              // nicht eingeloggt -> Landing Mode
+              // Not logged in -> Landing Mode
               body.classList.remove('app');
               body.classList.add('landing');
             }

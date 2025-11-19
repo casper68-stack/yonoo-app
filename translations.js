@@ -97,19 +97,7 @@ export const translations = {
         proPlanPrice: "€19.99",
         proPlanPeriod: "per month",
         proPlanDesc: "Maximum AI power for advanced users. All models, highest limits, priority speed.",
-       
-        proBadge: "Pro",
-        proPlanTitle: "Pro",
-        proPlanPrice: "19,99 €",
-        proPlanPeriod: "pro Monat",
-        proPlanDesc: "Maximale KI-Power für fortgeschrittene Nutzer. Alle Modelle, höchste Limits, maximale Geschwindigkeit.",
-        
-        proBadge: "Pro",
-        proPlanTitle: "Pro",
-        proPlanPrice: "€19.99",
-        proPlanPeriod: "al mese",
-        proPlanDesc: "Potenza AI massima per utenti avanzati.",
-        proBadge: "Pro",
+        proBadge: "PRO",
         
         familyPlanTitle: "Family",
         familyPlanPrice: "€14.99",
@@ -250,6 +238,12 @@ export const translations = {
         onePlanPeriod: "pro Monat",
         onePlanDesc: "Unbegrenzte KI-Power für Einzelnutzer. Beste Wahl für tägliche Nutzung.",
         
+        proPlanTitle: "Pro",
+        proPlanPrice: "€19,99",
+        proPlanPeriod: "pro Monat",
+        proPlanDesc: "Maximale KI-Power für fortgeschrittene Nutzer. Alle Modelle, höchste Limits, maximale Geschwindigkeit.",
+        proBadge: "PRO",
+        
         familyPlanTitle: "Family",
         familyPlanPrice: "€14,99",
         familyPlanPeriod: "pro Monat",
@@ -388,6 +382,12 @@ export const translations = {
         onePlanPrice: "€9,99",
         onePlanPeriod: "al mese",
         onePlanDesc: "Potenza IA illimitata per singoli utenti. Migliore scelta per uso quotidiano.",
+        
+        proPlanTitle: "Pro",
+        proPlanPrice: "€19,99",
+        proPlanPeriod: "al mese",
+        proPlanDesc: "Potenza AI massima per utenti avanzati. Tutti i modelli, limiti massimi, velocità prioritaria.",
+        proBadge: "PRO",
         
         familyPlanTitle: "Famiglia",
         familyPlanPrice: "€14,99",

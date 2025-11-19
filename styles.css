@@ -1201,38 +1201,137 @@ body {
   0%, 60%, 100% { opacity: 1; }
   65%, 75% { opacity: 0.2; }
 }
-/* Landing vs App Mode */
+/* ========== LANDING VS APP MODE ========== */
 
-/* Standard: wir gehen erstmal von Landing aus */
-body.landing .main-content {
-  display: none;
+/* Landing Mode: Show email-gate + features, hide app */
+body.landing #email-gate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
 }
 
-body.landing .features-section {
-  display: block;
+body.landing #features {
+    display: block;
 }
 
-/* App Mode: nach Login */
-body.app .main-content {
-  display: block; /* oder flex, je nach deinem Layout */
+body.landing #app-mode,
+body.landing .task-selector,
+body.landing .chat-container,
+body.landing .input-area {
+    display: none !important;
 }
 
-body.app .features-section {
-  display: none;
-}
-/* Landing vs App Mode */
-body.landing .main-content {
-  display: none;
+/* App Mode: Show full app, hide landing elements */
+body.app #email-gate {
+    display: none !important;
 }
 
-body.landing .features-section {
-  display: block;
+body.app #features {
+    display: none;
 }
 
-body.app .main-content {
-  display: block;
+body.app #app-mode,
+body.app .task-selector,
+body.app .chat-container,
+body.app .input-area {
+    display: flex;
 }
 
-body.app .features-section {
-  display: none;
+/* ========== EMAIL GATE STYLES ========== */
+
+.email-gate {
+    display: none;
+    background: var(--yonoo-midnight);
+    padding: 48px 32px;
+    text-align: center;
+}
+
+.email-gate-content {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.email-gate h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+    color: var(--yonoo-white);
+}
+
+.email-gate p {
+    font-size: 18px;
+    color: var(--yonoo-mist);
+    margin-bottom: 24px;
+}
+
+.email-gate input[type="email"] {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    border: 1px solid var(--yonoo-dark-grey);
+    border-radius: 10px;
+    background: var(--yonoo-black);
+    color: var(--yonoo-white);
+    margin-bottom: 16px;
+}
+
+.email-gate input[type="email"]:focus {
+    outline: none;
+    border-color: var(--yonoo-mint);
+    box-shadow: 0 0 0 3px rgba(61, 248, 198, 0.1);
+}
+
+.email-gate-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.email-message {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--yonoo-error);
+}
+
+/* ========== PRO PLAN STYLES ========== */
+
+.pricing-card-pro {
+    border: 2px solid #EF4444;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+}
+
+.pricing-card-pro .pricing-badge {
+    background: #EF4444;
+    color: var(--yonoo-white);
+}
+
+.pricing-btn-pro {
+    background: #EF4444;
+    border-color: #EF4444;
+    color: var(--yonoo-white);
+}
+
+.pricing-btn-pro:hover {
+    background: #DC2626;
+    border-color: #DC2626;
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+}
+
+/* ========== LANDING / APP MODE SWITCHING ========== */
+
+/* Landing Mode: Hide chat interface, show only email gate + features */
+body.landing .sidebar,
+body.landing .sidebar-toggle,
+body.landing .main-content,
+body.landing .task-buttons-container {
+    display: none !important;
+}
+
+/* App Mode: Show full application (default) */
+body.app .sidebar,
+body.app .sidebar-toggle,
+body.app .main-content,
+body.app .task-buttons-container {
+    display: flex !important;
 }
