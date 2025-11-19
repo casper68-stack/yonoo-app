@@ -1165,3 +1165,41 @@ body {
   padding-left: 0.5rem;
   margin-bottom: 0.4rem;
 }
+/* Yonoo Logo with animated glowing dots in the 'oo' */
+.yonoo-logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--yonoo-white);
+}
+
+.yonoo-o {
+  position: relative;
+  display: inline-block;
+  padding: 0 1px;
+}
+
+.yonoo-o::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  width: 0.33em;
+  height: 0.33em;
+  border-radius: 50%;
+  background: var(--yonoo-success);
+  box-shadow: 0 0 10px rgba(61, 251, 134, 0.9);
+  animation: yonooBlink 2.4s infinite;
+}
+
+.yonoo-o:nth-of-type(2)::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes yonooBlink {
+  0%, 60%, 100% { opacity: 1; }
+  65%, 75% { opacity: 0.2; }
+}
