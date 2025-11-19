@@ -5,6 +5,23 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 19, 2025 - Complete Corporate Identity Redesign (ARCHITECT-APPROVED)**
+- **Full CI compliance** with official Yonoo Corporate Identity guidelines
+- **Color System Update**: All colors now use CI brand palette (yonoo-black #050507, yonoo-midnight #0A0D10, yonoo-mint #3DF8C6, yonoo-violet #B197FF, yonoo-mist #A9B3C1, yonoo-dark-grey #1A1D21)
+- **Typography Overhaul**: Removed Google Fonts (Space Grotesk, Inter), now using system font stack (-apple-system, BlinkMacSystemFont, Segoe UI, Roboto) for faster loading and better performance
+- **Header Simplified** (per CI guidelines):
+  - Logo left with glowing ring eyes ⚪⚪ (transparent rings, not filled)
+  - Center navigation: Features + Pricing links
+  - Language dropdown "EN ▼" replaces flag buttons
+  - Simplified "Login" button (removed "Account" text)
+  - REMOVED: "You Only Need One AI" tagline from header
+  - REMOVED: Plan badge from header (still available elsewhere)
+- **Button System**: New CI-compliant primary (mint bg, black text) and secondary (transparent bg, mint border) button classes
+- **JavaScript Enhancements**: Language dropdown with toggle, label update, and outside-click dismissal
+- **Visual Consistency**: All components (9-tile dashboard, modals, forms) now follow unified CI design language
+- **Mobile Responsive**: Header interactions work correctly on desktop, tablet, and mobile (≤1024px breakpoint)
+- **No External Dependencies**: Zero Google Fonts requests, faster page load, better privacy
+
 **November 19, 2025 - Email Login & User Analytics System (COMPLETE)**
 - **Full email-based login flow** with automatic user registration (no password required for MVP)
 - **`/api/register` endpoint** creates or fetches users, returns userId + token for tracking
