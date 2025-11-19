@@ -1,3 +1,5 @@
+import { i18n } from './translations.js';
+
 const ChatState = {
     STORAGE_KEY: 'yonoo_chats',
     FEEDBACK_KEY: 'yonoo_feedback',
@@ -645,5 +647,71 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
+function updateLanguage() {
+    const lang = i18n.currentLang;
+    
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = i18n.t(key);
+    });
+    
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    
+    const tagline = document.querySelector('header p');
+    if (tagline) tagline.textContent = i18n.t('tagline');
+    
+    const aiLabel = document.querySelector('.ai-label');
+    if (aiLabel) aiLabel.textContent = i18n.t('aiModelLabel');
+    
+    const welcomeModal = document.getElementById('welcomeModal');
+    if (welcomeModal) {
+        const title = welcomeModal.querySelector('h2');
+        const text = welcomeModal.querySelector('p');
+        const emailInput = welcomeModal.querySelector('#emailInput');
+        const continueBtn = welcomeModal.querySelector('.continue-btn');
+        const skipBtn = welcomeModal.querySelector('.skip-btn');
+        
+        if (title) title.textContent = i18n.t('welcomeTitle');
+        if (text) text.textContent = i18n.t('welcomeText');
+        if (emailInput) emailInput.placeholder = i18n.t('emailPlaceholder');
+        if (continueBtn) continueBtn.textContent = i18n.t('continueButton');
+        if (skipBtn) skipBtn.textContent = i18n.t('skipButton');
+    }
+    
+    const messageInput = document.getElementById('messageInput');
+    if (messageInput) messageInput.placeholder = i18n.t('inputPlaceholder');
+    
+    const sendBtn = document.getElementById('sendBtn');
+    if (sendBtn) sendBtn.textContent = i18n.t('sendButton');
+    
+    const upgradeModal = document.getElementById('upgradeModal');
+    if (upgradeModal) {
+        const title = upgradeModal.querySelector('h2');
+        const subtitle = upgradeModal.querySelector('.upgrade-modal-subtitle');
+        
+        if (title) title.textContent = i18n.t('upgradeModalTitle');
+        if (subtitle) subtitle.textContent = i18n.t('upgradeModalSubtitle');
+    }
+}
+
+function setupLanguageSwitcher() {
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = btn.getAttribute('data-lang');
+            if (i18n.setLanguage(lang)) {
+                updateLanguage();
+                window.location.reload();
+            }
+        });
+    });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    updateLanguage();
+    setupLanguageSwitcher();
+});
 
 initializeApp();
