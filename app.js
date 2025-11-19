@@ -705,6 +705,41 @@ function updateLanguage() {
 }
 
 function setupLanguageSwitcher() {
+    const languageBtn = document.getElementById('languageBtn');
+    const languageDropdown = document.getElementById('languageDropdown');
+    
+    // Toggle dropdown on button click
+    if (languageBtn && languageDropdown) {
+        languageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            languageDropdown.classList.toggle('active');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', () => {
+            languageDropdown.classList.remove('active');
+        });
+        
+        // Handle language selection
+        document.querySelectorAll('.lang-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.preventDefault();
+                const lang = option.getAttribute('data-lang');
+                if (i18n.setLanguage(lang)) {
+                    const langText = { en: 'EN', de: 'DE', it: 'IT' };
+                    const currentLangText = document.getElementById('currentLangText');
+                    if (currentLangText) {
+                        currentLangText.textContent = langText[lang] || 'EN';
+                    }
+                    updateLanguage();
+                    languageDropdown.classList.remove('active');
+                    window.location.reload();
+                }
+            });
+        });
+    }
+    
+    // Legacy support for old .lang-btn elements
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const lang = btn.getAttribute('data-lang');

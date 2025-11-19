@@ -37,45 +37,46 @@
         </aside>
 
         <div class="main-content">
-            <header>
-            <!-- Logo Links -->
-            <div class="logo-container">
-                <span class="logo-text">Yonoo</span>
-                <div class="logo-eyes">
-                    <span class="eye"></span>
-                    <span class="eye"></span>
+            <header class="yonoo-header">
+                <div class="header-container">
+                    <!-- Left: Logo -->
+                    <a href="/" class="logo-container">
+                        <span class="logo-text">Yonoo</span>
+                        <div class="logo-eyes">
+                            <span class="eye"></span>
+                            <span class="eye"></span>
+                        </div>
+                    </a>
+                    
+                    <!-- Center: Navigation -->
+                    <nav class="header-nav-center">
+                        <a href="#features" class="nav-link-center">Features</a>
+                        <a href="/pricing.html" class="nav-link-center">Pricing</a>
+                    </nav>
+                    
+                    <!-- Right: Actions -->
+                    <div class="header-actions">
+                        <!-- Language Dropdown -->
+                        <div class="language-selector">
+                            <button class="language-btn" id="languageBtn">
+                                <span id="currentLangText">EN</span>
+                                <span class="material-icons">expand_more</span>
+                            </button>
+                            <div class="language-dropdown" id="languageDropdown">
+                                <a href="#" class="lang-option" data-lang="en">🇬🇧 English</a>
+                                <a href="#" class="lang-option" data-lang="de">🇩🇪 Deutsch</a>
+                                <a href="#" class="lang-option" data-lang="it">🇮🇹 Italiano</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Login Button -->
+                        <button id="login-account-btn" class="btn-login-header">
+                            <span class="material-icons">account_circle</span>
+                            <span>Login</span>
+                        </button>
+                    </div>
                 </div>
-            </div>
-            
-            <!-- Claim Mitte (optional) -->
-            <p class="header-tagline">You Only Need One AI</p>
-            
-            <!-- Navigation Rechts -->
-            <nav class="header-nav">
-                <a href="/pricing.html" class="nav-link" id="pricesLink">
-                    <span class="material-icons">payments</span>
-                    <span data-i18n="pricesButton">Prices</span>
-                </a>
-                
-                <!-- Tier Badge -->
-                <div id="yonoo-tier-badge" class="tier-badge">
-                    Plan: FREE
-                </div>
-                
-                <!-- Language Switcher -->
-                <div class="language-switcher">
-                    <button class="lang-btn active" data-lang="en">🇬🇧</button>
-                    <button class="lang-btn" data-lang="de">🇩🇪</button>
-                    <button class="lang-btn" data-lang="it">🇮🇹</button>
-                </div>
-                
-                <!-- Login Button -->
-                <button id="login-account-btn" class="login-btn">
-                    <span class="material-icons">account_circle</span>
-                    <span>Login / Account</span>
-                </button>
-            </nav>
-        </header>
+            </header>
 
         <div class="task-selector">
             <button class="task-btn active" data-task="default">
