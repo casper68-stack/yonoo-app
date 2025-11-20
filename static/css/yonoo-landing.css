@@ -1,0 +1,587 @@
+/* ========================================
+   YONOO LANDING - OFFICIAL BRAND KIT
+   ======================================== */
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Brand Colors */
+:root {
+    --deep-space-black: #050507;
+    --midnight-graphite: #0A0D10;
+    --pure-white: #FFFFFF;
+    --mist-grey: #A9B3C1;
+    --neon-mint: #3DF8C6;
+    --sky-blue: #74D0FF;
+    --soft-violet: #B197FF;
+}
+
+/* Base */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--deep-space-black);
+    color: var(--pure-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   HEADER (Minimal)
+   ======================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(5, 5, 7, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo in Header */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--pure-white);
+    letter-spacing: -0.5px;
+}
+
+.logo-eyes {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.eye {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--neon-mint);
+    box-shadow: 0 0 10px rgba(61, 248, 198, 0.6);
+    animation: eye-glow 3s ease-in-out infinite;
+}
+
+@keyframes eye-glow {
+    0%, 100% { 
+        opacity: 0.85;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(61, 248, 198, 0.8);
+    }
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    color: var(--mist-grey);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--neon-mint);
+}
+
+/* Language Selector */
+.language-selector {
+    position: relative;
+}
+
+.language-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--mist-grey);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+}
+
+.language-btn:hover {
+    border-color: var(--neon-mint);
+    color: var(--neon-mint);
+}
+
+.language-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--midnight-graphite);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 8px;
+    min-width: 150px;
+    display: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.language-dropdown.active {
+    display: block;
+}
+
+.language-dropdown a {
+    display: block;
+    padding: 8px 12px;
+    color: var(--pure-white);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.language-dropdown a:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* ========================================
+   MAIN CONTENT (Google-Style Centered)
+   ======================================== */
+
+.main-centered {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 32px 80px;
+    min-height: 100vh;
+}
+
+.content-center {
+    max-width: 650px;
+    width: 100%;
+    text-align: center;
+}
+
+/* ========================================
+   HERO LOGO (Large, Centered)
+   ======================================== */
+
+.logo-hero {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 96px;
+    font-weight: 400;
+    letter-spacing: -2px;
+    color: var(--pure-white);
+    margin-bottom: 16px;
+    line-height: 1;
+}
+
+.letter {
+    display: inline-block;
+}
+
+/* Last two o's with glowing mint dots */
+.letter-dot {
+    position: relative;
+    display: inline-block;
+}
+
+.letter-dot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--neon-mint);
+    box-shadow: 
+        0 0 20px rgba(61, 248, 198, 0.8),
+        0 0 40px rgba(61, 248, 198, 0.4);
+    animation: dot-pulse 3s ease-in-out infinite;
+}
+
+.letter-dot:nth-of-type(2)::after {
+    animation-delay: 1.5s;
+}
+
+@keyframes dot-pulse {
+    0%, 100% { 
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% { 
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow: 
+            0 0 25px rgba(61, 248, 198, 1),
+            0 0 50px rgba(61, 248, 198, 0.5);
+    }
+}
+
+/* ========================================
+   PAYOFF
+   ======================================== */
+
+.payoff {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--mist-grey);
+    margin-bottom: 48px;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================
+   EMAIL FORM
+   ======================================== */
+
+.email-form {
+    margin-bottom: 40px;
+}
+
+.input-wrapper {
+    margin-bottom: 24px;
+}
+
+.email-input {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--deep-space-black);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    color: var(--pure-white);
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+.email-input:hover {
+    border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.email-input:focus {
+    outline: none;
+    border-color: var(--neon-mint);
+    box-shadow: 0 2px 8px rgba(61, 248, 198, 0.2);
+}
+
+.email-input::placeholder {
+    color: var(--mist-grey);
+}
+
+/* ========================================
+   BUTTONS (Google Style)
+   ======================================== */
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 14px 24px;
+    border-radius: 22px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--neon-mint);
+    color: var(--deep-space-black);
+    box-shadow: 0 2px 8px rgba(61, 248, 198, 0.3);
+}
+
+.btn-primary:hover {
+    background: #2EE7B5;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(61, 248, 198, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--pure-white);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.25);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-message {
+    min-height: 20px;
+    font-size: 14px;
+    margin-top: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-message.success {
+    color: var(--neon-mint);
+}
+
+.form-message.error {
+    color: #FF6B6B;
+}
+
+/* ========================================
+   FREE MODELS SECTION
+   ======================================== */
+
+.free-section {
+    margin-bottom: 32px;
+    padding: 24px;
+    background: rgba(61, 248, 198, 0.05);
+    border: 1px solid rgba(61, 248, 198, 0.2);
+    border-radius: 12px;
+}
+
+.free-label {
+    font-size: 14px;
+    color: var(--mist-grey);
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.model-chips {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.chip-mint {
+    padding: 10px 20px;
+    background: var(--neon-mint);
+    color: var(--deep-space-black);
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(61, 248, 198, 0.3);
+}
+
+/* ========================================
+   PREMIUM MODELS SECTION
+   ======================================== */
+
+.premium-section {
+    padding: 20px;
+}
+
+.premium-label {
+    font-size: 13px;
+    color: var(--mist-grey);
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.model-pills {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.pill {
+    padding: 6px 14px;
+    background: transparent;
+    color: var(--mist-grey);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.pill:hover {
+    border-color: var(--neon-mint);
+    color: var(--neon-mint);
+}
+
+.pill-separator {
+    color: var(--mist-grey);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 0;
+}
+
+/* ========================================
+   FOOTER (Minimal)
+   ======================================== */
+
+.footer {
+    padding: 32px;
+    background: var(--deep-space-black);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.footer-logo-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--pure-white);
+}
+
+.footer-logo-eyes {
+    display: flex;
+    gap: 3px;
+}
+
+.eye-small {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--neon-mint);
+    box-shadow: 0 0 6px rgba(61, 248, 198, 0.6);
+    animation: eye-glow 3s ease-in-out infinite;
+}
+
+.footer-tagline {
+    font-size: 14px;
+    color: var(--neon-mint);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.footer-copyright {
+    font-size: 12px;
+    color: var(--mist-grey);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .header-container {
+        padding: 12px 16px;
+    }
+    
+    .header-actions {
+        gap: 16px;
+    }
+    
+    .main-centered {
+        padding: 100px 16px 60px;
+    }
+    
+    .logo-hero {
+        font-size: 64px;
+        letter-spacing: -1px;
+    }
+    
+    .letter-dot::after {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .payoff {
+        font-size: 18px;
+        margin-bottom: 36px;
+    }
+    
+    .email-input {
+        font-size: 16px;
+        padding: 14px 16px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+    
+    .model-chips {
+        flex-direction: column;
+    }
+    
+    .chip-mint {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-hero {
+        font-size: 52px;
+    }
+    
+    .letter-dot::after {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .payoff {
+        font-size: 16px;
+    }
+}

@@ -35,117 +35,140 @@
         }
 
         .header {
-            background: var(--midnight-graphite);
-            padding: 1.5rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(61, 248, 198, 0.1);
         }
 
         .header-content {
             max-width: 1200px;
             margin: 0 auto;
+            padding: 16px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .yonoo-logo {
+            font-size: 20px;
             font-weight: 700;
-            font-size: 1.5rem;
-            display: inline-flex;
-            gap: 2px;
             color: var(--warm-white);
+            letter-spacing: -0.5px;
         }
 
-        .yonoo-o {
-            position: relative;
-            display: inline-block;
+        .logo-eyes {
+            display: flex;
+            gap: 3px;
+            align-items: center;
         }
 
-        .yonoo-o::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: 55%;
-            transform: translate(-50%, -50%);
-            width: 0.33em;
-            height: 0.33em;
+        .eye {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: var(--neon-mint);
-            box-shadow: 0 0 10px rgba(61, 248, 198, 0.9);
-            animation: yonooBlink 2.4s infinite;
+            box-shadow: 0 0 10px rgba(61, 248, 198, 0.6);
+            animation: eyeGlow 3s ease-in-out infinite;
         }
 
-        .yonoo-o:nth-of-type(2)::after {
-            animation-delay: 1.2s;
-        }
-
-        @keyframes yonooBlink {
-            0%, 60%, 100% { opacity: 1; }
-            65%, 75% { opacity: 0.2; }
+        @keyframes eyeGlow {
+            0%, 100% { 
+                opacity: 0.85;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.05);
+                box-shadow: 0 0 15px rgba(61, 248, 198, 0.8);
+            }
         }
 
         .header-nav {
             display: flex;
-            gap: 16px;
+            gap: 24px;
             align-items: center;
         }
 
         .nav-link {
-            color: var(--warm-white);
+            color: rgba(169, 179, 193, 1);
             text-decoration: none;
-            padding: 0.5rem 1.5rem;
-            border-radius: 8px;
-            background: var(--neon-mint);
-            color: var(--deep-space-black);
-            font-weight: 600;
-            transition: opacity 0.2s;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
         }
 
         .nav-link:hover {
-            opacity: 0.9;
+            color: var(--neon-mint);
         }
 
-        .language-switcher {
-            display: flex;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 4px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .language-selector {
+            position: relative;
         }
 
-        .lang-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 2px solid transparent;
+        .language-btn {
             background: transparent;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(169, 179, 193, 1);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
             cursor: pointer;
-            font-size: 18px;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
         }
 
-        .lang-btn:hover {
-            background: rgba(61, 248, 198, 0.1);
+        .language-btn:hover {
             border-color: var(--neon-mint);
+            color: var(--neon-mint);
         }
 
-        .lang-btn.active {
-            background: var(--neon-mint);
-            border-color: var(--neon-mint);
-            box-shadow: 0 0 12px rgba(61, 248, 198, 0.3);
+        .language-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--midnight-graphite);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 8px;
+            min-width: 150px;
+            display: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        .language-dropdown.active {
+            display: block;
+        }
+
+        .language-dropdown a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--warm-white);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .language-dropdown a:hover {
+            background: rgba(255,255,255,0.05);
         }
 
         .hero {
             text-align: center;
-            padding: 4rem 2rem 2rem;
+            padding: 6rem 2rem 2rem;
             max-width: 800px;
             margin: 0 auto;
         }
@@ -353,17 +376,15 @@
     <header class="header">
         <div class="header-content">
             <a href="/" class="logo-container">
-                <div class="yonoo-logo">
-                    Y O N<span class="yonoo-o">o</span><span class="yonoo-o">o</span>
-                </div>
+                <span class="yonoo-logo">Yonoo</span>
+                <span class="logo-eyes">
+                    <span class="eye"></span>
+                    <span class="eye"></span>
+                </span>
             </a>
             <nav class="header-nav">
-                <a href="/" class="nav-link" data-i18n="pricingBackToApp">Back to App</a>
-                <div class="language-switcher">
-                    <button class="lang-btn active" data-lang="en">🇬🇧</button>
-                    <button class="lang-btn" data-lang="de">🇩🇪</button>
-                    <button class="lang-btn" data-lang="it">🇮🇹</button>
-                </div>
+                <a href="/" class="nav-link">Home</a>
+                <a href="/pricing.html" class="nav-link">Pricing</a>
             </nav>
         </div>
     </header>
@@ -550,6 +571,33 @@
         document.addEventListener("DOMContentLoaded", () => {
             updateLanguage();
             setupLanguageSwitcher();
+            
+            const languageBtn = document.getElementById('languageBtnPricing');
+            const languageDropdown = document.getElementById('languageDropdownPricing');
+            
+            if (languageBtn && languageDropdown) {
+                languageBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    languageDropdown.classList.toggle('active');
+                });
+                
+                document.addEventListener('click', function() {
+                    languageDropdown.classList.remove('active');
+                });
+                
+                const langLinks = languageDropdown.querySelectorAll('[data-lang]');
+                langLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const lang = this.getAttribute('data-lang');
+                        languageBtn.textContent = lang.toUpperCase() + ' ▼';
+                        languageDropdown.classList.remove('active');
+                        if (i18n.setLanguage(lang)) {
+                            updateLanguage();
+                        }
+                    });
+                });
+            }
 
             const buttons = document.querySelectorAll(".upgrade-btn[data-plan]");
 
