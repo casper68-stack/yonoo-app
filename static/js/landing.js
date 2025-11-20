@@ -1,79 +1,392 @@
+let anonMessageCount = parseInt(localStorage.getItem('yonoo_anon_messages') || '0');
+let chatHistory = JSON.parse(localStorage.getItem('yonoo_anon_history') || '[]');
+let currentTask = 'default';
+let isAuthenticated = false;
+let userId = null;
+let userToken = null;
+let userEmail = null;
+
 document.addEventListener('DOMContentLoaded', function() {
-    // Email Form
-    const emailForm = document.getElementById('emailForm');
-    const emailInput = document.getElementById('emailInput');
-    const submitBtn = document.getElementById('submitBtn');
-    const formMessage = document.getElementById('formMessage');
+    checkAuthStatus();
+    initializeEventListeners();
+    updateMessageCountIndicator();
     
-    if (emailForm) {
-        emailForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const email = emailInput.value.trim();
-            
-            if (!email || !email.includes('@')) {
-                showMessage('Please enter a valid email address', 'error');
-                return;
-            }
-            
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Saving...';
-            
-            try {
-                const response = await fetch('/api/register', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email })
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok && data.userId) {
-                    showMessage('Success! Redirecting to app...', 'success');
-                    
-                    localStorage.setItem('yonoo_user_id', data.userId);
-                    localStorage.setItem('yonoo_user_email', data.email);
-                    localStorage.setItem('yonoo_user_token', data.token);
-                    if (data.tier) {
-                        localStorage.setItem('yonoo_user_tier', data.tier);
-                    }
-                    
-                    setTimeout(() => {
-                        window.location.href = '/app';
-                    }, 1500);
-                } else {
-                    showMessage(data.error || 'Something went wrong', 'error');
-                }
-            } catch (error) {
-                console.error('Registration error:', error);
-                showMessage('Connection error. Please try again.', 'error');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Start Free';
+    if (chatHistory.length > 0 && !isAuthenticated) {
+        loadChatInterface();
+        renderChatHistory();
+    }
+});
+
+function checkAuthStatus() {
+    userId = localStorage.getItem('yonoo_user_id');
+    userToken = localStorage.getItem('yonoo_user_token');
+    userEmail = localStorage.getItem('yonoo_user_email');
+    
+    if (userId && userToken && userEmail) {
+        isAuthenticated = true;
+        window.location.href = '/app';
+    }
+}
+
+function initializeEventListeners() {
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const taskTiles = document.querySelectorAll('.task-tile');
+    const modalSignupBtn = document.getElementById('modalSignupBtn');
+    const modalEmail = document.getElementById('modalEmail');
+    
+    if (searchBtn) {
+        searchBtn.addEventListener('click', () => {
+            const message = searchInput.value.trim();
+            if (message) {
+                loadChatInterface();
+                sendMessage(message);
+                searchInput.value = '';
             }
         });
     }
     
-    function showMessage(message, type) {
-        formMessage.textContent = message;
-        formMessage.className = 'form-message ' + type;
-        
-        if (type === 'error') {
-            setTimeout(() => {
-                formMessage.textContent = '';
-                formMessage.className = 'form-message';
-            }, 5000);
-        }
+    if (searchInput) {
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const message = searchInput.value.trim();
+                if (message) {
+                    loadChatInterface();
+                    sendMessage(message);
+                    searchInput.value = '';
+                }
+            }
+        });
     }
     
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
+    if (chatSendBtn) {
+        chatSendBtn.addEventListener('click', () => {
+            const message = chatInput.value.trim();
+            if (message) {
+                sendMessage(message);
+                chatInput.value = '';
             }
+        });
+    }
+    
+    if (chatInput) {
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                const message = chatInput.value.trim();
+                if (message) {
+                    sendMessage(message);
+                    chatInput.value = '';
+                }
+            }
+        });
+    }
+    
+    taskTiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+            currentTask = tile.dataset.task;
+            taskTiles.forEach(t => t.classList.remove('active'));
+            tile.classList.add('active');
         });
     });
-});
+    
+    if (modalSignupBtn) {
+        modalSignupBtn.addEventListener('click', handleModalSignup);
+    }
+    
+    if (modalEmail) {
+        modalEmail.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleModalSignup();
+            }
+        });
+    }
+}
+
+function loadChatInterface() {
+    const heroSection = document.getElementById('heroSection');
+    const chatSection = document.getElementById('chatSection');
+    
+    if (heroSection && chatSection) {
+        heroSection.style.display = 'none';
+        chatSection.style.display = 'flex';
+        
+        setTimeout(() => {
+            const chatInput = document.getElementById('chatInput');
+            if (chatInput) chatInput.focus();
+        }, 100);
+    }
+}
+
+function renderChatHistory() {
+    const chatContainer = document.getElementById('chatContainer');
+    if (!chatContainer) return;
+    
+    chatContainer.innerHTML = '';
+    
+    chatHistory.forEach(msg => {
+        if (msg.role === 'user') {
+            addMessageToUI('user', msg.content);
+        } else if (msg.role === 'assistant') {
+            addMessageToUI('assistant', msg.content);
+        }
+    });
+    
+    scrollToBottom();
+}
+
+async function sendMessage(text) {
+    if (!text.trim()) return;
+    
+    if (!isAuthenticated && anonMessageCount >= 5) {
+        showSignupModal();
+        return;
+    }
+    
+    addMessageToUI('user', text);
+    chatHistory.push({ role: 'user', content: text });
+    saveChatHistory();
+    
+    if (!isAuthenticated) {
+        incrementMessageCount();
+    }
+    
+    const loadingId = showLoading();
+    
+    try {
+        const response = await fetch('/yonoo/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: text,
+                taskType: currentTask,
+                model: 'gpt',
+                userId: userId,
+                token: userToken
+            })
+        });
+        
+        const data = await response.json();
+        
+        removeLoading(loadingId);
+        
+        if (response.ok && data.response) {
+            addMessageToUI('assistant', data.response);
+            chatHistory.push({ role: 'assistant', content: data.response });
+            saveChatHistory();
+        } else if (data.error === 'signup_required') {
+            showSignupModal();
+        } else {
+            addMessageToUI('assistant', 'Sorry, something went wrong. Please try again.');
+        }
+    } catch (error) {
+        console.error('Chat error:', error);
+        removeLoading(loadingId);
+        addMessageToUI('assistant', 'Connection error. Please check your internet and try again.');
+    }
+    
+    scrollToBottom();
+}
+
+function addMessageToUI(role, content) {
+    const chatContainer = document.getElementById('chatContainer');
+    if (!chatContainer) return;
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${role}-message`;
+    
+    const bubbleDiv = document.createElement('div');
+    bubbleDiv.className = 'message-bubble';
+    bubbleDiv.textContent = content;
+    
+    messageDiv.appendChild(bubbleDiv);
+    chatContainer.appendChild(messageDiv);
+    
+    scrollToBottom();
+}
+
+function showLoading() {
+    const chatContainer = document.getElementById('chatContainer');
+    if (!chatContainer) return null;
+    
+    const loadingId = 'loading-' + Date.now();
+    const loadingDiv = document.createElement('div');
+    loadingDiv.id = loadingId;
+    loadingDiv.className = 'message assistant-message';
+    loadingDiv.innerHTML = `
+        <div class="message-bubble">
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    `;
+    
+    chatContainer.appendChild(loadingDiv);
+    scrollToBottom();
+    
+    return loadingId;
+}
+
+function removeLoading(loadingId) {
+    if (loadingId) {
+        const loadingEl = document.getElementById(loadingId);
+        if (loadingEl) loadingEl.remove();
+    }
+}
+
+function scrollToBottom() {
+    const chatContainer = document.getElementById('chatContainer');
+    if (chatContainer) {
+        setTimeout(() => {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }, 50);
+    }
+}
+
+function incrementMessageCount() {
+    anonMessageCount++;
+    localStorage.setItem('yonoo_anon_messages', anonMessageCount.toString());
+    updateMessageCountIndicator();
+    
+    if (anonMessageCount >= 5) {
+        setTimeout(() => {
+            showSignupModal();
+        }, 1000);
+    }
+}
+
+function updateMessageCountIndicator() {
+    const indicator = document.getElementById('messageCountIndicator');
+    if (!indicator) return;
+    
+    if (!isAuthenticated && anonMessageCount > 0) {
+        const remaining = Math.max(0, 5 - anonMessageCount);
+        if (remaining > 0) {
+            indicator.textContent = `${remaining} free message${remaining === 1 ? '' : 's'} remaining`;
+            indicator.style.display = 'block';
+        } else {
+            indicator.textContent = '';
+            indicator.style.display = 'none';
+        }
+    } else {
+        indicator.textContent = '';
+        indicator.style.display = 'none';
+    }
+}
+
+function saveChatHistory() {
+    localStorage.setItem('yonoo_anon_history', JSON.stringify(chatHistory));
+}
+
+function showSignupModal() {
+    const modal = document.getElementById('signupModal');
+    if (modal) {
+        modal.style.display = 'flex';
+        const emailInput = document.getElementById('modalEmail');
+        if (emailInput) {
+            setTimeout(() => emailInput.focus(), 100);
+        }
+    }
+}
+
+function hideSignupModal() {
+    const modal = document.getElementById('signupModal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+async function handleModalSignup() {
+    const emailInput = document.getElementById('modalEmail');
+    const signupBtn = document.getElementById('modalSignupBtn');
+    
+    if (!emailInput || !signupBtn) return;
+    
+    const email = emailInput.value.trim();
+    
+    if (!email || !email.includes('@')) {
+        alert('Please enter a valid email address');
+        return;
+    }
+    
+    signupBtn.disabled = true;
+    signupBtn.textContent = 'Creating account...';
+    
+    try {
+        const response = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.userId) {
+            userId = data.userId;
+            userToken = data.token;
+            userEmail = data.email;
+            
+            localStorage.setItem('yonoo_user_id', userId);
+            localStorage.setItem('yonoo_user_token', userToken);
+            localStorage.setItem('yonoo_user_email', userEmail);
+            if (data.tier) {
+                localStorage.setItem('yonoo_user_tier', data.tier);
+            }
+            
+            isAuthenticated = true;
+            
+            await transferHistory();
+            
+            localStorage.removeItem('yonoo_anon_messages');
+            localStorage.removeItem('yonoo_anon_history');
+            anonMessageCount = 0;
+            
+            hideSignupModal();
+            updateMessageCountIndicator();
+            
+            setTimeout(() => {
+                window.location.href = '/app';
+            }, 1000);
+        } else {
+            alert(data.error || 'Signup failed. Please try again.');
+            signupBtn.disabled = false;
+            signupBtn.textContent = 'Continue Free';
+        }
+    } catch (error) {
+        console.error('Signup error:', error);
+        alert('Connection error. Please try again.');
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Continue Free';
+    }
+}
+
+async function transferHistory() {
+    if (chatHistory.length === 0) return;
+    
+    try {
+        const response = await fetch('/api/transfer-history', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                userId: userId,
+                token: userToken,
+                messages: chatHistory,
+                taskType: currentTask
+            })
+        });
+        
+        if (response.ok) {
+            console.log('History transferred successfully');
+        } else {
+            console.log('History transfer failed, but continuing...');
+        }
+    } catch (error) {
+        console.error('History transfer error:', error);
+    }
+}

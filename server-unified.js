@@ -174,6 +174,7 @@ const anthropic = new Anthropic({
 const dbPool = createPool();
 
 const rateLimitMap = new Map();
+const anonMessageLimits = new Map();
 
 // Helper function to verify Stripe subscription status (MVP version)
 // For production: query Stripe API to check active subscription
@@ -212,6 +213,31 @@ function checkRateLimit(ip) {
   attempts.push(now);
   rateLimitMap.set(ip, attempts);
   return true;
+}
+
+function checkAnonymousMessageLimit(ip) {
+  const now = Date.now();
+  const oneDay = 24 * 60 * 60 * 1000;
+  
+  if (!anonMessageLimits.has(ip)) {
+    anonMessageLimits.set(ip, { count: 0, resetTime: now + oneDay });
+  }
+  
+  const limit = anonMessageLimits.get(ip);
+  
+  if (now > limit.resetTime) {
+    limit.count = 0;
+    limit.resetTime = now + oneDay;
+  }
+  
+  if (limit.count >= 5) {
+    return { allowed: false, remaining: 0 };
+  }
+  
+  limit.count++;
+  anonMessageLimits.set(ip, limit);
+  
+  return { allowed: true, remaining: 5 - limit.count };
 }
 
 function getAIConfig(taskType) {
@@ -317,6 +343,48 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
+app.post('/api/transfer-history', async (req, res) => {
+  const { userId, token, messages, taskType } = req.body;
+  
+  try {
+    if (!userId || !token || !messages) {
+      return res.status(400).json({ error: 'userId, token, and messages are required' });
+    }
+    
+    // Verify the user token
+    const user = await verifyUserToken(userId, token);
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid token' });
+    }
+    
+    // For MVP: just log the transfer
+    // Future: Could save to a chat_history table
+    console.log(`📝 Transferring ${messages.length} messages for user ${userId} (${user.email})`);
+    console.log(`   Task type: ${taskType || 'default'}`);
+    
+    // Increment usage count for the transferred messages
+    // (Counting both user and assistant messages as message usage)
+    const userMessages = messages.filter(m => m.role === 'user').length;
+    if (userMessages > 0) {
+      await incrementUsage(parseInt(userId), {
+        messages: userMessages,
+        tokens: 0,
+        images: 0
+      });
+      console.log(`   ✅ Added ${userMessages} messages to usage count`);
+    }
+    
+    res.json({ 
+      success: true,
+      messagesTransferred: messages.length,
+      userMessagesCount: userMessages
+    });
+  } catch (error) {
+    console.error('Transfer history error:', error);
+    res.status(500).json({ error: 'Failed to transfer history' });
+  }
+});
+
 app.get('/api/me', async (req, res) => {
   const { email, token } = req.query;
   
@@ -408,8 +476,8 @@ app.get('/api/analytics', async (req, res) => {
 });
 
 app.post("/yonoo/chat", async (req, res) => {
-  const { message, taskType, aiModel, conversationHistory = [], userEmail, userToken } = req.body;
-  const userId = req.headers['x-user-id'];
+  const { message, taskType, aiModel, conversationHistory = [], userEmail, userToken, userId } = req.body;
+  const headerUserId = req.headers['x-user-id'];
 
   try {
     if (!message) {
@@ -417,12 +485,14 @@ app.post("/yonoo/chat", async (req, res) => {
     }
 
     // Log user ID from header for analytics
-    if (userId) {
-      console.log(`📊 Chat request from User ${userId} (${userEmail || 'unknown'})`);
+    if (headerUserId) {
+      console.log(`📊 Chat request from User ${headerUserId} (${userEmail || 'unknown'})`);
     }
 
     // 1. Authenticate user by verifying token
     let user;
+    let isAnonymous = false;
+    
     if (userEmail && userToken) {
       user = await verifyUserToken(userEmail, userToken);
       
@@ -434,8 +504,8 @@ app.post("/yonoo/chat", async (req, res) => {
       }
       
       // Verify userId header matches authenticated user
-      if (userId && parseInt(userId) !== user.id) {
-        console.warn(`⚠️  User ID mismatch! Header: ${userId}, Auth: ${user.id}`);
+      if (headerUserId && parseInt(headerUserId) !== user.id) {
+        console.warn(`⚠️  User ID mismatch! Header: ${headerUserId}, Auth: ${user.id}`);
       }
     } else if (userEmail && !userToken) {
       return res.status(401).json({ 
@@ -443,6 +513,21 @@ app.post("/yonoo/chat", async (req, res) => {
         message: 'Authentication required. Please log in.' 
       });
     } else {
+      // Anonymous user - check IP-based rate limit
+      isAnonymous = true;
+      const clientIp = req.ip || req.connection.remoteAddress || 'unknown';
+      const limitCheck = checkAnonymousMessageLimit(clientIp);
+      
+      if (!limitCheck.allowed) {
+        console.log(`🚫 Anonymous user from ${clientIp} reached message limit`);
+        return res.status(403).json({ 
+          error: 'signup_required',
+          message: 'You have reached the limit of 5 free messages. Create a free account to continue chatting!',
+          messagesRemaining: 0
+        });
+      }
+      
+      console.log(`📨 Anonymous message from ${clientIp} - ${limitCheck.remaining} remaining`);
       user = { id: null, tier: 'free', email: 'anonymous' };
     }
 
@@ -555,6 +640,7 @@ app.post("/yonoo/chat", async (req, res) => {
 
     // 6. Return response with tier info
     res.json({
+      response: aiResponse.text,
       reply: aiResponse.text,
       tier: tier,
       messagesRemaining: user.id ? await getMessagesRemaining(user.id, tier) : null
