@@ -119,6 +119,7 @@ const sidebar = document.getElementById('sidebar');
 const newChatBtn = document.getElementById('newChatBtn');
 const chatList = document.getElementById('chatList');
 const chatSearch = document.getElementById('chatSearch');
+const backBtn = document.getElementById('backBtn');
 
 function initializeApp() {
     if (window.innerWidth <= 1024) {
@@ -142,12 +143,35 @@ sidebarToggle.addEventListener('click', () => {
     sidebar.classList.toggle('collapsed');
 });
 
+backBtn.addEventListener('click', () => {
+    // Return to task selection view on mobile
+    document.body.classList.remove('mobile-chat-active');
+    clearChatContainer();
+    conversationHistory = [];
+    currentChatId = null;
+    
+    // Show welcome message
+    chatContainer.innerHTML = `
+        <div class="welcome-message">
+            <h2>Welcome to Yonoo</h2>
+            <p>You Only Need One AI. Choose a task above and start chatting!</p>
+        </div>
+    `;
+});
+
 newChatBtn.addEventListener('click', () => {
     const newChat = ChatState.newChat(currentTaskType);
     currentChatId = newChat.id;
     conversationHistory = [];
     clearChatContainer();
     renderChatList();
+    
+    // Enable chat mode on mobile
+    if (window.innerWidth <= 768) {
+        document.body.classList.add('mobile-chat-active');
+        sidebar.classList.add('collapsed');
+    }
+    
     messageInput.focus();
 });
 
@@ -175,6 +199,11 @@ taskButtons.forEach(btn => {
         
         chatSearch.value = '';
         renderChatList();
+        
+        // Enable chat mode on mobile when selecting a task
+        if (window.innerWidth <= 768) {
+            document.body.classList.add('mobile-chat-active');
+        }
     });
 });
 
@@ -557,6 +586,11 @@ function switchToChat(chatId) {
     
     if (window.innerWidth <= 1024) {
         sidebar.classList.add('collapsed');
+    }
+    
+    // Enable chat mode on mobile
+    if (window.innerWidth <= 768) {
+        document.body.classList.add('mobile-chat-active');
     }
 }
 
