@@ -601,9 +601,10 @@ body {
 .hero-section {
     flex: 1;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 40px 32px;
+    padding: 40px 32px 80px;
+    overflow-y: auto;
 }
 
 .hero-content {
