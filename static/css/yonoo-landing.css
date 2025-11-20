@@ -92,40 +92,66 @@ body {
 
 /* Left eye - blinks at different intervals */
 .eye:nth-child(1) {
-    animation: blink-left 5.3s ease-in-out infinite;
+    animation: blink-left 8.5s ease-in-out infinite;
 }
 
 /* Right eye - blinks independently */
 .eye:nth-child(2) {
-    animation: blink-right 4.7s ease-in-out infinite;
+    animation: blink-right 7.2s ease-in-out infinite;
 }
 
-/* Humanized blink animation for left eye */
+/* Humanized blink animation for left eye with occasional wink */
 @keyframes blink-left {
-    0%, 48%, 52%, 100% { 
+    0%, 22%, 24%, 48%, 50%, 72%, 74%, 100% { 
         transform: scaleY(1);
         opacity: 1;
     }
-    50% { 
+    /* Regular blink at 23% */
+    23% { 
         transform: scaleY(0.1);
         opacity: 0.3;
+    }
+    /* Regular blink at 49% */
+    49% { 
+        transform: scaleY(0.1);
+        opacity: 0.3;
+    }
+    /* Wink at 73% (slower, more playful) */
+    73% { 
+        transform: scaleY(0.05);
+        opacity: 0.2;
     }
 }
 
-/* Humanized blink animation for right eye (different timing) */
+/* Humanized blink animation for right eye with double blink */
 @keyframes blink-right {
-    0%, 58%, 62%, 88%, 92%, 100% { 
+    0%, 32%, 34%, 64%, 66%, 82%, 84%, 86%, 88%, 100% { 
         transform: scaleY(1);
         opacity: 1;
     }
-    60% { 
+    /* Regular blink at 33% */
+    33% { 
         transform: scaleY(0.1);
         opacity: 0.3;
     }
-    /* Double blink */
-    90% { 
+    /* Regular blink at 65% */
+    65% { 
         transform: scaleY(0.1);
         opacity: 0.3;
+    }
+    /* Double blink at 83% and 85% */
+    83% { 
+        transform: scaleY(0.1);
+        opacity: 0.3;
+    }
+    85% { 
+        transform: scaleY(0.1);
+        opacity: 0.3;
+    }
+    /* Wink at 87% */
+    87% { 
+        transform: scaleY(0.05);
+        opacity: 0.2;
     }
 }
 
@@ -261,38 +287,65 @@ body {
 
 /* Left eye dot - blinks independently */
 .letter-dot:nth-of-type(4)::after {
-    animation: hero-blink-left 6.1s ease-in-out infinite;
+    animation: hero-blink-left 9.3s ease-in-out infinite;
 }
 
 /* Right eye dot - different blink pattern with double blink */
 .letter-dot:nth-of-type(5)::after {
-    animation: hero-blink-right 5.4s ease-in-out infinite;
+    animation: hero-blink-right 10.7s ease-in-out infinite;
 }
 
-/* Humanized blink for hero left eye */
+/* Humanized blink for hero left eye with winks */
 @keyframes hero-blink-left {
-    0%, 44%, 48%, 78%, 82%, 100% { 
+    0%, 18%, 20%, 42%, 44%, 68%, 70%, 88%, 90%, 100% { 
         transform: translate(-50%, -50%) scaleY(1);
         opacity: 1;
     }
-    46% { 
+    /* Regular blink at 19% */
+    19% { 
         transform: translate(-50%, -50%) scaleY(0.08);
         opacity: 0.2;
     }
-    /* Occasional double blink */
-    80% { 
+    /* Regular blink at 43% */
+    43% { 
+        transform: translate(-50%, -50%) scaleY(0.08);
+        opacity: 0.2;
+    }
+    /* Wink at 69% (playful) */
+    69% { 
+        transform: translate(-50%, -50%) scaleY(0.05);
+        opacity: 0.15;
+    }
+    /* Double blink at 89% */
+    89% { 
         transform: translate(-50%, -50%) scaleY(0.08);
         opacity: 0.2;
     }
 }
 
-/* Humanized blink for hero right eye */
+/* Humanized blink for hero right eye with winks */
 @keyframes hero-blink-right {
-    0%, 54%, 58%, 100% { 
+    0%, 26%, 28%, 54%, 56%, 76%, 78%, 92%, 94%, 100% { 
         transform: translate(-50%, -50%) scaleY(1);
         opacity: 1;
     }
-    56% { 
+    /* Regular blink at 27% */
+    27% { 
+        transform: translate(-50%, -50%) scaleY(0.08);
+        opacity: 0.2;
+    }
+    /* Regular blink at 55% */
+    55% { 
+        transform: translate(-50%, -50%) scaleY(0.08);
+        opacity: 0.2;
+    }
+    /* Wink at 77% (slower, more deliberate) */
+    77% { 
+        transform: translate(-50%, -50%) scaleY(0.05);
+        opacity: 0.15;
+    }
+    /* Double blink at 93% */
+    93% { 
         transform: translate(-50%, -50%) scaleY(0.08);
         opacity: 0.2;
     }
