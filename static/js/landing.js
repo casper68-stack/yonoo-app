@@ -24,7 +24,7 @@ function checkAuthStatus() {
     
     if (userId && userToken && userEmail) {
         isAuthenticated = true;
-        window.location.href = '/app';
+        // Don't auto-redirect - let users see the landing page
     }
 }
 
