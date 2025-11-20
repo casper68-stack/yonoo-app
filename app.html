@@ -485,6 +485,7 @@
                 grid-template-columns: repeat(3, 1fr);
                 gap: 8px;
                 max-width: 100%;
+                transition: opacity 0.2s ease, transform 0.2s ease;
             }
 
             .task-btn {
@@ -504,14 +505,19 @@
             .top-bar {
                 padding: 12px 16px;
                 flex-wrap: wrap;
+                transition: all 0.2s ease;
             }
 
             .sidebar-toggle {
                 order: -1;
+                transition: opacity 0.2s ease;
             }
 
             .back-btn {
                 display: flex;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease;
             }
 
             .ai-selector {
@@ -524,30 +530,67 @@
 
             .chat-area {
                 padding: 16px;
+                transition: opacity 0.2s ease;
             }
 
             .input-area {
                 padding: 12px 16px;
+                transition: opacity 0.2s ease;
+            }
+
+            /* Smooth transitions for mobile views */
+            .sidebar {
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
             /* Hide task tiles when in active chat on mobile */
             body.mobile-chat-active .task-tiles {
-                display: none;
+                opacity: 0;
+                transform: scale(0.95);
+                pointer-events: none;
+                position: absolute;
             }
 
             /* Show back button when in active chat */
             body.mobile-chat-active .back-btn {
-                display: flex;
+                opacity: 1;
+                pointer-events: auto;
             }
 
             /* Hide sidebar toggle when viewing chat */
             body.mobile-chat-active .sidebar-toggle {
-                display: none;
+                opacity: 0;
+                pointer-events: none;
             }
 
             /* Ensure sidebar stays closed when in chat mode */
             body.mobile-chat-active .sidebar {
+                transform: translateX(-100%) !important;
+            }
+
+            /* Ensure sidebar closes smoothly on homescreen */
+            body:not(.mobile-chat-active) .sidebar.collapsed {
                 transform: translateX(-100%);
+            }
+
+            /* Show task tiles on homescreen */
+            body:not(.mobile-chat-active) .task-tiles {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+                position: relative;
+            }
+
+            /* Hide back button on homescreen */
+            body:not(.mobile-chat-active) .back-btn {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            /* Show sidebar toggle on homescreen */
+            body:not(.mobile-chat-active) .sidebar-toggle {
+                opacity: 1;
+                pointer-events: auto;
             }
         }
 

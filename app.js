@@ -143,12 +143,37 @@ sidebarToggle.addEventListener('click', () => {
     sidebar.classList.toggle('collapsed');
 });
 
+// Close sidebar when clicking outside on mobile
+document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) {
+        const isSidebarClick = sidebar.contains(e.target);
+        const isToggleClick = sidebarToggle.contains(e.target);
+        
+        if (!isSidebarClick && !isToggleClick && !sidebar.classList.contains('collapsed')) {
+            sidebar.classList.add('collapsed');
+        }
+    }
+});
+
 backBtn.addEventListener('click', () => {
     // Return to task selection view on mobile
     document.body.classList.remove('mobile-chat-active');
+    
+    // Explicitly close sidebar
+    sidebar.classList.add('collapsed');
+    
+    // Clear chat state
     clearChatContainer();
     conversationHistory = [];
     currentChatId = null;
+    
+    // Reset task selection to default
+    taskButtons.forEach(b => b.classList.remove('active'));
+    const defaultBtn = document.querySelector('.task-btn[data-task="default"]');
+    if (defaultBtn) {
+        defaultBtn.classList.add('active');
+    }
+    currentTaskType = 'default';
     
     // Show welcome message
     chatContainer.innerHTML = `
@@ -157,6 +182,9 @@ backBtn.addEventListener('click', () => {
             <p>You Only Need One AI. Choose a task above and start chatting!</p>
         </div>
     `;
+    
+    // Update chat list for default task
+    renderChatList();
 });
 
 newChatBtn.addEventListener('click', () => {
