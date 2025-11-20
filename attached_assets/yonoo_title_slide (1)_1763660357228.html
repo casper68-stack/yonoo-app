@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonoo - Pitch Deck Title Slide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050507;
+            color: white;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 120px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-y { color: white; }
+        .logo-o1 { 
+            color: white;
+        }
+        .logo-n { color: white; }
+        .logo-o2 { 
+            color: white;
+            position: relative;
+        }
+        .logo-o2::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #00FFB2;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: blink 4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 96% {
+                opacity: 1;
+                height: 18px;
+            }
+            97%, 98% {
+                opacity: 0.3;
+                height: 3px;
+            }
+            99%, 100% {
+                opacity: 1;
+                height: 18px;
+            }
+        }
+
+        .tagline {
+            font-family: 'Inter', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #00FFB2;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: #B8B8B8;
+            margin-bottom: 10px;
+        }
+
+        .built-by {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: #808080;
+            margin-top: 80px;
+        }
+
+        .cta {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #00FFB2;
+            margin-top: 100px;
+            letter-spacing: -1px;
+        }
+
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 72px;
+            }
+            .logo-o2::after {
+                width: 12px;
+                height: 12px;
+            }
+            @keyframes blink {
+                0%, 96% {
+                    opacity: 1;
+                    height: 12px;
+                }
+                97%, 98% {
+                    opacity: 0.3;
+                    height: 2px;
+                }
+                99%, 100% {
+                    opacity: 1;
+                    height: 12px;
+                }
+            }
+            .tagline {
+                font-size: 24px;
+            }
+            .subtitle {
+                font-size: 18px;
+            }
+            .cta {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="logo-container">
+            <div class="logo-text">
+                <span class="logo-y">Y</span>
+                <span class="logo-o1">o</span>
+                <span class="logo-n">n</span>
+                <span class="logo-o2">o</span>
+                <span class="logo-o2">o</span>
+            </div>
+        </div>
+        
+        <div class="tagline">You Only Need One</div>
+        
+        <div class="subtitle">The simple front door to all AI</div>
+        
+        <div class="built-by">Built by one founder and many AIs</div>
+        
+        <div class="cta">Just Yonoo it.</div>
+    </div>
+</body>
+</html>

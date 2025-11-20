@@ -88,18 +88,44 @@ body {
     border-radius: 50%;
     background: var(--neon-mint);
     box-shadow: 0 0 10px rgba(61, 248, 198, 0.6);
-    animation: eye-glow 3s ease-in-out infinite;
 }
 
-@keyframes eye-glow {
-    0%, 100% { 
-        opacity: 0.85;
-        transform: scale(1);
+/* Left eye - blinks at different intervals */
+.eye:nth-child(1) {
+    animation: blink-left 5.3s ease-in-out infinite;
+}
+
+/* Right eye - blinks independently */
+.eye:nth-child(2) {
+    animation: blink-right 4.7s ease-in-out infinite;
+}
+
+/* Humanized blink animation for left eye */
+@keyframes blink-left {
+    0%, 48%, 52%, 100% { 
+        transform: scaleY(1);
+        opacity: 1;
     }
     50% { 
+        transform: scaleY(0.1);
+        opacity: 0.3;
+    }
+}
+
+/* Humanized blink animation for right eye (different timing) */
+@keyframes blink-right {
+    0%, 58%, 62%, 88%, 92%, 100% { 
+        transform: scaleY(1);
         opacity: 1;
-        transform: scale(1.05);
-        box-shadow: 0 0 15px rgba(61, 248, 198, 0.8);
+    }
+    60% { 
+        transform: scaleY(0.1);
+        opacity: 0.3;
+    }
+    /* Double blink */
+    90% { 
+        transform: scaleY(0.1);
+        opacity: 0.3;
     }
 }
 
@@ -231,24 +257,44 @@ body {
     box-shadow: 
         0 0 20px rgba(61, 248, 198, 0.8),
         0 0 40px rgba(61, 248, 198, 0.4);
-    animation: dot-pulse 3s ease-in-out infinite;
 }
 
-.letter-dot:nth-of-type(2)::after {
-    animation-delay: 1.5s;
+/* Left eye dot - blinks independently */
+.letter-dot:nth-of-type(4)::after {
+    animation: hero-blink-left 6.1s ease-in-out infinite;
 }
 
-@keyframes dot-pulse {
-    0%, 100% { 
-        opacity: 0.9;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    50% { 
+/* Right eye dot - different blink pattern with double blink */
+.letter-dot:nth-of-type(5)::after {
+    animation: hero-blink-right 5.4s ease-in-out infinite;
+}
+
+/* Humanized blink for hero left eye */
+@keyframes hero-blink-left {
+    0%, 44%, 48%, 78%, 82%, 100% { 
+        transform: translate(-50%, -50%) scaleY(1);
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1.1);
-        box-shadow: 
-            0 0 25px rgba(61, 248, 198, 1),
-            0 0 50px rgba(61, 248, 198, 0.5);
+    }
+    46% { 
+        transform: translate(-50%, -50%) scaleY(0.08);
+        opacity: 0.2;
+    }
+    /* Occasional double blink */
+    80% { 
+        transform: translate(-50%, -50%) scaleY(0.08);
+        opacity: 0.2;
+    }
+}
+
+/* Humanized blink for hero right eye */
+@keyframes hero-blink-right {
+    0%, 54%, 58%, 100% { 
+        transform: translate(-50%, -50%) scaleY(1);
+        opacity: 1;
+    }
+    56% { 
+        transform: translate(-50%, -50%) scaleY(0.08);
+        opacity: 0.2;
     }
 }
 
