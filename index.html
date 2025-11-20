@@ -785,10 +785,21 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
+        function initializeTranslations() {
             updateLanguage();
             setupLanguageSwitcher();
-        });
+        }
+
+        // Run immediately if DOM is already ready, otherwise wait for DOMContentLoaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeTranslations);
+        } else {
+            // DOM is already ready, run immediately
+            initializeTranslations();
+        }
+
+        // Make updateLanguage available globally for other scripts
+        window.updateLanguage = updateLanguage;
     </script>
 
     <script type="module" src="app.js"></script>

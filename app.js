@@ -660,7 +660,18 @@ function updateLanguage() {
     
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        el.textContent = i18n.t(key);
+        const useHTML = el.getAttribute('data-i18n-html') === 'true';
+        
+        if (useHTML) {
+            el.innerHTML = i18n.t(key);
+        } else {
+            el.textContent = i18n.t(key);
+        }
+    });
+    
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.placeholder = i18n.t(key);
     });
     
     document.querySelectorAll('.lang-btn').forEach(btn => {
