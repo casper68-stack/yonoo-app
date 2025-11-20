@@ -36,6 +36,8 @@ function initializeEventListeners() {
     const taskTiles = document.querySelectorAll('.task-tile');
     const modalSignupBtn = document.getElementById('modalSignupBtn');
     const modalEmail = document.getElementById('modalEmail');
+    const heroSignupBtn = document.getElementById('heroSignupBtn');
+    const heroEmailInput = document.getElementById('heroEmailInput');
     
     if (searchBtn) {
         searchBtn.addEventListener('click', () => {
@@ -102,6 +104,19 @@ function initializeEventListeners() {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 handleModalSignup();
+            }
+        });
+    }
+    
+    if (heroSignupBtn) {
+        heroSignupBtn.addEventListener('click', handleHeroSignup);
+    }
+    
+    if (heroEmailInput) {
+        heroEmailInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleHeroSignup();
             }
         });
     }
@@ -299,6 +314,63 @@ function hideSignupModal() {
     const modal = document.getElementById('signupModal');
     if (modal) {
         modal.style.display = 'none';
+    }
+}
+
+async function handleHeroSignup() {
+    const emailInput = document.getElementById('heroEmailInput');
+    const signupBtn = document.getElementById('heroSignupBtn');
+    
+    if (!emailInput || !signupBtn) return;
+    
+    const email = emailInput.value.trim();
+    
+    if (!email || !email.includes('@')) {
+        alert('Please enter a valid email address');
+        return;
+    }
+    
+    signupBtn.disabled = true;
+    signupBtn.textContent = 'Creating...';
+    
+    try {
+        const response = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.userId) {
+            userId = data.userId;
+            userToken = data.token;
+            userEmail = data.email;
+            
+            localStorage.setItem('yonoo_user_id', userId);
+            localStorage.setItem('yonoo_user_token', userToken);
+            localStorage.setItem('yonoo_user_email', userEmail);
+            if (data.tier) {
+                localStorage.setItem('yonoo_user_tier', data.tier);
+            }
+            
+            isAuthenticated = true;
+            
+            signupBtn.textContent = 'Success! Redirecting...';
+            
+            setTimeout(() => {
+                window.location.href = '/app';
+            }, 800);
+        } else {
+            alert(data.error || 'Signup failed. Please try again.');
+            signupBtn.disabled = false;
+            signupBtn.textContent = 'Start Free';
+        }
+    } catch (error) {
+        console.error('Signup error:', error);
+        alert('Connection error. Please try again.');
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Start Free';
     }
 }
 
