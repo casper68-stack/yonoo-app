@@ -135,12 +135,12 @@
     <!-- Email Gate (Landing Mode) -->
     <div id="email-gate" class="email-gate">
         <div class="email-gate-content">
-            <h2>Start using Yonoo for free</h2>
-            <p>Access <strong>ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong>, <strong>Perplexity</strong>, and more<br>Free forever. One interface. All the AI models.</p>
-            <input type="email" id="emailInput" placeholder="you@example.com">
+            <h2 data-i18n="emailGateTitle">Start using Yonoo for free</h2>
+            <p data-i18n="emailGateDescription" data-i18n-html="true">Access <strong>ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong>, <strong>Perplexity</strong>, and more<br>Free forever. One interface. All the AI models.</p>
+            <input type="email" id="emailInput" data-i18n-placeholder="emailGatePlaceholder" placeholder="you@example.com">
             <div class="email-gate-buttons">
-                <button id="emailContinueBtn" class="btn-primary">Continue</button>
-                <button id="emailSkipBtn" class="btn-secondary">Skip for demo</button>
+                <button id="emailContinueBtn" class="btn-primary" data-i18n="emailGateContinue">Continue</button>
+                <button id="emailSkipBtn" class="btn-secondary" data-i18n="emailGateSkip">Skip for demo</button>
             </div>
             <p id="emailMessage" class="email-message"></p>
         </div>
@@ -148,19 +148,19 @@
 
     <!-- Features Section (Landing Mode) -->
     <section id="features" class="features-section">
-        <h2>What Yonoo can do for you</h2>
-        <p>One portal. Multiple AIs. Simple tiles for everything you need.</p>
+        <h2 data-i18n="featuresTitle">What Yonoo can do for you</h2>
+        <p data-i18n="featuresSubtitle">One portal. Multiple AIs. Simple tiles for everything you need.</p>
         <ul class="features-list">
-            <li><strong>All AI Models:</strong> ChatGPT, Claude, Gemini, Perplexity & more</li>
-            <li><strong>General:</strong> smartest default mode</li>
-            <li><strong>Write:</strong> emails, texts, posts, summaries</li>
-            <li><strong>Learn:</strong> explain anything step by step</li>
-            <li><strong>Ask:</strong> quick questions, instant answers</li>
-            <li><strong>Create:</strong> ideas, outlines, drafts</li>
-            <li><strong>Translate:</strong> EN/DE/IT and more</li>
-            <li><strong>Plan:</strong> trips, routines, life admin</li>
-            <li><strong>Fix:</strong> grammar, code, text, structure</li>
-            <li><strong>Kids:</strong> gentle mode for children</li>
+            <li data-i18n="featureAllModels" data-i18n-html="true"><strong>All AI Models:</strong> ChatGPT, Claude, Gemini, Perplexity & more</li>
+            <li data-i18n="featureGeneral" data-i18n-html="true"><strong>General:</strong> smartest default mode</li>
+            <li data-i18n="featureWrite" data-i18n-html="true"><strong>Write:</strong> emails, texts, posts, summaries</li>
+            <li data-i18n="featureLearn" data-i18n-html="true"><strong>Learn:</strong> explain anything step by step</li>
+            <li data-i18n="featureAsk" data-i18n-html="true"><strong>Ask:</strong> quick questions, instant answers</li>
+            <li data-i18n="featureCreate" data-i18n-html="true"><strong>Create:</strong> ideas, outlines, drafts</li>
+            <li data-i18n="featureTranslate" data-i18n-html="true"><strong>Translate:</strong> EN/DE/IT and more</li>
+            <li data-i18n="featurePlan" data-i18n-html="true"><strong>Plan:</strong> trips, routines, life admin</li>
+            <li data-i18n="featureFix" data-i18n-html="true"><strong>Fix:</strong> grammar, code, text, structure</li>
+            <li data-i18n="featureKids" data-i18n-html="true"><strong>Kids:</strong> gentle mode for children</li>
         </ul>
     </section>
 
@@ -728,6 +728,68 @@
             }
           });
         </script>
+
+    <script type="module">
+        import { i18n } from './translations.js';
+
+        function updateLanguage() {
+            const lang = i18n.currentLang;
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const useHTML = el.getAttribute('data-i18n-html') === 'true';
+                
+                if (useHTML) {
+                    el.innerHTML = i18n.t(key);
+                } else {
+                    el.textContent = i18n.t(key);
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                el.placeholder = i18n.t(key);
+            });
+            
+            const langText = document.getElementById('currentLangText');
+            if (langText) {
+                langText.textContent = lang.toUpperCase();
+            }
+            
+            document.documentElement.lang = lang;
+        }
+
+        function setupLanguageSwitcher() {
+            const languageBtn = document.getElementById('languageBtn');
+            const languageDropdown = document.getElementById('languageDropdown');
+            
+            if (languageBtn && languageDropdown) {
+                languageBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    languageDropdown.classList.toggle('show');
+                });
+                
+                document.addEventListener('click', () => {
+                    languageDropdown.classList.remove('show');
+                });
+                
+                document.querySelectorAll('.lang-option').forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const lang = option.getAttribute('data-lang');
+                        if (i18n.setLanguage(lang)) {
+                            updateLanguage();
+                        }
+                    });
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLanguage();
+            setupLanguageSwitcher();
+        });
+    </script>
 
     <script type="module" src="app.js"></script>
     </body>

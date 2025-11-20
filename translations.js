@@ -151,7 +151,28 @@ export const translations = {
         // Footer
         footerCopyright: "© 2025 Yonoo AI. You Only Need One AI.",
         footerAppLink: "Back to App",
-        footerWaitlist: "Waitlist"
+        footerWaitlist: "Waitlist",
+        
+        // Landing Page
+        emailGateTitle: "Start using Yonoo for free",
+        emailGateDescription: "Access <strong>ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong>, <strong>Perplexity</strong>, and more<br>Free forever. One interface. All the AI models.",
+        emailGatePlaceholder: "you@example.com",
+        emailGateContinue: "Continue",
+        emailGateSkip: "Skip for demo",
+        
+        // Features Section  
+        featuresTitle: "What Yonoo can do for you",
+        featuresSubtitle: "One portal. Multiple AIs. Simple tiles for everything you need.",
+        featureAllModels: "<strong>All AI Models:</strong> ChatGPT, Claude, Gemini, Perplexity & more",
+        featureGeneral: "<strong>General:</strong> smartest default mode",
+        featureWrite: "<strong>Write:</strong> emails, texts, posts, summaries",
+        featureLearn: "<strong>Learn:</strong> explain anything step by step",
+        featureAsk: "<strong>Ask:</strong> quick questions, instant answers",
+        featureCreate: "<strong>Create:</strong> ideas, outlines, drafts",
+        featureTranslate: "<strong>Translate:</strong> EN/DE/IT and more",
+        featurePlan: "<strong>Plan:</strong> trips, routines, life admin",
+        featureFix: "<strong>Fix:</strong> grammar, code, text, structure",
+        featureKids: "<strong>Kids:</strong> gentle mode for children"
     },
     de: {
         // Header
@@ -304,7 +325,28 @@ export const translations = {
         // Footer
         footerCopyright: "© 2025 Yonoo AI. Du brauchst nur eine KI.",
         footerAppLink: "Zur App",
-        footerWaitlist: "Waitlist"
+        footerWaitlist: "Waitlist",
+        
+        // Landing Page
+        emailGateTitle: "Starte kostenlos mit Yonoo",
+        emailGateDescription: "Zugriff auf <strong>ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong>, <strong>Perplexity</strong> und mehr<br>Für immer kostenlos. Eine Oberfläche. Alle KI-Modelle.",
+        emailGatePlaceholder: "deine@email.com",
+        emailGateContinue: "Weiter",
+        emailGateSkip: "Für Demo überspringen",
+        
+        // Features Section
+        featuresTitle: "Was Yonoo für dich tun kann",
+        featuresSubtitle: "Ein Portal. Mehrere KIs. Einfache Kacheln für alles, was du brauchst.",
+        featureAllModels: "<strong>Alle KI-Modelle:</strong> ChatGPT, Claude, Gemini, Perplexity & mehr",
+        featureGeneral: "<strong>Allgemein:</strong> intelligentester Standardmodus",
+        featureWrite: "<strong>Schreiben:</strong> E-Mails, Texte, Posts, Zusammenfassungen",
+        featureLearn: "<strong>Lernen:</strong> erklärt alles Schritt für Schritt",
+        featureAsk: "<strong>Fragen:</strong> schnelle Fragen, sofortige Antworten",
+        featureCreate: "<strong>Erstellen:</strong> Ideen, Gliederungen, Entwürfe",
+        featureTranslate: "<strong>Übersetzen:</strong> DE/EN/IT und mehr",
+        featurePlan: "<strong>Planen:</strong> Reisen, Routinen, Lebensorganisation",
+        featureFix: "<strong>Reparieren:</strong> Grammatik, Code, Text, Struktur",
+        featureKids: "<strong>Kinder:</strong> sanfter Modus für Kinder"
     },
     it: {
         // Header
@@ -457,7 +499,28 @@ export const translations = {
         // Footer
         footerCopyright: "© 2025 Yonoo AI. Hai bisogno solo di un'IA.",
         footerAppLink: "Torna all'app",
-        footerWaitlist: "Lista d'attesa"
+        footerWaitlist: "Lista d'attesa",
+        
+        // Landing Page
+        emailGateTitle: "Inizia a usare Yonoo gratuitamente",
+        emailGateDescription: "Accedi a <strong>ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong>, <strong>Perplexity</strong> e altro<br>Gratis per sempre. Un'interfaccia. Tutti i modelli IA.",
+        emailGatePlaceholder: "tua@email.com",
+        emailGateContinue: "Continua",
+        emailGateSkip: "Salta per demo",
+        
+        // Features Section
+        featuresTitle: "Cosa può fare Yonoo per te",
+        featuresSubtitle: "Un portale. Più IA. Semplici piastrelle per tutto ciò di cui hai bisogno.",
+        featureAllModels: "<strong>Tutti i modelli IA:</strong> ChatGPT, Claude, Gemini, Perplexity & altro",
+        featureGeneral: "<strong>Generale:</strong> modalità predefinita più intelligente",
+        featureWrite: "<strong>Scrivi:</strong> email, testi, post, riassunti",
+        featureLearn: "<strong>Impara:</strong> spiega qualsiasi cosa passo dopo passo",
+        featureAsk: "<strong>Chiedi:</strong> domande rapide, risposte immediate",
+        featureCreate: "<strong>Crea:</strong> idee, schemi, bozze",
+        featureTranslate: "<strong>Traduci:</strong> IT/EN/DE e altro",
+        featurePlan: "<strong>Pianifica:</strong> viaggi, routine, amministrazione della vita",
+        featureFix: "<strong>Ripara:</strong> grammatica, codice, testo, struttura",
+        featureKids: "<strong>Bambini:</strong> modalità delicata per bambini"
     }
 };
 
