@@ -90,38 +90,48 @@ body {
     box-shadow: 0 0 10px rgba(61, 248, 198, 0.6);
 }
 
-/* Both eyes synchronized - blink together */
+/* Both eyes - double blink sequence */
 .eye:nth-child(1),
 .eye:nth-child(2) {
-    animation: eyes-blink-together 15s ease-in-out infinite;
+    animation: double-blink 12s ease-in-out infinite;
 }
 
-/* Left eye ALSO winks independently */
+/* Left eye - double wink sequence (layered) */
 .eye:nth-child(1) {
-    animation: eyes-blink-together 15s ease-in-out infinite, left-eye-wink 15s ease-in-out infinite;
+    animation: double-blink 12s ease-in-out infinite, double-wink 12s ease-in-out infinite;
 }
 
-/* Synchronized blink - both eyes together */
-@keyframes eyes-blink-together {
-    0%, 24%, 26%, 100% { 
+/* Double blink - both eyes blink twice quickly */
+@keyframes double-blink {
+    0%, 8%, 10%, 14%, 16%, 100% { 
         transform: scaleY(1);
         opacity: 1;
     }
-    /* Both eyes blink together at 25% */
-    25% { 
+    /* First blink at 9% */
+    9% { 
+        transform: scaleY(0.1);
+        opacity: 0.3;
+    }
+    /* Second blink at 15% */
+    15% { 
         transform: scaleY(0.1);
         opacity: 0.3;
     }
 }
 
-/* Left eye winks alone (layered animation) */
-@keyframes left-eye-wink {
-    0%, 64%, 66%, 100% { 
+/* Double wink - left eye winks twice after waiting */
+@keyframes double-wink {
+    0%, 48%, 50%, 54%, 56%, 100% { 
         transform: scaleY(1);
         opacity: 1;
     }
-    /* Left eye wink at 65% */
-    65% { 
+    /* First wink at 49% */
+    49% { 
+        transform: scaleY(0.05);
+        opacity: 0.2;
+    }
+    /* Second wink at 55% */
+    55% { 
         transform: scaleY(0.05);
         opacity: 0.2;
     }
@@ -257,38 +267,48 @@ body {
         0 0 40px rgba(61, 248, 198, 0.4);
 }
 
-/* Both hero eye dots synchronized - blink together */
+/* Both hero eye dots - double blink sequence */
 .letter-dot:nth-of-type(4)::after,
 .letter-dot:nth-of-type(5)::after {
-    animation: hero-eyes-blink-together 18s ease-in-out infinite;
+    animation: hero-double-blink 15s ease-in-out infinite;
 }
 
-/* Left hero eye ALSO winks independently */
+/* Left hero eye - double wink sequence (layered) */
 .letter-dot:nth-of-type(4)::after {
-    animation: hero-eyes-blink-together 18s ease-in-out infinite, hero-left-eye-wink 18s ease-in-out infinite;
+    animation: hero-double-blink 15s ease-in-out infinite, hero-double-wink 15s ease-in-out infinite;
 }
 
-/* Synchronized blink for hero - both eyes together */
-@keyframes hero-eyes-blink-together {
-    0%, 28%, 30%, 100% { 
+/* Double blink for hero - both eyes blink twice quickly */
+@keyframes hero-double-blink {
+    0%, 10%, 12%, 16%, 18%, 100% { 
         transform: translate(-50%, -50%) scaleY(1);
         opacity: 1;
     }
-    /* Both eyes blink together at 29% */
-    29% { 
+    /* First blink at 11% */
+    11% { 
+        transform: translate(-50%, -50%) scaleY(0.08);
+        opacity: 0.2;
+    }
+    /* Second blink at 17% */
+    17% { 
         transform: translate(-50%, -50%) scaleY(0.08);
         opacity: 0.2;
     }
 }
 
-/* Left hero eye winks alone (layered animation) */
-@keyframes hero-left-eye-wink {
-    0%, 68%, 70%, 100% { 
+/* Double wink for hero - left eye winks twice after waiting */
+@keyframes hero-double-wink {
+    0%, 52%, 54%, 58%, 60%, 100% { 
         transform: translate(-50%, -50%) scaleY(1);
         opacity: 1;
     }
-    /* Left eye wink at 69% */
-    69% { 
+    /* First wink at 53% */
+    53% { 
+        transform: translate(-50%, -50%) scaleY(0.05);
+        opacity: 0.15;
+    }
+    /* Second wink at 59% */
+    59% { 
         transform: translate(-50%, -50%) scaleY(0.05);
         opacity: 0.15;
     }
