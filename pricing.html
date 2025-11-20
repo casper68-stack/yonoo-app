@@ -48,20 +48,44 @@
             align-items: center;
         }
 
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--warm-white);
+        .logo-container {
             text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
 
-        .logo-eyes {
-            color: var(--neon-mint);
+        .yonoo-logo {
+            font-weight: 700;
             font-size: 1.5rem;
+            display: inline-flex;
+            gap: 2px;
+            color: var(--warm-white);
+        }
+
+        .yonoo-o {
+            position: relative;
+            display: inline-block;
+        }
+
+        .yonoo-o::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 55%;
+            transform: translate(-50%, -50%);
+            width: 0.33em;
+            height: 0.33em;
+            border-radius: 50%;
+            background: var(--neon-mint);
+            box-shadow: 0 0 10px rgba(61, 248, 198, 0.9);
+            animation: yonooBlink 2.4s infinite;
+        }
+
+        .yonoo-o:nth-of-type(2)::after {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes yonooBlink {
+            0%, 60%, 100% { opacity: 1; }
+            65%, 75% { opacity: 0.2; }
         }
 
         .header-nav {
@@ -318,8 +342,10 @@
 <body>
     <header class="header">
         <div class="header-content">
-            <a href="/" class="logo">
-                Yonoo <span class="logo-eyes">👁️👁️</span>
+            <a href="/" class="logo-container">
+                <div class="yonoo-logo">
+                    Y O N<span class="yonoo-o">o</span><span class="yonoo-o">o</span>
+                </div>
             </a>
             <nav class="header-nav">
                 <a href="/" class="nav-link" data-i18n="pricingBackToApp">Back to App</a>
