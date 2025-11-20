@@ -1,0 +1,345 @@
+💾 YONOO FRONTEND / BACKEND – COMPLETE IMPLEMENTATION BRIEF
+
+You are working on my Replit project yonoo-backend. Please do NOT rewrite the project from scratch and do NOT change the backend logic (Stripe, Supabase, routing).
+We already have a working chat UI with 9 tiles, Stripe subscriptions (Free/Student/One/Family), a pricing page, and translations.
+I need you to cleanly implement a two-step UX, add the Pro plan, update AI model mentions, and fix some small issues:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. RESTORE index.html TO A VALID HTML STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ensure there is exactly one <head> and one <body> tag.
+
+The top of index.html should look like:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yonoo – You Only Need One AI</title>
+  <!-- keep existing CSS and icon links -->
+</head>
+<body class="landing">
+  <div class="container">
+    <!-- sidebar, header, etc. -->
+
+
+At the bottom of the file, before closing tags, it should look like:
+
+    <!-- existing scripts for upgrade modal, etc. -->
+    <script>
+      // Body class switch based on stored email
+      document.addEventListener('DOMContentLoaded', () => {
+        const email = localStorage.getItem('yonoo_user_email');
+        const body = document.body;
+        if (email) {
+          body.classList.remove('landing');
+          body.classList.add('app');
+        } else {
+          body.classList.remove('app');
+          body.classList.add('landing');
+        }
+      });
+    </script>
+    <script type="module" src="app.js"></script>
+  </div> <!-- container -->
+</body>
+</html>
+
+
+Fix any stray <body> tags or duplicate <head> tags you find.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. CLEAN HEADER LOGO AND NAVIGATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In index.html and pricing.html, replace the current logo block in the header with:
+
+<a href="/" class="logo-container">
+  <div class="yonoo-logo">
+    Y O N<span class="yonoo-o">o</span><span class="yonoo-o">o</span>
+  </div>
+</a>
+
+
+In styles.css, at the bottom, add:
+
+.yonoo-logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  display: inline-flex;
+  gap: 2px;
+  color: var(--yonoo-white);
+}
+.yonoo-o {
+  position: relative;
+  display: inline-block;
+}
+.yonoo-o::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  width: 0.33em;
+  height: 0.33em;
+  border-radius: 50%;
+  background: var(--yonoo-success);
+  box-shadow: 0 0 10px rgba(61, 251, 134, 0.9);
+  animation: yonooBlink 2.4s infinite;
+}
+.yonoo-o:nth-of-type(2)::after {
+  animation-delay: 1.2s;
+}
+@keyframes yonooBlink {
+  0%, 60%, 100% { opacity: 1; }
+  65%, 75% { opacity: 0.2; }
+}
+
+
+Keep the existing "Features" and "Pricing" nav links but make sure Features scrolls to the #features section and Pricing links to /pricing.html.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. IMPLEMENT TWO-STEP UX: LANDING (BEFORE EMAIL) AND APP (AFTER EMAIL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Goal:
+
+When a new visitor opens yonoo.ai (or .it or .me), they see:
+
+• Header with logo, Features, Pricing, language switch, Login button
+• A hero/feature section (#features) explaining what Yonoo does
+• No chat tiles or input area yet (chat is hidden)
+• A welcome / email modal or email block that asks for their email (with optional "Skip for demo" button)
+
+Only after entering an email (or explicitly skipping) does the full app (tiles + chat) become visible.
+
+The email is stored in localStorage under yonoo_user_email and also sent to the backend /api/register so that Supabase users table is filled.
+
+Tasks:
+
+In styles.css, add styles so that:
+
+• In .landing mode (body has class landing), the main chat/app area (the 9 tiles and chat input) is hidden, and only the hero/feature section is visible.
+• In .app mode (body has class app), the full app (tiles + chat) is visible and the hero/feature section can be moved further down or hidden.
+
+Introduce a simple email modal or inline block in index.html, near the top of the main content, for example:
+
+<div id="email-gate" class="email-gate">
+  <h2>Start using Yonoo for free</h2>
+  <p>Enter your email to track your free tier (50 messages/day) and access all AI models.</p>
+  <input type="email" id="emailInput" placeholder="you@example.com" />
+  <button id="emailContinueBtn">Continue</button>
+  <button id="emailSkipBtn" class="secondary">Skip for now</button>
+  <p id="emailMessage" class="email-message"></p>
+</div>
+
+
+In app.js (or the main frontend JS file), implement:
+
+A function saveEmail() that:
+• Reads the value from #emailInput
+• Validates it (basic check for @)
+• Calls the backend endpoint POST /api/register with { email }
+• On success:
+  - stores the email in localStorage.setItem('yonoo_user_email', email)
+  - sets document.body.classList.remove('landing'); document.body.classList.add('app');
+  - hides the #email-gate div
+
+A function skipEmail() that:
+• Sets a flag like localStorage.setItem('yonoo_skip_email', '1')
+• Also switches to app mode (so the user can try Yonoo without email)
+
+Event listeners:
+
+document.getElementById('emailContinueBtn')?.addEventListener('click', saveEmail);
+document.getElementById('emailSkipBtn')?.addEventListener('click', skipEmail);
+
+
+On page load (DOMContentLoaded), before showing the app:
+• If localStorage.getItem('yonoo_user_email') exists OR yonoo_skip_email === '1', set body.classList to app and hide #email-gate.
+• Otherwise, keep body as landing, show #email-gate, hide the chat/tiles area.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. UPDATE AI MODEL MENTIONS IN HERO SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In index.html, find the hero section description and update it to mention all major AI models:
+
+FIND:
+<p class="hero-description">
+  Access ChatGPT-5 and Claude Sonnet 4.5<br>
+  Free. Forever. One login.
+</p>
+
+REPLACE WITH:
+<p class="hero-description">
+  Access <strong>ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong>, <strong>Perplexity</strong>, and more<br>
+  Free forever. One interface. All the AI models.
+</p>
+
+Also update the benefits section:
+
+FIND:
+<div class="benefit">
+  <span class="benefit-icon">✓</span>
+  <span class="benefit-text">Free access to GPT-5 + Claude</span>
+</div>
+
+REPLACE WITH:
+<div class="benefit">
+  <span class="benefit-icon">✓</span>
+  <span class="benefit-text">ChatGPT, Claude, Gemini & more</span>
+</div>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. ADD PRO PLAN TO PRICING PAGE (5TH TIER AT €19.99)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In pricing.html, after the Family plan card, add this Pro plan:
+
+<div class="plan-card pro">
+  <div class="plan-badge pro-badge" data-i18n="proBadge">Pro</div>
+  <h3 data-i18n="proPlanTitle">Pro</h3>
+  <div class="price" data-i18n="proPlanPrice">€19.99</div>
+  <div class="period" data-i18n="proPlanPeriod">per month</div>
+  <div class="description" data-i18n="proPlanDesc">For power users & developers</div>
+  <ul class="features">
+    <li data-i18n="proPlanFeature1">✓ Everything from One Plan</li>
+    <li data-i18n="proPlanFeature2">✓ All AI models (including latest)</li>
+    <li data-i18n="proPlanFeature3">✓ GPT-5, Claude Opus, Gemini Ultra</li>
+    <li data-i18n="proPlanFeature4">✓ No rate limits</li>
+    <li data-i18n="proPlanFeature5">✓ API access</li>
+    <li data-i18n="proPlanFeature6">✓ Advanced analytics</li>
+    <li data-i18n="proPlanFeature7">✓ Priority 24/7 support</li>
+    <li data-i18n="proPlanFeature8">✓ Early access to new features</li>
+  </ul>
+  <button class="upgrade-btn" data-plan="pro" data-i18n="btnUpgradeNow">Upgrade now</button>
+</div>
+
+
+In styles.css, add Pro badge styling:
+
+.pro-badge {
+  background: #B197FF;
+  color: #FFFFFF;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.plan-card.pro {
+  border-color: #B197FF;
+  background: linear-gradient(135deg, var(--yonoo-midnight) 0%, rgba(177, 151, 255, 0.05) 100%);
+}
+
+
+In translations.js, add these keys to en, de, and it:
+
+// English (en)
+proBadge: "Pro",
+proPlanTitle: "Pro",
+proPlanPrice: "€19.99",
+proPlanPeriod: "per month",
+proPlanDesc: "For power users & developers",
+proPlanFeature1: "✓ Everything from One Plan",
+proPlanFeature2: "✓ All AI models (including latest)",
+proPlanFeature3: "✓ GPT-5, Claude Opus, Gemini Ultra",
+proPlanFeature4: "✓ No rate limits",
+proPlanFeature5: "✓ API access",
+proPlanFeature6: "✓ Advanced analytics",
+proPlanFeature7: "✓ Priority 24/7 support",
+proPlanFeature8: "✓ Early access to new features",
+
+// German (de)
+proBadge: "Pro",
+proPlanTitle: "Pro",
+proPlanPrice: "€19,99",
+proPlanPeriod: "pro Monat",
+proPlanDesc: "Für Power-User & Entwickler",
+proPlanFeature1: "✓ Alles vom One-Plan",
+proPlanFeature2: "✓ Alle KI-Modelle (inkl. neueste)",
+proPlanFeature3: "✓ GPT-5, Claude Opus, Gemini Ultra",
+proPlanFeature4: "✓ Keine Ratenlimits",
+proPlanFeature5: "✓ API-Zugriff",
+proPlanFeature6: "✓ Erweiterte Analysen",
+proPlanFeature7: "✓ Prioritätssupport 24/7",
+proPlanFeature8: "✓ Früher Zugang zu neuen Features",
+
+// Italian (it)
+proBadge: "Pro",
+proPlanTitle: "Pro",
+proPlanPrice: "€19,99",
+proPlanPeriod: "al mese",
+proPlanDesc: "Per utenti avanzati e sviluppatori",
+proPlanFeature1: "✓ Tutto dal piano One",
+proPlanFeature2: "✓ Tutti i modelli AI (inclusi i più recenti)",
+proPlanFeature3: "✓ GPT-5, Claude Opus, Gemini Ultra",
+proPlanFeature4: "✓ Nessun limite di utilizzo",
+proPlanFeature5: "✓ Accesso API",
+proPlanFeature6: "✓ Analisi avanzate",
+proPlanFeature7: "✓ Supporto prioritario 24/7",
+proPlanFeature8: "✓ Accesso anticipato alle nuove funzioni",
+
+
+Ensure the existing upgrade logic in JS maps plan === 'pro' to STRIPE_PRICE_PRO.
+(You'll need to create the Pro product in Stripe Dashboard and add the price ID to your config)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. MAKE yonoo.it AND yonoo.me BEHAVE LIKE yonoo.ai
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The frontend itself should NOT depend on the domain name.
+
+Assume DNS/Hostpoint is already configured so that yonoo.it and yonoo.me either:
+• CNAME/redirect to yonoo.ai, OR
+• point to the same Replit deployment.
+
+Ensure that no hard-coded links use https://yonoo.ai explicitly; use relative paths (/, /pricing.html) so that all three domains show the same UI.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. KEEP EVERYTHING ELSE WORKING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Do not remove or break:
+
+• The existing 9-mode UI (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids)
+• The pricing page structure and styling
+• The multilingual system (EN/DE/IT)
+• The Stripe checkout + webhook integration
+• The Supabase hooks
+
+Only make the minimal necessary changes to implement:
+
+• Clean logo/HTML structure
+• Landing vs. App gating by email/skip
+• Updated AI model mentions (ChatGPT, Claude, Gemini, Perplexity)
+• Visible Pro plan on pricing (5th tier at €19.99)
+• Same UX for .ai / .it / .me
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SUMMARY OF CHANGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When you are done, briefly list which files you changed and what you changed in each:
+
+• index.html - Fixed HTML structure, added email gate, updated AI model mentions
+• pricing.html - Added Pro plan card (5th tier)
+• styles.css - Added logo styles, email gate styles, Pro badge styles, landing/app modes
+• app.js - Added email gate logic (saveEmail, skipEmail functions)
+• translations.js - Added Pro plan translations for EN, DE, IT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT REMINDERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Do NOT rewrite the entire project
+• Do NOT change backend routes or Stripe webhook logic
+• Do NOT remove existing functionality
+• ONLY make the specific changes listed above
+• Test that email collection still saves to Supabase
+• Test that Stripe checkout still works for all 5 plans
+• Ensure all three domains (yonoo.ai, yonoo.it, yonoo.me) show the same UI
