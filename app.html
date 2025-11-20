@@ -465,7 +465,32 @@
 
         @media (max-width: 768px) {
             .task-tiles {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+                max-width: 100%;
+            }
+
+            .task-btn {
+                padding: 10px 8px;
+                border-radius: 10px;
+            }
+
+            .task-icon svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .task-name {
+                font-size: 11px;
+            }
+
+            .top-bar {
+                padding: 12px 16px;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-toggle {
+                order: -1;
             }
 
             .ai-selector {
@@ -474,6 +499,38 @@
 
             .message-wrapper {
                 max-width: 85%;
+            }
+
+            .chat-area {
+                padding: 16px;
+            }
+
+            .input-area {
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .task-tiles {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+
+            .task-btn {
+                padding: 8px 6px;
+            }
+
+            .task-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .task-name {
+                font-size: 10px;
+            }
+
+            .top-bar {
+                padding: 10px 12px;
             }
         }
     </style>
