@@ -910,6 +910,23 @@ app.get('/api/get-prices', (req, res) => {
   res.json(prices);
 });
 
+app.get('/api/test-stripe', async (req, res) => {
+  try {
+    const customers = await stripe.customers.list({ limit: 1 });
+    res.json({ 
+      success: true, 
+      message: 'Stripe connected!',
+      keyWorks: true 
+    });
+  } catch (error) {
+    res.json({ 
+      success: false, 
+      error: error.message,
+      keyWorks: false 
+    });
+  }
+});
+
 app.get('/waitlist', (req, res) => {
   res.sendFile(path.join(__dirname, 'waitlist.html'));
 });
