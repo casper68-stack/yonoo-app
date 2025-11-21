@@ -939,6 +939,10 @@ app.get('/app', (req, res) => {
   res.sendFile(path.join(__dirname, 'app.html'));
 });
 
+app.get('/test-stripe.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'test-stripe.html'));
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
