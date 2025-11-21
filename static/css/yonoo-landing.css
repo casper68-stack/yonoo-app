@@ -170,6 +170,28 @@ body {
     color: var(--neon-mint);
 }
 
+.manifesto-btn {
+    border: 2px solid #3DF8C6;
+    color: #3DF8C6;
+    padding: 8px 16px;
+    border-radius: 8px;
+    position: relative;
+    animation: pulse-glow 3s infinite;
+}
+
+.manifesto-btn:hover {
+    background: rgba(61, 248, 198, 0.1);
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(61, 248, 198, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(61, 248, 198, 0.6);
+    }
+}
+
 /* Language Selector */
 .language-selector {
     position: relative;
