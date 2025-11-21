@@ -584,6 +584,57 @@ body {
 }
 
 /* ========================================
+   AI TEAM BADGE SECTION
+   ======================================== */
+
+.ai-team-badge {
+    background: linear-gradient(135deg, #0A0D10 0%, #1A1D21 100%);
+    border-top: 1px solid var(--neon-mint);
+    border-bottom: 1px solid var(--neon-mint);
+    padding: 40px 20px;
+    text-align: center;
+    margin: 60px 0;
+}
+
+.badge-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.badge-label {
+    color: var(--mist-grey);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.ai-logos {
+    font-size: 20px;
+    color: var(--neon-mint);
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.badge-tagline {
+    color: var(--mist-grey);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.read-more {
+    color: var(--neon-mint);
+    text-decoration: none;
+    border-bottom: 1px solid var(--neon-mint);
+    transition: opacity 0.2s ease;
+}
+
+.read-more:hover {
+    opacity: 0.8;
+}
+
+/* ========================================
    FOOTER (Minimal)
    ======================================== */
 
@@ -632,6 +683,25 @@ body {
     color: var(--neon-mint);
     font-weight: 600;
     margin-bottom: 8px;
+}
+
+.footer-ai-credit {
+    font-size: 13px;
+    color: var(--mist-grey);
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.manifesto-link {
+    color: var(--neon-mint);
+    text-decoration: none;
+    border-bottom: 1px solid var(--neon-mint);
+    margin-left: 8px;
+    transition: opacity 0.2s ease;
+}
+
+.manifesto-link:hover {
+    opacity: 0.8;
 }
 
 .footer-copyright {

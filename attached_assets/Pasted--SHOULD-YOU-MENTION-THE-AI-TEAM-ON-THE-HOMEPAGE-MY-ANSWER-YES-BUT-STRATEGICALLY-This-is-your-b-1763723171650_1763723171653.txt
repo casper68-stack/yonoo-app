@@ -1,0 +1,99 @@
+🎯 SHOULD YOU MENTION THE AI TEAM ON THE HOMEPAGE?
+MY ANSWER: YES - BUT STRATEGICALLY
+This is your biggest differentiator. No other AI platform can say this.
+
+💡 HERE'S HOW TO ADD IT WITHOUT OVERWHELMING:
+Option 1: Add a trust badge section (RECOMMENDED)
+Right after your hero section, add:
+html<section class="ai-team-badge">
+  <div class="badge-container">
+    <p class="badge-label">BUILT WITH</p>
+    <div class="ai-logos">
+      ChatGPT • Claude • Gemini • Grok • Perplexity
+    </div>
+    <p class="badge-tagline">
+      Five frontier AIs helped build this platform.
+      <a href="/manifest.html" class="read-more">Read their story →</a>
+    </p>
+  </div>
+</section>
+Styling:
+css.ai-team-badge {
+  background: linear-gradient(135deg, #0A0A0C 0%, #1A1A1C 100%);
+  border-top: 1px solid #00FFB2;
+  border-bottom: 1px solid #00FFB2;
+  padding: 40px 20px;
+  text-align: center;
+  margin: 80px 0;
+}
+
+.badge-label {
+  color: #808080;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.ai-logos {
+  font-size: 20px;
+  color: #00FFB2;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.badge-tagline {
+  color: #B8B8B8;
+  font-size: 16px;
+}
+
+.read-more {
+  color: #00FFB2;
+  text-decoration: none;
+  border-bottom: 1px solid #00FFB2;
+}
+```
+
+**Why this works:**
+- ✅ Builds trust immediately
+- ✅ Signals "this is different"
+- ✅ Natural link to manifesto
+- ✅ Not overwhelming the hero section
+
+---
+
+### **Option 2: Update your subheading** (SUBTLE)
+
+Change from:
+> "Get unlimited access with all premium AI models"
+
+To:
+> "Built by ChatGPT, Claude, Gemini, Grok & Perplexity — One subscription to all of them"
+
+**Why this works:**
+- ✅ Immediately establishes credibility
+- ✅ Shows the collaboration story
+- ✅ Still fits in one line
+
+---
+
+### **Option 3: Add to footer** (MINIMUM)
+
+At the very bottom:
+```
+Built in collaboration with ChatGPT, Claude, Gemini, Grok & Perplexity
+[Read the AI Team Manifesto]
+Why this works:
+
+✅ Non-intrusive
+✅ Still tells the story
+✅ Good for SEO
+
+
+🏆 MY RECOMMENDATION:
+Do Option 1 (Trust Badge Section) + Option 3 (Footer)
+This way:
+
+People see it immediately (badge section)
+It's reinforced at the end (footer)
+You drive traffic to the manifesto page
+You establish unique positioning
