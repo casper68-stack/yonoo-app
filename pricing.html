@@ -658,6 +658,8 @@
                     btn.disabled = true;
 
                     try {
+                        console.log('🔔 Creating checkout with:', { priceId, email: userEmail });
+                        
                         const res = await fetch("/api/create-checkout-session", {
                             method: "POST",
                             headers: {
@@ -669,17 +671,21 @@
                             }),
                         });
 
+                        console.log('📨 Response status:', res.status);
                         const data = await res.json();
+                        console.log('📦 Response data:', data);
                         
                         if (data.url) {
+                            console.log('✅ Redirecting to:', data.url);
                             window.location.href = data.url;
                         } else {
+                            console.error('❌ No URL in response:', data);
                             alert(i18n.t('upgradeError') + ": " + (data.error || i18n.t('errorGeneric')));
                             btn.textContent = originalText;
                             btn.disabled = false;
                         }
                     } catch (err) {
-                        console.error(err);
+                        console.error('❌ Checkout error:', err);
                         alert(i18n.t('errorNetwork'));
                         btn.textContent = originalText;
                         btn.disabled = false;
