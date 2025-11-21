@@ -743,11 +743,16 @@ app.get("/api/admin/emails", async (req, res) => {
 });
 
 app.post('/api/create-checkout-session', async (req, res) => {
+  console.log('🔔 CHECKOUT REQUEST RECEIVED:', JSON.stringify(req.body));
   const { priceId, email } = req.body;
 
   try {
+    console.log('📧 Email:', email);
+    console.log('💳 PriceId:', priceId);
+    
     // 1. Validate inputs
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      console.log('❌ Invalid email');
       return res.status(400).json({ 
         error: 'Valid email required',
         code: 'INVALID_EMAIL'
@@ -755,15 +760,19 @@ app.post('/api/create-checkout-session', async (req, res) => {
     }
     
     if (!priceId || !priceId.startsWith('price_')) {
+      console.log('❌ Invalid priceId');
       return res.status(400).json({ 
         error: 'Valid Stripe Price ID required',
         code: 'INVALID_PRICE_ID'
       });
     }
+    
+    console.log('✅ Validation passed');
 
     // 2. Get or create user (no token validation needed)
+    console.log('👤 Getting user from database...');
     const user = await getOrCreateUser(email);
-    console.log(`✓ Creating checkout for user ${user.id} (${email})`);
+    console.log(`✓ User found/created: ${user.id} (${email})`);
 
     // 3. Validate Price ID is one of our configured tiers
     const validPriceIds = [
@@ -772,13 +781,19 @@ app.post('/api/create-checkout-session', async (req, res) => {
       process.env.STRIPE_PRICE_STUDENT,
       process.env.STRIPE_PRICE_PRO
     ].filter(Boolean);
+    
+    console.log('💰 Valid price IDs:', validPriceIds);
+    console.log('💰 Received price ID:', priceId);
 
     if (!validPriceIds.includes(priceId)) {
+      console.log('❌ Price ID not in valid list');
       return res.status(400).json({ 
         error: 'Invalid pricing tier',
         code: 'INVALID_TIER'
       });
     }
+    
+    console.log('✅ Price ID validated');
 
     // 4. Check if user already has active subscription
     const existingSub = await dbPool.query(
@@ -812,6 +827,10 @@ app.post('/api/create-checkout-session', async (req, res) => {
     else if (priceId === process.env.STRIPE_PRICE_PRO) tierName = 'Pro';
 
     // 7. Create Stripe checkout session
+    console.log('🎫 Creating Stripe checkout session...');
+    console.log('🎫 Tier:', tierName);
+    console.log('🎫 Base URL:', baseUrl);
+    
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
@@ -834,7 +853,8 @@ app.post('/api/create-checkout-session', async (req, res) => {
       }
     });
 
-    console.log(`✓ Checkout created for ${email} - ${tierName} (${session.id})`);
+    console.log(`✅ SUCCESS! Checkout created for ${email} - ${tierName} (${session.id})`);
+    console.log(`✅ Checkout URL: ${session.url}`);
 
     res.json({ 
       url: session.url,
@@ -843,7 +863,9 @@ app.post('/api/create-checkout-session', async (req, res) => {
     });
 
   } catch (err) {
-    console.error('Checkout creation error:', err);
+    console.error('❌ CHECKOUT ERROR:', err.message);
+    console.error('❌ Error type:', err.type);
+    console.error('❌ Full error:', err);
     
     if (err.type === 'StripeCardError') {
       return res.status(400).json({ 
@@ -853,15 +875,17 @@ app.post('/api/create-checkout-session', async (req, res) => {
     }
     
     if (err.type === 'StripeInvalidRequestError') {
+      console.error('❌ Stripe says request is invalid:', err.message);
       return res.status(400).json({ 
-        error: 'Invalid payment request. Please try again.',
+        error: `Invalid payment request: ${err.message}`,
         code: 'STRIPE_ERROR'
       });
     }
 
     res.status(500).json({ 
       error: 'Failed to create checkout session. Please try again.',
-      code: 'CHECKOUT_ERROR'
+      code: 'CHECKOUT_ERROR',
+      details: err.message
     });
   }
 });
