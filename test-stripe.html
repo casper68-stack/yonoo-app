@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Stripe Checkout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .plan {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Stripe Checkout</h1>
+    
+    <div>
+        <label>Your Email:</label>
+        <input type="email" id="email" placeholder="your@email.com" value="test@example.com">
+    </div>
+
+    <div class="plan">
+        <h3>Student Plan - €4.99/month</h3>
+        <button onclick="checkout('student')">Subscribe to Student</button>
+    </div>
+
+    <div class="plan">
+        <h3>One Plan - €9.99/month</h3>
+        <button onclick="checkout('one')">Subscribe to One</button>
+    </div>
+
+    <div class="plan">
+        <h3>Pro Plan - €19.99/month</h3>
+        <button onclick="checkout('pro')">Subscribe to Pro</button>
+    </div>
+
+    <div class="plan">
+        <h3>Family Plan - €14.99/month</h3>
+        <button onclick="checkout('family')">Subscribe to Family</button>
+    </div>
+
+    <div id="status"></div>
+
+    <script>
+        let prices = {};
+
+        // Load prices on page load
+        fetch('/api/get-prices')
+            .then(res => res.json())
+            .then(data => {
+                prices = data;
+                console.log('Loaded prices:', prices);
+                showStatus('Prices loaded successfully!', 'success');
+            })
+            .catch(err => {
+                console.error('Failed to load prices:', err);
+                showStatus('Failed to load prices: ' + err.message, 'error');
+            });
+
+        async function checkout(plan) {
+            const email = document.getElementById('email').value;
+            
+            if (!email || !email.includes('@')) {
+                showStatus('Please enter a valid email address', 'error');
+                return;
+            }
+
+            const priceId = prices[plan];
+            if (!priceId) {
+                showStatus('Price ID not found for ' + plan, 'error');
+                return;
+            }
+
+            showStatus('Creating checkout session...', 'success');
+
+            try {
+                const response = await fetch('/api/create-checkout-session', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        priceId: priceId
+                    })
+                });
+
+                const data = await response.json();
+                
+                console.log('Response:', data);
+
+                if (data.url) {
+                    showStatus('Redirecting to Stripe...', 'success');
+                    window.location.href = data.url;
+                } else {
+                    showStatus('Error: ' + (data.error || 'Unknown error'), 'error');
+                }
+            } catch (err) {
+                console.error('Checkout error:', err);
+                showStatus('Network error: ' + err.message, 'error');
+            }
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status ' + type;
+        }
+    </script>
+</body>
+</html>
