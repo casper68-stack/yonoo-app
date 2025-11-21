@@ -645,9 +645,9 @@
                     }
                     
                     const userEmail = localStorage.getItem('yonoo_user_email');
-                    const userToken = localStorage.getItem('yonoo_user_token');
+                    const userId = localStorage.getItem('yonoo_user_id');
 
-                    if (!userEmail || !userToken) {
+                    if (!userEmail || !userId) {
                         alert(i18n.t('loginRequired'));
                         window.location.href = '/';
                         return;
@@ -665,8 +665,7 @@
                             },
                             body: JSON.stringify({ 
                                 priceId: priceId,
-                                email: userEmail,
-                                userToken: userToken
+                                email: userEmail
                             }),
                         });
 

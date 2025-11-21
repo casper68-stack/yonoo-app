@@ -270,7 +270,6 @@ async function sendMessage() {
     
     try {
         const userEmail = localStorage.getItem('yonoo_user_email') || null;
-        const userToken = localStorage.getItem('yonoo_user_token') || null;
         const userId = localStorage.getItem('yonoo_user_id') || null;
         
         const headers = {
@@ -290,7 +289,7 @@ async function sendMessage() {
                 aiModel: selectedAIModel,
                 conversationHistory: conversationHistory.slice(0, -1),
                 userEmail: userEmail,
-                userToken: userToken
+                userId: userId
             })
         });
         
@@ -300,7 +299,7 @@ async function sendMessage() {
             loadingDiv.remove();
             conversationHistory.pop();
             localStorage.removeItem('yonoo_user_email');
-            localStorage.removeItem('yonoo_user_token');
+            localStorage.removeItem('yonoo_user_id');
             localStorage.removeItem('yonoo_user_tier');
             document.getElementById('email-modal').style.display = 'flex';
             addMessage('assistant', 'Please log in again to continue chatting.');
@@ -426,7 +425,7 @@ async function regenerateResponse() {
         
         try {
             const userEmail = localStorage.getItem('yonoo_user_email') || null;
-            const userToken = localStorage.getItem('yonoo_user_token') || null;
+            const userId = localStorage.getItem('yonoo_user_id') || null;
             
             const response = await fetch('/yonoo/chat', {
                 method: 'POST',
@@ -439,7 +438,7 @@ async function regenerateResponse() {
                     aiModel: selectedAIModel,
                     conversationHistory: conversationHistory.slice(0, -1),
                     userEmail: userEmail,
-                    userToken: userToken
+                    userId: userId
                 })
             });
             
@@ -449,7 +448,7 @@ async function regenerateResponse() {
                 loadingDiv.remove();
                 conversationHistory.push(oldAssistantMessage);
                 localStorage.removeItem('yonoo_user_email');
-                localStorage.removeItem('yonoo_user_token');
+                localStorage.removeItem('yonoo_user_id');
                 localStorage.removeItem('yonoo_user_tier');
                 document.getElementById('email-modal').style.display = 'flex';
                 addMessage('assistant', 'Please log in again to continue chatting.');
@@ -826,20 +825,19 @@ function setupLanguageSwitcher() {
 
 async function loadUserTier() {
     const userEmail = localStorage.getItem('yonoo_user_email');
-    const userToken = localStorage.getItem('yonoo_user_token');
     const userId = localStorage.getItem('yonoo_user_id');
     const badge = document.getElementById('yonoo-tier-badge');
     
     if (!badge) return;
     
-    if (!userEmail || !userToken) {
+    if (!userEmail || !userId) {
         badge.textContent = 'Plan: FREE';
         badge.className = 'tier-badge';
         return;
     }
     
     try {
-        const res = await fetch(`/api/me?email=${encodeURIComponent(userEmail)}&token=${encodeURIComponent(userToken)}`);
+        const res = await fetch(`/api/me?email=${encodeURIComponent(userEmail)}`);
         const data = await res.json();
         
         if (data.tier) {
@@ -888,9 +886,8 @@ if (emailModalSubmitBtn && emailModalInput) {
             
             const data = await response.json();
             
-            if (response.ok && data.userId && data.token) {
+            if (response.ok && data.userId) {
                 localStorage.setItem('yonoo_user_email', email);
-                localStorage.setItem('yonoo_user_token', data.token);
                 localStorage.setItem('yonoo_user_id', data.userId);
                 localStorage.setItem('yonoo_user_tier', data.tier || 'free');
                 

@@ -309,8 +309,7 @@ app.post('/api/auth/signup', async (req, res) => {
       user: {
         id: user.id,
         email: user.email,
-        tier: user.tier,
-        token: user.token
+        tier: user.tier
       }
     });
   } catch (error) {
@@ -334,7 +333,6 @@ app.post('/api/register', async (req, res) => {
     res.json({
       userId: user.id,
       tier: user.tier,
-      token: user.token,
       email: user.email
     });
   } catch (error) {
@@ -344,18 +342,19 @@ app.post('/api/register', async (req, res) => {
 });
 
 app.post('/api/transfer-history', async (req, res) => {
-  const { userId, token, messages, taskType } = req.body;
+  const { userId, messages, taskType } = req.body;
   
   try {
-    if (!userId || !token || !messages) {
-      return res.status(400).json({ error: 'userId, token, and messages are required' });
+    if (!userId || !messages) {
+      return res.status(400).json({ error: 'userId and messages are required' });
     }
     
-    // Verify the user token
-    const user = await verifyUserToken(userId, token);
-    if (!user) {
-      return res.status(401).json({ error: 'Invalid token' });
+    // Get user from database by userId
+    const userResult = await dbPool.query('SELECT id, email FROM users WHERE id = $1', [parseInt(userId)]);
+    if (userResult.rows.length === 0) {
+      return res.status(401).json({ error: 'User not found' });
     }
+    const user = userResult.rows[0];
     
     // For MVP: just log the transfer
     // Future: Could save to a chat_history table
@@ -386,24 +385,27 @@ app.post('/api/transfer-history', async (req, res) => {
 });
 
 app.get('/api/me', async (req, res) => {
-  const { email, token } = req.query;
+  const { email } = req.query;
   
   try {
-    if (!email || !token) {
+    if (!email) {
       return res.status(401).json({ 
         error: 'missing_auth',
         tier: 'free' 
       });
     }
     
-    const user = await verifyUserToken(email, token);
+    // Get user from database by email
+    const userResult = await dbPool.query('SELECT id, email, tier FROM users WHERE email = $1', [email]);
     
-    if (!user) {
+    if (userResult.rows.length === 0) {
       return res.status(401).json({ 
-        error: 'invalid_token',
+        error: 'user_not_found',
         tier: 'free' 
       });
     }
+    
+    const user = userResult.rows[0];
     
     res.json({
       id: user.id,
@@ -476,7 +478,7 @@ app.get('/api/analytics', async (req, res) => {
 });
 
 app.post("/yonoo/chat", async (req, res) => {
-  const { message, taskType, aiModel, conversationHistory = [], userEmail, userToken, userId } = req.body;
+  const { message, taskType, aiModel, conversationHistory = [], userEmail, userId } = req.body;
   const headerUserId = req.headers['x-user-id'];
 
   try {
@@ -489,29 +491,27 @@ app.post("/yonoo/chat", async (req, res) => {
       console.log(`📊 Chat request from User ${headerUserId} (${userEmail || 'unknown'})`);
     }
 
-    // 1. Authenticate user by verifying token
+    // 1. Authenticate user by email lookup
     let user;
     let isAnonymous = false;
     
-    if (userEmail && userToken) {
-      user = await verifyUserToken(userEmail, userToken);
+    if (userEmail) {
+      // Get user from database by email
+      const userResult = await dbPool.query('SELECT id, email, tier FROM users WHERE email = $1', [userEmail]);
       
-      if (!user) {
+      if (userResult.rows.length === 0) {
         return res.status(401).json({ 
-          error: 'invalid_token',
-          message: 'Invalid authentication. Please log in again.' 
+          error: 'user_not_found',
+          message: 'User not found. Please log in again.' 
         });
       }
+      
+      user = userResult.rows[0];
       
       // Verify userId header matches authenticated user
       if (headerUserId && parseInt(headerUserId) !== user.id) {
         console.warn(`⚠️  User ID mismatch! Header: ${headerUserId}, Auth: ${user.id}`);
       }
-    } else if (userEmail && !userToken) {
-      return res.status(401).json({ 
-        error: 'missing_token',
-        message: 'Authentication required. Please log in.' 
-      });
     } else {
       // Anonymous user - check IP-based rate limit
       isAnonymous = true;
@@ -743,7 +743,7 @@ app.get("/api/admin/emails", async (req, res) => {
 });
 
 app.post('/api/create-checkout-session', async (req, res) => {
-  const { priceId, email, userToken } = req.body;
+  const { priceId, email } = req.body;
 
   try {
     // 1. Validate inputs
@@ -761,28 +761,9 @@ app.post('/api/create-checkout-session', async (req, res) => {
       });
     }
 
-    // 2. Authenticate user with token (SECURITY FIX)
-    if (!userToken) {
-      return res.status(401).json({ 
-        error: 'Authentication required. Please log in.',
-        code: 'MISSING_TOKEN'
-      });
-    }
-
-    // First get user from database using email
+    // 2. Get or create user (no token validation needed)
     const user = await getOrCreateUser(email);
-    
-    // Then verify token with user.id (not email)
-    console.log(`✓ Validating token for user ${user.id} (${email})`);
-    const isValid = await verifyUserToken(user.id, userToken);
-    console.log(`Token validation result: ${isValid ? 'VALID' : 'INVALID'}`);
-    
-    if (!isValid) {
-      return res.status(401).json({ 
-        error: 'Invalid or expired token',
-        code: 'INVALID_TOKEN'
-      });
-    }
+    console.log(`✓ Creating checkout for user ${user.id} (${email})`);
 
     // 3. Validate Price ID is one of our configured tiers
     const validPriceIds = [

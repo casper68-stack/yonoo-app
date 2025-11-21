@@ -3,7 +3,6 @@ let chatHistory = JSON.parse(localStorage.getItem('yonoo_anon_history') || '[]')
 let currentTask = 'default';
 let isAuthenticated = false;
 let userId = null;
-let userToken = null;
 let userEmail = null;
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -19,10 +18,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function checkAuthStatus() {
     userId = localStorage.getItem('yonoo_user_id');
-    userToken = localStorage.getItem('yonoo_user_token');
     userEmail = localStorage.getItem('yonoo_user_email');
     
-    if (userId && userToken && userEmail) {
+    if (userId && userEmail) {
         isAuthenticated = true;
         // Don't auto-redirect - let users see the landing page
     }
@@ -180,8 +178,8 @@ async function sendMessage(text) {
                 message: text,
                 taskType: currentTask,
                 model: 'gpt',
-                userId: userId,
-                token: userToken
+                userEmail: userEmail,
+                userId: userId
             })
         });
         
@@ -344,11 +342,9 @@ async function handleHeroSignup() {
         
         if (response.ok && data.userId) {
             userId = data.userId;
-            userToken = data.token;
             userEmail = data.email;
             
             localStorage.setItem('yonoo_user_id', userId);
-            localStorage.setItem('yonoo_user_token', userToken);
             localStorage.setItem('yonoo_user_email', userEmail);
             if (data.tier) {
                 localStorage.setItem('yonoo_user_tier', data.tier);
@@ -401,11 +397,9 @@ async function handleModalSignup() {
         
         if (response.ok && data.userId) {
             userId = data.userId;
-            userToken = data.token;
             userEmail = data.email;
             
             localStorage.setItem('yonoo_user_id', userId);
-            localStorage.setItem('yonoo_user_token', userToken);
             localStorage.setItem('yonoo_user_email', userEmail);
             if (data.tier) {
                 localStorage.setItem('yonoo_user_tier', data.tier);
@@ -447,7 +441,6 @@ async function transferHistory() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 userId: userId,
-                token: userToken,
                 messages: chatHistory,
                 taskType: currentTask
             })
