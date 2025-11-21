@@ -772,6 +772,26 @@
         </main>
     </div>
 
+    <div id="email-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to Yonoo!</h2>
+            </div>
+            <p class="modal-description">Enter your email to continue and save your chat history.</p>
+            <div class="modal-form">
+                <input 
+                    type="email" 
+                    id="emailModalInput" 
+                    class="modal-email-input" 
+                    placeholder="your@email.com"
+                    autocomplete="email"
+                >
+                <button id="emailModalSubmitBtn" class="modal-signup-btn">Continue</button>
+            </div>
+            <p class="modal-note">No credit card required • Free forever plan available</p>
+        </div>
+    </div>
+
     <script type="module" src="/app.js"></script>
 </body>
 </html>

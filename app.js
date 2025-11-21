@@ -862,6 +862,64 @@ async function loadUserTier() {
 // Export function to window for access from index.html
 window.loadUserTier = loadUserTier;
 
+// Email modal event listener
+const emailModal = document.getElementById('email-modal');
+const emailModalInput = document.getElementById('emailModalInput');
+const emailModalSubmitBtn = document.getElementById('emailModalSubmitBtn');
+
+if (emailModalSubmitBtn && emailModalInput) {
+    emailModalSubmitBtn.addEventListener('click', async () => {
+        const email = emailModalInput.value.trim();
+        
+        if (!email || !email.includes('@')) {
+            alert('Please enter a valid email address');
+            return;
+        }
+        
+        emailModalSubmitBtn.disabled = true;
+        emailModalSubmitBtn.textContent = 'Signing up...';
+        
+        try {
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok && data.userId && data.token) {
+                localStorage.setItem('yonoo_user_email', email);
+                localStorage.setItem('yonoo_user_token', data.token);
+                localStorage.setItem('yonoo_user_id', data.userId);
+                localStorage.setItem('yonoo_user_tier', data.tier || 'free');
+                
+                emailModal.style.display = 'none';
+                emailModalInput.value = '';
+                emailModalSubmitBtn.disabled = false;
+                emailModalSubmitBtn.textContent = 'Continue';
+                
+                console.log('✅ User registered successfully!');
+                
+                loadUserTier();
+            } else {
+                throw new Error(data.error || 'Registration failed');
+            }
+        } catch (error) {
+            console.error('Registration error:', error);
+            alert('Failed to sign up. Please try again.');
+            emailModalSubmitBtn.disabled = false;
+            emailModalSubmitBtn.textContent = 'Continue';
+        }
+    });
+    
+    emailModalInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            emailModalSubmitBtn.click();
+        }
+    });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     updateLanguage();
     setupLanguageSwitcher();
