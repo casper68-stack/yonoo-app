@@ -743,7 +743,7 @@ app.get("/api/admin/emails", async (req, res) => {
 });
 
 app.post('/api/create-checkout-session', async (req, res) => {
-  const { priceId, email } = req.body;
+  const { priceId, email, userToken } = req.body;
 
   try {
     // 1. Validate inputs
@@ -761,7 +761,30 @@ app.post('/api/create-checkout-session', async (req, res) => {
       });
     }
 
-    // 2. Validate Price ID is one of our configured tiers
+    // 2. Authenticate user with token (SECURITY FIX)
+    if (!userToken) {
+      return res.status(401).json({ 
+        error: 'Authentication required. Please log in.',
+        code: 'MISSING_TOKEN'
+      });
+    }
+
+    // First get user from database using email
+    const user = await getOrCreateUser(email);
+    
+    // Then verify token with user.id (not email)
+    console.log(`✓ Validating token for user ${user.id} (${email})`);
+    const isValid = await verifyUserToken(user.id, userToken);
+    console.log(`Token validation result: ${isValid ? 'VALID' : 'INVALID'}`);
+    
+    if (!isValid) {
+      return res.status(401).json({ 
+        error: 'Invalid or expired token',
+        code: 'INVALID_TOKEN'
+      });
+    }
+
+    // 3. Validate Price ID is one of our configured tiers
     const validPriceIds = [
       process.env.STRIPE_PRICE_ONE,
       process.env.STRIPE_PRICE_FAMILY,
@@ -775,9 +798,6 @@ app.post('/api/create-checkout-session', async (req, res) => {
         code: 'INVALID_TIER'
       });
     }
-
-    // 3. Get or create user
-    const user = await getOrCreateUser(email);
 
     // 4. Check if user already has active subscription
     const existingSub = await dbPool.query(
@@ -863,6 +883,26 @@ app.post('/api/create-checkout-session', async (req, res) => {
       code: 'CHECKOUT_ERROR'
     });
   }
+});
+
+app.get('/api/get-prices', (req, res) => {
+  const prices = {
+    student: process.env.STRIPE_PRICE_STUDENT,
+    one: process.env.STRIPE_PRICE_ONE,
+    pro: process.env.STRIPE_PRICE_PRO,
+    family: process.env.STRIPE_PRICE_FAMILY
+  };
+  
+  // Validate all prices exist
+  const missing = Object.entries(prices).filter(([k,v]) => !v).map(([k]) => k);
+  if (missing.length > 0) {
+    return res.status(500).json({ 
+      error: 'Price configuration incomplete', 
+      missing: missing 
+    });
+  }
+  
+  res.json(prices);
 });
 
 app.get('/waitlist', (req, res) => {

@@ -599,14 +599,53 @@
                 });
             }
 
+            let planToPriceId = {};
+
+            fetch('/api/get-prices')
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error(`Server returned ${res.status}`);
+                    }
+                    return res.json();
+                })
+                .then(prices => {
+                    planToPriceId = prices;
+                    console.log('✓ Loaded dynamic prices:', prices);
+                })
+                .catch(err => {
+                    console.error('Failed to load prices:', err);
+                    
+                    // Disable all upgrade buttons
+                    document.querySelectorAll('.upgrade-btn').forEach(btn => {
+                        btn.disabled = true;
+                        btn.textContent = 'Temporarily Unavailable';
+                    });
+                    
+                    // Show support message
+                    const message = document.createElement('div');
+                    message.style = 'background: #fee2e2; color: #991b1b; padding: 16px; border-radius: 8px; margin: 20px auto; max-width: 600px; text-align: center;';
+                    message.innerHTML = '<strong>Payment system temporarily unavailable.</strong><br>Please contact support or try again later.';
+                    
+                    const container = document.querySelector('.pricing-grid') || document.querySelector('.pricing-container');
+                    if (container && container.parentNode) {
+                        container.parentNode.insertBefore(message, container);
+                    }
+                });
+
             const buttons = document.querySelectorAll(".upgrade-btn[data-plan]");
 
             buttons.forEach((btn) => {
                 btn.addEventListener("click", async () => {
                     const plan = btn.getAttribute("data-plan");
+                    const priceId = planToPriceId[plan];
                     
-                    const userEmail = localStorage.getItem('userEmail');
-                    const userToken = localStorage.getItem('userToken');
+                    if (!priceId) {
+                        alert('Invalid plan selected');
+                        return;
+                    }
+                    
+                    const userEmail = localStorage.getItem('yonoo_user_email');
+                    const userToken = localStorage.getItem('yonoo_user_token');
 
                     if (!userEmail || !userToken) {
                         alert(i18n.t('loginRequired'));
@@ -625,9 +664,9 @@
                                 "Content-Type": "application/json",
                             },
                             body: JSON.stringify({ 
+                                priceId: priceId,
                                 email: userEmail,
-                                token: userToken,
-                                plan 
+                                userToken: userToken
                             }),
                         });
 

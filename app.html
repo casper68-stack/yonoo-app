@@ -296,6 +296,26 @@
             border-color: var(--neon-mint, #3DF8C6);
         }
 
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .nav-links .nav-link {
+            color: var(--mist-grey, #A9B3C1);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links .nav-link:hover {
+            color: var(--neon-mint, #3DF8C6);
+        }
+
         .chat-area {
             flex: 1;
             overflow-y: auto;
@@ -524,6 +544,10 @@
                 display: none;
             }
 
+            .nav-links {
+                display: flex;
+            }
+
             .message-wrapper {
                 max-width: 85%;
             }
@@ -592,6 +616,7 @@
                 opacity: 1;
                 pointer-events: auto;
             }
+
         }
 
         @media (max-width: 480px) {
@@ -748,6 +773,11 @@
                 <div class="ai-selector">
                     <button class="ai-option active" data-model="gpt">GPT</button>
                     <button class="ai-option" data-model="claude">Claude</button>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="/static/manifest.html" class="nav-link">Manifesto</a>
+                    <a href="/pricing.html" class="nav-link">Pricing</a>
                 </div>
             </div>
 
