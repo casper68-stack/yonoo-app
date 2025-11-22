@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Yonoo Family - Yonoo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/static/images/yonoo-favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-space-black: #050507;
+            --midnight-graphite: #0A0D10;
+            --pure-white: #FFFFFF;
+            --mist-grey: #A9B3C1;
+            --neon-mint: #3DF8C6;
+            --sky-blue: #74D0FF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--deep-space-black);
+            color: var(--pure-white);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--pure-white);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-eyes {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .eye {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--neon-mint);
+            box-shadow: 0 0 12px rgba(61, 248, 198, 0.6);
+        }
+
+        .card {
+            background: var(--midnight-graphite);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .invite-icon {
+            font-size: 64px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--neon-mint) 0%, var(--sky-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--mist-grey);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .benefit-box {
+            background: rgba(61, 248, 198, 0.05);
+            border: 1px solid rgba(61, 248, 198, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .benefit-text {
+            color: var(--pure-white);
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .benefit-price {
+            color: var(--neon-mint);
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--mist-grey);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            color: var(--pure-white);
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-input:hover {
+            border-color: rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.07);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-mint);
+            background: rgba(255,255,255,0.07);
+            box-shadow: 0 0 0 3px rgba(61, 248, 198, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--mist-grey);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--neon-mint);
+            color: var(--deep-space-black);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(61, 248, 198, 0.3);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--deep-space-black);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .message.error {
+            background: rgba(255, 75, 75, 0.1);
+            border: 1px solid rgba(255, 75, 75, 0.3);
+            color: #FF6B6B;
+        }
+
+        .message.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10B981;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+            color: var(--mist-grey);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--neon-mint);
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 24px 0;
+            padding: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            color: var(--mist-grey);
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            color: var(--neon-mint);
+            font-size: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 20px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <a href="/" class="logo">
+                <span class="logo-text">Yonoo</span>
+                <span class="logo-eyes">
+                    <span class="eye"></span>
+                    <span class="eye"></span>
+                </span>
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="invite-icon">🎉</div>
+            <h1 class="title">You've Been Invited!</h1>
+            <p class="subtitle">Join a Yonoo Family and get unlimited access to all premium AI models</p>
+
+            <div class="benefit-box">
+                <div class="benefit-text">Unlimited AI access for just</div>
+                <div class="benefit-price">€2.99/person</div>
+            </div>
+
+            <ul class="features-list">
+                <li class="feature-item">
+                    <span class="feature-icon">✨</span>
+                    <span>Access to GPT-5.1, Claude Opus 4, and more</span>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-icon">👥</span>
+                    <span>Up to 5 family members</span>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-icon">🚀</span>
+                    <span>Unlimited messages and tasks</span>
+                </li>
+            </ul>
+
+            <form id="joinForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Your Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input" 
+                        placeholder="you@example.com"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText">Join Family</span>
+                </button>
+
+                <div id="message" class="message" style="display: none;"></div>
+            </form>
+
+            <a href="/" class="back-link">← Back to home</a>
+        </div>
+    </div>
+
+    <script>
+        let inviteCode = null;
+
+        // Get invite code from URL
+        function getInviteCode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('code');
+        }
+
+        // Show message
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+        }
+
+        // Hide message
+        function hideMessage() {
+            document.getElementById('message').style.display = 'none';
+        }
+
+        // Set loading state
+        function setLoading(loading) {
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            
+            submitBtn.disabled = loading;
+            
+            if (loading) {
+                btnText.innerHTML = '<span class="loading-spinner"></span> Joining...';
+            } else {
+                btnText.textContent = 'Join Family';
+            }
+        }
+
+        // Handle form submission
+        async function handleSubmit(e) {
+            e.preventDefault();
+            hideMessage();
+
+            const email = document.getElementById('email').value.trim();
+
+            if (!email) {
+                showMessage('Please enter your email', 'error');
+                return;
+            }
+
+            if (!inviteCode) {
+                showMessage('Invalid invite code. Please use the link provided by your family admin.', 'error');
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                // Step 1: Create user account
+                const signupResponse = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email })
+                });
+
+                const signupData = await signupResponse.json();
+
+                if (!signupResponse.ok) {
+                    showMessage(signupData.error || 'Failed to create account', 'error');
+                    setLoading(false);
+                    return;
+                }
+
+                const userId = signupData.user.id;
+
+                // Save user to localStorage
+                localStorage.setItem('yonoo_user', JSON.stringify({
+                    userId: userId,
+                    email: email,
+                    tier: 'family'
+                }));
+
+                // Step 2: Join family group
+                const joinResponse = await fetch('/api/family/join', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        inviteCode: inviteCode
+                    })
+                });
+
+                const joinData = await joinResponse.json();
+
+                if (!joinResponse.ok) {
+                    showMessage(joinData.error || 'Failed to join family', 'error');
+                    setLoading(false);
+                    return;
+                }
+
+                // Success!
+                showMessage('Successfully joined the family! Redirecting...', 'success');
+                
+                // Redirect to app after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = '/app.html';
+                }, 1500);
+
+            } catch (error) {
+                console.error('Error joining family:', error);
+                showMessage('Network error. Please try again.', 'error');
+                setLoading(false);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            inviteCode = getInviteCode();
+
+            if (!inviteCode) {
+                showMessage('Invalid invite link. Please use the complete link provided by your family admin.', 'error');
+                document.getElementById('submitBtn').disabled = true;
+            }
+
+            document.getElementById('joinForm').addEventListener('submit', handleSubmit);
+        });
+    </script>
+</body>
+</html>

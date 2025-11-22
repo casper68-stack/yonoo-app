@@ -1079,6 +1079,14 @@ app.get('/test-stripe.html', (req, res) => {
   res.sendFile(path.join(__dirname, 'test-stripe.html'));
 });
 
+app.get('/family/dashboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'family-dashboard.html'));
+});
+
+app.get('/family/join', (req, res) => {
+  res.sendFile(path.join(__dirname, 'family-join.html'));
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
