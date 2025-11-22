@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 import { initializeDatabase, createPool } from "./db/init.js";
 import { getOrCreateUser, updateUserTier, getOrCreateUsage, incrementUsage, verifyUserToken } from './db/subscription-helpers.js';
 import { routeAI, getLimitsForTier } from './ai-router.js';
+import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember } from './db/family-helpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -79,6 +80,12 @@ app.post(
              DO UPDATE SET status = 'active', current_period_end = NOW() + INTERVAL '1 month'`,
             [parseInt(userId), session.subscription, priceId]
           );
+          
+          // If this is a Family plan purchase, create a family group
+          if (tier === 'family') {
+            const familyResult = await createFamilyGroup(dbPool, parseInt(userId), session.subscription);
+            console.log(`✅ Family group created for user ${userId} - Invite code: ${familyResult.inviteCode}`);
+          }
           
           console.log(`✅ User ${userId} (${email}) upgraded to ${tier} - Subscription: ${session.subscription}`);
           break;
@@ -474,6 +481,135 @@ app.get('/api/analytics', async (req, res) => {
   } catch (error) {
     console.error('Analytics error:', error);
     res.status(500).json({ error: 'Failed to load analytics' });
+  }
+});
+
+// Family Management Endpoints
+
+// POST /api/family/details - Get family group details for logged-in user
+app.post('/api/family/details', async (req, res) => {
+  const { userId } = req.body;
+  
+  try {
+    if (!userId) {
+      return res.status(400).json({ error: 'userId is required' });
+    }
+    
+    // Get user's family group ID
+    const userResult = await dbPool.query(
+      'SELECT family_group_id, is_family_admin FROM users WHERE id = $1',
+      [parseInt(userId)]
+    );
+    
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const user = userResult.rows[0];
+    
+    if (!user.family_group_id) {
+      return res.status(404).json({ error: 'Not part of a family group' });
+    }
+    
+    // Get family group details
+    const familyDetails = await getFamilyGroupDetails(dbPool, user.family_group_id);
+    
+    if (!familyDetails) {
+      return res.status(404).json({ error: 'Family group not found' });
+    }
+    
+    res.json({
+      success: true,
+      familyGroup: {
+        id: familyDetails.id,
+        inviteCode: familyDetails.invite_code,
+        maxMembers: familyDetails.max_members,
+        currentMembers: familyDetails.currentMembers,
+        adminEmail: familyDetails.admin_email,
+        isAdmin: user.is_family_admin,
+        members: familyDetails.members.map(m => ({
+          id: m.id,
+          email: m.email,
+          isAdmin: m.is_family_admin,
+          joinedAt: m.created_at
+        }))
+      }
+    });
+  } catch (error) {
+    console.error('Get family details error:', error);
+    res.status(500).json({ error: 'Failed to get family details' });
+  }
+});
+
+// POST /api/family/join - Join a family group using invite code
+app.post('/api/family/join', async (req, res) => {
+  const { userId, inviteCode } = req.body;
+  
+  try {
+    if (!userId || !inviteCode) {
+      return res.status(400).json({ error: 'userId and inviteCode are required' });
+    }
+    
+    // Check if user already has a family group
+    const userResult = await dbPool.query(
+      'SELECT family_group_id FROM users WHERE id = $1',
+      [parseInt(userId)]
+    );
+    
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    if (userResult.rows[0].family_group_id) {
+      return res.status(400).json({ error: 'Already part of a family group' });
+    }
+    
+    // Join the family group
+    const result = await joinFamilyGroup(dbPool, parseInt(userId), inviteCode);
+    
+    if (!result.success) {
+      return res.status(400).json({ error: result.error });
+    }
+    
+    res.json({
+      success: true,
+      message: 'Successfully joined family group',
+      familyGroupId: result.familyGroupId
+    });
+  } catch (error) {
+    console.error('Join family error:', error);
+    res.status(500).json({ error: 'Failed to join family group' });
+  }
+});
+
+// POST /api/family/remove-member - Remove a member (admin only)
+app.post('/api/family/remove-member', async (req, res) => {
+  const { adminUserId, memberUserId } = req.body;
+  
+  try {
+    if (!adminUserId || !memberUserId) {
+      return res.status(400).json({ error: 'adminUserId and memberUserId are required' });
+    }
+    
+    // Prevent admin from removing themselves
+    if (parseInt(adminUserId) === parseInt(memberUserId)) {
+      return res.status(400).json({ error: 'Cannot remove yourself as admin' });
+    }
+    
+    // Remove the member
+    const result = await removeFamilyMember(dbPool, parseInt(adminUserId), parseInt(memberUserId));
+    
+    if (!result.success) {
+      return res.status(403).json({ error: result.error });
+    }
+    
+    res.json({
+      success: true,
+      message: 'Member removed from family group'
+    });
+  } catch (error) {
+    console.error('Remove family member error:', error);
+    res.status(500).json({ error: 'Failed to remove family member' });
   }
 });
 
