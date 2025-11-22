@@ -8,7 +8,7 @@ import { fileURLToPath } from "url";
 import { initializeDatabase, createPool } from "./db/init.js";
 import { getOrCreateUser, updateUserTier, getOrCreateUsage, incrementUsage, verifyUserToken } from './db/subscription-helpers.js';
 import { routeAI, getLimitsForTier } from './ai-router.js';
-import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember } from './db/family-helpers.js';
+import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup } from './db/family-helpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -120,7 +120,21 @@ app.post(
             break;
           }
 
-          await updateUserTier(parseInt(userId), 'free');
+          const userResult = await dbPool.query(
+            'SELECT family_group_id, is_family_admin FROM users WHERE id = $1',
+            [parseInt(userId)]
+          );
+          
+          const user = userResult.rows[0];
+          
+          if (user?.is_family_admin && user?.family_group_id) {
+            console.log(`🔄 Canceling family group ${user.family_group_id} for admin user ${userId}`);
+            await cancelFamilyGroup(dbPool, user.family_group_id);
+            console.log(`✅ Family group ${user.family_group_id} canceled - All members downgraded to free`);
+          } else {
+            await updateUserTier(parseInt(userId), 'free');
+            console.log(`✅ User ${userId} downgraded to free`);
+          }
 
           await dbPool.query(
             `UPDATE subscriptions 
@@ -129,7 +143,7 @@ app.post(
             [subscription.id]
           );
 
-          console.log(`✅ User ${userId} downgraded to free - Subscription canceled: ${subscription.id}`);
+          console.log(`✅ Subscription canceled: ${subscription.id}`);
           break;
         }
 

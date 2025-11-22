@@ -5,6 +5,25 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 22, 2025 - Spotify-Style Family Invite System (ARCHITECT-APPROVED)**
+- **Complete family sharing implementation** with Spotify-style invite codes and member management
+- **Database schema**: Added family_groups table with invite codes, admin tracking, and member limits (max 5)
+- **Backend API endpoints**:
+  - POST /api/family/details - Get family group details including invite link and member list
+  - POST /api/family/join - Join a family using invite code (validates capacity and eligibility)
+  - POST /api/family/remove-member - Remove family members (admin only)
+- **Stripe webhook integration**: Automatically creates family group when Family plan is purchased
+- **Critical bug fix**: When Family subscription is canceled, ALL family members are immediately downgraded to prevent revenue leak
+- **Frontend UIs**:
+  - /family/dashboard - Admin dashboard showing invite link, member list, and management controls
+  - /family/join?code=xxx - Invite acceptance page with email signup and auto-join flow
+- **Privacy-first design**: Each family member gets their own account with separate chat history
+- **Value proposition**: €14.99/month for up to 5 accounts = €2.99 per person (vs €9.99 individual plan)
+- **Updated pricing page** to clearly explain Spotify-style family model and benefits
+- **Helper functions**: createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup
+- **Edge case handling**: Family full errors, invalid codes, duplicate joins, admin authorization checks
+- **Tested end-to-end**: Family creation, invite sharing, member joining, subscription cancellation
+
 **November 19, 2025 - Complete Corporate Identity Redesign (ARCHITECT-APPROVED)**
 - **Full CI compliance** with official Yonoo Corporate Identity guidelines
 - **Color System Update**: All colors now use CI brand palette (yonoo-black #050507, yonoo-midnight #0A0D10, yonoo-mint #3DF8C6, yonoo-violet #B197FF, yonoo-mist #A9B3C1, yonoo-dark-grey #1A1D21)
