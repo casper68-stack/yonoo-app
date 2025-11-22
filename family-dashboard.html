@@ -559,14 +559,9 @@
 
         // Get userId from localStorage
         function getUserId() {
-            const userStr = localStorage.getItem('yonoo_user');
-            if (userStr) {
-                try {
-                    const user = JSON.parse(userStr);
-                    return user.userId || user.id;
-                } catch (e) {
-                    console.error('Error parsing user data:', e);
-                }
+            const userId = localStorage.getItem('yonoo_user_id');
+            if (userId) {
+                return userId;
             }
             return null;
         }

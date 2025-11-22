@@ -422,12 +422,10 @@
 
                 const userId = signupData.user.id;
 
-                // Save user to localStorage
-                localStorage.setItem('yonoo_user', JSON.stringify({
-                    userId: userId,
-                    email: email,
-                    tier: 'family'
-                }));
+                // Save user to localStorage (using consistent format)
+                localStorage.setItem('yonoo_user_id', userId.toString());
+                localStorage.setItem('yonoo_user_email', email);
+                localStorage.setItem('yonoo_user_tier', signupData.user.tier || 'family');
 
                 // Step 2: Join family group
                 const joinResponse = await fetch('/api/family/join', {
