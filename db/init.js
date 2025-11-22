@@ -26,6 +26,11 @@ export async function initializeDatabase() {
     await pool.query(subscriptionSchema);
     console.log('✓ Subscription schema initialized');
     
+    const familySchemaPath = path.join(__dirname, 'family-schema.sql');
+    const familySchema = fs.readFileSync(familySchemaPath, 'utf8');
+    await pool.query(familySchema);
+    console.log('✓ Family schema initialized');
+    
     // Backfill tokens for existing users
     await backfillTokens();
     
