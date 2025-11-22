@@ -442,6 +442,49 @@ app.get('/api/me', async (req, res) => {
   }
 });
 
+// Get user info from Stripe checkout session (for auto-login after purchase)
+app.get('/api/checkout-session/:sessionId', async (req, res) => {
+  try {
+    const { sessionId } = req.params;
+    
+    // Retrieve session from Stripe
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    
+    if (!session || !session.metadata) {
+      return res.status(404).json({ error: 'Session not found' });
+    }
+    
+    const userId = session.metadata.userId;
+    const email = session.metadata.email || session.customer_email;
+    
+    if (!userId || !email) {
+      return res.status(400).json({ error: 'Missing user information in session' });
+    }
+    
+    // Get user from database to get token
+    const userResult = await dbPool.query(
+      'SELECT id, email, token, tier FROM users WHERE id = $1',
+      [parseInt(userId)]
+    );
+    
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const user = userResult.rows[0];
+    
+    res.json({
+      userId: user.id,
+      email: user.email,
+      token: user.token,
+      tier: user.tier
+    });
+  } catch (error) {
+    console.error('Error retrieving checkout session:', error);
+    res.status(500).json({ error: 'Failed to retrieve session info' });
+  }
+});
+
 app.get('/api/analytics', async (req, res) => {
   try {
     const client = await dbPool.connect();
@@ -981,10 +1024,15 @@ app.post('/api/create-checkout-session', async (req, res) => {
     console.log('🎫 Tier:', tierName);
     console.log('🎫 Base URL:', baseUrl);
     
+    // For Family plan, redirect to family dashboard with session ID for auto-login
+    const successUrl = tierName === 'Family' 
+      ? `${baseUrl}/family/dashboard?session_id={CHECKOUT_SESSION_ID}&welcome=true`
+      : `${baseUrl}/?checkout=success&session_id={CHECKOUT_SESSION_ID}&tier=${tierName}`;
+    
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${baseUrl}/?checkout=success&session_id={CHECKOUT_SESSION_ID}&tier=${tierName}`,
+      success_url: successUrl,
       cancel_url: `${baseUrl}/?checkout=cancel&tier=${tierName}`,
       customer_email: email,
       metadata: { 

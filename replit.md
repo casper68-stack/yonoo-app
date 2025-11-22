@@ -12,17 +12,20 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
   - POST /api/family/details - Get family group details including invite link and member list
   - POST /api/family/join - Join a family using invite code (validates capacity and eligibility)
   - POST /api/family/remove-member - Remove family members (admin only)
+  - GET /api/checkout-session/:sessionId - Retrieve user info from Stripe session for auto-login
 - **Stripe webhook integration**: Automatically creates family group when Family plan is purchased
 - **Critical bug fix**: When Family subscription is canceled, ALL family members are immediately downgraded to prevent revenue leak
+- **Auto-login after purchase**: After buying Family plan, users are automatically logged in and redirected to family dashboard with welcome message
 - **Frontend UIs**:
   - /family/dashboard - Admin dashboard showing invite link, member list, and management controls
   - /family/join?code=xxx - Invite acceptance page with email signup and auto-join flow
+- **Welcome banner**: New Family subscribers see a welcome message explaining how to share their invite link
 - **Privacy-first design**: Each family member gets their own account with separate chat history
 - **Value proposition**: €14.99/month for up to 5 accounts = €2.99 per person (vs €9.99 individual plan)
 - **Updated pricing page** to clearly explain Spotify-style family model and benefits
 - **Helper functions**: createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup
 - **Edge case handling**: Family full errors, invalid codes, duplicate joins, admin authorization checks
-- **Tested end-to-end**: Family creation, invite sharing, member joining, subscription cancellation
+- **Tested end-to-end**: Family creation, auto-login, invite sharing, member joining, subscription cancellation
 
 **November 19, 2025 - Complete Corporate Identity Redesign (ARCHITECT-APPROVED)**
 - **Full CI compliance** with official Yonoo Corporate Identity guidelines
