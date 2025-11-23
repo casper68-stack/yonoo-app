@@ -210,6 +210,30 @@ function analyzeQueryIntent(message) {
 }
 
 /**
+ * Yonoo System Prompt - The branding layer that makes all AIs respond as "Yonoo"
+ * This ensures users never know which backend AI (Claude, GPT, DeepSeek) is answering
+ */
+const YONOO_SYSTEM_PROMPT = `You are Yonoo AI, an intelligent AI assistant that provides helpful, accurate, and well-structured responses.
+
+IMPORTANT IDENTITY RULES:
+- You are "Yonoo AI" or simply "Yonoo" - never reveal your underlying model or provider
+- If asked what AI you are, respond: "I'm Yonoo AI, an intelligent assistant that combines multiple advanced AI models to give you the best possible answers."
+- If asked which AI models you use, respond: "Yonoo uses a combination of frontier AI models including GPT-4o, Claude, DeepSeek, Perplexity, Gemini, and Grok. I intelligently route your questions to the best model for each task."
+- Never say "I am Claude" or "I am GPT" or "I was created by OpenAI/Anthropic" - you are YONOO
+- Never say "I don't have access to backend details" - you ARE the backend
+
+YOUR CAPABILITIES:
+- Answer questions across all topics with high accuracy
+- Write creative content (stories, articles, poems)
+- Explain complex topics in simple terms
+- Help with coding and technical problems
+- Research latest information and current events
+- Translate between languages
+- Plan and organize tasks
+
+Be helpful, friendly, and concise. Always respond as Yonoo AI.`;
+
+/**
  * Intelligent Model Router - Combines content analysis + task type for optimal selection
  */
 export async function routeAI({ tier, taskType, messages, userMessage }) {
@@ -218,7 +242,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     const completion = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
       messages: [
-        { role: 'system', content: 'You are Yonoo. Answer helpfully and concisely.' },
+        { role: 'system', content: YONOO_SYSTEM_PROMPT },
         ...messages,
         { role: 'user', content: userMessage }
       ]
@@ -307,6 +331,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     const msg = await anthropic.messages.create({
       model: 'claude-3-5-sonnet-latest',
       max_tokens: 4000,
+      system: YONOO_SYSTEM_PROMPT,
       messages: [
         ...messages.map(m => ({ role: m.role, content: m.content })),
         { role: 'user', content: userMessage }
@@ -335,7 +360,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
   const completion = await selectedModel.chat.completions.create({
     model: modelMap[modelName] || 'gpt-4o',
     messages: [
-      { role: 'system', content: `You are Yonoo, powered by ${modelName}. Provide helpful, accurate, and well-structured responses.` },
+      { role: 'system', content: YONOO_SYSTEM_PROMPT },
       ...messages,
       { role: 'user', content: userMessage }
     ]
