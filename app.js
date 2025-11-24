@@ -224,6 +224,20 @@ messageInput.addEventListener('keypress', (e) => {
     }
 });
 
+// Handle prompt suggestion buttons
+const promptSuggestionBtns = document.querySelectorAll('.prompt-suggestion-btn');
+promptSuggestionBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-prompt');
+        messageInput.value = prompt + ' ';
+        messageInput.focus();
+        
+        // Auto-adjust textarea height
+        messageInput.style.height = 'auto';
+        messageInput.style.height = messageInput.scrollHeight + 'px';
+    });
+});
+
 async function sendMessage() {
     const message = messageInput.value.trim();
     
