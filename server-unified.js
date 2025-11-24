@@ -831,11 +831,12 @@ app.post("/yonoo/chat", async (req, res) => {
       });
     }
 
-    // 6. Return response with tier info
+    // 6. Return response with tier info and sources (if available from Perplexity)
     res.json({
       response: aiResponse.text,
       reply: aiResponse.text,
       model: aiResponse.model || 'Yonoo AI',
+      sources: aiResponse.sources || null,
       tier: tier,
       messagesRemaining: user.id ? await getMessagesRemaining(user.id, tier) : null
     });

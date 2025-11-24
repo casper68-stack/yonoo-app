@@ -368,10 +368,14 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
   
   console.log(`✅ Routed to ${modelName}: ${reasoning}`);
   
+  // Extract sources from Perplexity responses (they include citations)
+  const sources = modelName === 'Perplexity' && completion.citations ? completion.citations : null;
+  
   return {
     text: completion.choices[0].message.content,
     tokens: completion.usage?.total_tokens || 0,
     model: modelName,
-    reasoning: reasoning
+    reasoning: reasoning,
+    sources: sources
   };
 }

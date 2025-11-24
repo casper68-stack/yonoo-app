@@ -308,8 +308,8 @@ async function sendMessage() {
         }
         
         loadingDiv.remove();
-        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model });
-        addMessage('assistant', data.reply, data.model);
+        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, sources: data.sources });
+        addMessage('assistant', data.reply, data.model, data.sources);
         
         ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
         renderChatList();
@@ -325,7 +325,7 @@ async function sendMessage() {
     }
 }
 
-function addMessage(role, content, modelName = null) {
+function addMessage(role, content, modelName = null, sources = null) {
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${role}`;
     
@@ -349,6 +349,28 @@ function addMessage(role, content, modelName = null) {
                 <span>Powered by ${modelName}</span>
             `;
             wrapperDiv.appendChild(poweredByDiv);
+        }
+        
+        if (sources && sources.length > 0) {
+            const sourcesDiv = document.createElement('div');
+            sourcesDiv.className = 'sources';
+            sourcesDiv.innerHTML = `
+                <div class="sources-title">Sources:</div>
+                ${sources.map((source, i) => {
+                    // Handle both string URLs and object format {url, title}
+                    const url = typeof source === 'string' ? source : (source.url || source);
+                    const title = typeof source === 'object' ? (source.title || url) : url;
+                    const displayTitle = title.length > 60 ? title.substring(0, 60) + '...' : title;
+                    
+                    return `
+                        <a href="${url}" target="_blank" rel="noopener noreferrer" class="source-link">
+                            <span class="source-number">${i + 1}</span>
+                            <span class="source-text">${displayTitle}</span>
+                        </a>
+                    `;
+                }).join('')}
+            `;
+            wrapperDiv.appendChild(sourcesDiv);
         }
         
         const actionsDiv = createMessageActions(content);
@@ -468,8 +490,8 @@ async function regenerateResponse() {
             }
             
             loadingDiv.remove();
-            conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model });
-            addMessage('assistant', data.reply, data.model);
+            conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, sources: data.sources });
+            addMessage('assistant', data.reply, data.model, data.sources);
             
             ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
             
@@ -630,7 +652,7 @@ function loadChatById(chatId) {
     clearChatContainer();
     
     chat.messages.forEach(msg => {
-        addMessage(msg.role, msg.content, msg.model);
+        addMessage(msg.role, msg.content, msg.model, msg.sources);
     });
 }
 
