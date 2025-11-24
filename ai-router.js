@@ -34,6 +34,31 @@ const perplexity = process.env.PERPLEXITY_API_KEY
     })
   : null;
 
+// Provider availability diagnostics
+const PROVIDER_STATUS = {
+  openai: !!process.env.OPENAI_API_KEY,
+  anthropic: !!process.env.ANTHROPIC_API_KEY,
+  gemini: !!process.env.GOOGLE_API_KEY,
+  deepseek: !!process.env.DEEPSEEK_API_KEY,
+  grok: !!process.env.XAI_API_KEY,
+  perplexity: !!process.env.PERPLEXITY_API_KEY
+};
+
+// Log provider status on startup
+console.log('🔌 AI Provider Status:');
+console.log(`   OpenAI (GPT-4o): ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
+console.log(`   Anthropic (Claude): ${PROVIDER_STATUS.anthropic ? '✅' : '❌'}`);
+console.log(`   Google (Gemini): ${PROVIDER_STATUS.gemini ? '✅' : '❌'}`);
+console.log(`   DeepSeek: ${PROVIDER_STATUS.deepseek ? '✅' : '❌'}`);
+console.log(`   xAI (Grok): ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
+console.log(`   Perplexity: ${PROVIDER_STATUS.perplexity ? '✅' : '❌'}`);
+
+// Security warning for demo mode in production
+if (process.env.YONOO_DEMO_MODE === 'true') {
+  console.warn('⚠️  WARNING: DEMO MODE ENABLED - Free tier has access to all premium models!');
+  console.warn('⚠️  This should ONLY be enabled in development/testing. Disable for production.');
+}
+
 export const TIER_LIMITS = {
   free: { messagesPerDay: 50, imagesPerMonth: 0 },
   one: { messagesPerDay: -1, imagesPerMonth: 50 },
@@ -237,8 +262,11 @@ Be helpful, friendly, and concise. Always respond as Yonoo AI.`;
  * Intelligent Model Router - Combines content analysis + task type for optimal selection
  */
 export async function routeAI({ tier, taskType, messages, userMessage }) {
-  // Free tier always uses GPT-4o-mini for cost optimization
-  if (tier === 'free') {
+  // Demo mode: Enable intelligent routing for testing (set YONOO_DEMO_MODE=true)
+  const isDemoMode = process.env.YONOO_DEMO_MODE === 'true';
+  
+  // Free tier uses GPT-4o-mini UNLESS demo mode is enabled
+  if (tier === 'free' && !isDemoMode) {
     const completion = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
       messages: [
@@ -256,6 +284,10 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     };
   }
   
+  if (isDemoMode && tier === 'free') {
+    console.log('🎭 DEMO MODE: Enabling intelligent routing for free tier');
+  }
+  
   // INTELLIGENT ROUTING for paid tiers - analyze the actual message content!
   const analysis = analyzeQueryIntent(userMessage);
   
@@ -263,7 +295,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
   let modelName = '';
   let reasoning = '';
   
-  console.log(`🧠 Intelligent routing: Intent=${analysis.intent}, Complexity=${analysis.complexity}, Task=${taskType}`);
+  console.log(`🧠 Intelligent routing: Intent=${analysis.intent}, Complexity=${analysis.complexity}, Task=${taskType}, Tier=${tier}`);
+  console.log(`📊 Content analysis: Score=${analysis.score}, Confidence=${analysis.confidence}, Length=${analysis.length}`);
   
   // Priority 1: Content analysis (what the message is actually about)
   
@@ -302,6 +335,13 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     reasoning = 'Long context detected - using Gemini for extended context handling';
   }
   
+  // Translation → Grok (multilingual capabilities)
+  else if (analysis.intent === 'translation' && grok) {
+    selectedModel = grok;
+    modelName = 'Grok';
+    reasoning = 'Translation detected - using Grok for multilingual processing';
+  }
+  
   // Priority 2: Task type (from UI tile selection) - acts as fallback hint
   else if ((taskType === 'write' || taskType === 'create') && anthropic) {
     selectedModel = anthropic;
@@ -318,12 +358,47 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     modelName = 'DeepSeek';
     reasoning = 'Question task - using DeepSeek for deep reasoning';
   }
-  
-  // Default fallback: GPT-4o (most versatile, great for general queries)
-  else {
+  else if (taskType === 'fix' && openai) {
     selectedModel = openai;
     modelName = 'GPT-4o';
-    reasoning = 'General query - using GPT-4o for versatile performance';
+    reasoning = 'Fix task - using GPT-4o for debugging and problem-solving';
+  }
+  else if (taskType === 'plan' && gemini) {
+    selectedModel = gemini;
+    modelName = 'Gemini 2.0';
+    reasoning = 'Planning task - using Gemini for strategic thinking';
+  }
+  else if (taskType === 'translate' && grok) {
+    selectedModel = grok;
+    modelName = 'Grok';
+    reasoning = 'Translation task - using Grok for language processing';
+  }
+  else if (taskType === 'kids' && anthropic) {
+    selectedModel = anthropic;
+    modelName = 'Claude Sonnet 4';
+    reasoning = 'Kids content - using Claude for safe, engaging responses';
+  }
+  
+  // Priority 3: Fallback with round-robin distribution
+  // This ensures all AIs get used even for generic queries
+  else {
+    const availableModels = [];
+    
+    if (anthropic) availableModels.push({ model: anthropic, name: 'Claude Sonnet 4', reason: 'Creative and nuanced responses' });
+    if (perplexity) availableModels.push({ model: perplexity, name: 'Perplexity', reason: 'Research capabilities' });
+    if (deepseek) availableModels.push({ model: deepseek, name: 'DeepSeek', reason: 'Analytical reasoning' });
+    if (gemini) availableModels.push({ model: gemini, name: 'Gemini 2.0', reason: 'Long context handling' });
+    if (grok) availableModels.push({ model: grok, name: 'Grok', reason: 'Conversational and witty' });
+    availableModels.push({ model: openai, name: 'GPT-4o', reason: 'Versatile general performance' });
+    
+    // Use a simple hash of the message to distribute queries
+    const messageHash = userMessage.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const selectedIndex = messageHash % availableModels.length;
+    const selected = availableModels[selectedIndex];
+    
+    selectedModel = selected.model;
+    modelName = selected.name;
+    reasoning = `General query - balanced routing to ${selected.name} (${selected.reason})`;
   }
   
   // Execute the request with selected model
