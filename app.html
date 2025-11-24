@@ -269,32 +269,26 @@
             font-weight: 600;
         }
 
-        .ai-selector {
-            display: flex;
-            gap: 12px;
-            margin-left: auto;
+        .powered-by {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: rgba(61, 248, 198, 0.08);
+            border: 1px solid rgba(61, 248, 198, 0.2);
+            border-radius: 6px;
+            font-size: 11px;
+            color: var(--neon-mint, #3DF8C6);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
-        .ai-option {
-            padding: 8px 16px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 8px;
-            cursor: pointer;
-            color: var(--mist-grey, #A9B3C1);
-            font-size: 13px;
-            transition: all 0.2s;
-        }
-
-        .ai-option:hover {
-            border-color: var(--neon-mint, #3DF8C6);
-            color: var(--pure-white, #FFFFFF);
-        }
-
-        .ai-option.active {
-            background: var(--neon-mint, #3DF8C6);
-            color: var(--deep-space-black, #050507);
-            border-color: var(--neon-mint, #3DF8C6);
+        .powered-by svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0.8;
         }
 
         .nav-links {
@@ -541,10 +535,6 @@
                 transition: opacity 0.2s ease;
             }
 
-            .ai-selector {
-                display: none;
-            }
-
             .nav-links {
                 display: flex;
             }
@@ -771,11 +761,6 @@
                     </button>
                 </div>
 
-                <div class="ai-selector">
-                    <button class="ai-option active" data-model="gpt">GPT</button>
-                    <button class="ai-option" data-model="claude">Claude</button>
-                </div>
-                
                 <div class="nav-links">
                     <a href="/static/manifest.html" class="nav-link">Manifesto</a>
                     <a href="/pricing.html" class="nav-link">Pricing</a>

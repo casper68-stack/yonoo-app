@@ -4,6 +4,18 @@
 Yonoo is a web-based AI chat assistant designed to provide specialized help across various task types (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids). It features a clean chat interface where users can select a task category and interact with a tailored AI. Built as a single-page application with a Node.js/Express backend, Yonoo integrates with OpenAI's and Anthropic's APIs to deliver intelligent, context-aware responses. The project's vision is to offer a comprehensive AI solution, aiming for a significant market presence by providing a versatile and user-friendly experience. A token-based authentication system has been implemented to secure the subscription model, preventing unauthorized premium access. The project also features a Spotify-style family invite system for shared subscriptions.
 
 ## User Preferences
+
+## Recent Changes
+
+**November 24, 2025 - AI Attribution System with "Powered by" Badges (COMPLETE)**
+- **Removed non-functional GPT/Claude selector buttons** - They were visual-only elements with no functionality
+- **Added "Powered by [AI Name]" badges** - Each AI response now shows which model answered
+- **Transparent AI routing** - Users can see which AI (GPT-4o, Claude Sonnet 4, DeepSeek, Perplexity, Gemini, Grok) provided their answer
+- **Backend enhancement** - server-unified.js now passes model name from ai-router.js to frontend
+- **Frontend display** - Lightning bolt icon with neon mint badge appears below each assistant message
+- **Trust building** - Shows users that intelligent routing is real and working
+- **All 6 AIs get credit** - Each frontier model gets attribution when they provide the best answer
+- **Chat history support** - Model names are saved with messages and displayed when loading past conversations
 Preferred communication style: Simple, everyday language.
 
 ## System Architecture

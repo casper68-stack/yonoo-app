@@ -105,7 +105,6 @@ const ChatState = {
 };
 
 let currentTaskType = 'default';
-let selectedAIModel = 'gpt';
 let currentChatId = null;
 let conversationHistory = [];
 
@@ -113,7 +112,6 @@ const chatContainer = document.getElementById('chatContainer');
 const messageInput = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendBtn');
 const taskButtons = document.querySelectorAll('.task-btn');
-const aiOptions = document.querySelectorAll('.ai-option');
 const sidebarToggle = document.getElementById('sidebarToggle');
 const sidebar = document.getElementById('sidebar');
 const newChatBtn = document.getElementById('newChatBtn');
@@ -319,8 +317,8 @@ async function sendMessage() {
         }
         
         loadingDiv.remove();
-        conversationHistory.push({ role: 'assistant', content: data.reply });
-        addMessage('assistant', data.reply);
+        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model });
+        addMessage('assistant', data.reply, data.model);
         
         ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
         renderChatList();
@@ -336,7 +334,7 @@ async function sendMessage() {
     }
 }
 
-function addMessage(role, content) {
+function addMessage(role, content, modelName = null) {
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${role}`;
     
@@ -350,6 +348,18 @@ function addMessage(role, content) {
     wrapperDiv.appendChild(contentDiv);
     
     if (role === 'assistant') {
+        if (modelName) {
+            const poweredByDiv = document.createElement('div');
+            poweredByDiv.className = 'powered-by';
+            poweredByDiv.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/>
+                </svg>
+                <span>Powered by ${modelName}</span>
+            `;
+            wrapperDiv.appendChild(poweredByDiv);
+        }
+        
         const actionsDiv = createMessageActions(content);
         wrapperDiv.appendChild(actionsDiv);
     }
@@ -468,8 +478,8 @@ async function regenerateResponse() {
             }
             
             loadingDiv.remove();
-            conversationHistory.push({ role: 'assistant', content: data.reply });
-            addMessage('assistant', data.reply);
+            conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model });
+            addMessage('assistant', data.reply, data.model);
             
             ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
             
@@ -630,7 +640,7 @@ function loadChatById(chatId) {
     clearChatContainer();
     
     chat.messages.forEach(msg => {
-        addMessage(msg.role, msg.content);
+        addMessage(msg.role, msg.content, msg.model);
     });
 }
 
