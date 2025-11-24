@@ -7,6 +7,11 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 24, 2025 - UX Improvements: Branded Placeholder & "thinking..." Indicator**
+- **Landing Page Placeholder** - Changed from "Ask Yonoo anything..." to "Ask, and Yonoo it..." to create brand verb and encourage engagement
+- **Chat Loading Indicator** - Replaced animated dots with simple "thinking..." text for cleaner, more transparent AI processing state
+- **Pricing Page Language** - Restored auto-detect language feature (German/English/Italian based on browser settings)
+
 **November 24, 2025 - Intelligent AI Routing System Across All 6 Frontier Models (ARCHITECT-APPROVED)**
 - **Balanced AI Distribution** - Fixed routing to distribute queries across all 6 AI models instead of only GPT-4o Mini
 - **Content-Based Intelligent Routing** - Analyzes query intent and routes to best AI:

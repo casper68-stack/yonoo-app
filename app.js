@@ -682,11 +682,7 @@ function showLoading() {
     
     const loadingDiv = document.createElement('div');
     loadingDiv.className = 'message-content loading';
-    loadingDiv.innerHTML = `
-        <div class="loading-dot"></div>
-        <div class="loading-dot"></div>
-        <div class="loading-dot"></div>
-    `;
+    loadingDiv.textContent = 'thinking...';
     
     messageDiv.appendChild(loadingDiv);
     chatContainer.appendChild(messageDiv);
