@@ -434,16 +434,36 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     'Grok': 'grok-3'
   };
   
-  const completion = await selectedModel.chat.completions.create({
-    model: modelMap[modelName] || 'gpt-4o',
-    messages: [
-      { role: 'system', content: YONOO_SYSTEM_PROMPT },
-      ...messages,
-      { role: 'user', content: userMessage }
-    ]
-  });
-  
-  console.log(`✅ Routed to ${modelName}: ${reasoning}`);
+  let completion;
+  try {
+    completion = await selectedModel.chat.completions.create({
+      model: modelMap[modelName] || 'gpt-4o',
+      messages: [
+        { role: 'system', content: YONOO_SYSTEM_PROMPT },
+        ...messages,
+        { role: 'user', content: userMessage }
+      ]
+    });
+    
+    console.log(`✅ Routed to ${modelName}: ${reasoning}`);
+  } catch (error) {
+    console.error(`❌ ${modelName} API error: ${error.status} - ${error.message}`);
+    console.log(`🔄 Falling back to GPT-4o...`);
+    
+    // Fallback to GPT-4o if the selected model fails
+    completion = await openai.chat.completions.create({
+      model: 'gpt-4o',
+      messages: [
+        { role: 'system', content: YONOO_SYSTEM_PROMPT },
+        ...messages,
+        { role: 'user', content: userMessage }
+      ]
+    });
+    
+    modelName = 'GPT-4o';
+    reasoning = `Fallback to GPT-4o (${modelName} unavailable)`;
+    console.log(`✅ Fallback successful: ${reasoning}`);
+  }
   
   // Extract sources from Perplexity responses (they include citations)
   const sources = modelName === 'Perplexity' && completion.citations ? completion.citations : null;
