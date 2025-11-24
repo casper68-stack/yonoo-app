@@ -280,6 +280,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
       text: completion.choices[0].message.content,
       tokens: completion.usage?.total_tokens || 0,
       model: 'GPT-4o Mini',
+      modelId: 'openai-gpt-4o-mini',
+      provider: 'openai',
       reasoning: 'Free tier - optimized for speed and cost'
     };
   }
@@ -419,6 +421,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
       text: msg.content[0].text,
       tokens: 0,
       model: modelName,
+      modelId: 'anthropic-claude-sonnet-4',
+      provider: 'anthropic',
       reasoning: reasoning
     };
   }
@@ -430,6 +434,23 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     'DeepSeek': 'deepseek-chat',
     'Perplexity': 'llama-3.1-sonar-large-128k-online',
     'Grok': 'grok-3'
+  };
+  
+  // Model ID and provider mapping
+  const modelIdMap = {
+    'GPT-4o': 'openai-gpt-4o',
+    'Gemini 2.0': 'google-gemini-2.0-flash',
+    'DeepSeek': 'deepseek-chat',
+    'Perplexity': 'perplexity-sonar-large',
+    'Grok': 'xai-grok-3'
+  };
+  
+  const providerMap = {
+    'GPT-4o': 'openai',
+    'Gemini 2.0': 'google',
+    'DeepSeek': 'deepseek',
+    'Perplexity': 'perplexity',
+    'Grok': 'xai'
   };
   
   let completion;
@@ -470,6 +491,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     text: completion.choices[0].message.content,
     tokens: completion.usage?.total_tokens || 0,
     model: modelName,
+    modelId: modelIdMap[modelName] || 'openai-gpt-4o',
+    provider: providerMap[modelName] || 'openai',
     reasoning: reasoning,
     sources: sources
   };
