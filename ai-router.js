@@ -429,7 +429,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     'Gemini 2.0': 'gemini-2.0-flash-exp',
     'DeepSeek': 'deepseek-chat',
     'Perplexity': 'llama-3.1-sonar-large-128k-online',
-    'Grok': 'grok-beta'
+    'Grok': 'grok-3'
   };
   
   const completion = await selectedModel.chat.completions.create({
