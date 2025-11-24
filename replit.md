@@ -7,10 +7,16 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 24, 2025 - Enhanced Model Attribution with Provider Labels**
+- **MODEL_LABELS Mapping** - Added display labels showing "Model Name · Provider" format (e.g., "GPT-4o · OpenAI", "Claude Sonnet 4 · Anthropic")
+- **modelId & provider Fields** - Backend now returns modelId and provider for all AI responses for better tracking
+- **Enhanced Attribution Badges** - "Powered by" badges now show provider name alongside model (e.g., "Powered by GPT-4o · OpenAI")
+- **Analytics Ready** - Full modelId/provider tracking enables better usage analytics and cost attribution
+
 **November 24, 2025 - Social Media Meta Tags for Link Previews**
 - **Open Graph Tags** - Added Facebook/LinkedIn social preview tags to all main pages (index.html, app.html, pricing.html)
 - **Twitter Cards** - Added Twitter-specific meta tags for rich link previews with @yonoo_ai handle
-- **Social Preview Image** - Using existing logo as placeholder (yonoo-logo-primary-large.png)
+- **Social Preview Image** - Using yonoo-social-preview.png (circular badge with logo + .ai + tagline)
 - **SEO Enhancement** - All shared links now display branded title, description ("6 AIs. 1 Human. Zero bullshit."), and image
 
 **November 24, 2025 - UX Improvements: Branded Placeholder & "thinking..." Indicator**

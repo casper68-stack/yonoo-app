@@ -1,5 +1,16 @@
 import { i18n } from './translations.js';
 
+// Model display labels with provider names
+const MODEL_LABELS = {
+  "openai-gpt-4o": "GPT-4o · OpenAI",
+  "openai-gpt-4o-mini": "GPT-4o Mini · OpenAI",
+  "anthropic-claude-sonnet-4": "Claude Sonnet 4 · Anthropic",
+  "google-gemini-2.0-flash": "Gemini 2.0 · Google",
+  "xai-grok-3": "Grok 3 · xAI",
+  "deepseek-chat": "DeepSeek Chat",
+  "perplexity-sonar-large": "Perplexity · Sonar"
+};
+
 const ChatState = {
     STORAGE_KEY: 'yonoo_chats',
     FEEDBACK_KEY: 'yonoo_feedback',
@@ -305,9 +316,9 @@ async function sendMessage() {
         }
         
         loadingDiv.remove();
-        console.log('🔍 DEBUG: Model received from server:', data.model);
-        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, sources: data.sources });
-        addMessage('assistant', data.reply, data.model, data.sources);
+        console.log('🔍 DEBUG: Model received from server:', data.model, 'ModelId:', data.modelId);
+        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources });
+        addMessage('assistant', data.reply, data.model, data.modelId, data.sources);
         
         ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
         renderChatList();
@@ -323,7 +334,7 @@ async function sendMessage() {
     }
 }
 
-function addMessage(role, content, modelName = null, sources = null) {
+function addMessage(role, content, modelName = null, modelId = null, sources = null) {
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${role}`;
     
@@ -337,14 +348,17 @@ function addMessage(role, content, modelName = null, sources = null) {
     wrapperDiv.appendChild(contentDiv);
     
     if (role === 'assistant') {
-        if (modelName) {
+        if (modelName || modelId) {
+            // Use MODEL_LABELS if modelId is available, otherwise fallback to modelName
+            const displayLabel = modelId && MODEL_LABELS[modelId] ? MODEL_LABELS[modelId] : modelName;
+            
             const poweredByDiv = document.createElement('div');
             poweredByDiv.className = 'powered-by';
             poweredByDiv.innerHTML = `
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/>
                 </svg>
-                <span>Powered by ${modelName}</span>
+                <span>Powered by ${displayLabel}</span>
             `;
             wrapperDiv.appendChild(poweredByDiv);
         }
@@ -488,8 +502,8 @@ async function regenerateResponse() {
             }
             
             loadingDiv.remove();
-            conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, sources: data.sources });
-            addMessage('assistant', data.reply, data.model, data.sources);
+            conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources });
+            addMessage('assistant', data.reply, data.model, data.modelId, data.sources);
             
             ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
             
@@ -650,7 +664,7 @@ function loadChatById(chatId) {
     clearChatContainer();
     
     chat.messages.forEach(msg => {
-        addMessage(msg.role, msg.content, msg.model, msg.sources);
+        addMessage(msg.role, msg.content, msg.model, msg.modelId, msg.sources);
     });
 }
 

@@ -847,6 +847,8 @@ app.post("/yonoo/chat", async (req, res) => {
       response: aiResponse.text,
       reply: aiResponse.text,
       model: aiResponse.model || 'Yonoo AI',
+      modelId: aiResponse.modelId || null,
+      provider: aiResponse.provider || null,
       sources: aiResponse.sources || null,
       tier: tier,
       messagesRemaining: user.id ? await getMessagesRemaining(user.id, tier) : null
