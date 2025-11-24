@@ -58,6 +58,12 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .sidebar-logo:hover {
+            color: var(--neon-mint, #3DF8C6);
         }
 
         .logo-eyes-small {
@@ -695,13 +701,15 @@
     <div class="app-container">
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <div class="sidebar-logo">
-                    Yonoo
-                    <div class="logo-eyes-small">
-                        <span class="eye-small"></span>
-                        <span class="eye-small"></span>
+                <a href="/" style="text-decoration: none; color: inherit;">
+                    <div class="sidebar-logo">
+                        Yonoo
+                        <div class="logo-eyes-small">
+                            <span class="eye-small"></span>
+                            <span class="eye-small"></span>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
             
             <button class="new-chat-btn" id="newChatBtn">
