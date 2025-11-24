@@ -233,14 +233,6 @@ taskButtons.forEach(btn => {
     });
 });
 
-aiOptions.forEach(option => {
-    option.addEventListener('click', () => {
-        aiOptions.forEach(o => o.classList.remove('active'));
-        option.classList.add('active');
-        selectedAIModel = option.dataset.model;
-    });
-});
-
 sendBtn.addEventListener('click', sendMessage);
 messageInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -284,7 +276,6 @@ async function sendMessage() {
             body: JSON.stringify({
                 message: message,
                 taskType: currentTaskType,
-                aiModel: selectedAIModel,
                 conversationHistory: conversationHistory.slice(0, -1),
                 userEmail: userEmail,
                 userId: userId
@@ -445,7 +436,6 @@ async function regenerateResponse() {
                 body: JSON.stringify({
                     message: lastUserMessage.content,
                     taskType: currentTaskType,
-                    aiModel: selectedAIModel,
                     conversationHistory: conversationHistory.slice(0, -1),
                     userEmail: userEmail,
                     userId: userId
