@@ -154,36 +154,19 @@ document.addEventListener('click', (e) => {
 });
 
 backBtn.addEventListener('click', () => {
-    // Return to task selection view on mobile
-    document.body.classList.remove('mobile-chat-active');
-    
-    // Explicitly close sidebar
-    sidebar.classList.add('collapsed');
-    
-    // Clear chat state
-    clearChatContainer();
-    conversationHistory = [];
-    currentChatId = null;
-    
-    // Reset task selection to default
-    taskButtons.forEach(b => b.classList.remove('active'));
-    const defaultBtn = document.querySelector('.task-btn[data-task="default"]');
-    if (defaultBtn) {
-        defaultBtn.classList.add('active');
-    }
-    currentTaskType = 'default';
-    
-    // Show welcome message
-    chatContainer.innerHTML = `
-        <div class="welcome-message">
-            <h2>Welcome to Yonoo</h2>
-            <p>You Only Need One AI. Choose a task above and start chatting!</p>
-        </div>
-    `;
-    
-    // Update chat list for default task
-    renderChatList();
+    // Navigate back to home page
+    window.location.href = '/';
 });
+
+// Make logo clickable to go home
+const sidebarLogo = document.querySelector('.sidebar-logo');
+if (sidebarLogo) {
+    sidebarLogo.style.cursor = 'pointer';
+    sidebarLogo.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = '/';
+    });
+}
 
 newChatBtn.addEventListener('click', () => {
     const newChat = ChatState.newChat(currentTaskType);
