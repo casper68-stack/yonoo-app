@@ -7,6 +7,22 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 24, 2025 - Intelligent AI Routing System Across All 6 Frontier Models (ARCHITECT-APPROVED)**
+- **Balanced AI Distribution** - Fixed routing to distribute queries across all 6 AI models instead of only GPT-4o Mini
+- **Content-Based Intelligent Routing** - Analyzes query intent and routes to best AI:
+  - Creative writing → Claude Sonnet 4 (superior storytelling)
+  - Research/latest info → Perplexity (real-time search capabilities)
+  - Analytical/reasoning → DeepSeek (complex reasoning power)
+  - Coding tasks → GPT-4o (code expertise)
+  - Long context → Gemini 2.0 (extended context window)
+  - Translation → Grok (multilingual processing)
+- **Task-Type Routing** - All 9 UI tiles influence AI selection (Write→Claude, Learn→Perplexity, Ask→DeepSeek, Fix→GPT-4o, Plan→Gemini, Translate→Grok, Kids→Claude, Create→Claude, General→Round-robin)
+- **Round-Robin Fallback** - General queries distributed evenly across all available AIs using message hash
+- **Demo Mode** - YONOO_DEMO_MODE environment variable enables intelligent routing for testing (includes production safety warnings)
+- **Provider Diagnostics** - Startup logging shows availability of all 6 AI providers with status indicators
+- **Enhanced Logging** - Routing decisions now log intent, complexity, score, confidence, tier, and selected model for debugging
+- **Graceful Degradation** - System handles missing API keys and falls back to available providers
+
 **November 24, 2025 - Complete Trust, Attribution & Source Citation System (ARCHITECT-APPROVED)**
 - **AI Attribution Badges** - Every response displays "⚡ Powered by [Model Name]" showing which AI answered (GPT-4o, Claude Sonnet 4, DeepSeek, Perplexity, Gemini 2.0, Grok)
 - **Source Citations** - Perplexity research responses now display clickable source links in a dedicated "Sources" section
