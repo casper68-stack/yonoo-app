@@ -7,6 +7,20 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 24, 2025 - Complete Trust, Attribution & Source Citation System (ARCHITECT-APPROVED)**
+- **AI Attribution Badges** - Every response displays "⚡ Powered by [Model Name]" showing which AI answered (GPT-4o, Claude Sonnet 4, DeepSeek, Perplexity, Gemini 2.0, Grok)
+- **Source Citations** - Perplexity research responses now display clickable source links in a dedicated "Sources" section
+- **Message Action Buttons** - All assistant messages now have Copy, Thumbs Up/Down, Regenerate, and Share buttons
+- **Trust & Safety Page** - Comprehensive compliance page at `/static/trust.html` with:
+  - Clear disclaimers that "Yonoo AI can make mistakes"
+  - No liability for errors or consequences
+  - Prohibited uses and responsible AI practices
+  - Understanding AI limitations (hallucinations, bias, reasoning errors)
+  - Data privacy and security information
+  - Based on best practices from OpenAI, Anthropic, and Google
+- **Bug Fixes** - Fixed chat system to work without GPT/Claude selector buttons (removed unused code)
+- **Navigation Updates** - Added "Trust & Safety" link to all pages (index.html, app.html)
+
 **November 24, 2025 - AI Attribution System with "Powered by" Badges (COMPLETE)**
 - **Removed non-functional GPT/Claude selector buttons** - They were visual-only elements with no functionality
 - **Added "Powered by [AI Name]" badges** - Each AI response now shows which model answered
