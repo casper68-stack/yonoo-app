@@ -25,7 +25,7 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 40327
+localPort = 35329
 externalPort = 5173
 
 [[ports]]
@@ -75,4 +75,3 @@ outputType = "webview"
 [userenv]
 
 [userenv.development]
-YONOO_DEMO_MODE = "true"

@@ -308,6 +308,7 @@ async function sendMessage() {
         }
         
         loadingDiv.remove();
+        console.log('🔍 DEBUG: Model received from server:', data.model);
         conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, sources: data.sources });
         addMessage('assistant', data.reply, data.model, data.sources);
         

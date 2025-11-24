@@ -13,23 +13,19 @@ const gemini = process.env.GOOGLE_API_KEY
     })
   : null;
 
-// Temporarily disable DeepSeek - insufficient balance
-const deepseek = null;
-// const deepseek = process.env.DEEPSEEK_API_KEY
-//   ? new OpenAI({ 
-//       apiKey: process.env.DEEPSEEK_API_KEY,
-//       baseURL: 'https://api.deepseek.com'
-//     })
-//   : null;
+const deepseek = process.env.DEEPSEEK_API_KEY
+  ? new OpenAI({ 
+      apiKey: process.env.DEEPSEEK_API_KEY,
+      baseURL: 'https://api.deepseek.com'
+    })
+  : null;
 
-// Temporarily disable Grok due to API issues
-const grok = null;
-// const grok = process.env.XAI_API_KEY
-//   ? new OpenAI({ 
-//       apiKey: process.env.XAI_API_KEY,
-//       baseURL: 'https://api.x.ai/v1'
-//     })
-//   : null;
+const grok = process.env.XAI_API_KEY
+  ? new OpenAI({ 
+      apiKey: process.env.XAI_API_KEY,
+      baseURL: 'https://api.x.ai/v1'
+    })
+  : null;
 
 const perplexity = process.env.PERPLEXITY_API_KEY
   ? new OpenAI({ 
