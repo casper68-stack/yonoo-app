@@ -262,14 +262,14 @@ function checkAnonymousMessageLimit(ip) {
     limit.resetTime = now + oneDay;
   }
   
-  if (limit.count >= 5) {
+  if (limit.count >= 25) {
     return { allowed: false, remaining: 0 };
   }
   
   limit.count++;
   anonMessageLimits.set(ip, limit);
   
-  return { allowed: true, remaining: 5 - limit.count };
+  return { allowed: true, remaining: 25 - limit.count };
 }
 
 function getAIConfig(taskType) {
@@ -726,7 +726,7 @@ app.post("/yonoo/chat", async (req, res) => {
         console.log(`🚫 Anonymous user from ${clientIp} reached message limit`);
         return res.status(403).json({ 
           error: 'signup_required',
-          message: 'You have reached the limit of 5 free messages. Create a free account to continue chatting!',
+          message: 'You have used your 25 free messages. Enter your email to continue with 50 messages/day, forever free!',
           messagesRemaining: 0
         });
       }
