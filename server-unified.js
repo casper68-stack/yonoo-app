@@ -1041,7 +1041,7 @@ app.post('/api/create-checkout-session', async (req, res) => {
     
     // For Family plan, redirect to family dashboard with session ID for auto-login
     const successUrl = tierName === 'Family' 
-      ? `${baseUrl}/family/dashboard?session_id={CHECKOUT_SESSION_ID}&welcome=true`
+      ? `${baseUrl}/family-dashboard.html?session_id={CHECKOUT_SESSION_ID}&welcome=1`
       : `${baseUrl}/?checkout=success&session_id={CHECKOUT_SESSION_ID}&tier=${tierName}`;
     
     const session = await stripe.checkout.sessions.create({

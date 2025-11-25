@@ -7,6 +7,15 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 25, 2025 - Fixed Family Plan Invite Link Display (CRITICAL BUG FIX)**
+- **Root Cause** - Frontend was accessing flat data structure but API returned nested `familyGroup` object
+- **Invite Link Fix** - Updated family-dashboard.html to properly parse `data.familyGroup.inviteCode` instead of `data.invite_code`
+- **URL Format Fix** - Changed invite URL to use correct filename: `/family-join.html?code=...` 
+- **Stripe Redirect Fix** - Updated checkout success URL from `/family/dashboard?welcome=true` to `/family-dashboard.html?welcome=1`
+- **Welcome Banner** - Added URL parameter detection to show welcome message after first purchase
+- **API Structure** - Confirmed backend returns: `{success: true, familyGroup: {inviteCode, members, maxMembers, isAdmin}}`
+- **Testing Required** - Complete end-to-end flow: Purchase Family plan → See welcome banner → Copy invite link → Share with family member → Member joins successfully
+
 **November 24, 2025 - Enhanced Model Attribution with Provider Labels**
 - **MODEL_LABELS Mapping** - Added display labels showing "Model Name · Provider" format (e.g., "GPT-4o · OpenAI", "Claude Sonnet 4 · Anthropic")
 - **modelId & provider Fields** - Backend now returns modelId and provider for all AI responses for better tracking

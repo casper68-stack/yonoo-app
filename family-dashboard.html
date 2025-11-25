@@ -616,8 +616,8 @@
                     return;
                 }
 
-                familyData = data;
-                displayFamilyDetails(data);
+                familyData = data.familyGroup;
+                displayFamilyDetails(data.familyGroup);
             } catch (error) {
                 console.error('Error loading family details:', error);
                 showError('Network error. Please try again.');
@@ -631,22 +631,28 @@
             document.getElementById('upgradePrompt').style.display = 'none';
             document.getElementById('dashboardContent').style.display = 'block';
 
-            // Set invite link
-            const inviteUrl = `${window.location.origin}/family/join?code=${data.invite_code}`;
+            // Show welcome banner if URL has ?welcome=1
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('welcome') === '1') {
+                document.getElementById('welcomeBanner').classList.add('show');
+            }
+
+            // Set invite link - use inviteCode (camelCase from API)
+            const inviteUrl = `${window.location.origin}/family-join.html?code=${data.inviteCode}`;
             document.getElementById('inviteLink').textContent = inviteUrl;
 
-            // Set member count
+            // Set member count - use maxMembers (camelCase from API)
             const currentMembers = data.members.length;
-            const maxMembers = data.max_members || 5;
+            const maxMembers = data.maxMembers || 5;
             document.getElementById('memberCount').textContent = `${currentMembers}/${maxMembers} members`;
 
             // Display members
             const membersList = document.getElementById('membersList');
             membersList.innerHTML = '';
 
-            // Add existing members
+            // Add existing members - use isAdmin (camelCase from API)
             data.members.forEach(member => {
-                const memberItem = createMemberItem(member, data.is_admin);
+                const memberItem = createMemberItem(member, data.isAdmin);
                 membersList.appendChild(memberItem);
             });
 
@@ -680,7 +686,7 @@
             const meta = document.createElement('div');
             meta.className = 'member-meta';
 
-            if (member.is_family_admin) {
+            if (member.isAdmin) {
                 const badge = document.createElement('span');
                 badge.className = 'role-badge';
                 badge.textContent = 'Admin';
