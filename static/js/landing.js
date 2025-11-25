@@ -118,6 +118,26 @@ function initializeEventListeners() {
             }
         });
     }
+    
+    // Voluntary signup button in chat interface
+    const voluntarySignupBtn = document.getElementById('voluntarySignupBtn');
+    if (voluntarySignupBtn) {
+        voluntarySignupBtn.addEventListener('click', showSignupModal);
+    }
+    
+    // Hide upgrade bar if already authenticated
+    updateUpgradeBarVisibility();
+}
+
+function updateUpgradeBarVisibility() {
+    const upgradeBar = document.getElementById('chatUpgradeBar');
+    if (!upgradeBar) return;
+    
+    if (isAuthenticated) {
+        upgradeBar.classList.add('hidden');
+    } else {
+        upgradeBar.classList.remove('hidden');
+    }
 }
 
 function loadChatInterface() {
@@ -417,6 +437,7 @@ async function handleModalSignup() {
             
             hideSignupModal();
             updateMessageCountIndicator();
+            updateUpgradeBarVisibility();
             
             setTimeout(() => {
                 window.location.href = '/app';

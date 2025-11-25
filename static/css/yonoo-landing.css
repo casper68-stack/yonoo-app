@@ -1205,11 +1205,61 @@ body {
 }
 
 .message-count-indicator {
-    margin-top: 12px;
+    margin-top: 8px;
     text-align: center;
     font-size: 13px;
     color: var(--mist-grey);
     display: none;
+}
+
+/* Chat Upgrade Bar */
+.chat-upgrade-bar {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--mist-grey);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.chat-upgrade-bar.hidden {
+    display: none;
+}
+
+.upgrade-text {
+    color: var(--mist-grey);
+}
+
+.upgrade-link-btn {
+    background: none;
+    border: none;
+    color: var(--neon-mint);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0;
+    transition: opacity 0.2s ease;
+}
+
+.upgrade-link-btn:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+.upgrade-divider {
+    color: rgba(255,255,255,0.3);
+}
+
+.upgrade-link {
+    color: var(--mist-grey);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.upgrade-link:hover {
+    color: var(--neon-mint);
 }
 
 /* ========================================
