@@ -155,7 +155,7 @@ function renderChatHistory() {
 async function sendMessage(text) {
     if (!text.trim()) return;
     
-    if (!isAuthenticated && anonMessageCount >= 5) {
+    if (!isAuthenticated && anonMessageCount >= 25) {
         showSignupModal();
         return;
     }
@@ -268,7 +268,7 @@ function incrementMessageCount() {
     localStorage.setItem('yonoo_anon_messages', anonMessageCount.toString());
     updateMessageCountIndicator();
     
-    if (anonMessageCount >= 5) {
+    if (anonMessageCount >= 25) {
         setTimeout(() => {
             showSignupModal();
         }, 1000);
@@ -280,8 +280,9 @@ function updateMessageCountIndicator() {
     if (!indicator) return;
     
     if (!isAuthenticated && anonMessageCount > 0) {
-        const remaining = Math.max(0, 5 - anonMessageCount);
-        if (remaining > 0) {
+        const remaining = Math.max(0, 25 - anonMessageCount);
+        if (remaining > 0 && remaining <= 10) {
+            // Only show countdown when close to limit (10 or fewer remaining)
             indicator.textContent = `${remaining} free message${remaining === 1 ? '' : 's'} remaining`;
             indicator.style.display = 'block';
         } else {
