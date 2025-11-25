@@ -8,7 +8,8 @@ const MODEL_LABELS = {
   "google-gemini-2.0-flash": "Gemini 2.0 · Google",
   "xai-grok-3": "Grok 3 · xAI",
   "deepseek-chat": "DeepSeek Chat",
-  "perplexity-sonar-large": "Perplexity · Sonar"
+  "perplexity-sonar-large": "Perplexity · Sonar",
+  "meta-llama-3.3-70b": "Llama 3.3 · Meta"
 };
 
 const ChatState = {

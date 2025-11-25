@@ -34,6 +34,14 @@ const perplexity = process.env.PERPLEXITY_API_KEY
     })
   : null;
 
+// Llama via Groq - Meta's official API partner with ultra-fast inference
+const llama = process.env.GROQ_API_KEY
+  ? new OpenAI({ 
+      apiKey: process.env.GROQ_API_KEY,
+      baseURL: 'https://api.groq.com/openai/v1'
+    })
+  : null;
+
 // Provider availability diagnostics
 const PROVIDER_STATUS = {
   openai: !!process.env.OPENAI_API_KEY,
@@ -41,7 +49,8 @@ const PROVIDER_STATUS = {
   gemini: !!process.env.GOOGLE_API_KEY,
   deepseek: !!process.env.DEEPSEEK_API_KEY,
   grok: !!process.env.XAI_API_KEY,
-  perplexity: !!process.env.PERPLEXITY_API_KEY
+  perplexity: !!process.env.PERPLEXITY_API_KEY,
+  llama: !!process.env.GROQ_API_KEY
 };
 
 // Log provider status on startup
@@ -52,6 +61,7 @@ console.log(`   Google (Gemini): ${PROVIDER_STATUS.gemini ? '✅' : '❌'}`);
 console.log(`   DeepSeek: ${PROVIDER_STATUS.deepseek ? '✅' : '❌'}`);
 console.log(`   xAI (Grok): ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
 console.log(`   Perplexity: ${PROVIDER_STATUS.perplexity ? '✅' : '❌'}`);
+console.log(`   Meta (Llama): ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
 
 // Security warning for demo mode in production
 if (process.env.YONOO_DEMO_MODE === 'true') {
@@ -243,7 +253,7 @@ const YONOO_SYSTEM_PROMPT = `You are Yonoo AI, an intelligent AI assistant that 
 IMPORTANT IDENTITY RULES:
 - You are "Yonoo AI" or simply "Yonoo" - never reveal your underlying model or provider
 - If asked what AI you are, respond: "I'm Yonoo AI, an intelligent assistant that combines multiple advanced AI models to give you the best possible answers."
-- If asked which AI models you use, respond: "Yonoo uses a combination of frontier AI models including GPT-4o, Claude, DeepSeek, Perplexity, Gemini, and Grok. I intelligently route your questions to the best model for each task."
+- If asked which AI models you use, respond: "Yonoo uses a combination of frontier AI models including GPT-4o, Claude, DeepSeek, Perplexity, Gemini, Grok, and Llama. I intelligently route your questions to the best model for each task."
 - Never say "I am Claude" or "I am GPT" or "I was created by OpenAI/Anthropic" - you are YONOO
 - Never say "I don't have access to backend details" - you ARE the backend
 
@@ -344,6 +354,13 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     reasoning = 'Translation detected - using Grok for multilingual processing';
   }
   
+  // Conversational/Quick → Llama (ultra-fast, efficient for casual chat)
+  else if (analysis.intent === 'conversational' && llama) {
+    selectedModel = llama;
+    modelName = 'Llama 3.3';
+    reasoning = 'Conversational query - using Llama for fast, friendly responses';
+  }
+  
   // Priority 2: Task type (from UI tile selection) - acts as fallback hint
   else if ((taskType === 'write' || taskType === 'create') && anthropic) {
     selectedModel = anthropic;
@@ -391,6 +408,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     if (deepseek) availableModels.push({ model: deepseek, name: 'DeepSeek', reason: 'Analytical reasoning' });
     if (gemini) availableModels.push({ model: gemini, name: 'Gemini 2.0', reason: 'Long context handling' });
     if (grok) availableModels.push({ model: grok, name: 'Grok', reason: 'Conversational and witty' });
+    if (llama) availableModels.push({ model: llama, name: 'Llama 3.3', reason: 'Ultra-fast open-source AI' });
     availableModels.push({ model: openai, name: 'GPT-4o', reason: 'Versatile general performance' });
     
     // Use a simple hash of the message to distribute queries
@@ -459,7 +477,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     'Gemini 2.0': 'gemini-2.0-flash-exp',
     'DeepSeek': 'deepseek-chat',
     'Perplexity': 'llama-3.1-sonar-large-128k-online',
-    'Grok': 'grok-3'
+    'Grok': 'grok-3',
+    'Llama 3.3': 'llama-3.3-70b-versatile'
   };
   
   // Model ID and provider mapping
@@ -468,7 +487,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     'Gemini 2.0': 'google-gemini-2.0-flash',
     'DeepSeek': 'deepseek-chat',
     'Perplexity': 'perplexity-sonar-large',
-    'Grok': 'xai-grok-3'
+    'Grok': 'xai-grok-3',
+    'Llama 3.3': 'meta-llama-3.3-70b'
   };
   
   const providerMap = {
@@ -476,7 +496,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     'Gemini 2.0': 'google',
     'DeepSeek': 'deepseek',
     'Perplexity': 'perplexity',
-    'Grok': 'xai'
+    'Grok': 'xai',
+    'Llama 3.3': 'meta'
   };
   
   let completion;
