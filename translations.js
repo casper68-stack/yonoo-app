@@ -53,7 +53,7 @@ export const translations = {
         
         // Features
         featureUnlimited: "Unlimited messages",
-        featureModels: "GPT-4o & Claude Sonnet 4",
+        featureModels: "All 7 AI models including Llama",
         featureAllModes: "All 9 task modes",
         featurePriority: "Priority support",
         featureExport: "Chat export",
@@ -100,7 +100,7 @@ export const translations = {
         proBadge: "PRO",
         proPlanFeature1: "✓ Everything from One Plan",
         proPlanFeature2: "✓ All AI models (including latest)",
-        proPlanFeature3: "✓ GPT-5, Claude Opus, Gemini Ultra",
+        proPlanFeature3: "✓ GPT-4o, Claude, Gemini, Grok, DeepSeek, Perplexity & Llama",
         proPlanFeature4: "✓ No rate limits",
         proPlanFeature5: "✓ API access",
         proPlanFeature6: "✓ Advanced analytics",
@@ -142,7 +142,7 @@ export const translations = {
         faqPaymentTitle: "What payment methods do you accept?",
         faqPaymentAnswer: "We accept all major credit cards (Visa, Mastercard, American Express) and SEPA direct debit via Stripe.",
         faqModelsTitle: "Is there a difference between the AI models?",
-        faqModelsAnswer: "Yes! Free uses GPT-4o Mini (fast, efficient). Premium plans use GPT-4o and Claude Sonnet 4 (highest quality, better responses).",
+        faqModelsAnswer: "Yes! Free uses GPT-4o Mini (fast, efficient). Premium plans unlock all 7 frontier AI models: GPT-4o, Claude, Gemini, Grok, DeepSeek, Perplexity & Llama.",
         faqUpgradeTitle: "Can I upgrade from Student Plan to One?",
         faqUpgradeAnswer: "Anytime! Switching between plans is flexible. Billing is prorated.",
         faqFamilyTitle: "What's included in the Family Plan?",
@@ -163,7 +163,7 @@ export const translations = {
         // Features Section  
         featuresTitle: "What Yonoo can do for you",
         featuresSubtitle: "One portal. Multiple AIs. Simple tiles for everything you need.",
-        featureAllModels: "<strong>All AI Models:</strong> ChatGPT, Claude, Gemini, Perplexity & more",
+        featureAllModels: "<strong>All AI Models:</strong> ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok & Llama",
         featureGeneral: "<strong>General:</strong> smartest default mode",
         featureWrite: "<strong>Write:</strong> emails, texts, posts, summaries",
         featureLearn: "<strong>Learn:</strong> explain anything step by step",
@@ -227,7 +227,7 @@ export const translations = {
         
         // Features
         featureUnlimited: "Unbegrenzte Nachrichten",
-        featureModels: "GPT-4o & Claude Sonnet 4",
+        featureModels: "All 7 AI models including Llama",
         featureAllModes: "Alle 9 Task-Modi",
         featurePriority: "Priority Support",
         featureExport: "Chat-Export",
@@ -274,7 +274,7 @@ export const translations = {
         proBadge: "PRO",
         proPlanFeature1: "✓ Alles vom One-Plan",
         proPlanFeature2: "✓ Alle KI-Modelle (inkl. neueste)",
-        proPlanFeature3: "✓ GPT-5, Claude Opus, Gemini Ultra",
+        proPlanFeature3: "✓ GPT-4o, Claude, Gemini, Grok, DeepSeek, Perplexity & Llama",
         proPlanFeature4: "✓ Keine Ratenlimits",
         proPlanFeature5: "✓ API-Zugriff",
         proPlanFeature6: "✓ Erweiterte Analysen",
@@ -316,7 +316,7 @@ export const translations = {
         faqPaymentTitle: "Welche Zahlungsmethoden akzeptiert ihr?",
         faqPaymentAnswer: "Wir akzeptieren alle gängigen Kreditkarten (Visa, Mastercard, American Express) sowie SEPA-Lastschrift über Stripe.",
         faqModelsTitle: "Gibt es einen Unterschied zwischen den AI-Modellen?",
-        faqModelsAnswer: "Ja! Free nutzt GPT-4o Mini (schnell, effizient). Premium-Pläne nutzen GPT-4o und Claude Sonnet 4 (höchste Qualität, bessere Antworten).",
+        faqModelsAnswer: "Ja! Free nutzt GPT-4o Mini (schnell, effizient). Premium-Pläne schalten alle 7 Frontier-KI-Modelle frei: GPT-4o, Claude, Gemini, Grok, DeepSeek, Perplexity & Llama.",
         faqUpgradeTitle: "Kann ich vom Student Plan zu One upgraden?",
         faqUpgradeAnswer: "Jederzeit! Der Wechsel zwischen Plänen ist flexibel. Die Berechnung erfolgt anteilig.",
         faqFamilyTitle: "Was ist im Family Plan enthalten?",
@@ -337,7 +337,7 @@ export const translations = {
         // Features Section
         featuresTitle: "Was Yonoo für dich tun kann",
         featuresSubtitle: "Ein Portal. Mehrere KIs. Einfache Kacheln für alles, was du brauchst.",
-        featureAllModels: "<strong>Alle KI-Modelle:</strong> ChatGPT, Claude, Gemini, Perplexity & mehr",
+        featureAllModels: "<strong>Alle KI-Modelle:</strong> ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok & Llama",
         featureGeneral: "<strong>Allgemein:</strong> intelligentester Standardmodus",
         featureWrite: "<strong>Schreiben:</strong> E-Mails, Texte, Posts, Zusammenfassungen",
         featureLearn: "<strong>Lernen:</strong> erklärt alles Schritt für Schritt",
@@ -401,7 +401,7 @@ export const translations = {
         
         // Features
         featureUnlimited: "Messaggi illimitati",
-        featureModels: "GPT-4o & Claude Sonnet 4",
+        featureModels: "All 7 AI models including Llama",
         featureAllModes: "Tutte le 9 modalità",
         featurePriority: "Supporto prioritario",
         featureExport: "Esportazione chat",
@@ -448,7 +448,7 @@ export const translations = {
         proBadge: "PRO",
         proPlanFeature1: "✓ Tutto dal piano One",
         proPlanFeature2: "✓ Tutti i modelli AI (inclusi i più recenti)",
-        proPlanFeature3: "✓ GPT-5, Claude Opus, Gemini Ultra",
+        proPlanFeature3: "✓ GPT-4o, Claude, Gemini, Grok, DeepSeek, Perplexity & Llama",
         proPlanFeature4: "✓ Nessun limite di utilizzo",
         proPlanFeature5: "✓ Accesso API",
         proPlanFeature6: "✓ Analisi avanzate",
@@ -490,7 +490,7 @@ export const translations = {
         faqPaymentTitle: "Quali metodi di pagamento accettate?",
         faqPaymentAnswer: "Accettiamo tutte le principali carte di credito (Visa, Mastercard, American Express) e addebito diretto SEPA tramite Stripe.",
         faqModelsTitle: "C'è differenza tra i modelli IA?",
-        faqModelsAnswer: "Sì! Free utilizza GPT-4o Mini (veloce, efficiente). I piani Premium utilizzano GPT-4o e Claude Sonnet 4 (massima qualità, risposte migliori).",
+        faqModelsAnswer: "Sì! Free utilizza GPT-4o Mini (veloce, efficiente). I piani Premium sbloccano tutti i 7 modelli AI: GPT-4o, Claude, Gemini, Grok, DeepSeek, Perplexity e Llama.",
         faqUpgradeTitle: "Posso passare dal Piano Studente a One?",
         faqUpgradeAnswer: "In qualsiasi momento! Il passaggio tra piani è flessibile. La fatturazione è proporzionale.",
         faqFamilyTitle: "Cosa è incluso nel Piano Famiglia?",
@@ -511,7 +511,7 @@ export const translations = {
         // Features Section
         featuresTitle: "Cosa può fare Yonoo per te",
         featuresSubtitle: "Un portale. Più IA. Semplici piastrelle per tutto ciò di cui hai bisogno.",
-        featureAllModels: "<strong>Tutti i modelli IA:</strong> ChatGPT, Claude, Gemini, Perplexity & altro",
+        featureAllModels: "<strong>Tutti i modelli IA:</strong> ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok e Llama",
         featureGeneral: "<strong>Generale:</strong> modalità predefinita più intelligente",
         featureWrite: "<strong>Scrivi:</strong> email, testi, post, riassunti",
         featureLearn: "<strong>Impara:</strong> spiega qualsiasi cosa passo dopo passo",

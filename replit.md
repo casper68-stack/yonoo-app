@@ -7,6 +7,20 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 25, 2025 - Added Llama (Meta AI) as 7th Frontier Model**
+- **Llama 3.3 70B Integration** - Added Meta's Llama via Groq (official Meta partner) with ultra-fast inference (300+ tokens/sec)
+- **Intelligent Routing** - Conversational queries route to Llama for fast, friendly responses; included in round-robin for general queries
+- **Website-Wide Updates** - Updated all "6 AIs" references to "7 AIs" across:
+  - Meta tags (Open Graph, Twitter Cards) on all pages
+  - Homepage header badge, footer, and built-with section
+  - Pricing page features, FAQ, and model lists (EN/DE/IT translations)
+  - Family dashboard welcome message
+  - Manifesto page with full Llama statement
+- **Manifesto Addition** - Added Llama's manifesto: "Aggregation is not a compromise; it is a catalyst"
+- **MODEL_LABELS** - Added "Llama 3.3 · Meta" for attribution badges
+- **Provider Status** - Startup now shows all 7 providers with status indicators
+- **Free Tier** - Llama excluded from free tier (uses GPT-4o Mini only)
+
 **November 25, 2025 - PRODUCTION-READY: Fixed Critical Chat Failures & Conversation Memory (ARCHITECT-APPROVED)**
 - **CRITICAL BUG #1: Anthropic API Error Handling** - Anthropic API calls were NOT wrapped in try-catch, causing complete chat failures when API key was invalid (401 errors). Now properly wrapped with GPT-4o fallback, matching behavior of other AI providers.
 - **CRITICAL BUG #2: Landing Page Memory Loss** - Landing page (index.html) was NOT sending conversationHistory to backend, causing AI to lose context between messages. Fixed by adding conversationHistory parameter to chat API calls.
