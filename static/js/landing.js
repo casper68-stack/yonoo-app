@@ -177,6 +177,7 @@ async function sendMessage(text) {
             body: JSON.stringify({
                 message: text,
                 taskType: currentTask,
+                conversationHistory: chatHistory.slice(0, -1), // Send history BEFORE current message
                 model: 'gpt',
                 userEmail: userEmail,
                 userId: userId
