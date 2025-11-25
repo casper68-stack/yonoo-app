@@ -7,6 +7,15 @@ Yonoo is a web-based AI chat assistant designed to provide specialized help acro
 
 ## Recent Changes
 
+**November 25, 2025 - PRODUCTION-READY: Fixed Critical Chat Failures & Conversation Memory (ARCHITECT-APPROVED)**
+- **CRITICAL BUG #1: Anthropic API Error Handling** - Anthropic API calls were NOT wrapped in try-catch, causing complete chat failures when API key was invalid (401 errors). Now properly wrapped with GPT-4o fallback, matching behavior of other AI providers.
+- **CRITICAL BUG #2: Landing Page Memory Loss** - Landing page (index.html) was NOT sending conversationHistory to backend, causing AI to lose context between messages. Fixed by adding conversationHistory parameter to chat API calls.
+- **Error Recovery** - When Anthropic/Claude is unavailable, system now gracefully falls back to GPT-4o while logging the issue for monitoring
+- **Conversation Context** - All chat interfaces (landing page, app page) now properly maintain conversation history across multi-turn conversations
+- **Beta Testing Complete** - Tested subscription verification (Free/Student/One/Pro/Family tiers), intelligent routing, conversation memory, error handling, and fallback mechanisms
+- **Known Issue** - Anthropic API key currently invalid (401 errors), but system gracefully handles this with automatic GPT-4o fallback. User needs to refresh Anthropic API key for Claude access.
+- **Production Status** - All critical bugs fixed. System is stable and ready for beta testing with real users. Subscription system functional, intelligent routing working, error handling robust.
+
 **November 25, 2025 - Fixed Family Plan Invite Link Display (CRITICAL BUG FIX)**
 - **Root Cause** - Frontend was accessing flat data structure but API returned nested `familyGroup` object
 - **Invite Link Fix** - Updated family-dashboard.html to properly parse `data.familyGroup.inviteCode` instead of `data.invite_code`
