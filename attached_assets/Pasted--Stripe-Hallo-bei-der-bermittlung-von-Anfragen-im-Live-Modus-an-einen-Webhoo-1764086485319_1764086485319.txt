@@ -1,0 +1,93 @@
+ 
+ Stripe	
+ 
+ 
+ 
+ 
+ 
+Hallo,	
+ 
+ 
+ 
+ 
+bei der Übermittlung von Anfragen im Live-Modus an einen Webhook-Endpunkt, der mit Ihrem Konto Yonoo.ai verknüpft ist, sind Probleme aufgetreten. Stripe übermittelt Webhook-Ereignisse an Ihren Server, um Sie auf Vorgänge in Ihrem Stripe-Konto wie etwa erfolgte Auszahlungen und neue Rechnungen hinzuweisen.	
+ 
+ 
+ 
+ 
+Die URL des fehlgeschlagenen Webhook-Endpunkts lautet: https://yonoo.replit.app/api/stripe-webhook	
+ 
+ 
+ 
+ 
+Sie (oder jemand aus Ihrem Team) hat in Ihrem Stripe-Konto eingestellt, dass Ereignisse an diese URL übermittelt werden sollen. Die Webhook-Endpunkte Ihres Kontos können Sie im Dashboard ändern.	
+ 
+ 
+ 
+ 
+Ein ausgefallener Webhook hat meist keinerlei Auswirkungen auf Ihre Zahlungen oder Auszahlungen. Bitte beachten Sie aber Folgendes:	
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Wenn Sie Abonnements verwenden, benötigen wir Ihren Webhook-Endpoint, um Sie auf neue Rechnungen hinzuweisen. Diese Rechnungen können sich bis zu drei Tage verzögern, wenn Ihr Endpoint sie nicht empfangen kann.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Wenn Sie Checkout verwenden und das Ereignis checkout.session.completed als Teil Ihres Kauf-Fulfillment-Vorgangs benötigen, sollten Sie Ihre abgeschlossenen Zahlungen prüfen. So können Sie sicherstellen, dass Sie alle zurückliegenden Einkäufe bearbeitet haben.
+ 
+ 
+ 
+ 
+ 
+Wir haben seit dem 22. November 2025 um 15:51:14 UTC 37-mal versucht, Ereignisbenachrichtigungen an den Endpunkt zu übermitteln. Wenn dieser Endpunkt für Ihre Anwendung wichtig ist, sollten Sie versuchen, das Problem umgehend zu beheben. Wenn Sie den Webhook-Endpunkt nicht benötigen, können Sie ihn in Ihren Stripe Webhook-Einstellungen löschen. Wir werden den Versand von Benachrichtigungen an Ihren Webhook am 1. Dezember 2025 um 15:51:14 UTC einstellen.	
+ 
+ 
+ 
+ 
+Hier ist eine Übersicht über die Fehler, die uns beim Versuch, Webhook-Ereignisse zu senden, gemeldet wurden:	
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+37 requests returned HTTP 404, indicating the URL doesn’t exist. You should verify the endpoint URL is correct in your Stripe webhook settings.	
+ 
+ 
+ 
+ 
+ 
+Damit Stripe die Übertragung des Webhook-Ereignisses anerkennt, müssen Sie einen Statuscode zwischen HTTP 200 und 299 zurücksenden.	
+ 
+ 
+ 
+ 
+Weitere Informationen zu diesen Fehlern und den jüngsten Ereignissen in Ihrem Konto finden Sie in der Ereignisliste und den Anforderungsprotokollen im Dashboard.	
+ 
+ 
+ 
+ 
+In unserer Dokumentation finden Sie ausführlichere Informationen zur Verwendung von Webhooks.	
+ 
+ 
+ 
+ 
+Ihr Stripe-Team	
+ 
