@@ -405,26 +405,52 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
   
   // Execute the request with selected model
   if (selectedModel === anthropic) {
-    const msg = await anthropic.messages.create({
-      model: 'claude-3-5-sonnet-latest',
-      max_tokens: 4000,
-      system: YONOO_SYSTEM_PROMPT,
-      messages: [
-        ...messages.map(m => ({ role: m.role, content: m.content })),
-        { role: 'user', content: userMessage }
-      ]
-    });
-    
-    console.log(`✅ Routed to ${modelName}: ${reasoning}`);
-    
-    return {
-      text: msg.content[0].text,
-      tokens: 0,
-      model: modelName,
-      modelId: 'anthropic-claude-sonnet-4',
-      provider: 'anthropic',
-      reasoning: reasoning
-    };
+    try {
+      const msg = await anthropic.messages.create({
+        model: 'claude-3-5-sonnet-latest',
+        max_tokens: 4000,
+        system: YONOO_SYSTEM_PROMPT,
+        messages: [
+          ...messages.map(m => ({ role: m.role, content: m.content })),
+          { role: 'user', content: userMessage }
+        ]
+      });
+      
+      console.log(`✅ Routed to ${modelName}: ${reasoning}`);
+      
+      return {
+        text: msg.content[0].text,
+        tokens: 0,
+        model: modelName,
+        modelId: 'anthropic-claude-sonnet-4',
+        provider: 'anthropic',
+        reasoning: reasoning
+      };
+    } catch (error) {
+      console.error(`❌ Anthropic API error: ${error.status} - ${error.message}`);
+      console.log(`🔄 Falling back to GPT-4o...`);
+      
+      // Fallback to GPT-4o if Anthropic fails
+      const completion = await openai.chat.completions.create({
+        model: 'gpt-4o',
+        messages: [
+          { role: 'system', content: YONOO_SYSTEM_PROMPT },
+          ...messages,
+          { role: 'user', content: userMessage }
+        ]
+      });
+      
+      console.log(`✅ Fallback successful: using GPT-4o instead of Claude`);
+      
+      return {
+        text: completion.choices[0].message.content,
+        tokens: completion.usage?.total_tokens || 0,
+        model: 'GPT-4o',
+        modelId: 'openai-gpt-4o',
+        provider: 'openai',
+        reasoning: `Fallback to GPT-4o (Anthropic unavailable)`
+      };
+    }
   }
   
   // All other models use OpenAI-compatible API
