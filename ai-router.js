@@ -407,7 +407,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
   if (selectedModel === anthropic) {
     try {
       const msg = await anthropic.messages.create({
-        model: 'claude-3-5-sonnet-latest',
+        model: 'claude-sonnet-4-5-20250929',
         max_tokens: 4000,
         system: YONOO_SYSTEM_PROMPT,
         messages: [
