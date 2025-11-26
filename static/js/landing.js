@@ -205,7 +205,8 @@ function renderChatHistory() {
         if (msg.role === 'user') {
             addMessageToUI('user', msg.content);
         } else if (msg.role === 'assistant') {
-            addMessageToUI('assistant', msg.content);
+            // Pass modelInfo if available in chat history
+            addMessageToUI('assistant', msg.content, msg.modelInfo || null);
         }
     });
     
@@ -303,8 +304,12 @@ async function sendMessage(text) {
         removeLoading(loadingId);
         
         if (response.ok && data.response) {
-            addMessageToUI('assistant', data.response);
-            chatHistory.push({ role: 'assistant', content: data.response });
+            const modelInfo = {
+                model: data.model || 'Yonoo AI',
+                provider: data.provider || 'yonoo'
+            };
+            addMessageToUI('assistant', data.response, modelInfo);
+            chatHistory.push({ role: 'assistant', content: data.response, modelInfo });
             saveChatHistory();
         } else if (data.error === 'signup_required') {
             showSignupModal();
@@ -320,21 +325,179 @@ async function sendMessage(text) {
     scrollToBottom();
 }
 
-function addMessageToUI(role, content) {
+function addMessageToUI(role, content, modelInfo = null) {
     const chatContainer = document.getElementById('chatContainer');
     if (!chatContainer) return;
     
+    const messageId = 'msg-' + Date.now();
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${role}-message`;
+    messageDiv.id = messageId;
+    messageDiv.dataset.content = content;
+    if (modelInfo) {
+        messageDiv.dataset.model = modelInfo.model || 'unknown';
+        messageDiv.dataset.provider = modelInfo.provider || 'unknown';
+    }
     
     const bubbleDiv = document.createElement('div');
     bubbleDiv.className = 'message-bubble';
     bubbleDiv.textContent = content;
     
     messageDiv.appendChild(bubbleDiv);
-    chatContainer.appendChild(messageDiv);
     
+    // Add action buttons for assistant messages
+    if (role === 'assistant') {
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'message-actions';
+        actionsDiv.innerHTML = `
+            <button class="action-btn" data-action="copy" title="Copy">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                    <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+            <button class="action-btn" data-action="speak" title="Read aloud">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15.54 8.46C16.4774 9.39764 17.0039 10.6692 17.0039 11.995C17.0039 13.3208 16.4774 14.5924 15.54 15.53" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M19.07 4.93C20.9447 6.80528 21.9979 9.34836 21.9979 12C21.9979 14.6516 20.9447 17.1947 19.07 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="action-btn feedback-btn" data-action="thumbsup" title="Good response">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 22H4C3.46957 22 2.96086 21.7893 2.58579 21.4142C2.21071 21.0391 2 20.5304 2 20V13C2 12.4696 2.21071 11.9609 2.58579 11.5858C2.96086 11.2107 3.46957 11 4 11H7M14 9V5C14 4.20435 13.6839 3.44129 13.1213 2.87868C12.5587 2.31607 11.7956 2 11 2L7 11V22H18.28C18.7623 22.0055 19.2304 21.8364 19.5979 21.524C19.9654 21.2116 20.2077 20.7769 20.28 20.3L21.66 11.3C21.7035 11.0134 21.6842 10.7207 21.6033 10.4423C21.5225 10.1638 21.3821 9.90629 21.1919 9.68751C21.0016 9.46873 20.7661 9.29393 20.5016 9.17522C20.2371 9.0565 19.9499 8.99672 19.66 9H14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="action-btn feedback-btn" data-action="thumbsdown" title="Poor response">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 2H19.67C20.236 1.98999 20.7859 2.18813 21.2154 2.55681C21.6449 2.9255 21.9241 3.43894 22 4V11C21.9241 11.5611 21.6449 12.0745 21.2154 12.4432C20.7859 12.8119 20.236 13.01 19.67 13H17M10 15V19C10 19.7956 10.3161 20.5587 10.8787 21.1213C11.4413 21.6839 12.2044 22 13 22L17 13V2H5.72C5.23767 1.99454 4.76961 2.16359 4.40209 2.47599C4.03457 2.78839 3.79232 3.22309 3.72 3.7L2.34 12.7C2.29651 12.9866 2.31583 13.2793 2.39666 13.5577C2.4775 13.8362 2.61788 14.0937 2.80814 14.3125C2.9984 14.5313 3.23392 14.7061 3.49843 14.8248C3.76294 14.9435 4.05009 15.0033 4.34 15H10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="action-btn" data-action="regenerate" title="Regenerate">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 4V10H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M23 20V14H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20.49 9C19.9828 7.56678 19.1209 6.2854 17.9845 5.27542C16.8482 4.26543 15.4745 3.55976 13.9917 3.22426C12.5089 2.88875 10.9652 2.93434 9.50481 3.35677C8.04437 3.77921 6.71475 4.5645 5.64 5.64L1 10M23 14L18.36 18.36C17.2853 19.4355 15.9556 20.2208 14.4952 20.6432C13.0348 21.0657 11.4911 21.1113 10.0083 20.7757C8.52547 20.4402 7.1518 19.7346 6.01547 18.7246C4.87913 17.7146 4.01717 16.4332 3.51 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="action-btn" data-action="share" title="Share">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 6L12 2L8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 2V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        `;
+        messageDiv.appendChild(actionsDiv);
+        
+        // Add event listeners for action buttons
+        actionsDiv.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleMessageAction(btn.dataset.action, messageId, content, modelInfo);
+            });
+        });
+    }
+    
+    chatContainer.appendChild(messageDiv);
     scrollToBottom();
+}
+
+// Handle message action buttons
+let currentSpeechUtterance = null;
+
+async function handleMessageAction(action, messageId, content, modelInfo) {
+    const messageEl = document.getElementById(messageId);
+    
+    switch(action) {
+        case 'copy':
+            await navigator.clipboard.writeText(content);
+            showToast('Copied to clipboard');
+            break;
+            
+        case 'speak':
+            if ('speechSynthesis' in window) {
+                if (currentSpeechUtterance && window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                    currentSpeechUtterance = null;
+                } else {
+                    currentSpeechUtterance = new SpeechSynthesisUtterance(content);
+                    currentSpeechUtterance.rate = 0.9;
+                    window.speechSynthesis.speak(currentSpeechUtterance);
+                }
+            } else {
+                showToast('Speech not supported in this browser');
+            }
+            break;
+            
+        case 'thumbsup':
+        case 'thumbsdown':
+            const feedbackType = action === 'thumbsup' ? 'positive' : 'negative';
+            await saveFeedback(messageId, content, modelInfo, feedbackType);
+            
+            // Update button state visually
+            const feedbackBtns = messageEl.querySelectorAll('.feedback-btn');
+            feedbackBtns.forEach(btn => btn.classList.remove('active'));
+            const activeBtn = messageEl.querySelector(`[data-action="${action}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+            
+            showToast(feedbackType === 'positive' ? 'Thanks for the feedback!' : 'Thanks, we\'ll improve');
+            break;
+            
+        case 'regenerate':
+            // Find the last user message and resend it
+            const lastUserMsg = chatHistory.filter(m => m.role === 'user').pop();
+            if (lastUserMsg) {
+                sendMessage(lastUserMsg.content);
+            }
+            break;
+            
+        case 'share':
+            const shareText = `Response from Yonoo AI (${modelInfo?.model || 'AI'}):\n\n${content}\n\nTry Yonoo at https://yonoo.ai`;
+            if (navigator.share) {
+                await navigator.share({ text: shareText });
+            } else {
+                await navigator.clipboard.writeText(shareText);
+                showToast('Copied to clipboard for sharing');
+            }
+            break;
+    }
+}
+
+async function saveFeedback(messageId, content, modelInfo, feedbackType) {
+    try {
+        await fetch('/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                messageId,
+                content: content.substring(0, 500), // Limit content size
+                model: modelInfo?.model || 'unknown',
+                provider: modelInfo?.provider || 'unknown',
+                feedbackType,
+                userEmail: userEmail,
+                userId: userId
+            })
+        });
+    } catch (error) {
+        console.error('Error saving feedback:', error);
+    }
+}
+
+function showToast(message) {
+    const existingToast = document.querySelector('.yonoo-toast');
+    if (existingToast) existingToast.remove();
+    
+    const toast = document.createElement('div');
+    toast.className = 'yonoo-toast';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+    }, 2000);
 }
 
 function showLoading() {

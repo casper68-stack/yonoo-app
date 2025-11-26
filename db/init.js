@@ -31,6 +31,11 @@ export async function initializeDatabase() {
     await pool.query(familySchema);
     console.log('✓ Family schema initialized');
     
+    const feedbackSchemaPath = path.join(__dirname, 'feedback-schema.sql');
+    const feedbackSchema = fs.readFileSync(feedbackSchemaPath, 'utf8');
+    await pool.query(feedbackSchema);
+    console.log('✓ Feedback schema initialized');
+    
     // Backfill tokens for existing users
     await backfillTokens();
     

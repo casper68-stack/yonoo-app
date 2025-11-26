@@ -922,6 +922,71 @@ app.get("/api/waitlist/count", async (req, res) => {
   }
 });
 
+// Feedback API endpoint
+app.post("/api/feedback", async (req, res) => {
+  try {
+    const { messageId, content, model, provider, feedbackType, userEmail, userId } = req.body;
+    
+    if (!feedbackType || !['positive', 'negative'].includes(feedbackType)) {
+      return res.status(400).json({ error: "Invalid feedback type" });
+    }
+    
+    const query = `
+      INSERT INTO message_feedback (message_id, content, model, provider, feedback_type, user_email, user_id, created_at)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
+      RETURNING id
+    `;
+    
+    await dbPool.query(query, [
+      messageId || null,
+      content || null,
+      model || 'unknown',
+      provider || 'unknown',
+      feedbackType,
+      userEmail || null,
+      userId || null
+    ]);
+    
+    res.json({ success: true });
+  } catch (err) {
+    console.error("Feedback error:", err);
+    res.status(500).json({ error: "Failed to save feedback" });
+  }
+});
+
+// Get feedback stats for admin dashboard
+app.get("/api/feedback/stats", async (req, res) => {
+  try {
+    const totalResult = await dbPool.query('SELECT COUNT(*) FROM message_feedback');
+    const positiveResult = await dbPool.query("SELECT COUNT(*) FROM message_feedback WHERE feedback_type = 'positive'");
+    const negativeResult = await dbPool.query("SELECT COUNT(*) FROM message_feedback WHERE feedback_type = 'negative'");
+    
+    const byModelResult = await dbPool.query(`
+      SELECT model, feedback_type, COUNT(*) as count 
+      FROM message_feedback 
+      GROUP BY model, feedback_type 
+      ORDER BY count DESC
+    `);
+    
+    const recentResult = await dbPool.query(`
+      SELECT * FROM message_feedback 
+      ORDER BY created_at DESC 
+      LIMIT 50
+    `);
+    
+    res.json({
+      total: parseInt(totalResult.rows[0].count),
+      positive: parseInt(positiveResult.rows[0].count),
+      negative: parseInt(negativeResult.rows[0].count),
+      byModel: byModelResult.rows,
+      recent: recentResult.rows
+    });
+  } catch (err) {
+    console.error("Feedback stats error:", err);
+    res.status(500).json({ error: "Failed to get feedback stats" });
+  }
+});
+
 app.get("/api/admin/emails", async (req, res) => {
   try {
     const waitlistResult = await dbPool.query(

@@ -311,6 +311,34 @@
                 <div class="loading">Loading users data...</div>
             </div>
         </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">📊 AI Feedback</h2>
+            </div>
+            <div class="stats-grid" style="margin-bottom: 20px;">
+                <div class="stat-card">
+                    <div class="stat-label">Total Feedback</div>
+                    <div class="stat-value" id="feedbackTotal">-</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(61, 248, 198, 0.1) 0%, rgba(61, 248, 198, 0.05) 100%); border-color: rgba(61, 248, 198, 0.3);">
+                    <div class="stat-label" style="color: #3DF8C6;">Positive</div>
+                    <div class="stat-value" id="feedbackPositive" style="color: #3DF8C6;">-</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%); border-color: rgba(255, 107, 107, 0.3);">
+                    <div class="stat-label" style="color: #FF6B6B;">Negative</div>
+                    <div class="stat-value" id="feedbackNegative" style="color: #FF6B6B;">-</div>
+                </div>
+            </div>
+            <h3 style="font-size: 14px; color: #A9B3C1; margin-bottom: 12px;">Feedback by AI Model</h3>
+            <div id="feedbackByModel">
+                <div class="loading">Loading feedback data...</div>
+            </div>
+            <h3 style="font-size: 14px; color: #A9B3C1; margin: 20px 0 12px;">Recent Feedback</h3>
+            <div id="feedbackTable">
+                <div class="loading">Loading feedback data...</div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -328,11 +356,99 @@
                 updateStats(data.stats);
                 renderWaitlistTable();
                 renderUsersTable();
+                loadFeedbackData();
             } catch (error) {
                 console.error('Error loading data:', error);
                 document.getElementById('waitlistTable').innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>Error loading data</p></div>';
                 document.getElementById('usersTable').innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>Error loading data</p></div>';
             }
+        }
+
+        async function loadFeedbackData() {
+            try {
+                const response = await fetch('/api/feedback/stats');
+                const data = await response.json();
+                
+                document.getElementById('feedbackTotal').textContent = data.total || 0;
+                document.getElementById('feedbackPositive').textContent = data.positive || 0;
+                document.getElementById('feedbackNegative').textContent = data.negative || 0;
+                
+                renderFeedbackByModel(data.byModel || []);
+                renderFeedbackTable(data.recent || []);
+            } catch (error) {
+                console.error('Error loading feedback:', error);
+                document.getElementById('feedbackByModel').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No feedback data yet</p></div>';
+                document.getElementById('feedbackTable').innerHTML = '';
+            }
+        }
+        
+        function renderFeedbackByModel(byModel) {
+            const container = document.getElementById('feedbackByModel');
+            
+            if (byModel.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No feedback data yet</p></div>';
+                return;
+            }
+            
+            const modelStats = {};
+            byModel.forEach(item => {
+                if (!modelStats[item.model]) {
+                    modelStats[item.model] = { positive: 0, negative: 0 };
+                }
+                modelStats[item.model][item.feedback_type] = parseInt(item.count);
+            });
+            
+            const html = Object.entries(modelStats).map(([model, stats]) => {
+                const total = stats.positive + stats.negative;
+                const positivePercent = total > 0 ? Math.round((stats.positive / total) * 100) : 0;
+                return `
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 8px;">
+                        <span style="min-width: 120px; font-weight: 500;">${model}</span>
+                        <div style="flex: 1; height: 8px; background: rgba(255,107,107,0.3); border-radius: 4px; overflow: hidden;">
+                            <div style="width: ${positivePercent}%; height: 100%; background: #3DF8C6; border-radius: 4px;"></div>
+                        </div>
+                        <span style="font-size: 12px; color: #3DF8C6;">+${stats.positive}</span>
+                        <span style="font-size: 12px; color: #FF6B6B;">-${stats.negative}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = html || '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No feedback data yet</p></div>';
+        }
+        
+        function renderFeedbackTable(recent) {
+            const container = document.getElementById('feedbackTable');
+            
+            if (recent.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No feedback yet</p></div>';
+                return;
+            }
+            
+            const table = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>AI Model</th>
+                            <th>Content Preview</th>
+                            <th>User</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${recent.map(item => `
+                            <tr>
+                                <td><span class="badge ${item.feedback_type === 'positive' ? 'badge-active' : 'badge-free'}" style="background: ${item.feedback_type === 'positive' ? 'rgba(61,248,198,0.15)' : 'rgba(255,107,107,0.15)'}; color: ${item.feedback_type === 'positive' ? '#3DF8C6' : '#FF6B6B'};">${item.feedback_type === 'positive' ? '👍' : '👎'}</span></td>
+                                <td>${item.model || 'unknown'}</td>
+                                <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${(item.content || '').substring(0, 100)}...</td>
+                                <td>${item.user_email || 'anonymous'}</td>
+                                <td>${new Date(item.created_at).toLocaleDateString()}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = table;
         }
 
         function updateStats(stats) {
