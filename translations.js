@@ -151,7 +151,7 @@ export const translations = {
         // Footer
         footerCopyright: "© 2025 Yonoo AI. You Only Need One AI.",
         footerAppLink: "Back to App",
-        footerWaitlist: "Waitlist",
+        footerEarlyAccess: "Early Access",
         
         // Landing Page
         emailGateTitle: "Start using Yonoo for free",
@@ -325,7 +325,7 @@ export const translations = {
         // Footer
         footerCopyright: "© 2025 Yonoo AI. Du brauchst nur eine KI.",
         footerAppLink: "Zur App",
-        footerWaitlist: "Waitlist",
+        footerEarlyAccess: "Early Access",
         
         // Landing Page
         emailGateTitle: "Starte kostenlos mit Yonoo",
@@ -499,7 +499,7 @@ export const translations = {
         // Footer
         footerCopyright: "© 2025 Yonoo AI. Hai bisogno solo di un'IA.",
         footerAppLink: "Torna all'app",
-        footerWaitlist: "Lista d'attesa",
+        footerEarlyAccess: "Accesso anticipato",
         
         // Landing Page
         emailGateTitle: "Inizia a usare Yonoo gratuitamente",
