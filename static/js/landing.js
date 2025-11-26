@@ -10,11 +10,70 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeEventListeners();
     updateMessageCountIndicator();
     
-    if (chatHistory.length > 0 && !isAuthenticated) {
-        loadChatInterface();
+    // Handle browser back/forward buttons
+    window.addEventListener('popstate', handlePopState);
+    
+    // Check URL state on load
+    const urlParams = new URLSearchParams(window.location.search);
+    const inChat = urlParams.get('chat') === 'true';
+    
+    if (inChat || (chatHistory.length > 0 && !isAuthenticated)) {
+        loadChatInterface(false); // Don't push state on load
         renderChatHistory();
     }
+    
+    // Logo click to go home
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        logo.addEventListener('click', (e) => {
+            e.preventDefault();
+            goToHome();
+        });
+    }
 });
+
+// Track current view to prevent duplicate history entries
+let currentView = 'home';
+
+function handlePopState(event) {
+    const state = event.state;
+    if (state && state.view === 'chat') {
+        currentView = 'chat';
+        showChatView();
+    } else {
+        currentView = 'home';
+        showHomeView();
+    }
+}
+
+function showHomeView() {
+    const heroSection = document.getElementById('heroSection');
+    const chatSection = document.getElementById('chatSection');
+    
+    if (heroSection && chatSection) {
+        heroSection.style.display = 'flex';
+        chatSection.style.display = 'none';
+    }
+}
+
+function showChatView() {
+    const heroSection = document.getElementById('heroSection');
+    const chatSection = document.getElementById('chatSection');
+    
+    if (heroSection && chatSection) {
+        heroSection.style.display = 'none';
+        chatSection.style.display = 'flex';
+    }
+}
+
+function goToHome() {
+    // Only push state if we're not already on home to avoid duplicate entries
+    if (currentView !== 'home') {
+        history.pushState({ view: 'home' }, '', '/');
+        currentView = 'home';
+    }
+    showHomeView();
+}
 
 function checkAuthStatus() {
     userId = localStorage.getItem('yonoo_user_id');
@@ -211,13 +270,20 @@ function updateUpgradeBarVisibility() {
     }
 }
 
-function loadChatInterface() {
+function loadChatInterface(pushState = true) {
     const heroSection = document.getElementById('heroSection');
     const chatSection = document.getElementById('chatSection');
     
     if (heroSection && chatSection) {
         heroSection.style.display = 'none';
         chatSection.style.display = 'flex';
+        
+        // Push browser history state for back button support
+        // Only push if we're not already in chat view to avoid duplicate entries
+        if (pushState && currentView !== 'chat') {
+            history.pushState({ view: 'chat' }, '', '/?chat=true');
+            currentView = 'chat';
+        }
         
         setTimeout(() => {
             const chatInput = document.getElementById('chatInput');

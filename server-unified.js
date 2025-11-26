@@ -768,70 +768,25 @@ app.post("/yonoo/chat", async (req, res) => {
       }
     }
 
-    // 4. Use tier-based AI routing for ALL authenticated users
+    // 4. Use tier-based AI routing for ALL users (including anonymous)
+    // This ensures quick action prefixes like [Web Search] route to correct AI
     let aiResponse;
     
-    if (user.id) {
-      // ALL authenticated users (free + premium): use tier-based routing
-      // - Free tier → GPT-4o-mini (cheap, cost-effective)
-      // - Premium tiers → GPT-4o/Claude (high quality)
-      aiResponse = await routeAI({
-        tier: tier,
-        taskType: taskType || 'default',
-        messages: conversationHistory || [],
-        userMessage: message
-      });
-    } else {
-      // ONLY completely anonymous users (no email): use legacy config
-      const config = { ...getAIConfig(taskType || "default") };
-      
-      if (aiModel === 'claude') {
-        config.provider = "anthropic";
-        config.model = "claude-sonnet-4-20250514";
-      } else if (aiModel === 'gpt') {
-        config.provider = "openai";
-        config.model = "gpt-5.1";
-      }
-      
-      const MAX_HISTORY_MESSAGES = 20;
-      let truncatedHistory = conversationHistory;
-      if (conversationHistory.length > MAX_HISTORY_MESSAGES) {
-        truncatedHistory = conversationHistory.slice(-MAX_HISTORY_MESSAGES);
-      }
-
-      if (config.provider === 'openai') {
-        const messages = [
-          { role: 'system', content: config.systemPrompt },
-          ...truncatedHistory,
-          { role: 'user', content: message }
-        ];
-        
-        const completion = await openai.chat.completions.create({
-          model: config.model,
-          messages: messages,
-        });
-        aiResponse = {
-          text: completion.choices[0].message.content,
-          tokens: completion.usage?.total_tokens || 0
-        };
-      } else if (config.provider === 'anthropic') {
-        const messages = [
-          ...truncatedHistory,
-          { role: 'user', content: message }
-        ];
-        
-        const response = await anthropic.messages.create({
-          model: config.model,
-          max_tokens: 2048,
-          system: config.systemPrompt,
-          messages: messages
-        });
-        aiResponse = {
-          text: response.content[0].text,
-          tokens: 0
-        };
-      }
+    // Truncate conversation history to prevent token overflow
+    const MAX_HISTORY_MESSAGES = 20;
+    let truncatedHistory = conversationHistory;
+    if (conversationHistory.length > MAX_HISTORY_MESSAGES) {
+      truncatedHistory = conversationHistory.slice(-MAX_HISTORY_MESSAGES);
     }
+    
+    // ALL users (anonymous + authenticated): use intelligent routing
+    // This handles quick action prefixes and routes to optimal AI
+    aiResponse = await routeAI({
+      tier: tier,  // 'free' for anonymous/free tier, actual tier for premium
+      taskType: taskType || 'default',
+      messages: truncatedHistory || [],
+      userMessage: message
+    });
 
     // 5. Increment usage AFTER successful request (only for authenticated users)
     if (user.id) {

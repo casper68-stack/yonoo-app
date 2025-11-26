@@ -98,6 +98,29 @@ function matchesKeyword(text, keyword) {
 }
 
 /**
+ * Detect explicit quick action prefix from UI
+ * Returns forced routing if prefix detected, null otherwise
+ */
+function detectQuickActionPrefix(message) {
+  const prefixMap = {
+    '[Deep Research]': { intent: 'research', forceProvider: 'perplexity' },
+    '[Web Search]': { intent: 'research', forceProvider: 'perplexity' },
+    '[Analyze]': { intent: 'analytical', forceProvider: 'deepseek' },
+    '[Code]': { intent: 'coding', forceProvider: 'claude' },
+    '[Creative]': { intent: 'creative', forceProvider: 'claude' },
+    '[Fast]': { intent: 'conversational', forceProvider: 'llama' }
+  };
+  
+  for (const [prefix, routing] of Object.entries(prefixMap)) {
+    if (message.startsWith(prefix)) {
+      console.log(`🎯 Quick Action prefix detected: ${prefix} → forcing ${routing.forceProvider}`);
+      return routing;
+    }
+  }
+  return null;
+}
+
+/**
  * Intelligent Query Analyzer - Analyzes message content to detect intent
  * This is the "intelligence layer" that makes Yonoo smart!
  */
@@ -274,6 +297,139 @@ Be helpful, friendly, and concise. Always respond as Yonoo AI.`;
 export async function routeAI({ tier, taskType, messages, userMessage }) {
   // Demo mode: Enable intelligent routing for testing (set YONOO_DEMO_MODE=true)
   const isDemoMode = process.env.YONOO_DEMO_MODE === 'true';
+  
+  // FIRST: Check for explicit quick action prefix (overrides everything)
+  const quickAction = detectQuickActionPrefix(userMessage);
+  
+  // For all tiers: if quick action prefix detected, route to that provider
+  // This ensures Web Search ALWAYS goes to Perplexity with online search
+  if (quickAction) {
+    const providerToModel = {
+      perplexity: { model: perplexity, name: 'Perplexity', modelId: 'perplexity-sonar-large', provider: 'perplexity' },
+      deepseek: { model: deepseek, name: 'DeepSeek', modelId: 'deepseek-chat', provider: 'deepseek' },
+      claude: { model: anthropic, name: 'Claude Sonnet 4', modelId: 'anthropic-claude-sonnet-4', provider: 'anthropic' },
+      llama: { model: llama, name: 'Llama 3.3', modelId: 'meta-llama-3.3-70b', provider: 'meta' },
+      grok: { model: grok, name: 'Grok', modelId: 'xai-grok-3', provider: 'xai' },
+      gemini: { model: gemini, name: 'Gemini 2.0', modelId: 'google-gemini-2.0-flash', provider: 'google' }
+    };
+    
+    const target = providerToModel[quickAction.forceProvider];
+    
+    // Check if target provider is available - if not, fall through to default routing
+    if (target && target.model) {
+      console.log(`🎯 Quick Action forced route to ${target.name}`);
+      
+      // Handle Anthropic separately (different API format)
+      if (quickAction.forceProvider === 'claude' && anthropic) {
+        try {
+          const msg = await anthropic.messages.create({
+            model: 'claude-sonnet-4-5-20250929',
+            max_tokens: 4000,
+            system: YONOO_SYSTEM_PROMPT,
+            messages: [
+              ...messages.map(m => ({ role: m.role, content: m.content })),
+              { role: 'user', content: userMessage }
+            ]
+          });
+          return {
+            text: msg.content[0].text,
+            tokens: 0,
+            model: target.name,
+            modelId: target.modelId,
+            provider: target.provider,
+            reasoning: `Quick Action: ${quickAction.intent}`
+          };
+        } catch (error) {
+          console.error(`❌ Claude API error: ${error.message}`);
+          console.log(`🔄 Falling back to GPT-4o...`);
+          // Fall through to GPT-4o fallback below
+        }
+      } else if (quickAction.forceProvider === 'grok' && grok) {
+        // Grok uses OpenAI-compatible API with chat.completions
+        try {
+          const completion = await grok.chat.completions.create({
+            model: 'grok-3',
+            messages: [
+              { role: 'system', content: YONOO_SYSTEM_PROMPT },
+              ...messages,
+              { role: 'user', content: userMessage }
+            ]
+          });
+          return {
+            text: completion.choices[0].message.content,
+            tokens: completion.usage?.total_tokens || 0,
+            model: target.name,
+            modelId: target.modelId,
+            provider: target.provider,
+            reasoning: `Quick Action: ${quickAction.intent}`
+          };
+        } catch (error) {
+          console.error(`❌ Grok API error: ${error.message}`);
+          console.log(`🔄 Falling back to GPT-4o...`);
+          // Fall through to GPT-4o fallback below
+        }
+      } else if (quickAction.forceProvider !== 'claude' && quickAction.forceProvider !== 'grok') {
+        // OpenAI-compatible API for Perplexity, DeepSeek, Llama, Gemini
+        const modelApiMap = {
+          perplexity: 'sonar-pro',
+          deepseek: 'deepseek-chat',
+          llama: 'llama-3.3-70b-versatile',
+          gemini: 'gemini-2.0-flash-exp'
+        };
+        
+        try {
+          const completion = await target.model.chat.completions.create({
+            model: modelApiMap[quickAction.forceProvider],
+            messages: [
+              { role: 'system', content: YONOO_SYSTEM_PROMPT },
+              ...messages,
+              { role: 'user', content: userMessage }
+            ]
+          });
+          
+          const sources = quickAction.forceProvider === 'perplexity' && completion.citations ? completion.citations : null;
+          
+          return {
+            text: completion.choices[0].message.content,
+            tokens: completion.usage?.total_tokens || 0,
+            model: target.name,
+            modelId: target.modelId,
+            provider: target.provider,
+            reasoning: `Quick Action: ${quickAction.intent}`,
+            sources: sources
+          };
+        } catch (error) {
+          console.error(`❌ ${target.name} API error: ${error.message}`);
+          console.log(`🔄 Falling back to GPT-4o...`);
+          // Fall through to GPT-4o fallback below
+        }
+      }
+      
+      // Explicit fallback to GPT-4o for failed quick action routes
+      if (quickAction) {
+        console.log(`🔄 Quick action fallback: using GPT-4o`);
+        const completion = await openai.chat.completions.create({
+          model: 'gpt-4o',
+          messages: [
+            { role: 'system', content: YONOO_SYSTEM_PROMPT },
+            ...messages,
+            { role: 'user', content: userMessage }
+          ]
+        });
+        return {
+          text: completion.choices[0].message.content,
+          tokens: completion.usage?.total_tokens || 0,
+          model: 'GPT-4o',
+          modelId: 'openai-gpt-4o',
+          provider: 'openai',
+          reasoning: `Quick Action fallback to GPT-4o`
+        };
+      }
+    } else {
+      // Provider not available - log and continue to default routing
+      console.log(`⚠️ Quick action provider ${quickAction.forceProvider} not available, using default routing`);
+    }
+  }
   
   // Free tier uses GPT-4o-mini UNLESS demo mode is enabled
   if (tier === 'free' && !isDemoMode) {
@@ -476,7 +632,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     'GPT-4o': 'gpt-4o',
     'Gemini 2.0': 'gemini-2.0-flash-exp',
     'DeepSeek': 'deepseek-chat',
-    'Perplexity': 'llama-3.1-sonar-large-128k-online',
+    'Perplexity': 'sonar-pro',  // Updated: new Perplexity Sonar Pro model
     'Grok': 'grok-3',
     'Llama 3.3': 'llama-3.3-70b-versatile'
   };
