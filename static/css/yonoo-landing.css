@@ -845,6 +845,9 @@ body {
     visibility: hidden;
     pointer-events: none;
     transform: translateY(10px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
     transition: all 0.25s ease;
 }
 
@@ -853,6 +856,12 @@ body {
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+    .home-quick-actions {
+        grid-template-columns: 1fr;
+    }
 }
 
 .search-input {
