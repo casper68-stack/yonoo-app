@@ -131,7 +131,38 @@ function initializeEventListeners() {
                 plusBtn.classList.remove('active');
             }
         }
+        // Also handle home quick actions menu
+        const homeQuickActionsMenu = document.getElementById('homeQuickActionsMenu');
+        const homePlusBtn = document.getElementById('homePlusBtn');
+        if (homeQuickActionsMenu && homePlusBtn) {
+            if (!homeQuickActionsMenu.contains(e.target) && !homePlusBtn.contains(e.target)) {
+                homeQuickActionsMenu.classList.remove('show');
+                homePlusBtn.classList.remove('active');
+            }
+        }
     });
+    
+    // Home Plus Button (on landing page)
+    const homePlusBtn = document.getElementById('homePlusBtn');
+    const homeQuickActionsMenu = document.getElementById('homeQuickActionsMenu');
+    
+    if (homePlusBtn && homeQuickActionsMenu) {
+        homePlusBtn.addEventListener('click', () => {
+            const isOpen = homeQuickActionsMenu.classList.contains('show');
+            homeQuickActionsMenu.classList.toggle('show');
+            homePlusBtn.classList.toggle('active');
+        });
+        
+        // Handle quick action clicks in home menu
+        homeQuickActionsMenu.querySelectorAll('.quick-action-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const action = item.dataset.action;
+                handleQuickAction(action);
+                homeQuickActionsMenu.classList.remove('show');
+                homePlusBtn.classList.remove('active');
+            });
+        });
+    }
     
     if (modalSignupBtn) {
         modalSignupBtn.addEventListener('click', handleModalSignup);

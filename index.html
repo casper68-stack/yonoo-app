@@ -61,6 +61,11 @@
                 <h1 class="payoff">You Only Need One</h1>
                 
                 <div class="search-wrapper">
+                    <button class="plus-btn home-plus-btn" id="homePlusBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
                     <input 
                         type="text" 
                         id="searchInput" 
@@ -72,6 +77,82 @@
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
+                    </button>
+                </div>
+                <div class="quick-actions-menu home-quick-actions" id="homeQuickActionsMenu">
+                    <button class="quick-action-item" data-action="research">
+                        <div class="quick-action-icon research">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                                <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-name">Deep Research</span>
+                            <span class="quick-action-desc">In-depth analysis</span>
+                        </div>
+                        <span class="quick-action-ai">Perplexity</span>
+                    </button>
+                    <button class="quick-action-item" data-action="web">
+                        <div class="quick-action-icon web">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2 12H22M12 2C14.5 4.5 16 8 16 12C16 16 14.5 19.5 12 22C9.5 19.5 8 16 8 12C8 8 9.5 4.5 12 2Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-name">Web Search</span>
+                            <span class="quick-action-desc">Real-time info</span>
+                        </div>
+                        <span class="quick-action-ai">Perplexity</span>
+                    </button>
+                    <button class="quick-action-item" data-action="analyze">
+                        <div class="quick-action-icon analyze">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 21H4.6C4.04 21 3.76 21 3.55 20.89C3.37 20.79 3.21 20.63 3.11 20.45C3 20.24 3 19.96 3 19.4V3M7 15L11 9L15 13L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-name">Analyze</span>
+                            <span class="quick-action-desc">Deep reasoning</span>
+                        </div>
+                        <span class="quick-action-ai">DeepSeek</span>
+                    </button>
+                    <button class="quick-action-item" data-action="code">
+                        <div class="quick-action-icon code">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 18L22 12L16 6M8 6L2 12L8 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-name">Code</span>
+                            <span class="quick-action-desc">Write & debug</span>
+                        </div>
+                        <span class="quick-action-ai">Claude</span>
+                    </button>
+                    <button class="quick-action-item" data-action="creative">
+                        <div class="quick-action-icon creative">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-name">Creative</span>
+                            <span class="quick-action-desc">Ideas & content</span>
+                        </div>
+                        <span class="quick-action-ai">Claude Opus</span>
+                    </button>
+                    <button class="quick-action-item" data-action="fast">
+                        <div class="quick-action-icon fast">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-name">Fast Mode</span>
+                            <span class="quick-action-desc">Ultra-quick replies</span>
+                        </div>
+                        <span class="quick-action-ai">Groq/Llama</span>
                     </button>
                 </div>
 
