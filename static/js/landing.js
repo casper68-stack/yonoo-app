@@ -6,7 +6,6 @@ let userId = null;
 let userEmail = null;
 
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('[Yonoo] DOMContentLoaded - v5');
     checkAuthStatus();
     initializeEventListeners();
     updateMessageCountIndicator();
@@ -25,9 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Logo click to go home - applies to ALL .logo elements on the page
     document.querySelectorAll('.logo').forEach(logo => {
-        console.log('[Yonoo] Attaching logo click handler');
         logo.addEventListener('click', (e) => {
-            console.log('[Yonoo] Logo clicked!');
             e.preventDefault();
             window.location.href = '/';
         });
@@ -207,13 +204,8 @@ function initializeEventListeners() {
     const homePlusBtn = document.getElementById('homePlusBtn');
     const homeQuickActionsMenu = document.getElementById('homeQuickActionsMenu');
     
-    console.log('[Yonoo] homePlusBtn:', homePlusBtn);
-    console.log('[Yonoo] homeQuickActionsMenu:', homeQuickActionsMenu);
-    
     if (homePlusBtn && homeQuickActionsMenu) {
-        console.log('[Yonoo] Attaching home + button click handler');
         homePlusBtn.addEventListener('click', (e) => {
-            console.log('[Yonoo] Home + button clicked!');
             e.stopPropagation();
             homeQuickActionsMenu.classList.toggle('show');
             homePlusBtn.classList.toggle('active');
@@ -437,7 +429,6 @@ async function sendMessage(text) {
 }
 
 function renderMarkdown(text) {
-    console.log('[Yonoo] renderMarkdown called with:', text.substring(0, 50) + '...');
     let html = text
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -449,7 +440,6 @@ function renderMarkdown(text) {
     html = html.replace(/^---$/gm, '<hr>');
     html = html.replace(/\n/g, '<br>');
     
-    console.log('[Yonoo] renderMarkdown result:', html.substring(0, 50) + '...');
     return html;
 }
 
