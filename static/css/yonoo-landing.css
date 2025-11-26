@@ -1143,6 +1143,194 @@ body {
 .chat-input-area {
     padding-top: 16px;
     border-top: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+}
+
+/* Plus Button */
+.plus-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--mist-grey);
+    flex-shrink: 0;
+}
+
+.plus-btn:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--neon-mint);
+    color: var(--neon-mint);
+}
+
+.plus-btn.active {
+    background: var(--neon-mint);
+    border-color: var(--neon-mint);
+    color: var(--deep-space-black);
+    transform: rotate(45deg);
+}
+
+/* Quick Actions Menu */
+.quick-actions-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    margin-bottom: 12px;
+    background: rgba(10, 13, 16, 0.98);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 16px;
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    z-index: 100;
+    box-shadow: 0 -4px 32px rgba(0,0,0,0.4);
+}
+
+.quick-actions-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.quick-actions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.quick-actions-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mist-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.quick-actions-close {
+    background: none;
+    border: none;
+    color: var(--mist-grey);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.quick-actions-close:hover {
+    color: var(--pure-white);
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 480px) {
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.quick-action-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.quick-action-item:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.15);
+    transform: translateY(-1px);
+}
+
+.quick-action-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.quick-action-icon.research {
+    background: rgba(116, 208, 255, 0.15);
+    color: var(--sky-blue);
+}
+
+.quick-action-icon.websearch {
+    background: rgba(61, 248, 198, 0.15);
+    color: var(--neon-mint);
+}
+
+.quick-action-icon.analyze {
+    background: rgba(177, 151, 255, 0.15);
+    color: var(--soft-violet);
+}
+
+.quick-action-icon.code {
+    background: rgba(255, 159, 67, 0.15);
+    color: #FF9F43;
+}
+
+.quick-action-icon.creative {
+    background: rgba(255, 107, 157, 0.15);
+    color: #FF6B9D;
+}
+
+.quick-action-icon.fast {
+    background: rgba(255, 230, 0, 0.15);
+    color: #FFE600;
+}
+
+.quick-action-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.quick-action-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pure-white);
+}
+
+.quick-action-desc {
+    font-size: 12px;
+    color: var(--mist-grey);
+}
+
+.quick-action-ai {
+    font-size: 10px;
+    color: var(--mist-grey);
+    background: rgba(255,255,255,0.06);
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
 }
 
 .input-wrapper-chat {
