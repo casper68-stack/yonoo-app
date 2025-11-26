@@ -508,39 +508,6 @@
             background: var(--midnight-graphite, #0A0D10);
         }
 
-        .prompt-suggestions {
-            display: flex;
-            gap: 8px;
-            max-width: 900px;
-            margin: 0 auto 16px;
-            flex-wrap: wrap;
-        }
-
-        .prompt-suggestion-btn {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            color: var(--pure-white, #FFFFFF);
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13px;
-            font-family: 'Inter', sans-serif;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
-
-        .prompt-suggestion-btn:hover {
-            background: rgba(61, 248, 198, 0.1);
-            border-color: var(--neon-mint, #3DF8C6);
-            color: var(--neon-mint, #3DF8C6);
-        }
-
-        .prompt-suggestion-btn .material-icons {
-            font-size: 16px;
-        }
-
         .input-wrapper {
             display: flex;
             gap: 12px;
@@ -888,28 +855,6 @@
             </div>
 
             <div class="input-area">
-                <div class="prompt-suggestions" id="promptSuggestions">
-                    <button class="prompt-suggestion-btn" data-prompt="Write me a creative short story about">
-                        <span class="material-icons">edit</span>
-                        Write
-                    </button>
-                    <button class="prompt-suggestion-btn" data-prompt="Help me learn about">
-                        <span class="material-icons">school</span>
-                        Learn
-                    </button>
-                    <button class="prompt-suggestion-btn" data-prompt="Write code to">
-                        <span class="material-icons">code</span>
-                        Code
-                    </button>
-                    <button class="prompt-suggestion-btn" data-prompt="Help me plan">
-                        <span class="material-icons">calendar_today</span>
-                        Plan
-                    </button>
-                    <button class="prompt-suggestion-btn" data-prompt="Create a design for">
-                        <span class="material-icons">brush</span>
-                        Create
-                    </button>
-                </div>
                 <div class="input-wrapper">
                     <textarea 
                         class="message-input" 
