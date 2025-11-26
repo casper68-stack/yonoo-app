@@ -22,14 +22,13 @@ document.addEventListener('DOMContentLoaded', function() {
         renderChatHistory();
     }
     
-    // Logo click to go home
-    const logo = document.querySelector('.logo');
-    if (logo) {
+    // Logo click to go home - applies to ALL .logo elements on the page
+    document.querySelectorAll('.logo').forEach(logo => {
         logo.addEventListener('click', (e) => {
             e.preventDefault();
-            goToHome();
+            window.location.href = '/';
         });
-    }
+    });
 });
 
 // Track current view to prevent duplicate history entries
@@ -429,6 +428,21 @@ async function sendMessage(text) {
     scrollToBottom();
 }
 
+function renderMarkdown(text) {
+    let html = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+    html = html.replace(/^---$/gm, '<hr>');
+    html = html.replace(/\n/g, '<br>');
+    
+    return html;
+}
+
 function addMessageToUI(role, content, modelInfo = null) {
     const chatContainer = document.getElementById('chatContainer');
     if (!chatContainer) return;
@@ -445,7 +459,7 @@ function addMessageToUI(role, content, modelInfo = null) {
     
     const bubbleDiv = document.createElement('div');
     bubbleDiv.className = 'message-bubble';
-    bubbleDiv.textContent = content;
+    bubbleDiv.innerHTML = renderMarkdown(content);
     
     messageDiv.appendChild(bubbleDiv);
     
