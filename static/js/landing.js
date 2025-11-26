@@ -473,6 +473,16 @@ function addMessageToUI(role, content, modelInfo = null) {
     
     messageDiv.appendChild(bubbleDiv);
     
+    // Add AI attribution badge for assistant messages
+    if (role === 'assistant' && modelInfo) {
+        const badgeDiv = document.createElement('div');
+        badgeDiv.className = 'ai-badge';
+        const modelName = modelInfo.model || 'Yonoo AI';
+        const providerName = modelInfo.provider || '';
+        badgeDiv.innerHTML = `<span class="ai-badge-icon">&#10024;</span> ${modelName}${providerName ? ' · ' + providerName : ''}`;
+        messageDiv.appendChild(badgeDiv);
+    }
+    
     // Add action buttons for assistant messages
     if (role === 'assistant') {
         const actionsDiv = document.createElement('div');
