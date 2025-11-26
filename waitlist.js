@@ -4,6 +4,9 @@ const nameInput = document.getElementById('nameInput');
 const submitBtn = document.getElementById('submitBtn');
 const messageDiv = document.getElementById('message');
 const counterEl = document.getElementById('signupCounter');
+const socialProofEl = document.getElementById('socialProof');
+
+const MINIMUM_THRESHOLD = 20;
 
 function showMessage(text, type) {
   messageDiv.textContent = text;
@@ -25,11 +28,16 @@ async function loadSignupCount() {
     const data = await response.json();
     
     if (data.count !== undefined) {
-      counterEl.textContent = data.count.toLocaleString();
+      if (data.count >= MINIMUM_THRESHOLD) {
+        counterEl.textContent = data.count.toLocaleString();
+        socialProofEl.style.display = 'block';
+      } else {
+        socialProofEl.style.display = 'none';
+      }
     }
   } catch (error) {
     console.error('Failed to load signup count:', error);
-    counterEl.textContent = '0';
+    socialProofEl.style.display = 'none';
   }
 }
 
