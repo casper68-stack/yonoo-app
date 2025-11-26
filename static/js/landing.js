@@ -205,8 +205,8 @@ function initializeEventListeners() {
     const homeQuickActionsMenu = document.getElementById('homeQuickActionsMenu');
     
     if (homePlusBtn && homeQuickActionsMenu) {
-        homePlusBtn.addEventListener('click', () => {
-            const isOpen = homeQuickActionsMenu.classList.contains('show');
+        homePlusBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             homeQuickActionsMenu.classList.toggle('show');
             homePlusBtn.classList.toggle('active');
         });
@@ -434,8 +434,8 @@ function renderMarkdown(text) {
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
     
-    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    html = html.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
     html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
     html = html.replace(/^---$/gm, '<hr>');
     html = html.replace(/\n/g, '<br>');
