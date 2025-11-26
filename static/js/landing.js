@@ -5,6 +5,18 @@ let isAuthenticated = false;
 let userId = null;
 let userEmail = null;
 
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/static/sw.js')
+            .then(registration => {
+                console.log('SW registered:', registration.scope);
+            })
+            .catch(error => {
+                console.log('SW registration failed:', error);
+            });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     checkAuthStatus();
     initializeEventListeners();
