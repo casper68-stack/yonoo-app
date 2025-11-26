@@ -246,15 +246,13 @@ function renderChatHistory() {
 
 // Quick Action handlers - routes to specific AI models
 function handleQuickAction(action) {
-    const chatInput = document.getElementById('chatInput');
-    
     const actionPrompts = {
         'research': {
             placeholder: 'What would you like me to research in depth?',
             prefix: '[Deep Research] ',
             task: 'ask'
         },
-        'websearch': {
+        'web': {
             placeholder: 'What do you want to search the web for?',
             prefix: '[Web Search] ',
             task: 'ask'
@@ -282,20 +280,29 @@ function handleQuickAction(action) {
     };
     
     const config = actionPrompts[action];
-    if (config && chatInput) {
-        chatInput.placeholder = config.placeholder;
-        chatInput.value = config.prefix;
-        chatInput.focus();
-        
-        // Update the current task to route to appropriate AI
-        currentTask = config.task;
-        
-        // Update task tile selection visually
-        const taskTiles = document.querySelectorAll('.task-tile');
-        taskTiles.forEach(t => t.classList.remove('active'));
-        const matchingTile = document.querySelector(`[data-task="${config.task}"]`);
-        if (matchingTile) matchingTile.classList.add('active');
-    }
+    if (!config) return;
+    
+    // First, make sure chat interface is loaded
+    loadChatInterface();
+    
+    // Use setTimeout to ensure the chat interface is visible
+    setTimeout(() => {
+        const chatInput = document.getElementById('chatInput');
+        if (chatInput) {
+            chatInput.placeholder = config.placeholder;
+            chatInput.value = config.prefix;
+            chatInput.focus();
+            
+            // Update the current task to route to appropriate AI
+            currentTask = config.task;
+            
+            // Update task tile selection visually
+            const taskTiles = document.querySelectorAll('.task-tile');
+            taskTiles.forEach(t => t.classList.remove('active'));
+            const matchingTile = document.querySelector(`[data-task="${config.task}"]`);
+            if (matchingTile) matchingTile.classList.add('active');
+        }
+    }, 150);
 }
 
 async function sendMessage(text) {
