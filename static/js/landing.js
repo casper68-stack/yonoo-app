@@ -455,6 +455,25 @@ function renderMarkdown(text) {
     return html;
 }
 
+function extractFollowUpQuestions(content) {
+    const lines = content.split('\n');
+    const followUps = [];
+    const contentLines = [];
+    
+    for (const line of lines) {
+        if (line.trim().startsWith('→ ')) {
+            followUps.push(line.trim().substring(2).trim());
+        } else {
+            contentLines.push(line);
+        }
+    }
+    
+    return {
+        mainContent: contentLines.join('\n').trim(),
+        followUps: followUps
+    };
+}
+
 function addMessageToUI(role, content, modelInfo = null) {
     const chatContainer = document.getElementById('chatContainer');
     if (!chatContainer) return;
@@ -469,9 +488,18 @@ function addMessageToUI(role, content, modelInfo = null) {
         messageDiv.dataset.provider = modelInfo.provider || 'unknown';
     }
     
+    let displayContent = content;
+    let followUpQuestions = [];
+    
+    if (role === 'assistant') {
+        const extracted = extractFollowUpQuestions(content);
+        displayContent = extracted.mainContent;
+        followUpQuestions = extracted.followUps;
+    }
+    
     const bubbleDiv = document.createElement('div');
     bubbleDiv.className = 'message-bubble';
-    bubbleDiv.innerHTML = renderMarkdown(content);
+    bubbleDiv.innerHTML = renderMarkdown(displayContent);
     
     messageDiv.appendChild(bubbleDiv);
     
@@ -537,6 +565,29 @@ function addMessageToUI(role, content, modelInfo = null) {
                 handleMessageAction(btn.dataset.action, messageId, content, modelInfo);
             });
         });
+        
+        // Add follow-up questions as clickable chips
+        if (followUpQuestions.length > 0) {
+            const followUpDiv = document.createElement('div');
+            followUpDiv.className = 'follow-up-questions';
+            
+            followUpQuestions.forEach(question => {
+                const chip = document.createElement('button');
+                chip.className = 'follow-up-chip';
+                chip.textContent = question;
+                chip.addEventListener('click', () => {
+                    const input = document.getElementById('chatInput');
+                    if (input) {
+                        input.value = question;
+                        input.focus();
+                        sendMessage();
+                    }
+                });
+                followUpDiv.appendChild(chip);
+            });
+            
+            messageDiv.appendChild(followUpDiv);
+        }
     }
     
     chatContainer.appendChild(messageDiv);

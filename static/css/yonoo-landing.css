@@ -1218,8 +1218,41 @@ body {
 
 .action-btn:hover {
     background: rgba(255,255,255,0.1);
-    color: var(--pure-white);
-    border-color: rgba(255,255,255,0.2);
+}
+
+/* Follow-up Questions */
+.follow-up-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.follow-up-chip {
+    background: rgba(61, 248, 198, 0.08);
+    border: 1px solid rgba(61, 248, 198, 0.25);
+    border-radius: 20px;
+    padding: 8px 16px;
+    color: var(--neon-mint);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    max-width: 100%;
+}
+
+.follow-up-chip:hover {
+    background: rgba(61, 248, 198, 0.2);
+    border-color: var(--neon-mint);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(61, 248, 198, 0.2);
+}
+
+.follow-up-chip:active {
+    transform: translateY(0);
 }
 
 .action-btn.active {
