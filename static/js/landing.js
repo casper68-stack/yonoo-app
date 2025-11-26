@@ -13,12 +13,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Handle browser back/forward buttons
     window.addEventListener('popstate', handlePopState);
     
-    // Check URL state on load
+    // Check URL state on load - only go to chat if URL explicitly says so
     const urlParams = new URLSearchParams(window.location.search);
     const inChat = urlParams.get('chat') === 'true';
     
-    if (inChat || (chatHistory.length > 0 && !isAuthenticated)) {
-        loadChatInterface(false); // Don't push state on load
+    if (inChat) {
+        loadChatInterface(false);
         renderChatHistory();
     }
     
