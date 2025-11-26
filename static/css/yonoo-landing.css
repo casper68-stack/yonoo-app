@@ -843,6 +843,7 @@ body {
     backdrop-filter: blur(20px);
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-10px);
     transition: all 0.25s ease;
 }
@@ -850,6 +851,7 @@ body {
 .home-quick-actions.show {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
 }
 
