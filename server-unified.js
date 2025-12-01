@@ -1161,6 +1161,44 @@ app.get('/api/test-stripe', async (req, res) => {
   }
 });
 
+app.get('/api/validate-prices', async (req, res) => {
+  const priceIds = {
+    student: process.env.STRIPE_PRICE_STUDENT,
+    one: process.env.STRIPE_PRICE_ONE,
+    pro: process.env.STRIPE_PRICE_PRO,
+    family: process.env.STRIPE_PRICE_FAMILY
+  };
+  
+  const results = {};
+  
+  for (const [tier, priceId] of Object.entries(priceIds)) {
+    if (!priceId) {
+      results[tier] = { valid: false, error: 'Not configured' };
+      continue;
+    }
+    
+    try {
+      const price = await stripe.prices.retrieve(priceId);
+      results[tier] = { 
+        valid: true, 
+        priceId: priceId,
+        amount: price.unit_amount / 100,
+        currency: price.currency,
+        active: price.active,
+        productId: price.product
+      };
+    } catch (err) {
+      results[tier] = { 
+        valid: false, 
+        priceId: priceId,
+        error: err.message 
+      };
+    }
+  }
+  
+  res.json(results);
+});
+
 app.get('/waitlist', (req, res) => {
   res.sendFile(path.join(__dirname, 'waitlist.html'));
 });
