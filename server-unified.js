@@ -1116,9 +1116,10 @@ app.post('/api/create-checkout-session', async (req, res) => {
     }
 
     res.status(500).json({ 
-      error: 'Failed to create checkout session. Please try again.',
+      error: `Checkout failed: ${err.message}`,
       code: 'CHECKOUT_ERROR',
-      details: err.message
+      details: err.message,
+      stripeCode: err.code || null
     });
   }
 });
