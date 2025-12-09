@@ -1223,6 +1223,27 @@ app.get('/family/join', (req, res) => {
   res.sendFile(path.join(__dirname, 'family-join.html'));
 });
 
+app.get('/robots.txt', (req, res) => {
+  res.sendFile(path.join(__dirname, 'static', 'robots.txt'));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.sendFile(path.join(__dirname, 'static', 'sitemap.xml'));
+});
+
+app.get('/pricing', (req, res) => {
+  res.sendFile(path.join(__dirname, 'pricing.html'));
+});
+
+app.get('/family-dashboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'family-dashboard.html'));
+});
+
+app.get('/family-join', (req, res) => {
+  res.sendFile(path.join(__dirname, 'family-join.html'));
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
