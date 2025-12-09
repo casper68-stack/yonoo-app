@@ -1,0 +1,247 @@
+YOONO.AI - SEO FILES SETUP
+What to Copy:
+1. Create/Update: client/public/robots.txt
+
+# Yoono - Robots.txt for Search Engines & AI Crawlers
+# Allow all search engines and AI crawlers to index the site
+User-agent: *
+Allow: /
+Allow: /en/
+Allow: /de/
+Allow: /it/
+Allow: /fr/
+Allow: /es/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /lab-portal/
+Disallow: /.well-known/
+# ChatGPT, GPT-4, Claude & Anthropic crawlers
+User-agent: CCBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+# Google crawlers
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+# Bing crawlers
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+# Other major search engines
+User-agent: Slurp
+Allow: /
+User-agent: DuckDuckBot
+Allow: /
+User-agent: Baiduspider
+Allow: /
+# Block bad bots
+User-agent: MJ12bot
+Disallow: /
+User-agent: AhrefsBot
+Disallow: /
+User-agent: SemrushBot
+Disallow: /
+# Sitemap location
+Sitemap: https://yoono.ai/sitemap.xml
+Sitemap: https://www.yoono.ai/sitemap.xml
+
+2. Create/Update: client/public/sitemap.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:i18n="http://www.google.com/schemas/sitemap-mobile/1.0">
+  <!-- Main Pages -->
+  <url>
+    <loc>https://yoono.ai/</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <i18n:rel lang="de" href="https://yoono.ai/de/" />
+    <i18n:rel lang="en" href="https://yoono.ai/en/" />
+  </url>
+  <!-- English Pages -->
+  <url>
+    <loc>https://yoono.ai/en/</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/assessment</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/coach</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/book</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/doctors</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/labs</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/community</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/about</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/results</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/sample-report</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/pitch</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <!-- German Pages -->
+  <url>
+    <loc>https://yoono.ai/de/</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/gesundheitsanalyse</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/coach</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/buchen</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/aerzte</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/labore</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/community</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/uber-uns</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/ergebnisse</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/beispielbericht</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/pitch</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <!-- Legal Pages -->
+  <url>
+    <loc>https://yoono.ai/en/impressum</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/impressum</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/datenschutz</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/datenschutz</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/en/agb</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://yoono.ai/de/agb</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>
+
+Steps to Apply in yoono.ai:
+Open your yoono.ai Replit project
+Navigate to client/public/
+Replace robots.txt with the content above (all yoono.ai domain)
+Replace sitemap.xml with the content above (all yoono.ai domain)
+Save both files
+Deploy/publish your yoono.ai project
+✅ Done! Both files are now optimized for yoono.ai with correct domain names and SEO structure.
