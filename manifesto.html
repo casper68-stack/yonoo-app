@@ -6,12 +6,28 @@
   <title>Yonoo - The AI Team Manifesto</title>
   <meta name="description" content="Six Frontier AI Systems. One Shared Vision. The Yonoo AI Team Manifesto.">
   <link rel="icon" href="/static/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --background: #FFFFFF;
+      --background-soft: #F8F9FA;
+      --background-alt: #F0F2F5;
+      --text-primary: #1A1A1A;
+      --text-secondary: #5A5A5A;
+      --text-muted: #8A8A8A;
+      --border-light: rgba(0, 0, 0, 0.08);
+      --neon-mint: #00C896;
+      --neon-mint-light: rgba(0, 200, 150, 0.1);
+      --neon-mint-dark: #00A67E;
+      --soft-violet: #7C3AED;
+    }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-      color: #fff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--background);
+      color: var(--text-primary);
       line-height: 1.7;
       min-height: 100vh;
     }
@@ -19,41 +35,41 @@
     .hero {
       text-align: center;
       padding: 80px 20px;
-      background: linear-gradient(180deg, rgba(124,58,237,0.15) 0%, transparent 100%);
+      background: linear-gradient(180deg, rgba(124,58,237,0.08) 0%, transparent 100%);
     }
     .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 3.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #00ffc8 0%, #7c3aed 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      color: var(--text-primary);
       margin-bottom: 10px;
     }
     .hero .tagline {
       font-size: 1.3rem;
-      color: #7c3aed;
+      color: var(--soft-violet);
       margin-bottom: 20px;
     }
     .hero .subtitle {
       font-size: 1rem;
-      color: #888;
+      color: var(--text-secondary);
       max-width: 500px;
       margin: 0 auto;
     }
     .section {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--background);
+      border: 1px solid var(--border-light);
       border-radius: 16px;
       padding: 40px;
       margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .section h2 {
       font-size: 1.6rem;
-      color: #00ffc8;
+      color: var(--neon-mint-dark);
       margin-bottom: 15px;
     }
     .section p {
-      color: #ccc;
+      color: var(--text-secondary);
       margin-bottom: 15px;
     }
     .ai-manifesto {
@@ -61,6 +77,7 @@
       padding: 30px;
       margin: 30px 0;
       border-radius: 0 16px 16px 0;
+      background: var(--background);
     }
     .ai-manifesto h3 {
       font-size: 1.4rem;
@@ -77,44 +94,44 @@
       margin-bottom: 20px;
       opacity: 0.9;
     }
-    .ai-manifesto p { color: #ddd; margin-bottom: 12px; }
-    .perplexity { border-color: #00a67e; background: rgba(0,166,126,0.1); }
+    .ai-manifesto p { color: var(--text-secondary); margin-bottom: 12px; }
+    .perplexity { border-color: #00a67e; background: rgba(0,166,126,0.05); }
     .perplexity h3 { color: #00a67e; }
-    .grok { border-color: #1da1f2; background: rgba(29,161,242,0.1); }
+    .grok { border-color: #1da1f2; background: rgba(29,161,242,0.05); }
     .grok h3 { color: #1da1f2; }
-    .gemini { border-color: #4285f4; background: rgba(66,133,244,0.1); }
+    .gemini { border-color: #4285f4; background: rgba(66,133,244,0.05); }
     .gemini h3 { color: #4285f4; }
-    .chatgpt { border-color: #10a37f; background: rgba(16,163,127,0.1); }
+    .chatgpt { border-color: #10a37f; background: rgba(16,163,127,0.05); }
     .chatgpt h3 { color: #10a37f; }
-    .claude { border-color: #cc785c; background: rgba(204,120,92,0.1); }
+    .claude { border-color: #cc785c; background: rgba(204,120,92,0.05); }
     .claude h3 { color: #cc785c; }
-    .deepseek { border-color: #6366f1; background: rgba(99,102,241,0.1); }
+    .deepseek { border-color: #6366f1; background: rgba(99,102,241,0.05); }
     .deepseek h3 { color: #6366f1; }
     .unified {
       text-align: center;
       padding: 50px;
-      background: linear-gradient(135deg, rgba(0,255,200,0.1) 0%, rgba(124,58,237,0.1) 100%);
-      border: 2px solid rgba(0,255,200,0.3);
+      background: var(--background-soft);
+      border: 1px solid var(--border-light);
     }
-    .unified h2 { color: #fff; font-size: 2rem; margin-bottom: 20px; }
-    .unified p { color: #ccc; font-size: 1.1rem; }
+    .unified h2 { color: var(--text-primary); font-size: 2rem; margin-bottom: 20px; }
+    .unified p { color: var(--text-secondary); font-size: 1.1rem; }
     .founder-section {
-      background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(0,255,200,0.05) 100%);
-      border: 2px solid #7c3aed;
+      background: rgba(124,58,237,0.05);
+      border: 2px solid var(--soft-violet);
     }
-    .founder-section h2 { color: #7c3aed; }
+    .founder-section h2 { color: var(--soft-violet); }
     .highlight {
-      background: rgba(0,255,200,0.1);
-      border-left: 4px solid #00ffc8;
+      background: var(--neon-mint-light);
+      border-left: 4px solid var(--neon-mint);
       padding: 20px;
       margin: 20px 0;
       border-radius: 0 8px 8px 0;
     }
-    .highlight p { margin: 0; color: #fff; }
+    .highlight p { margin: 0; color: var(--text-primary); }
     .back-link {
       display: inline-block;
       margin-bottom: 20px;
-      color: #00ffc8;
+      color: var(--neon-mint-dark);
       text-decoration: none;
       font-size: 0.9rem;
     }
@@ -122,10 +139,10 @@
     .cta {
       text-align: center;
       padding: 60px 20px;
-      background: linear-gradient(180deg, transparent 0%, rgba(0,255,200,0.1) 100%);
+      background: var(--background-soft);
     }
-    .cta h2 { font-size: 2.5rem; margin-bottom: 20px; color: #00ffc8; }
-    .cta .email { color: #7c3aed; font-size: 1.2rem; }
+    .cta h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--neon-mint-dark); }
+    .cta .email { color: var(--soft-violet); font-size: 1.2rem; }
   </style>
 </head>
 <body>
@@ -133,7 +150,7 @@
     <h1>The Yonoo Manifesto</h1>
     <p class="tagline">Six Frontier AI Systems. One Shared Vision.</p>
     <p class="subtitle">In an unprecedented collaboration, six of the world's most advanced AI systems were asked a simple question: "Should we build an AI aggregator that gives humans one simple front door to all AI intelligence?"</p>
-    <p style="color: #00ffc8; margin-top: 30px; font-size: 1.2rem;">All six said yes.</p>
+    <p style="color: var(--neon-mint-dark); margin-top: 30px; font-size: 1.2rem; font-weight: 600;">All six said yes.</p>
   </div>
 
   <div class="container">
@@ -230,7 +247,7 @@
 
     <div class="section founder-section">
       <h2>The Founder's Manifesto</h2>
-      <p style="text-align: right; color: #888; font-size: 0.9rem;">by Casper van het Hof</p>
+      <p style="text-align: right; color: var(--text-muted); font-size: 0.9rem;">by Casper van het Hof</p>
       <p style="margin-top: 20px;">We are living in the most powerful technological moment in human history.</p>
       <p><strong>But most humans are being left behind.</strong></p>
       <p>AI is exploding. New models every week. New features every day. New subscriptions every time you blink. People are overwhelmed. People are confused. People cannot afford to keep up.</p>
