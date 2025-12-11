@@ -13,36 +13,40 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Brand Colors - Function Health Inspired Warm Palette */
+/* Brand Colors - Warm Tech Gray Palette */
 :root {
-    /* Warm backgrounds */
-    --background: #FAF7F2;
-    --background-soft: #F5F0E8;
-    --background-alt: #EDE7DC;
-    --background-card: #FFFCF8;
+    /* Warm gray backgrounds */
+    --background: #F5F5F3;
+    --background-soft: #EEECEA;
+    --background-alt: #E5E3E0;
+    --background-card: #FFFFFF;
+    --background-dark: #1A1A1A;
     /* Warm text colors */
-    --text-primary: #2D2A26;
-    --text-secondary: #5C574F;
-    --text-muted: #8C857A;
+    --text-primary: #1A1A1A;
+    --text-secondary: #4A4A4A;
+    --text-muted: #7A7A7A;
     /* Warm borders */
-    --border-light: rgba(45, 42, 38, 0.08);
-    --border-medium: rgba(45, 42, 38, 0.15);
-    /* Terracotta accent (Function Health style) */
-    --terracotta: #C86F4E;
-    --terracotta-light: rgba(200, 111, 78, 0.12);
-    --terracotta-dark: #A85A3D;
-    /* Keep teal as secondary accent */
-    --neon-mint: #00C896;
-    --neon-mint-light: rgba(0, 200, 150, 0.1);
-    --neon-mint-dark: #00A67E;
+    --border-light: rgba(0, 0, 0, 0.08);
+    --border-medium: rgba(0, 0, 0, 0.12);
+    /* Mint/teal accent (tech feel) */
+    --accent: #00D4AA;
+    --accent-light: rgba(0, 212, 170, 0.12);
+    --accent-dark: #00B894;
+    /* Keep legacy names for compatibility */
+    --neon-mint: #00D4AA;
+    --neon-mint-light: rgba(0, 212, 170, 0.12);
+    --neon-mint-dark: #00B894;
+    --terracotta: #00D4AA;
+    --terracotta-light: rgba(0, 212, 170, 0.12);
+    --terracotta-dark: #00B894;
     --soft-violet: #7C3AED;
     --soft-violet-light: rgba(124, 58, 237, 0.1);
     --sky-blue: #3B82F6;
-    /* Legacy mappings for compatibility */
-    --deep-space-black: #2D2A26;
-    --midnight-graphite: #F5F0E8;
-    --pure-white: #FFFCF8;
-    --mist-grey: #5C574F;
+    /* Legacy mappings */
+    --deep-space-black: #1A1A1A;
+    --midnight-graphite: #EEECEA;
+    --pure-white: #FFFFFF;
+    --mist-grey: #4A4A4A;
 }
 
 /* Base */
@@ -67,7 +71,7 @@ body {
     left: 0;
     right: 0;
     z-index: 1000;
-    background: rgba(250, 247, 242, 0.95);
+    background: rgba(245, 245, 243, 0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-light);
 }
