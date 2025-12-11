@@ -1236,6 +1236,14 @@ app.get('/pricing', (req, res) => {
   res.sendFile(path.join(__dirname, 'pricing.html'));
 });
 
+app.get('/pitch', (req, res) => {
+  res.sendFile(path.join(__dirname, 'pitch.html'));
+});
+
+app.get('/manifesto', (req, res) => {
+  res.sendFile(path.join(__dirname, 'manifesto.html'));
+});
+
 app.get('/family-dashboard', (req, res) => {
   res.sendFile(path.join(__dirname, 'family-dashboard.html'));
 });
