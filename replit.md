@@ -11,7 +11,13 @@ Yonoo is a web-based AI chat assistant offering specialized help across various 
 ## System Architecture
 
 ### UI/UX Decisions
-Yonoo employs a modern, professional design inspired by Google Material Design. It features a specific brand palette (yonoo-black, yonoo-midnight, yonoo-mint, yonoo-violet, yonoo-mist, yonoo-dark-grey) and a system font stack for performance. The layout includes a compact horizontal dashboard with 9 task tiles, each with unique active colors and neon mint hover effects. The chat interface has a collapsible sidebar for history, a "New Chat" button, search, and message action buttons (Copy, Regenerate, Thumbs Up/Down, Share). Chat messages use an outline style (Neon Mint for user, Soft Violet for assistant), enhanced with glassmorphism, shimmer, and smooth transitions. The UI is responsive across mobile, tablet, and desktop. Every AI response includes an attribution badge indicating the model and provider.
+Yonoo employs a warm, professional design inspired by Function Health. The color palette features:
+- **Backgrounds**: Warm cream/beige (#FAF7F2, #F5F0E8) - not pure white
+- **Accent Color**: Terracotta (#C86F4E) for buttons, icons, eyes, and highlights
+- **Text Colors**: Warm brownish tones (#2D2A26 primary, #5C574F secondary)
+- **Typography**: Space Grotesk for headings, Inter for body, Playfair Display (serif italic) for elegant taglines
+
+The layout includes a compact horizontal dashboard with 9 task tiles, each with terracotta hover effects. The chat interface has a collapsible sidebar for history, a "New Chat" button, search, and message action buttons (Copy, Regenerate, Thumbs Up/Down, Share). Cards use subtle off-white backgrounds (#FFFCF8) with light borders. The UI is responsive across mobile, tablet, and desktop. Every AI response includes an attribution badge indicating the model and provider.
 
 ### Technical Implementations
 The frontend is a Single-Page Application built with vanilla JavaScript, using direct DOM manipulation and an event-driven architecture. The backend uses Express.js, providing an HTTP server, static file serving, and a single `POST /yonoo/chat` endpoint. AI integration leverages a multi-provider architecture with an intelligent routing system (`getAIConfig()`) that maps task types and query intent to the optimal AI model among 7 frontier models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama). A robust fallback system ensures service continuity, with free-tier users routed to GPT-4o-mini for cost efficiency. Token-based authentication secures premium access, integrated with Stripe for a 4-tier subscription management system (Free, Student, One, Family), including webhooks and a family invite system. Chat history is persisted in LocalStorage, organized by task type. Analytics capture user IDs and send them with chat requests for backend tracking. A waitlist system with PostgreSQL integration is also in place.

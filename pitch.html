@@ -8,21 +8,20 @@
   <link rel="icon" href="/static/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --background: #FFFFFF;
-      --background-soft: #F8F9FA;
-      --background-alt: #F0F2F5;
-      --text-primary: #1A1A1A;
-      --text-secondary: #5A5A5A;
-      --text-muted: #8A8A8A;
-      --border-light: rgba(0, 0, 0, 0.08);
-      --neon-mint: #00C896;
-      --neon-mint-light: rgba(0, 200, 150, 0.1);
-      --neon-mint-dark: #00A67E;
-      --soft-violet: #7C3AED;
+      --background: #FAF7F2;
+      --background-soft: #F5F0E8;
+      --background-card: #FFFCF8;
+      --text-primary: #2D2A26;
+      --text-secondary: #5C574F;
+      --text-muted: #8C857A;
+      --border-light: rgba(45, 42, 38, 0.1);
+      --terracotta: #C86F4E;
+      --terracotta-light: rgba(200, 111, 78, 0.1);
+      --terracotta-dark: #A85A3D;
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -35,7 +34,7 @@
     .hero {
       text-align: center;
       padding: 80px 20px;
-      background: linear-gradient(180deg, var(--neon-mint-light) 0%, transparent 100%);
+      background: linear-gradient(180deg, var(--background-soft) 0%, var(--background) 100%);
     }
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
@@ -45,8 +44,10 @@
       margin-bottom: 10px;
     }
     .hero .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
       font-size: 1.5rem;
-      color: var(--neon-mint-dark);
+      color: var(--terracotta);
       margin-bottom: 10px;
     }
     .hero .subtitle {
@@ -54,23 +55,23 @@
       color: var(--text-secondary);
     }
     .section {
-      background: var(--background);
+      background: var(--background-card);
       border: 1px solid var(--border-light);
       border-radius: 16px;
       padding: 40px;
       margin-bottom: 30px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .section h2 {
       font-size: 1.8rem;
-      color: var(--neon-mint-dark);
+      color: var(--terracotta);
       margin-bottom: 20px;
-      border-bottom: 2px solid var(--neon-mint-light);
+      border-bottom: 2px solid var(--terracotta-light);
       padding-bottom: 10px;
     }
     .section h3 {
       font-size: 1.3rem;
-      color: var(--soft-violet);
+      color: var(--text-primary);
       margin: 20px 0 10px;
     }
     .section p, .section li {
@@ -80,8 +81,8 @@
     .section ul { padding-left: 20px; }
     .section li { margin-bottom: 8px; }
     .highlight {
-      background: var(--neon-mint-light);
-      border-left: 4px solid var(--neon-mint);
+      background: var(--terracotta-light);
+      border-left: 4px solid var(--terracotta);
       padding: 20px;
       margin: 20px 0;
       border-radius: 0 8px 8px 0;
@@ -95,7 +96,7 @@
       padding: 20px;
       text-align: center;
     }
-    .card h4 { color: var(--neon-mint-dark); font-size: 1.5rem; margin-bottom: 5px; }
+    .card h4 { color: var(--terracotta); font-size: 1.5rem; margin-bottom: 5px; }
     .card p { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
     .pricing-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
     .pricing-table th, .pricing-table td {
@@ -103,33 +104,39 @@
       text-align: left;
       border-bottom: 1px solid var(--border-light);
     }
-    .pricing-table th { color: var(--neon-mint-dark); }
+    .pricing-table th { color: var(--terracotta); }
     .pricing-table td:first-child { font-weight: 600; color: var(--text-primary); }
-    .pricing-table td:nth-child(2) { color: var(--soft-violet); font-weight: 700; }
+    .pricing-table td:nth-child(2) { color: var(--terracotta); font-weight: 700; }
     .cta {
       text-align: center;
       padding: 60px 20px;
       background: var(--background-soft);
     }
-    .cta h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--text-primary); }
-    .cta .email { color: var(--neon-mint-dark); font-size: 1.3rem; }
+    .cta h2 { 
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.5rem; 
+      margin-bottom: 20px; 
+      color: var(--text-primary); 
+    }
+    .cta .email { color: var(--terracotta); font-size: 1.3rem; }
     .back-link {
       display: inline-block;
       margin-bottom: 20px;
-      color: var(--neon-mint-dark);
+      color: var(--terracotta);
       text-decoration: none;
       font-size: 0.9rem;
     }
     .back-link:hover { text-decoration: underline; }
     .ask-box {
-      background: var(--neon-mint-light);
-      border: 2px solid var(--neon-mint);
+      background: var(--terracotta-light);
+      border: 2px solid var(--terracotta);
       border-radius: 16px;
       padding: 30px;
       text-align: center;
     }
     .ask-box h3 { font-size: 2rem; color: var(--text-primary); margin-bottom: 10px; }
-    .ask-box .amount { font-size: 3rem; color: var(--neon-mint-dark); font-weight: 800; }
+    .ask-box .amount { font-size: 3rem; color: var(--terracotta); font-weight: 800; }
   </style>
 </head>
 <body>
@@ -302,7 +309,7 @@
       <div class="highlight">
         <p>Yonoo becomes the OS for everyday AI. AI will not be chosen by humans. AI will be orchestrated by Yonoo.</p>
       </div>
-      <p style="text-align: center; font-size: 1.5rem; margin-top: 30px; color: var(--neon-mint-dark);">You Only Need One.</p>
+      <p style="text-align: center; font-size: 1.5rem; margin-top: 30px; color: var(--terracotta); font-family: 'Playfair Display', serif; font-style: italic;">You Only Need One.</p>
     </div>
   </div>
 

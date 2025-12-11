@@ -8,21 +8,20 @@
   <link rel="icon" href="/static/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --background: #FFFFFF;
-      --background-soft: #F8F9FA;
-      --background-alt: #F0F2F5;
-      --text-primary: #1A1A1A;
-      --text-secondary: #5A5A5A;
-      --text-muted: #8A8A8A;
-      --border-light: rgba(0, 0, 0, 0.08);
-      --neon-mint: #00C896;
-      --neon-mint-light: rgba(0, 200, 150, 0.1);
-      --neon-mint-dark: #00A67E;
-      --soft-violet: #7C3AED;
+      --background: #FAF7F2;
+      --background-soft: #F5F0E8;
+      --background-card: #FFFCF8;
+      --text-primary: #2D2A26;
+      --text-secondary: #5C574F;
+      --text-muted: #8C857A;
+      --border-light: rgba(45, 42, 38, 0.1);
+      --terracotta: #C86F4E;
+      --terracotta-light: rgba(200, 111, 78, 0.1);
+      --terracotta-dark: #A85A3D;
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -35,7 +34,7 @@
     .hero {
       text-align: center;
       padding: 80px 20px;
-      background: linear-gradient(180deg, rgba(124,58,237,0.08) 0%, transparent 100%);
+      background: linear-gradient(180deg, var(--background-soft) 0%, var(--background) 100%);
     }
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
@@ -45,8 +44,10 @@
       margin-bottom: 10px;
     }
     .hero .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
       font-size: 1.3rem;
-      color: var(--soft-violet);
+      color: var(--terracotta);
       margin-bottom: 20px;
     }
     .hero .subtitle {
@@ -56,16 +57,16 @@
       margin: 0 auto;
     }
     .section {
-      background: var(--background);
+      background: var(--background-card);
       border: 1px solid var(--border-light);
       border-radius: 16px;
       padding: 40px;
       margin-bottom: 30px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .section h2 {
       font-size: 1.6rem;
-      color: var(--neon-mint-dark);
+      color: var(--terracotta);
       margin-bottom: 15px;
     }
     .section p {
@@ -77,7 +78,7 @@
       padding: 30px;
       margin: 30px 0;
       border-radius: 0 16px 16px 0;
-      background: var(--background);
+      background: var(--background-card);
     }
     .ai-manifesto h3 {
       font-size: 1.4rem;
@@ -89,6 +90,7 @@
       opacity: 0.7;
     }
     .ai-manifesto .quote {
+      font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.1rem;
       margin-bottom: 20px;
@@ -116,13 +118,13 @@
     .unified h2 { color: var(--text-primary); font-size: 2rem; margin-bottom: 20px; }
     .unified p { color: var(--text-secondary); font-size: 1.1rem; }
     .founder-section {
-      background: rgba(124,58,237,0.05);
-      border: 2px solid var(--soft-violet);
+      background: var(--terracotta-light);
+      border: 2px solid var(--terracotta);
     }
-    .founder-section h2 { color: var(--soft-violet); }
+    .founder-section h2 { color: var(--terracotta); }
     .highlight {
-      background: var(--neon-mint-light);
-      border-left: 4px solid var(--neon-mint);
+      background: var(--terracotta-light);
+      border-left: 4px solid var(--terracotta);
       padding: 20px;
       margin: 20px 0;
       border-radius: 0 8px 8px 0;
@@ -131,7 +133,7 @@
     .back-link {
       display: inline-block;
       margin-bottom: 20px;
-      color: var(--neon-mint-dark);
+      color: var(--terracotta);
       text-decoration: none;
       font-size: 0.9rem;
     }
@@ -141,8 +143,14 @@
       padding: 60px 20px;
       background: var(--background-soft);
     }
-    .cta h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--neon-mint-dark); }
-    .cta .email { color: var(--soft-violet); font-size: 1.2rem; }
+    .cta h2 { 
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.5rem; 
+      margin-bottom: 20px; 
+      color: var(--terracotta); 
+    }
+    .cta .email { color: var(--terracotta-dark); font-size: 1.2rem; }
   </style>
 </head>
 <body>
@@ -150,7 +158,7 @@
     <h1>The Yonoo Manifesto</h1>
     <p class="tagline">Six Frontier AI Systems. One Shared Vision.</p>
     <p class="subtitle">In an unprecedented collaboration, six of the world's most advanced AI systems were asked a simple question: "Should we build an AI aggregator that gives humans one simple front door to all AI intelligence?"</p>
-    <p style="color: var(--neon-mint-dark); margin-top: 30px; font-size: 1.2rem; font-weight: 600;">All six said yes.</p>
+    <p style="color: var(--terracotta); margin-top: 30px; font-size: 1.2rem; font-weight: 600;">All six said yes.</p>
   </div>
 
   <div class="container">
