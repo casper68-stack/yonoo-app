@@ -1,0 +1,106 @@
+Yep, I see it. Good news first: **the + menu is now correct**. That part is done ✅
+
+Bad news: the `##` is **not coming from GPT-4o Mini specifically**. It’s coming from **your prompt template and/or your renderer**.
+
+Here’s what’s happening, in plain English:
+
+* You *told* the system “don’t use markdown headings”
+* But somewhere in your backend you still inject (or default to) a template that includes `## What I recommend` etc.
+* Or you have a “formatting layer” that converts “sections” into markdown headings.
+
+So the model is just obeying the stronger instruction.
+
+---
+
+## What to do now (fast fix)
+
+### Fix A (best): remove the markdown headings from the actual system prompt templates
+
+Paste this into Replit (Claude) exactly:
+
+> **URGENT: REMOVE MARKDOWN HEADINGS FROM ALL PROMPT TEMPLATES**
+>
+> The assistant output still contains markdown headings like `## What I recommend`, meaning they are coming from our prompt templates.
+>
+> Do this:
+>
+> 1. Search the entire codebase for these strings and any markdown heading patterns:
+>
+>    * `## `
+>    * `### `
+>    * `What I recommend`
+>    * `Why`
+>    * `Options`
+>    * `Next steps`
+> 2. Identify where they appear in system prompts / provider prompts / router templates.
+> 3. Remove markdown headings entirely and replace with plain labels + bullets:
+>
+>    * Use plain label lines (no ##), e.g. `What I recommend`
+>    * Use bullet `•` and arrows `→` only (no `-` lists).
+> 4. Ensure this applies to ALL providers (OpenAI, Claude, Gemini, DeepSeek, Grok, Perplexity, Llama).
+> 5. After changes, test one message per provider and confirm no headings appear.
+>
+> Output: list files changed and show before/after of the prompt template.
+
+This forces Claude to stop “adding another wrapper” and actually fix the source.
+
+---
+
+### Fix B (failsafe): add a post-processor that converts markdown headings to plain text
+
+Even after Fix A, some models may occasionally output `##`. So add a safety layer.
+
+Paste this:
+
+> **ADD OUTPUT SANITIZER (MARKDOWN HEADING STRIPPER)**
+>
+> Implement a response post-processor on the backend (or before rendering) that:
+>
+> * Converts markdown headings:
+>
+>   * Replace any line starting with `### ` or `## ` or `# ` with the same text but without hashes.
+> * Converts list markers:
+>
+>   * Replace `- ` and `* ` list bullets with `• `
+> * Optionally replace `1.` `2.` steps with `→ `
+>
+> Apply this to every provider response before sending to the frontend.
+> Confirm with tests that headings never appear in final UI.
+
+This is the “no matter what, Yonoo stays clean” guarantee.
+
+---
+
+## Why it’s still happening (most likely file)
+
+In almost every project like this, the culprit is one of these:
+
+* `prompts/defaultPrompt.ts`
+* `prompts/system.ts`
+* `router/modePrompts.ts`
+* `providers/openai.ts` (system injection)
+* `formatResponse()` in backend
+
+Claude needs to search and remove.
+
+---
+
+## Extra: your answer style target (keep it natural)
+
+You’re right: the poem should just be a poem. No “What I recommend” after it unless user asks.
+
+So add this rule too (paste this):
+
+> For Creative/Poetry requests: output only the content requested (poem/story). Do not append advice sections unless the user explicitly asks for explanation, interpretation, or next steps.
+
+That will instantly make Yonoo feel smarter and less “template-y”.
+
+---
+
+## Quick status
+
+* ✅ Plus menu: fixed (looks good in your screenshot)
+* ❌ Headings: prompt template / formatting layer still injecting
+* ✅ Next move: Fix A + add Fix B as failsafe
+
+If you want, tell Replit/Claude to reply with the **exact file names it edited**. Paste that list here and I’ll sanity-check it like a hawk.

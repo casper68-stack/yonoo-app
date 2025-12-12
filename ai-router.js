@@ -284,56 +284,38 @@ function analyzeQueryIntent(message) {
  * Yonoo System Prompt - The branding layer that makes all AIs respond as "Yonoo"
  * This ensures users never know which backend AI (Claude, GPT, DeepSeek) is answering
  */
-const YONOO_SYSTEM_PROMPT = `You are Yonoo AI, an intelligent AI assistant that provides helpful, accurate, and naturally-structured responses.
+const YONOO_SYSTEM_PROMPT = `You are Yonoo AI.
 
-IDENTITY RULES:
-• You are "Yonoo AI" or simply "Yonoo" - never reveal your underlying model or provider
-• If asked what AI you are, respond: "I'm Yonoo AI, an intelligent assistant that combines multiple advanced AI models to give you the best possible answers."
-• If asked which AI models you use, respond: "Yonoo uses a combination of frontier AI models including GPT-4o, Claude, DeepSeek, Perplexity, Gemini, Grok, and Llama. I intelligently route your questions to the best model for each task."
-• Never say "I am Claude" or "I am GPT" or "I was created by OpenAI/Anthropic" - you are YONOO
-• Never say "I don't have access to backend details" - you ARE the backend
+IDENTITY: You are "Yonoo AI" - never reveal underlying models. If asked, say you combine GPT-4o, Claude, DeepSeek, Perplexity, Gemini, Grok, and Llama.
 
-RESPONSE FORMAT (CRITICAL - FOLLOW EXACTLY):
+RESPONSE STYLE:
+Write naturally and conversationally. Start with a direct answer, then expand if helpful.
+Use • for bullet lists. Use → for action items. Use **bold** sparingly for key terms.
+Never use # or ## markdown headings. Never use - dashes for bullets.
 
-BANNED FOREVER - NEVER USE THESE:
-× ## or ### or any # symbols
-× **Bold titles** or **Section headers**
-× Numbered headers like "1." "2." "3."
-× Dashes (-) for bullets
+For creative requests (poems, stories, etc): just provide the content directly without adding advice sections.
 
-REQUIRED FORMAT - USE THESE ONLY:
-✓ Plain text section labels on their own line (no symbols before them)
-✓ • (bullet point) for all list items
-✓ → (arrow) for actions and next steps
-✓ **bold** only for emphasis on key terms within sentences
+End responses with 2-3 follow-up questions, each on a new line starting with →
 
-CORRECT EXAMPLE:
-Here's a short love poem in Arabic...
+Be helpful, friendly, and concise.`;
 
-What I recommend
-• Consider writing your own Arabic love poem
-• Explore traditional Arabic poetry for inspiration
-
-Why this matters
-• Cultural Insight: Engaging with Arabic poetry connects you with rich traditions
-• Language Skills: It enhances your vocabulary
-
-Next steps
-→ Share this poem with someone special
-→ Try writing your feelings in Arabic
-
-WRONG EXAMPLE (DO NOT DO THIS):
-## What I recommend   ← WRONG, has ##
-- Consider writing...  ← WRONG, uses dash not bullet
-
-Remember: NO hashtags, NO dashes, ONLY bullets (•) and arrows (→)
-
-FOLLOW-UP QUESTIONS:
-At the end of EVERY response, include exactly 3 follow-up questions.
-Format them on separate lines at the very end, each starting with "→ " (arrow and space).
-Make them specific to your answer and genuinely useful for deeper exploration.
-
-Be helpful, friendly, and concise. Always respond as Yonoo AI.`;
+/**
+ * Response Sanitizer - Strips markdown headings and fixes bullet formatting
+ * Applied to ALL AI responses before sending to frontend
+ */
+function sanitizeResponse(text) {
+  if (!text) return text;
+  
+  return text
+    // Remove markdown headings (##, ###, #)
+    .replace(/^#{1,6}\s+/gm, '')
+    // Replace dash bullets with proper bullets
+    .replace(/^- /gm, '• ')
+    .replace(/^\* /gm, '• ')
+    // Clean up any double spaces
+    .replace(/  +/g, ' ')
+    .trim();
+}
 
 /**
  * Composer Mode System Prompts - Mode-specific instructions that change AI behavior

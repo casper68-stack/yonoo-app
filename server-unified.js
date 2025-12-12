@@ -11,6 +11,24 @@ import { routeAI, getLimitsForTier, PROVIDER_STATUS, COMPOSER_MODE_CONFIG } from
 import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup } from './db/family-helpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
+
+/**
+ * Sanitize AI Response - Strips markdown headings and fixes bullet formatting
+ * This is a failsafe to ensure clean, consistent responses regardless of AI model
+ */
+function sanitizeAIResponse(text) {
+  if (!text) return text;
+  
+  return text
+    // Remove markdown headings (##, ###, #)
+    .replace(/^#{1,6}\s+/gm, '')
+    // Replace dash bullets with proper bullets
+    .replace(/^- /gm, '• ')
+    .replace(/^\* /gm, '• ')
+    // Clean up any double spaces
+    .replace(/  +/g, ' ')
+    .trim();
+}
 const __dirname = path.dirname(__filename);
 
 const app = express();
@@ -890,10 +908,13 @@ app.post("/yonoo/chat", async (req, res) => {
       });
     }
 
-    // 6. Return response with tier info, sources, and attribution (if available)
+    // 6. Sanitize response (strip any ## headings, fix bullets)
+    const sanitizedText = sanitizeAIResponse(aiResponse.text);
+    
+    // 7. Return response with tier info, sources, and attribution (if available)
     res.json({
-      response: aiResponse.text,
-      reply: aiResponse.text,
+      response: sanitizedText,
+      reply: sanitizedText,
       model: aiResponse.model || 'Yonoo AI',
       modelId: aiResponse.modelId || null,
       provider: aiResponse.provider || null,

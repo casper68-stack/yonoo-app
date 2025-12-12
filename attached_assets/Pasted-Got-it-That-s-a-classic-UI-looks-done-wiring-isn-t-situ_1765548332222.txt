@@ -1,0 +1,91 @@
+Got it. That’s a classic “UI looks done, wiring isn’t” situation.
+
+### 1) Direct answer
+
+Your **Upload files** menu item is currently only toggling UI state. It’s **not connected to a real `<input type="file">` click**, or the input exists but isn’t being triggered / is blocked / isn’t handled.
+
+So nothing happens because the browser never opens the native file picker.
+
+---
+
+## 2) What to implement (the correct wiring)
+
+You need **three pieces**:
+
+1. A hidden file input:
+
+```html
+<input type="file" multiple />
+```
+
+2. A ref to it, and on menu click:
+
+* call `.click()` on that input
+
+3. An `onChange` handler:
+
+* store selected files
+* show them as “chips”
+* upload them to backend (or include as multipart on send)
+
+---
+
+## 3) Replit prompt to fix Upload (copy paste)
+
+Paste this into Replit Claude:
+
+> **FIX: Upload files menu must open native file picker**
+>
+> Currently clicking “Upload files” does nothing. Implement proper local file selection.
+>
+> Requirements:
+>
+> 1. Add a hidden `<input type="file" multiple>` in the composer component.
+> 2. Use a ref (React `useRef`) to trigger `inputRef.current.click()` when the user clicks “Upload files”.
+> 3. Implement `onChange` to capture selected files and store them in state (e.g. `selectedFiles`).
+> 4. Show selected files as removable chips above the input.
+> 5. On Send:
+>
+>    * If files exist, upload them to backend using `multipart/form-data` to a new endpoint `/api/upload`
+>    * Backend returns file IDs + metadata
+>    * Include those file IDs in the chat request payload so the provider can use them.
+> 6. Add basic validation:
+>
+>    * max 10 files
+>    * max size 20MB each (configurable)
+>    * allowed types: pdf, docx, txt, png, jpg
+> 7. Confirm works in Chrome + Safari.
+>
+> Output: list files changed and show where the file picker is triggered.
+
+---
+
+## 4) Common gotchas (so you don’t waste time)
+
+Tell Claude to watch for these:
+
+* The click must come from a **user gesture** (menu click). If it’s inside a delayed callback, browsers block it.
+* If the menu closes via route change or `preventDefault` weirdness, it can cancel the gesture. Trigger the click **before** closing the menu or do both in the same tick.
+
+If it still fails after wiring, the issue is usually:
+
+* menu click handler is on a disabled element
+* overlay intercepting click
+* input is not in DOM when clicked (conditional render)
+
+---
+
+## 5) Quick verification test (you can do in 10 seconds)
+
+After Claude implements:
+
+1. click `+`
+2. click “Upload files”
+3. your OS file picker should open
+4. pick a PDF
+5. you should see a chip like “file.pdf ✕”
+6. hit send and confirm backend logs show the file upload endpoint hit
+
+---
+
+If you can paste (or screenshot) the composer component file name (where the + menu lives), I can point exactly where the input ref should sit and what the handler should look like in your codebase style.
