@@ -337,8 +337,9 @@ async function sendMessage() {
         welcomeMsg.remove();
     }
     
-    conversationHistory.push({ role: 'user', content: message });
-    addMessage('user', message);
+    const userMsgId = generateMessageId();
+    conversationHistory.push({ role: 'user', content: message, id: userMsgId });
+    addMessage('user', message, null, null, null, null, null, userMsgId);
     messageInput.value = '';
     sendBtn.disabled = true;
     
@@ -396,8 +397,9 @@ async function sendMessage() {
         
         loadingDiv.remove();
         console.log('🔍 DEBUG: Model received from server:', data.model, 'ModelId:', data.modelId, 'Reasoning:', data.reasoning, 'Mode:', data.modeUsed);
-        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources, reasoning: data.reasoning, modeUsed: data.modeUsed });
-        addMessage('assistant', data.reply, data.model, data.modelId, data.sources, data.reasoning, data.modeUsed);
+        const assistantMsgId = generateMessageId();
+        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources, reasoning: data.reasoning, modeUsed: data.modeUsed, id: assistantMsgId });
+        addMessage('assistant', data.reply, data.model, data.modelId, data.sources, data.reasoning, data.modeUsed, assistantMsgId);
         
         ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
         renderChatList();
@@ -413,9 +415,20 @@ async function sendMessage() {
     }
 }
 
-function addMessage(role, content, modelName = null, modelId = null, sources = null, reasoning = null, modeUsed = null) {
+function generateMessageId() {
+    return `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+}
+
+function addMessage(role, content, modelName = null, modelId = null, sources = null, reasoning = null, modeUsed = null, messageId = null) {
+    const msgId = messageId || generateMessageId();
+    
+    if (document.querySelector(`[data-message-id="${msgId}"]`)) {
+        return;
+    }
+    
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${role}`;
+    messageDiv.setAttribute('data-message-id', msgId);
     
     const wrapperDiv = document.createElement('div');
     wrapperDiv.className = 'message-wrapper';
@@ -756,11 +769,14 @@ function loadChatById(chatId) {
     if (!chat) return;
     
     currentChatId = chatId;
-    conversationHistory = chat.messages;
+    conversationHistory = chat.messages.map(msg => ({
+        ...msg,
+        id: msg.id || generateMessageId()
+    }));
     clearChatContainer();
     
-    chat.messages.forEach(msg => {
-        addMessage(msg.role, msg.content, msg.model, msg.modelId, msg.sources);
+    conversationHistory.forEach(msg => {
+        addMessage(msg.role, msg.content, msg.model, msg.modelId, msg.sources, msg.reasoning, msg.modeUsed, msg.id);
     });
 }
 

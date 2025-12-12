@@ -1,0 +1,78 @@
+Prompt A: Fix the + menu (remove tiles, use menu actions only)
+
+Copy paste:
+
+Implement a single “+” action menu like ChatGPT.
+Requirements:
+
+Clicking “+” opens a compact menu list (not a tile grid modal).
+
+Remove/disable the “Quick Actions” tile modal completely.
+
+Menu items: Upload files, Create image, Deep research, Shopping research, Agent mode, Study & learn, Web search, Canvas.
+
+Selecting an item sets composerMode and visibly shows a badge above the input (e.g., “Mode: Deep research”).
+
+The selected mode changes backend routing/system prompt for that message.
+Deliverables: list all files changed, and confirm Quick Actions modal is removed from UI.
+
+Prompt B: Enforce “Yonoo-style” answers (bullets + structure like me)
+
+Copy paste this as a system template applied to all providers:
+
+Enforce Yonoo response formatting for all models:
+
+Start with a direct answer in 1–2 sentences.
+
+Then use sections in this exact order:
+
+What I recommend
+
+Why
+
+Options
+
+Next steps
+
+Use bullets, short sentences, no fluff.
+
+If math, render formulas cleanly without broken LaTeX.
+
+Always end with: Answer by: <provider/model> | Mode: <mode>
+Implement this by injecting a system prompt wrapper before sending to each AI provider.
+
+Prompt C: Add Cookie Preferences + legal links (EU/Germany)
+
+You’re right: if you show “Cookie Preferences” you should actually have it.
+
+Copy paste:
+
+Add a footer legal bar and required pages for Germany/EU:
+
+Links: Cookie Preferences, Datenschutz (Privacy Policy), Impressum, AGB (Terms), Trust & Safety.
+
+Implement a cookie consent banner (EU-style) with: Accept all, Reject non-essential, Customize.
+
+Store consent in localStorage/cookie and respect it (do not load analytics/tracking until consent).
+
+Cookie Preferences link opens the customization modal again.
+Provide placeholder content for Datenschutz/Impressum/AGB pages and make sure routing works.
+
+(Not legal advice, but this is the normal direction for DE/EU sites.)
+
+Prompt D: Fix the duplicate chips + duplicate messages bug
+
+Copy paste:
+
+Fix UI duplication bugs:
+
+Suggested follow-up chips render only once per assistant message.
+
+Assistant messages do not duplicate on rerender/scroll.
+Likely causes: state array concatenation twice, key collisions, effect running twice, or optimistic UI duplication.
+Add stable message IDs and de-duplication logic.
+Provide a short explanation of root cause and the fix.
+
+If you want, I’ll also give you a micro color patch prompt (so Replit updates the CSS variables cleanly) once you tell me: do you want Yonoo to stay “green-first” or do you want the full Lime + Cyan + Violet identity? My vote is the 3-color system because it becomes recognizable in screenshots instantly.
+
+ChatGPT can make mistakes. Check important info. See Cookie Preferences.

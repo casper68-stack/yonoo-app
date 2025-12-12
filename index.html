@@ -465,7 +465,66 @@
             <p class="footer-copyright">© 2025 Yonoo • You Only Need One</p>
         </div>
     </footer>
+    
+    <div class="legal-footer">
+        <div class="legal-links">
+            <a href="#" class="legal-link" id="cookiePrefsLink">Cookie Preferences</a>
+            <span class="legal-separator">•</span>
+            <a href="/static/privacy.html" class="legal-link">Datenschutz</a>
+            <span class="legal-separator">•</span>
+            <a href="/static/impressum.html" class="legal-link">Impressum</a>
+            <span class="legal-separator">•</span>
+            <a href="/static/terms.html" class="legal-link">AGB</a>
+            <span class="legal-separator">•</span>
+            <a href="/static/trust.html" class="legal-link">Trust & Safety</a>
+        </div>
+    </div>
+    
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h4>We value your privacy</h4>
+                <p>We use cookies to improve your experience and analyze site usage. <a href="/static/privacy.html">Learn more</a></p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject" id="cookieReject">Reject non-essential</button>
+                <button class="cookie-btn customize" id="cookieCustomize">Customize</button>
+                <button class="cookie-btn accept" id="cookieAccept">Accept all</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cookie-modal" id="cookieModal">
+        <div class="cookie-modal-content">
+            <h3>Cookie Preferences</h3>
+            <div class="cookie-option">
+                <div class="cookie-toggle active disabled" data-type="essential"></div>
+                <div class="cookie-option-text">
+                    <h5>Essential Cookies</h5>
+                    <p>Required for the website to function. Cannot be disabled.</p>
+                </div>
+            </div>
+            <div class="cookie-option">
+                <div class="cookie-toggle" data-type="analytics" id="analyticsToggle"></div>
+                <div class="cookie-option-text">
+                    <h5>Analytics Cookies</h5>
+                    <p>Help us understand how visitors interact with our website.</p>
+                </div>
+            </div>
+            <div class="cookie-option">
+                <div class="cookie-toggle" data-type="marketing" id="marketingToggle"></div>
+                <div class="cookie-option-text">
+                    <h5>Marketing Cookies</h5>
+                    <p>Used to deliver personalized advertisements.</p>
+                </div>
+            </div>
+            <div class="cookie-modal-actions">
+                <button class="cookie-btn reject" id="modalReject">Reject all</button>
+                <button class="cookie-btn accept" id="modalSave">Save preferences</button>
+            </div>
+        </div>
+    </div>
 
-    <script src="/static/js/landing.js?v=7"></script>
+    <script src="/static/js/landing.js?v=8"></script>
 </body>
 </html>

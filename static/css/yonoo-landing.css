@@ -18,48 +18,61 @@ html {
    Bold, Alive, TikTok + Spotify Energy
    ======================================== */
 :root {
-    /* Deep Indigo Base (NOT pure black) */
-    --background: #0A0A1A;
+    /* Yonoo Base - Deep Indigo (NOT pure black) */
+    --yonoo-bg: #0B0E1A;
+    --yonoo-panel: #15122E;
+    --yonoo-text: #F4F6FF;
+    --yonoo-muted: rgba(244, 246, 255, 0.65);
+    
+    /* Yonoo Signature Accents - 3-Color System */
+    --yonoo-action: #B6FF00;    /* Electric Lime → actions, CTAs, send button */
+    --yonoo-think: #3DF2FF;     /* Cyan Pulse → thinking, streaming, loading */
+    --yonoo-brand: #7A5CFF;     /* Ultraviolet → brand, eyes, focus rings */
+    --yonoo-error: #FF2E2E;
+    
+    /* Legacy mappings for compatibility */
+    --background: var(--yonoo-bg);
     --background-soft: #0F0E1F;
     --background-alt: #141326;
-    --background-card: #1A1830;
+    --background-card: var(--yonoo-panel);
     --background-elevated: #201E3A;
     
-    /* Neon Accents */
-    --neon-lime: #9BFF5E;
-    --neon-cyan: #30F6FF;
-    --neon-violet: #A45CFF;
+    /* Accent mappings - action color is primary */
+    --neon-lime: var(--yonoo-action);
+    --neon-cyan: var(--yonoo-think);
+    --neon-violet: var(--yonoo-brand);
     --neon-pink: #FF4DED;
     --neon-orange: #FF8A3D;
     
-    /* Primary accent (lime for energy) */
-    --accent: #9BFF5E;
-    --accent-glow: rgba(155, 255, 94, 0.4);
-    --accent-soft: rgba(155, 255, 94, 0.15);
+    /* Primary accent = action color */
+    --accent: var(--yonoo-action);
+    --accent-glow: rgba(182, 255, 0, 0.4);
+    --accent-soft: rgba(182, 255, 0, 0.15);
     
     /* Text on dark */
-    --text-primary: #F5F8FF;
+    --text-primary: var(--yonoo-text);
     --text-secondary: #A8A8C0;
     --text-muted: #6B6B85;
     
     /* Borders with glow potential */
     --border-light: rgba(255, 255, 255, 0.08);
     --border-medium: rgba(255, 255, 255, 0.12);
-    --border-glow: rgba(155, 255, 94, 0.3);
+    --border-glow: rgba(182, 255, 0, 0.3);
+    --border-brand: rgba(122, 92, 255, 0.3);
     
     /* Legacy compatibility */
-    --neon-mint: var(--neon-lime);
+    --neon-mint: var(--yonoo-action);
     --neon-mint-light: var(--accent-soft);
-    --neon-mint-dark: #7AE03A;
-    --terracotta: var(--neon-lime);
+    --neon-mint-dark: #8FD900;
+    --terracotta: var(--yonoo-action);
     --terracotta-light: var(--accent-soft);
-    --terracotta-dark: #7AE03A;
-    --soft-violet: var(--neon-violet);
-    --soft-violet-light: rgba(164, 92, 255, 0.15);
-    --sky-blue: var(--neon-cyan);
-    --deep-space-black: #0A0A1A;
+    --terracotta-dark: #8FD900;
+    --soft-violet: var(--yonoo-brand);
+    --soft-violet-light: rgba(122, 92, 255, 0.15);
+    --sky-blue: var(--yonoo-think);
+    --deep-space-black: var(--yonoo-bg);
     --midnight-graphite: #0F0E1F;
-    --pure-white: #F5F8FF;
+    --pure-white: var(--yonoo-text);
     --mist-grey: #A8A8C0;
     
     /* Animation timing */
@@ -130,20 +143,20 @@ body {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--neon-lime);
+    background: var(--yonoo-brand);
     box-shadow: 
-        0 0 10px var(--accent-glow),
-        0 0 20px var(--accent-glow),
-        0 0 30px rgba(155, 255, 94, 0.2);
+        0 0 10px rgba(122, 92, 255, 0.5),
+        0 0 20px rgba(122, 92, 255, 0.4),
+        0 0 30px rgba(122, 92, 255, 0.2);
     transition: all var(--transition-fast);
 }
 
 .eye:hover {
     transform: scale(1.3);
     box-shadow: 
-        0 0 15px var(--accent-glow),
-        0 0 30px var(--accent-glow),
-        0 0 45px rgba(155, 255, 94, 0.3);
+        0 0 15px rgba(122, 92, 255, 0.6),
+        0 0 30px rgba(122, 92, 255, 0.5),
+        0 0 45px rgba(122, 92, 255, 0.3);
 }
 
 /* Right eye - blink-blink, wink together, stays open during solo */
@@ -211,22 +224,25 @@ body {
    ENHANCED EYE STATES (Living UI Element)
    ======================================== */
 
-/* Thinking State - Eyes oscillate/scan */
+/* Thinking State - Eyes pulse cyan and oscillate */
 .eye.thinking,
 .logo-eyes.thinking .eye {
     animation: eye-thinking 0.8s ease-in-out infinite !important;
+    background: var(--yonoo-think) !important;
 }
 
 @keyframes eye-thinking {
     0%, 100% { 
         transform: translateX(0) scale(1);
-        box-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow);
+        box-shadow: 0 0 15px rgba(61, 242, 255, 0.6), 0 0 30px rgba(61, 242, 255, 0.4);
     }
     25% { 
         transform: translateX(-2px) scale(0.9);
+        box-shadow: 0 0 20px rgba(61, 242, 255, 0.7), 0 0 40px rgba(61, 242, 255, 0.5);
     }
     75% { 
         transform: translateX(2px) scale(0.9);
+        box-shadow: 0 0 20px rgba(61, 242, 255, 0.7), 0 0 40px rgba(61, 242, 255, 0.5);
     }
 }
 
@@ -249,47 +265,51 @@ body {
     }
 }
 
-/* Loading State - Eyes pulse gently */
+/* Loading State - Eyes pulse cyan gently */
 .eye.loading,
 .logo-eyes.loading .eye {
     animation: eye-loading 1.2s ease-in-out infinite !important;
+    background: var(--yonoo-think) !important;
 }
 
 @keyframes eye-loading {
     0%, 100% { 
         opacity: 1;
         transform: scale(1);
-        box-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow);
+        box-shadow: 0 0 15px rgba(61, 242, 255, 0.5), 0 0 25px rgba(61, 242, 255, 0.3);
     }
     50% { 
-        opacity: 0.5;
+        opacity: 0.6;
         transform: scale(0.85);
         box-shadow: 0 0 5px var(--accent-glow);
     }
 }
 
-/* Success State - Eyes flash bright */
+/* Success State - Eyes flash electric lime (150ms flash) */
 .eye.success,
 .logo-eyes.success .eye {
-    animation: eye-success 0.4s ease-out forwards !important;
+    animation: eye-success 0.15s ease-out forwards !important;
+    background: var(--yonoo-action) !important;
 }
 
 @keyframes eye-success {
     0% { 
         transform: scale(1);
-        box-shadow: 0 0 10px var(--accent-glow);
+        box-shadow: 0 0 10px rgba(182, 255, 0, 0.5);
     }
     50% { 
-        transform: scale(1.5);
-        box-shadow: 0 0 30px var(--accent-glow), 0 0 50px var(--accent-glow), 0 0 70px rgba(155, 255, 94, 0.3);
+        transform: scale(1.6);
+        background: var(--yonoo-action);
+        box-shadow: 0 0 40px rgba(182, 255, 0, 0.7), 0 0 60px rgba(182, 255, 0, 0.5), 0 0 80px rgba(182, 255, 0, 0.3);
     }
     100% { 
         transform: scale(1);
-        box-shadow: 0 0 15px var(--accent-glow), 0 0 25px var(--accent-glow);
+        background: var(--yonoo-brand);
+        box-shadow: 0 0 15px rgba(122, 92, 255, 0.5), 0 0 25px rgba(122, 92, 255, 0.4);
     }
 }
 
-/* Error State - Eyes flash red/violet */
+/* Error State - Eyes flash red warning */
 .eye.error,
 .logo-eyes.error .eye {
     animation: eye-error 0.3s ease-out 3 !important;
@@ -297,11 +317,12 @@ body {
 
 @keyframes eye-error {
     0%, 100% { 
-        background: var(--neon-lime);
+        background: var(--yonoo-brand);
+        box-shadow: 0 0 15px rgba(122, 92, 255, 0.5);
     }
     50% { 
-        background: var(--neon-violet);
-        box-shadow: 0 0 20px rgba(164, 92, 255, 0.5), 0 0 40px rgba(164, 92, 255, 0.3);
+        background: var(--yonoo-error);
+        box-shadow: 0 0 25px rgba(255, 46, 46, 0.6), 0 0 45px rgba(255, 46, 46, 0.4);
     }
 }
 
@@ -2070,5 +2091,271 @@ body {
     
     .assistant-message {
         width: 100%;
+    }
+}
+
+/* ========================================
+   COOKIE CONSENT BANNER (EU/GDPR)
+   ======================================== */
+
+.cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--yonoo-panel);
+    border-top: 1px solid var(--border-light);
+    padding: 20px 24px;
+    z-index: 10000;
+    display: none;
+    animation: slideUp 0.3s ease;
+}
+
+.cookie-banner.show {
+    display: block;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.cookie-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.cookie-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.cookie-text h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--yonoo-text);
+    margin-bottom: 8px;
+}
+
+.cookie-text p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.cookie-text a {
+    color: var(--yonoo-think);
+    text-decoration: underline;
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cookie-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.cookie-btn.accept {
+    background: var(--yonoo-action);
+    color: #000;
+}
+
+.cookie-btn.accept:hover {
+    box-shadow: 0 0 20px rgba(182, 255, 0, 0.4);
+}
+
+.cookie-btn.reject {
+    background: transparent;
+    border: 1px solid var(--border-medium);
+    color: var(--text-secondary);
+}
+
+.cookie-btn.reject:hover {
+    border-color: var(--yonoo-brand);
+    color: var(--yonoo-text);
+}
+
+.cookie-btn.customize {
+    background: transparent;
+    border: 1px solid var(--yonoo-brand);
+    color: var(--yonoo-brand);
+}
+
+.cookie-btn.customize:hover {
+    background: rgba(122, 92, 255, 0.1);
+}
+
+/* Cookie Preferences Modal */
+.cookie-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.cookie-modal.show {
+    display: flex;
+}
+
+.cookie-modal-content {
+    background: var(--yonoo-panel);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.cookie-modal h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--yonoo-text);
+}
+
+.cookie-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.cookie-option:last-of-type {
+    border-bottom: none;
+}
+
+.cookie-toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.cookie-toggle.active {
+    background: var(--yonoo-action);
+}
+
+.cookie-toggle.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cookie-toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.cookie-toggle.active::after {
+    transform: translateX(20px);
+}
+
+.cookie-option-text h5 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--yonoo-text);
+    margin-bottom: 4px;
+}
+
+.cookie-option-text p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.cookie-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    justify-content: flex-end;
+}
+
+/* ========================================
+   LEGAL FOOTER BAR
+   ======================================== */
+
+.legal-footer {
+    background: var(--yonoo-bg);
+    border-top: 1px solid var(--border-light);
+    padding: 16px 24px;
+    text-align: center;
+}
+
+.legal-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.legal-link {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.legal-link:hover {
+    color: var(--yonoo-think);
+}
+
+.legal-separator {
+    color: var(--text-muted);
+    opacity: 0.3;
+}
+
+@media (max-width: 600px) {
+    .cookie-content {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .cookie-buttons {
+        justify-content: center;
+    }
+    
+    .legal-links {
+        gap: 16px;
+    }
+    
+    .legal-separator {
+        display: none;
     }
 }

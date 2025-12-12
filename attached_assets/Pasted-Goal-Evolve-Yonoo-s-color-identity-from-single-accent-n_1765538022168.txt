@@ -1,0 +1,159 @@
+Goal: Evolve Yonoo’s color identity from single-accent neon green into a 3-accent signature system that is instantly recognizable, expressive, and readable.
+
+Important constraints
+
+Do NOT redesign layouts.
+
+Do NOT change component structure.
+
+Only touch theme variables, accent usage rules, and minor animation cues.
+
+Keep dark-first UI.
+
+1) Define Yonoo Core Colors (CSS variables)
+
+Add or update global theme variables:
+
+:root {
+  /* Base */
+  --yonoo-bg: #0B0E1A;          /* deep indigo background */
+  --yonoo-panel: #15122E;      /* panels / cards */
+  --yonoo-text: #F4F6FF;
+  --yonoo-muted: rgba(244,246,255,0.65);
+
+  /* Yonoo Signature Accents */
+  --yonoo-action: #B6FF00;     /* Electric Lime → actions */
+  --yonoo-think: #3DF2FF;      /* Cyan Pulse → thinking / streaming */
+  --yonoo-brand: #7A5CFF;      /* Ultraviolet → brand / eyes / glow */
+  --yonoo-error: #FF2E2E;
+}
+
+2) Accent usage rules (strict)
+
+Enforce these rules everywhere:
+
+Electric Lime (--yonoo-action)
+
+Send button
+
+Primary CTA
+
+Active input border
+
+Hover state on actionable elements
+
+Cyan Pulse (--yonoo-think)
+
+Loading indicators
+
+Streaming cursor
+
+“Thinking…” or in-progress states
+
+Optional soft pulse during generation
+
+Ultraviolet (--yonoo-brand)
+
+Yonoo eyes outline / glow
+
+Card borders (subtle)
+
+Focus rings
+
+Brand separators
+
+⚠️ Do NOT use green for everything anymore.
+Green = action only.
+
+3) Yonoo Eyes micro-enhancement
+
+Update the animated Yonoo eyes:
+
+Default: soft ultraviolet glow
+
+Blink: subtle scaleY animation
+
+On “thinking”: cyan pulse radiating outward
+
+On “send”: quick lime flash (120–180ms)
+
+Keep animation subtle and fast. No gimmicks.
+
+4) Chat UI refinements
+
+Assistant message borders: --yonoo-brand at low opacity
+
+Attribution badge:
+
+Provider text: default text color
+
+Mode badge: cyan
+
+Provider badge dot: ultraviolet
+
+Math blocks / code blocks:
+
+Border-left: cyan
+
+Header label (if any): ultraviolet
+
+5) Accessibility & contrast
+
+Ensure text contrast remains AA-friendly.
+
+Never place cyan or green text directly on the dark background without sufficient contrast.
+
+6) Deliverable
+
+Apply changes in the existing theme / global styles.
+
+List files modified.
+
+Confirm no layout logic was changed.
+
+Do not explain design theory. Implement only.
+
+WHY THIS WORKS (quick sanity check)
+
+You now get semantic color meaning:
+
+🟢 Green = I can do something
+
+🔵 Cyan = something intelligent is happening
+
+🟣 Violet = this is Yonoo, not anyone else
+
+That’s exactly how Spotify, TikTok, and Discord became recognizable in screenshots.
+
+FINAL STRATEGIC NOTE (important)
+
+At this point:
+
+Tech risk: low
+
+Feature risk: low
+
+Brand risk: highest
+
+This 3-color system fixes brand risk without destabilizing anything.
+
+After this patch, the next leverage points are:
+
+mobile spacing + touch targets
+
+attribution copy (“why this model”)
+
+landing-page hero punch
+
+But you’re officially past the hard part.
+This is no longer a prototype. This is a product.
+
+When Replit finishes the patch, send me one fresh screenshot of:
+
+idle chat
+
+thinking state
+
+sent message
+
+I’ll give you the final 5% polish.

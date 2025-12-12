@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
     checkAuthStatus();
     initializeEventListeners();
     updateMessageCountIndicator();
+    initCookieConsent();
     
     // Handle browser back/forward buttons
     window.addEventListener('popstate', handlePopState);
@@ -925,4 +926,99 @@ async function transferHistory() {
     } catch (error) {
         console.error('History transfer error:', error);
     }
+}
+
+function initCookieConsent() {
+    const banner = document.getElementById('cookieBanner');
+    const modal = document.getElementById('cookieModal');
+    const acceptBtn = document.getElementById('cookieAccept');
+    const rejectBtn = document.getElementById('cookieReject');
+    const customizeBtn = document.getElementById('cookieCustomize');
+    const cookiePrefsLink = document.getElementById('cookiePrefsLink');
+    const modalSave = document.getElementById('modalSave');
+    const modalReject = document.getElementById('modalReject');
+    const analyticsToggle = document.getElementById('analyticsToggle');
+    const marketingToggle = document.getElementById('marketingToggle');
+    
+    if (!banner || !modal) return;
+    
+    const existingConsent = localStorage.getItem('yonoo_cookie_consent');
+    
+    if (!existingConsent) {
+        banner.classList.add('show');
+    } else {
+        try {
+            const consent = JSON.parse(existingConsent);
+            if (analyticsToggle && consent.analytics) analyticsToggle.classList.add('active');
+            if (marketingToggle && consent.marketing) marketingToggle.classList.add('active');
+        } catch (e) {
+            console.error('Error parsing cookie consent:', e);
+        }
+    }
+    
+    function saveConsent(analytics, marketing) {
+        const consent = {
+            essential: true,
+            analytics: analytics,
+            marketing: marketing,
+            timestamp: Date.now()
+        };
+        localStorage.setItem('yonoo_cookie_consent', JSON.stringify(consent));
+    }
+    
+    if (acceptBtn) {
+        acceptBtn.addEventListener('click', () => {
+            saveConsent(true, true);
+            banner.classList.remove('show');
+        });
+    }
+    
+    if (rejectBtn) {
+        rejectBtn.addEventListener('click', () => {
+            saveConsent(false, false);
+            banner.classList.remove('show');
+        });
+    }
+    
+    if (customizeBtn) {
+        customizeBtn.addEventListener('click', () => {
+            banner.classList.remove('show');
+            modal.classList.add('show');
+        });
+    }
+    
+    if (cookiePrefsLink) {
+        cookiePrefsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('show');
+        });
+    }
+    
+    document.querySelectorAll('.cookie-toggle:not(.disabled)').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('active');
+        });
+    });
+    
+    if (modalSave) {
+        modalSave.addEventListener('click', () => {
+            const analytics = analyticsToggle ? analyticsToggle.classList.contains('active') : false;
+            const marketing = marketingToggle ? marketingToggle.classList.contains('active') : false;
+            saveConsent(analytics, marketing);
+            modal.classList.remove('show');
+        });
+    }
+    
+    if (modalReject) {
+        modalReject.addEventListener('click', () => {
+            if (analyticsToggle) analyticsToggle.classList.remove('active');
+            if (marketingToggle) marketingToggle.classList.remove('active');
+            saveConsent(false, false);
+            modal.classList.remove('show');
+        });
+    }
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('show');
+    });
 }
