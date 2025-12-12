@@ -554,6 +554,207 @@
             cursor: not-allowed;
         }
 
+        /* ========================================
+           COMPOSER MODE STYLES
+           ======================================== */
+        
+        .composer-mode-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(155, 255, 94, 0.1);
+            border: 1px solid rgba(155, 255, 94, 0.3);
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin: 0 auto 12px;
+            max-width: 900px;
+            width: fit-content;
+        }
+
+        .composer-mode-badge .mode-icon {
+            color: var(--neon-lime, #9BFF5E);
+            font-size: 18px;
+        }
+
+        .composer-mode-badge .mode-label {
+            color: var(--neon-lime, #9BFF5E);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .composer-mode-badge .mode-clear-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .composer-mode-badge .mode-clear-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .composer-mode-badge .mode-clear-btn .material-icons {
+            font-size: 16px;
+        }
+
+        .composer-menu-container {
+            position: relative;
+        }
+
+        .composer-plus-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--mist-grey, #A9B3C1);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .composer-plus-btn:hover {
+            background: rgba(155, 255, 94, 0.15);
+            border-color: var(--neon-lime, #9BFF5E);
+            color: var(--neon-lime, #9BFF5E);
+        }
+
+        .composer-plus-btn.active {
+            background: rgba(155, 255, 94, 0.2);
+            border-color: var(--neon-lime, #9BFF5E);
+            color: var(--neon-lime, #9BFF5E);
+            transform: rotate(45deg);
+        }
+
+        .composer-menu {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            margin-bottom: 8px;
+            background: var(--midnight-graphite, #0A0D10);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 8px;
+            min-width: 280px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            display: none;
+            z-index: 1000;
+        }
+
+        .composer-menu.show {
+            display: block;
+            animation: menuFadeIn 0.2s ease;
+        }
+
+        @keyframes menuFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .composer-menu-header {
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--mist-grey, #A9B3C1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 4px;
+        }
+
+        .composer-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s;
+        }
+
+        .composer-menu-item:hover {
+            background: rgba(155, 255, 94, 0.1);
+        }
+
+        .composer-menu-item .material-icons {
+            color: var(--neon-lime, #9BFF5E);
+            font-size: 22px;
+        }
+
+        .composer-menu-item .menu-item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .composer-menu-item .menu-item-title {
+            color: var(--pure-white, #FFFFFF);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .composer-menu-item .menu-item-desc {
+            color: var(--mist-grey, #A9B3C1);
+            font-size: 12px;
+        }
+
+        /* Attribution Badge on Messages */
+        .message-attribution {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .attribution-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: rgba(155, 255, 94, 0.08);
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .attribution-badge.model-badge {
+            color: var(--neon-lime, #9BFF5E);
+        }
+
+        .attribution-badge.mode-badge {
+            background: rgba(48, 246, 255, 0.08);
+            border-color: rgba(48, 246, 255, 0.2);
+            color: var(--neon-cyan, #30F6FF);
+        }
+
+        .attribution-reason {
+            font-size: 11px;
+            color: var(--mist-grey, #A9B3C1);
+            font-style: italic;
+        }
+
         @media (max-width: 1024px) {
             .task-tiles {
                 grid-template-columns: repeat(2, 1fr);
@@ -855,7 +1056,84 @@
             </div>
 
             <div class="input-area">
+                <!-- Mode Badge (shown when mode is active) -->
+                <div class="composer-mode-badge" id="composerModeBadge" style="display: none;">
+                    <span class="mode-icon" id="modeBadgeIcon"></span>
+                    <span class="mode-label" id="modeBadgeLabel">Default</span>
+                    <button class="mode-clear-btn" id="modeClearBtn" title="Clear mode">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                
                 <div class="input-wrapper">
+                    <!-- Plus Menu Button -->
+                    <div class="composer-menu-container">
+                        <button class="composer-plus-btn" id="composerPlusBtn" title="Composer modes">
+                            <span class="material-icons">add</span>
+                        </button>
+                        
+                        <!-- Composer Menu Dropdown -->
+                        <div class="composer-menu" id="composerMenu">
+                            <div class="composer-menu-header">Composer Mode</div>
+                            <button class="composer-menu-item" data-mode="upload">
+                                <span class="material-icons">attach_file</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Add photos & files</span>
+                                    <span class="menu-item-desc">Upload images, PDFs, documents</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="image">
+                                <span class="material-icons">image</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Create image</span>
+                                    <span class="menu-item-desc">Generate images with DALL-E</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="deep_research">
+                                <span class="material-icons">science</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Deep research</span>
+                                    <span class="menu-item-desc">In-depth analysis with sources</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="shopping">
+                                <span class="material-icons">shopping_cart</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Shopping research</span>
+                                    <span class="menu-item-desc">Find and compare products</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="agent">
+                                <span class="material-icons">smart_toy</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Agent mode</span>
+                                    <span class="menu-item-desc">Multi-step task planning</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="study">
+                                <span class="material-icons">school</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Study and learn</span>
+                                    <span class="menu-item-desc">Educational explanations</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="web_search">
+                                <span class="material-icons">travel_explore</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Web search</span>
+                                    <span class="menu-item-desc">Real-time web information</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="canvas">
+                                <span class="material-icons">draw</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Canvas</span>
+                                    <span class="menu-item-desc">Collaborative editing mode</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    
                     <textarea 
                         class="message-input" 
                         id="messageInput" 

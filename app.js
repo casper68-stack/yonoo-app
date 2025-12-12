@@ -119,6 +119,20 @@ const ChatState = {
 let currentTaskType = 'default';
 let currentChatId = null;
 let conversationHistory = [];
+let composerMode = 'default'; // Composer mode state
+
+// Composer mode configuration
+const COMPOSER_MODES = {
+    default: { label: 'Default', icon: 'chat', description: 'Auto-routes to best AI' },
+    upload: { label: 'Add photos & files', icon: 'attach_file', description: 'Upload images, PDFs, documents' },
+    image: { label: 'Create image', icon: 'image', description: 'Generate images with DALL-E' },
+    deep_research: { label: 'Deep research', icon: 'science', description: 'In-depth analysis with sources' },
+    shopping: { label: 'Shopping research', icon: 'shopping_cart', description: 'Find and compare products' },
+    agent: { label: 'Agent mode', icon: 'smart_toy', description: 'Multi-step task planning' },
+    study: { label: 'Study and learn', icon: 'school', description: 'Educational explanations' },
+    web_search: { label: 'Web search', icon: 'travel_explore', description: 'Real-time web information' },
+    canvas: { label: 'Canvas', icon: 'draw', description: 'Collaborative editing mode' }
+};
 
 const chatContainer = document.getElementById('chatContainer');
 const messageInput = document.getElementById('messageInput');
@@ -236,6 +250,69 @@ messageInput.addEventListener('keypress', (e) => {
     }
 });
 
+// ========================================
+// COMPOSER MODE MENU HANDLERS
+// ========================================
+
+const composerPlusBtn = document.getElementById('composerPlusBtn');
+const composerMenu = document.getElementById('composerMenu');
+const composerModeBadge = document.getElementById('composerModeBadge');
+const modeBadgeIcon = document.getElementById('modeBadgeIcon');
+const modeBadgeLabel = document.getElementById('modeBadgeLabel');
+const modeClearBtn = document.getElementById('modeClearBtn');
+
+// Toggle composer menu
+if (composerPlusBtn) {
+    composerPlusBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        composerMenu.classList.toggle('show');
+        composerPlusBtn.classList.toggle('active');
+    });
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+    if (composerMenu && !composerMenu.contains(e.target) && !composerPlusBtn.contains(e.target)) {
+        composerMenu.classList.remove('show');
+        composerPlusBtn.classList.remove('active');
+    }
+});
+
+// Handle mode selection
+document.querySelectorAll('.composer-menu-item').forEach(item => {
+    item.addEventListener('click', () => {
+        const mode = item.dataset.mode;
+        setComposerMode(mode);
+        composerMenu.classList.remove('show');
+        composerPlusBtn.classList.remove('active');
+    });
+});
+
+// Clear mode button
+if (modeClearBtn) {
+    modeClearBtn.addEventListener('click', () => {
+        setComposerMode('default');
+    });
+}
+
+function setComposerMode(mode) {
+    composerMode = mode;
+    const config = COMPOSER_MODES[mode];
+    
+    if (mode === 'default') {
+        composerModeBadge.style.display = 'none';
+        messageInput.placeholder = 'Ask. And Yonoo It';
+    } else {
+        composerModeBadge.style.display = 'flex';
+        modeBadgeIcon.innerHTML = `<span class="material-icons">${config.icon}</span>`;
+        modeBadgeLabel.textContent = `Mode: ${config.label}`;
+        messageInput.placeholder = config.description;
+    }
+    
+    // Focus input after mode change
+    messageInput.focus();
+}
+
 // Handle prompt suggestion buttons
 const promptSuggestionBtns = document.querySelectorAll('.prompt-suggestion-btn');
 promptSuggestionBtns.forEach(btn => {
@@ -285,6 +362,7 @@ async function sendMessage() {
             body: JSON.stringify({
                 message: message,
                 taskType: currentTaskType,
+                composerMode: composerMode,
                 conversationHistory: conversationHistory.slice(0, -1),
                 userEmail: userEmail,
                 userId: userId
@@ -317,9 +395,9 @@ async function sendMessage() {
         }
         
         loadingDiv.remove();
-        console.log('🔍 DEBUG: Model received from server:', data.model, 'ModelId:', data.modelId);
-        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources });
-        addMessage('assistant', data.reply, data.model, data.modelId, data.sources);
+        console.log('🔍 DEBUG: Model received from server:', data.model, 'ModelId:', data.modelId, 'Reasoning:', data.reasoning, 'Mode:', data.modeUsed);
+        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources, reasoning: data.reasoning, modeUsed: data.modeUsed });
+        addMessage('assistant', data.reply, data.model, data.modelId, data.sources, data.reasoning, data.modeUsed);
         
         ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
         renderChatList();
@@ -335,7 +413,7 @@ async function sendMessage() {
     }
 }
 
-function addMessage(role, content, modelName = null, modelId = null, sources = null) {
+function addMessage(role, content, modelName = null, modelId = null, sources = null, reasoning = null, modeUsed = null) {
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${role}`;
     
@@ -349,20 +427,37 @@ function addMessage(role, content, modelName = null, modelId = null, sources = n
     wrapperDiv.appendChild(contentDiv);
     
     if (role === 'assistant') {
+        // Attribution section with model badge, mode badge, and reasoning
+        const attributionDiv = document.createElement('div');
+        attributionDiv.className = 'message-attribution';
+        
         if (modelName || modelId) {
             // Use MODEL_LABELS if modelId is available, otherwise fallback to modelName
             const displayLabel = modelId && MODEL_LABELS[modelId] ? MODEL_LABELS[modelId] : modelName;
             
-            const poweredByDiv = document.createElement('div');
-            poweredByDiv.className = 'powered-by';
-            poweredByDiv.innerHTML = `
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/>
-                </svg>
-                <span>Powered by ${displayLabel}</span>
-            `;
-            wrapperDiv.appendChild(poweredByDiv);
+            const modelBadge = document.createElement('span');
+            modelBadge.className = 'attribution-badge model-badge';
+            modelBadge.innerHTML = `<span class="material-icons" style="font-size: 12px;">smart_toy</span>${displayLabel}`;
+            attributionDiv.appendChild(modelBadge);
         }
+        
+        // Show mode badge if a special mode was used
+        if (modeUsed && modeUsed !== 'default' && COMPOSER_MODES[modeUsed]) {
+            const modeBadge = document.createElement('span');
+            modeBadge.className = 'attribution-badge mode-badge';
+            modeBadge.innerHTML = `<span class="material-icons" style="font-size: 12px;">${COMPOSER_MODES[modeUsed].icon}</span>${COMPOSER_MODES[modeUsed].label}`;
+            attributionDiv.appendChild(modeBadge);
+        }
+        
+        // Show reasoning if available
+        if (reasoning) {
+            const reasoningSpan = document.createElement('span');
+            reasoningSpan.className = 'attribution-reason';
+            reasoningSpan.textContent = reasoning;
+            attributionDiv.appendChild(reasoningSpan);
+        }
+        
+        wrapperDiv.appendChild(attributionDiv);
         
         if (sources && sources.length > 0) {
             const sourcesDiv = document.createElement('div');

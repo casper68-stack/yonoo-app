@@ -1,0 +1,111 @@
+You are implementing a ChatGPT-style composer feature set in Yonoo.ai.
+
+Goal: Add a “+” menu beside the chat input with these actions:
+
+Add photos & files (upload)
+
+Create image
+
+Deep research
+
+Shopping research
+
+Agent mode
+
+Study and learn
+
+Web search
+
+Canvas
+
+Hard requirement: Selecting an action must change the chat behavior (routing + tools + response format). This is not cosmetic.
+
+Implementation details
+
+Add a “composer mode” state: composerMode = 'default' | 'image' | 'deep_research' | 'shopping' | 'agent' | 'study' | 'web_search' | 'canvas' | 'upload'.
+
+The selected mode must:
+
+change the system prompt sent to the backend
+
+change the model/router selection rules (e.g., deep_research uses web search pipeline, image uses image endpoint, agent uses multi-step planning)
+
+show a small UI badge above the input (“Mode: Deep research”)
+
+Attribution
+
+Every answer must display:
+
+which AI provider/model generated it (badge like “GPT-5.2” / “Claude Opus” etc.)
+
+which mode was active
+
+optional: a one-line “why this model” explanation
+
+Router validation
+
+Implement a router that:
+
+auto-classifies questions when mode is default (e.g., Write vs Translate vs Plan)
+
+OR respects the user-selected mode (user choice overrides auto)
+
+Testing
+
+Add a “Diagnostics” hidden panel (or admin route) that can run:
+
+ping test for all 7 AI connectors
+
+a sample question set that checks routing correctness
+
+a response check that confirms attribution is present in the UI
+
+Deliverables
+
+UI: plus menu + mode badges + attribution badges on messages
+
+Backend: mode-aware prompt templates + routing + provider attribution in response payload
+
+Provide a list of files changed and what you changed.
+
+Bonus: prompt to make answers “as aligned and well-presented as I do”
+
+Use this as the system style template Yonoo injects (per mode or globally):
+
+Response format requirement (Yonoo style):
+
+Start with a direct answer in 1–2 sentences.
+
+Then structure the response as:
+
+What I recommend
+
+Why
+
+Options
+
+Next steps
+
+Use bullets and short paragraphs.
+
+Be confident, practical, and avoid filler.
+
+If uncertain, say what is uncertain and how to verify.
+
+Always include an “Attribution line” at the end: Answer by: <model/provider> | Mode: <mode>.
+
+Tone: direct, modern, a bit playful, zero corporate fluff.
+
+Reality check: can we “check if all 7 AIs work” right now?
+
+I can’t press buttons inside your production site from here. But with the Diagnostics panel above, you’ll be able to verify it in 2 minutes and show investors “it’s real”.
+
+If you want, send me:
+
+the names of your 7 AIs/providers, and
+
+a screenshot of one answer screen (after asking a question)
+
+…and I’ll tighten the attribution UX + the routing logic so it feels genuinely “Yonoo intelligent”, not just a skin.
+
+ChatGPT can make mistakes. Check important info. See Cookie Preferences.

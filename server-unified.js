@@ -7,7 +7,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { initializeDatabase, createPool } from "./db/init.js";
 import { getOrCreateUser, updateUserTier, getOrCreateUsage, incrementUsage, verifyUserToken } from './db/subscription-helpers.js';
-import { routeAI, getLimitsForTier } from './ai-router.js';
+import { routeAI, getLimitsForTier, PROVIDER_STATUS, COMPOSER_MODE_CONFIG } from './ai-router.js';
 import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup } from './db/family-helpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -552,6 +552,97 @@ app.get('/api/analytics', async (req, res) => {
   }
 });
 
+// Diagnostics endpoint for admin panel
+app.get('/api/diagnostics', async (req, res) => {
+  try {
+    // Get provider status and composer mode config
+    const diagnostics = {
+      providers: Object.entries(PROVIDER_STATUS).map(([provider, available]) => ({
+        provider,
+        available,
+        model: {
+          openai: 'GPT-4o',
+          anthropic: 'Claude Sonnet 4',
+          gemini: 'Gemini 2.0',
+          deepseek: 'DeepSeek Chat',
+          grok: 'Grok 3',
+          perplexity: 'Perplexity Sonar',
+          llama: 'Llama 3.3 70B'
+        }[provider]
+      })),
+      composerModes: Object.entries(COMPOSER_MODE_CONFIG).map(([mode, config]) => ({
+        mode,
+        preferredProvider: config.provider,
+        description: config.description,
+        providerAvailable: config.provider === 'auto' || (config.provider === 'claude' ? PROVIDER_STATUS.anthropic : PROVIDER_STATUS[config.provider])
+      })),
+      routingTestQueries: [
+        { query: "Write a poem about the sunset", expectedIntent: "creative", expectedProvider: "claude" },
+        { query: "What's happening in the stock market today?", expectedIntent: "research", expectedProvider: "perplexity" },
+        { query: "Solve this equation: 2x + 5 = 15", expectedIntent: "analytical", expectedProvider: "deepseek" },
+        { query: "Write a Python function to sort a list", expectedIntent: "coding", expectedProvider: "openai" },
+        { query: "Hello, how are you?", expectedIntent: "conversational", expectedProvider: "llama" },
+        { query: "Translate 'hello' to German", expectedIntent: "translation", expectedProvider: "grok" }
+      ],
+      demoMode: process.env.YONOO_DEMO_MODE === 'true',
+      timestamp: new Date().toISOString()
+    };
+    
+    res.json(diagnostics);
+  } catch (error) {
+    console.error('Diagnostics error:', error);
+    res.status(500).json({ error: 'Failed to load diagnostics' });
+  }
+});
+
+// Ping test endpoint for individual providers
+app.post('/api/diagnostics/ping', async (req, res) => {
+  const { provider } = req.body;
+  
+  try {
+    if (!provider) {
+      return res.status(400).json({ error: 'provider is required' });
+    }
+    
+    const startTime = Date.now();
+    let success = false;
+    let error = null;
+    let model = null;
+    
+    // Simple ping test with minimal token usage
+    const testMessage = "Respond with only the word 'pong'";
+    
+    try {
+      const result = await routeAI({
+        tier: 'pro', // Use premium routing for ping tests
+        taskType: 'default',
+        messages: [],
+        userMessage: `[${provider === 'perplexity' ? 'Web Search' : provider === 'claude' ? 'Creative' : provider === 'deepseek' ? 'Analyze' : provider === 'llama' ? 'Fast' : 'Deep Research'}] ${testMessage}`,
+        composerMode: 'default'
+      });
+      
+      success = result && result.text;
+      model = result.model;
+    } catch (e) {
+      error = e.message;
+    }
+    
+    const responseTime = Date.now() - startTime;
+    
+    res.json({
+      provider,
+      success,
+      responseTime,
+      model,
+      error,
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    console.error('Ping test error:', error);
+    res.status(500).json({ error: 'Ping test failed', details: error.message });
+  }
+});
+
 // Family Management Endpoints
 
 // POST /api/family/details - Get family group details for logged-in user
@@ -682,7 +773,7 @@ app.post('/api/family/remove-member', async (req, res) => {
 });
 
 app.post("/yonoo/chat", async (req, res) => {
-  const { message, taskType, aiModel, conversationHistory = [], userEmail, userId } = req.body;
+  const { message, taskType, aiModel, conversationHistory = [], userEmail, userId, composerMode = 'default' } = req.body;
   const headerUserId = req.headers['x-user-id'];
 
   try {
@@ -780,12 +871,14 @@ app.post("/yonoo/chat", async (req, res) => {
     }
     
     // ALL users (anonymous + authenticated): use intelligent routing
-    // This handles quick action prefixes and routes to optimal AI
+    // This handles quick action prefixes, composer modes, and routes to optimal AI
+    console.log(`🎨 Composer mode received: ${composerMode}`);
     aiResponse = await routeAI({
       tier: tier,  // 'free' for anonymous/free tier, actual tier for premium
       taskType: taskType || 'default',
       messages: truncatedHistory || [],
-      userMessage: message
+      userMessage: message,
+      composerMode: composerMode
     });
 
     // 5. Increment usage AFTER successful request (only for authenticated users)
@@ -797,13 +890,15 @@ app.post("/yonoo/chat", async (req, res) => {
       });
     }
 
-    // 6. Return response with tier info and sources (if available from Perplexity)
+    // 6. Return response with tier info, sources, and attribution (if available)
     res.json({
       response: aiResponse.text,
       reply: aiResponse.text,
       model: aiResponse.model || 'Yonoo AI',
       modelId: aiResponse.modelId || null,
       provider: aiResponse.provider || null,
+      reasoning: aiResponse.reasoning || null,
+      modeUsed: aiResponse.modeUsed || composerMode,
       sources: aiResponse.sources || null,
       tier: tier,
       messagesRemaining: user.id ? await getMessagesRemaining(user.id, tier) : null

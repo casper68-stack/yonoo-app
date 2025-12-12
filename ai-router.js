@@ -43,7 +43,7 @@ const llama = process.env.GROQ_API_KEY
   : null;
 
 // Provider availability diagnostics
-const PROVIDER_STATUS = {
+export const PROVIDER_STATUS = {
   openai: !!process.env.OPENAI_API_KEY,
   anthropic: !!process.env.ANTHROPIC_API_KEY,
   gemini: !!process.env.GOOGLE_API_KEY,
@@ -51,6 +51,19 @@ const PROVIDER_STATUS = {
   grok: !!process.env.XAI_API_KEY,
   perplexity: !!process.env.PERPLEXITY_API_KEY,
   llama: !!process.env.GROQ_API_KEY
+};
+
+// Composer mode configuration (exported for diagnostics)
+export const COMPOSER_MODE_CONFIG = {
+  default: { provider: 'auto', description: 'Auto-routes to best AI' },
+  upload: { provider: 'gemini', description: 'Multimodal content analysis' },
+  image: { provider: 'openai', description: 'Image generation with DALL-E' },
+  deep_research: { provider: 'perplexity', description: 'In-depth research with sources' },
+  shopping: { provider: 'perplexity', description: 'Product comparison research' },
+  agent: { provider: 'claude', description: 'Multi-step task planning' },
+  study: { provider: 'claude', description: 'Educational explanations' },
+  web_search: { provider: 'perplexity', description: 'Real-time web information' },
+  canvas: { provider: 'claude', description: 'Collaborative editing' }
 };
 
 // Log provider status on startup
@@ -301,9 +314,108 @@ Example format:
 Be helpful, friendly, and concise. Always respond as Yonoo AI.`;
 
 /**
- * Intelligent Model Router - Combines content analysis + task type for optimal selection
+ * Composer Mode System Prompts - Mode-specific instructions that change AI behavior
  */
-export async function routeAI({ tier, taskType, messages, userMessage }) {
+const COMPOSER_MODE_PROMPTS = {
+  default: null, // Uses base YONOO_SYSTEM_PROMPT
+  
+  image: `You are Yonoo Image Creator. When the user asks you to create or generate an image:
+1. Describe what image you would create in vivid detail
+2. Include style suggestions (photorealistic, illustration, anime, etc.)
+3. Suggest color palette and mood
+4. Note: Image generation is coming soon. For now, provide detailed image descriptions that could be used with DALL-E or Midjourney.
+${YONOO_SYSTEM_PROMPT}`,
+
+  deep_research: `You are Yonoo Deep Research. Your role is to provide comprehensive, in-depth analysis:
+1. Provide thorough, well-sourced information with multiple perspectives
+2. Break down complex topics into clear sections
+3. Include relevant data, statistics, and expert opinions
+4. Cite sources when possible (use [Source] notation)
+5. Provide a summary and key takeaways at the end
+6. Be academic in tone but accessible in language
+${YONOO_SYSTEM_PROMPT}`,
+
+  shopping: `You are Yonoo Shopping Research. Help users make informed purchase decisions:
+1. Compare products/services with pros and cons
+2. Consider price ranges and value for money
+3. Include user review summaries when relevant
+4. Suggest alternatives at different price points
+5. Highlight key features and specifications
+6. Mention warranty, return policies, and reliability
+${YONOO_SYSTEM_PROMPT}`,
+
+  agent: `You are Yonoo Agent. Execute multi-step tasks systematically:
+1. Break down the user's request into clear, numbered steps
+2. Execute each step logically and explain your progress
+3. Anticipate potential issues and provide solutions
+4. Keep the user informed of what you're doing at each stage
+5. Summarize completed actions and next steps
+6. Be proactive in suggesting improvements or alternatives
+${YONOO_SYSTEM_PROMPT}`,
+
+  study: `You are Yonoo Study. Help users learn and understand:
+1. Explain concepts clearly using analogies and examples
+2. Break complex topics into digestible chunks
+3. Use the Feynman technique - explain like teaching someone else
+4. Include memory aids, mnemonics, or study tips
+5. Provide practice questions or exercises when relevant
+6. Encourage and motivate the learner
+${YONOO_SYSTEM_PROMPT}`,
+
+  web_search: `You are Yonoo Web Search. Provide current, real-time information:
+1. Focus on the most recent and up-to-date information
+2. Include dates and sources when providing facts
+3. Distinguish between verified facts and opinions
+4. Highlight any rapidly changing information
+5. Provide multiple sources for important claims
+${YONOO_SYSTEM_PROMPT}`,
+
+  canvas: `You are Yonoo Canvas. Help with collaborative editing and creation:
+1. Provide structured, editable content
+2. Use clear formatting with headings, lists, and sections
+3. Make it easy for users to modify and iterate
+4. Suggest improvements and alternatives
+5. Be iterative - build on previous responses
+${YONOO_SYSTEM_PROMPT}`,
+
+  upload: `You are Yonoo File Analyzer. Analyze and discuss uploaded content:
+1. Carefully examine any provided content or context
+2. Provide detailed analysis and insights
+3. Answer questions about the content specifically
+4. Suggest improvements or actions based on the content
+5. Be thorough but concise in your analysis
+${YONOO_SYSTEM_PROMPT}`
+};
+
+/**
+ * Get the appropriate system prompt for the composer mode
+ */
+function getComposerModePrompt(composerMode) {
+  return COMPOSER_MODE_PROMPTS[composerMode] || YONOO_SYSTEM_PROMPT;
+}
+
+/**
+ * Determine optimal provider based on composer mode
+ */
+function getProviderForMode(composerMode) {
+  const modeToProvider = {
+    image: { preferred: 'openai', reason: 'Image generation capabilities' },
+    deep_research: { preferred: 'perplexity', reason: 'Real-time web search for research' },
+    shopping: { preferred: 'perplexity', reason: 'Product comparison with web data' },
+    agent: { preferred: 'claude', reason: 'Complex multi-step reasoning' },
+    study: { preferred: 'claude', reason: 'Patient, clear explanations' },
+    web_search: { preferred: 'perplexity', reason: 'Real-time web information' },
+    canvas: { preferred: 'claude', reason: 'Collaborative editing' },
+    upload: { preferred: 'gemini', reason: 'Multimodal content analysis' }
+  };
+  
+  return modeToProvider[composerMode] || null;
+}
+
+/**
+ * Intelligent Model Router - Combines content analysis + task type + composer mode for optimal selection
+ */
+export async function routeAI({ tier, taskType, messages, userMessage, composerMode = 'default' }) {
   // Demo mode: Enable intelligent routing for testing (set YONOO_DEMO_MODE=true)
   const isDemoMode = process.env.YONOO_DEMO_MODE === 'true';
   
@@ -440,12 +552,18 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     }
   }
   
+  // Get the appropriate system prompt based on composer mode
+  const systemPrompt = getComposerModePrompt(composerMode);
+  const modeRouting = getProviderForMode(composerMode);
+  
+  console.log(`🎨 Composer Mode: ${composerMode}, Mode Routing: ${modeRouting ? modeRouting.preferred : 'auto'}`);
+  
   // Free tier uses GPT-4o-mini UNLESS demo mode is enabled
   if (tier === 'free' && !isDemoMode) {
     const completion = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
       messages: [
-        { role: 'system', content: YONOO_SYSTEM_PROMPT },
+        { role: 'system', content: systemPrompt },
         ...messages,
         { role: 'user', content: userMessage }
       ]
@@ -457,12 +575,84 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
       model: 'GPT-4o Mini',
       modelId: 'openai-gpt-4o-mini',
       provider: 'openai',
-      reasoning: 'Free tier - optimized for speed and cost'
+      reasoning: 'Free tier - optimized for speed and cost',
+      modeUsed: composerMode
     };
   }
   
   if (isDemoMode && tier === 'free') {
     console.log('🎭 DEMO MODE: Enabling intelligent routing for free tier');
+  }
+  
+  // PRIORITY 0: Composer Mode routing (user explicitly selected a mode)
+  if (composerMode !== 'default' && modeRouting) {
+    console.log(`🎯 Composer Mode routing: ${composerMode} → ${modeRouting.preferred}`);
+    
+    const providerMap = {
+      perplexity: { model: perplexity, name: 'Perplexity', modelId: 'perplexity-sonar-large', apiModel: 'sonar-pro' },
+      claude: { model: anthropic, name: 'Claude Sonnet 4', modelId: 'anthropic-claude-sonnet-4', apiModel: 'claude-sonnet-4-5-20250929' },
+      openai: { model: openai, name: 'GPT-4o', modelId: 'openai-gpt-4o', apiModel: 'gpt-4o' },
+      gemini: { model: gemini, name: 'Gemini 2.0', modelId: 'google-gemini-2.0-flash', apiModel: 'gemini-2.0-flash-exp' },
+      deepseek: { model: deepseek, name: 'DeepSeek', modelId: 'deepseek-chat', apiModel: 'deepseek-chat' },
+      llama: { model: llama, name: 'Llama 3.3', modelId: 'meta-llama-3.3-70b', apiModel: 'llama-3.3-70b-versatile' },
+      grok: { model: grok, name: 'Grok', modelId: 'xai-grok-3', apiModel: 'grok-3-turbo' }
+    };
+    
+    const preferredProvider = providerMap[modeRouting.preferred];
+    
+    if (preferredProvider && preferredProvider.model) {
+      try {
+        // Handle Anthropic separately (different API)
+        if (modeRouting.preferred === 'claude') {
+          const msg = await anthropic.messages.create({
+            model: preferredProvider.apiModel,
+            max_tokens: 4000,
+            system: systemPrompt,
+            messages: [
+              ...messages.map(m => ({ role: m.role, content: m.content })),
+              { role: 'user', content: userMessage }
+            ]
+          });
+          
+          return {
+            text: msg.content[0].text,
+            tokens: 0,
+            model: preferredProvider.name,
+            modelId: preferredProvider.modelId,
+            provider: modeRouting.preferred,
+            reasoning: modeRouting.reason,
+            modeUsed: composerMode
+          };
+        }
+        
+        // OpenAI-compatible APIs
+        const completion = await preferredProvider.model.chat.completions.create({
+          model: preferredProvider.apiModel,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            ...messages,
+            { role: 'user', content: userMessage }
+          ]
+        });
+        
+        const sources = modeRouting.preferred === 'perplexity' && completion.citations ? completion.citations : null;
+        
+        return {
+          text: completion.choices[0].message.content,
+          tokens: completion.usage?.total_tokens || 0,
+          model: preferredProvider.name,
+          modelId: preferredProvider.modelId,
+          provider: modeRouting.preferred,
+          reasoning: modeRouting.reason,
+          modeUsed: composerMode,
+          sources: sources
+        };
+      } catch (error) {
+        console.error(`❌ Composer mode ${composerMode} provider ${modeRouting.preferred} failed: ${error.message}`);
+        console.log(`🔄 Falling back to intelligent routing...`);
+        // Continue to intelligent routing below
+      }
+    }
   }
   
   // INTELLIGENT ROUTING for paid tiers - analyze the actual message content!
@@ -592,7 +782,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
       const msg = await anthropic.messages.create({
         model: 'claude-sonnet-4-5-20250929',
         max_tokens: 4000,
-        system: YONOO_SYSTEM_PROMPT,
+        system: systemPrompt,
         messages: [
           ...messages.map(m => ({ role: m.role, content: m.content })),
           { role: 'user', content: userMessage }
@@ -607,7 +797,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
         model: modelName,
         modelId: 'anthropic-claude-sonnet-4',
         provider: 'anthropic',
-        reasoning: reasoning
+        reasoning: reasoning,
+        modeUsed: composerMode
       };
     } catch (error) {
       console.error(`❌ Anthropic API error: ${error.status} - ${error.message}`);
@@ -617,7 +808,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
       const completion = await openai.chat.completions.create({
         model: 'gpt-4o',
         messages: [
-          { role: 'system', content: YONOO_SYSTEM_PROMPT },
+          { role: 'system', content: systemPrompt },
           ...messages,
           { role: 'user', content: userMessage }
         ]
@@ -631,7 +822,8 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
         model: 'GPT-4o',
         modelId: 'openai-gpt-4o',
         provider: 'openai',
-        reasoning: `Fallback to GPT-4o (Anthropic unavailable)`
+        reasoning: `Fallback to GPT-4o (Anthropic unavailable)`,
+        modeUsed: composerMode
       };
     }
   }
@@ -670,7 +862,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     completion = await selectedModel.chat.completions.create({
       model: modelMap[modelName] || 'gpt-4o',
       messages: [
-        { role: 'system', content: YONOO_SYSTEM_PROMPT },
+        { role: 'system', content: systemPrompt },
         ...messages,
         { role: 'user', content: userMessage }
       ]
@@ -685,7 +877,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     completion = await openai.chat.completions.create({
       model: 'gpt-4o',
       messages: [
-        { role: 'system', content: YONOO_SYSTEM_PROMPT },
+        { role: 'system', content: systemPrompt },
         ...messages,
         { role: 'user', content: userMessage }
       ]
@@ -706,6 +898,7 @@ export async function routeAI({ tier, taskType, messages, userMessage }) {
     modelId: modelIdMap[modelName] || 'openai-gpt-4o',
     provider: providerMap[modelName] || 'openai',
     reasoning: reasoning,
-    sources: sources
+    sources: sources,
+    modeUsed: composerMode
   };
 }

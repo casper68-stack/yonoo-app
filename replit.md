@@ -35,6 +35,31 @@ The layout includes a compact horizontal dashboard with 9 task tiles, each with 
 
 **Pitch & Manifesto pages use horizontal swipe navigation** - slide-by-slide presentation with navigation dots, arrow buttons, and keyboard support (arrow keys). Deep dark slides with neon accent highlights.
 
+### ChatGPT-Style Composer Feature
+The chat input features a "+" button that opens a composer menu with 9 specialized modes:
+- **default**: Auto-routes to best AI based on query intent
+- **upload**: Multimodal content analysis (routes to Gemini)
+- **image**: Image generation with DALL-E (routes to OpenAI)
+- **deep_research**: In-depth research with sources (routes to Perplexity)
+- **shopping**: Product comparison research (routes to Perplexity)
+- **agent**: Multi-step task planning (routes to Claude)
+- **study**: Educational explanations (routes to Claude)
+- **web_search**: Real-time web information (routes to Perplexity)
+- **canvas**: Collaborative editing (routes to Claude)
+
+Each mode changes: routing priority, system prompts (COMPOSER_MODE_PROMPTS in ai-router.js), and response attribution.
+
+### Attribution System
+Every AI response displays:
+- Model/provider badge (e.g., "GPT-4o via OpenAI")
+- Active composer mode used
+- One-line routing reasoning explaining why this model was chosen
+
+### Diagnostics System
+Admin endpoints for monitoring and testing:
+- `GET /api/diagnostics`: Provider status, composer mode config, and test queries
+- `POST /api/diagnostics/ping`: Live ping test for individual providers
+
 ### Technical Implementations
 The frontend is a Single-Page Application built with vanilla JavaScript, using direct DOM manipulation and an event-driven architecture. The backend uses Express.js, providing an HTTP server, static file serving, and a single `POST /yonoo/chat` endpoint. AI integration leverages a multi-provider architecture with an intelligent routing system (`getAIConfig()`) that maps task types and query intent to the optimal AI model among 7 frontier models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama). A robust fallback system ensures service continuity, with free-tier users routed to GPT-4o-mini for cost efficiency. Token-based authentication secures premium access, integrated with Stripe for a 4-tier subscription management system (Free, Student, One, Family), including webhooks and a family invite system. Chat history is persisted in LocalStorage, organized by task type. Analytics capture user IDs and send them with chat requests for backend tracking. A waitlist system with PostgreSQL integration is also in place.
 
