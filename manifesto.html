@@ -12,15 +12,23 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg: #F5F5F3;
-      --bg-dark: #1A1A1A;
-      --bg-card: #FFFFFF;
-      --text: #1A1A1A;
-      --text-light: #FFFFFF;
-      --text-muted: #6B6B6B;
-      --accent: #00D4AA;
-      --accent-dark: #00B894;
-      --border: rgba(0,0,0,0.08);
+      /* Deep Indigo Base */
+      --bg: #0A0A1A;
+      --bg-alt: #0F0E1F;
+      --bg-dark: #070415;
+      --bg-card: #1A1830;
+      --bg-elevated: #201E3A;
+      /* Neon Accents */
+      --neon-lime: #9BFF5E;
+      --neon-cyan: #30F6FF;
+      --neon-violet: #A45CFF;
+      --accent: #9BFF5E;
+      --accent-glow: rgba(155, 255, 94, 0.4);
+      /* Text */
+      --text: #F5F8FF;
+      --text-light: #F5F8FF;
+      --text-muted: #6B6B85;
+      --border: rgba(255,255,255,0.1);
     }
     html, body {
       height: 100%;
@@ -56,7 +64,7 @@
       width: 100%;
       text-align: center;
     }
-    .slide-light { background: var(--bg); color: var(--text); }
+    .slide-light { background: var(--bg-alt); color: var(--text); }
     .slide-dark { background: var(--bg-dark); color: var(--text-light); }
     h1 {
       font-family: 'Space Grotesk', sans-serif;
@@ -138,14 +146,14 @@
     }
     .ai-text { font-size: 0.95rem; line-height: 1.6; }
     .highlight {
-      background: rgba(0, 212, 170, 0.12);
+      background: rgba(155, 255, 94, 0.1);
       border-left: 4px solid var(--accent);
       padding: 20px 25px;
       border-radius: 0 12px 12px 0;
       margin: 25px 0;
       text-align: left;
     }
-    .slide-dark .highlight { background: rgba(0, 212, 170, 0.15); }
+    .slide-dark .highlight { background: rgba(155, 255, 94, 0.12); }
     .nav-dots {
       position: fixed;
       bottom: 30px;
@@ -159,11 +167,15 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(0,0,0,0.2);
+      background: rgba(255,255,255,0.2);
       cursor: pointer;
       transition: all 0.3s ease;
     }
-    .nav-dot.active { background: var(--accent); transform: scale(1.4); }
+    .nav-dot.active { 
+      background: var(--accent); 
+      transform: scale(1.4);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
     .nav-arrows {
       position: fixed;
       bottom: 30px;
@@ -186,7 +198,12 @@
       transition: all 0.2s ease;
       color: var(--text);
     }
-    .nav-arrow:hover { background: var(--accent); color: white; border-color: var(--accent); }
+    .nav-arrow:hover { 
+      background: var(--accent); 
+      color: #0A0A1A; 
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
     .slide-number {
       position: absolute;
       top: 25px;

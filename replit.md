@@ -11,16 +11,29 @@ Yonoo is a web-based AI chat assistant offering specialized help across various 
 ## System Architecture
 
 ### UI/UX Decisions
-Yonoo employs a warm tech-focused design with a modern gray palette. The color scheme features:
-- **Backgrounds**: Warm gray (#F5F5F3, #EEECEA) - tech-forward but not cold
-- **Accent Color**: Teal/Mint (#00D4AA) for buttons, icons, eyes, and highlights
-- **Text Colors**: Clean dark tones (#1A1A1A primary, #4A4A4A secondary)
+Yonoo employs a **bold dark neon theme** inspired by TikTok + Spotify + command center aesthetics. The design feels alive, playful, and powerful - not neutral or corporate.
+
+**Color Scheme:**
+- **Backgrounds**: Deep indigo (#0A0A1A, #0F0E1F) - NOT pure black
+- **Accent Colors**: Neon lime (#9BFF5E) primary, with cyan (#30F6FF), violet (#A45CFF), pink (#FF4DED) as secondary
+- **Text Colors**: Off-white (#F5F8FF) primary, muted (#A8A8C0) secondary
+- **Cards**: Dark elevated (#1A1830, #201E3A) with subtle glow borders
 - **Typography**: Space Grotesk for headings, Inter for body
-- **Cards**: Pure white (#FFFFFF) with subtle borders
 
-The layout includes a compact horizontal dashboard with 9 task tiles, each with teal hover effects. The chat interface has a collapsible sidebar for history, a "New Chat" button, search, and message action buttons (Copy, Regenerate, Thumbs Up/Down, Share). The UI is responsive across mobile, tablet, and desktop. Every AI response includes an attribution badge indicating the model and provider.
+**Animated "Yonoo Eyes" Component:**
+The eyes are a living UI element with multiple states:
+- **Idle**: Blinking sequence with neon glow
+- **Thinking**: Oscillating/scanning animation
+- **Switching**: Color shift pulse (lime → cyan)
+- **Loading**: Gentle opacity pulse
+- **Success**: Bright flash expansion
+- **Error**: Violet flash warning
 
-**Pitch & Manifesto pages use horizontal swipe navigation** (like Livo Health) - slide-by-slide presentation with navigation dots, arrow buttons, and keyboard support (arrow keys). Alternating light/dark slides for visual variety.
+Reduced motion fallbacks included for accessibility.
+
+The layout includes a compact horizontal dashboard with 9 task tiles, each with neon hover effects. The chat interface has a collapsible sidebar for history, a "New Chat" button, search, and message action buttons. The UI is responsive across mobile, tablet, and desktop.
+
+**Pitch & Manifesto pages use horizontal swipe navigation** - slide-by-slide presentation with navigation dots, arrow buttons, and keyboard support (arrow keys). Deep dark slides with neon accent highlights.
 
 ### Technical Implementations
 The frontend is a Single-Page Application built with vanilla JavaScript, using direct DOM manipulation and an event-driven architecture. The backend uses Express.js, providing an HTTP server, static file serving, and a single `POST /yonoo/chat` endpoint. AI integration leverages a multi-provider architecture with an intelligent routing system (`getAIConfig()`) that maps task types and query intent to the optimal AI model among 7 frontier models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama). A robust fallback system ensures service continuity, with free-tier users routed to GPT-4o-mini for cost efficiency. Token-based authentication secures premium access, integrated with Stripe for a 4-tier subscription management system (Free, Student, One, Family), including webhooks and a family invite system. Chat history is persisted in LocalStorage, organized by task type. Analytics capture user IDs and send them with chat requests for backend tracking. A waitlist system with PostgreSQL integration is also in place.
