@@ -4,8 +4,13 @@
 Yonoo is a web-based AI chat assistant offering specialized help across various task types (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids). It features a clean chat interface allowing users to select a task category and interact with a tailored AI. Built as a single-page application with a Node.js/Express backend, Yonoo integrates with multiple frontier AI models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama) to deliver intelligent, context-aware responses. The project's vision is to provide a comprehensive, versatile, and user-friendly AI solution, aiming for significant market presence. It includes a token-based authentication system, a subscription model with a Spotify-style family invite system, and a marketing approach offering 25 anonymous messages before an email gate.
 
 ## Recent Changes (December 2025)
+- **Dedicated Image Generation**: New `/api/image` endpoint using DALL-E 3 (requires paid subscription)
+- **Typed Response Contract**: All responses include `type` field ('text', 'image', 'error')
+- **Image Message UI**: Image responses render as cards with download/open buttons
+- **Enhanced Router**: Coding tasks now route to Claude, expanded keyword detection
+- **Message Persistence**: Full metadata including IDs, types, and prompts saved to history
 - **3-Accent Color System**: Updated to semantic colors (Lime=action, Cyan=thinking, Violet=brand)
-- **Yonoo-style Response Format**: All AI responses now follow structured format (direct answer, recommendations, why, options, next steps)
+- **Yonoo-style Response Format**: All AI responses now follow structured format
 - **Cookie Consent (EU/GDPR)**: Added banner with accept/reject/customize options
 - **Legal Pages**: Added Impressum, Terms (AGB), Privacy links in footer
 - **Stable Message IDs**: Fixed duplicate message rendering with de-duplication logic
