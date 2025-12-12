@@ -911,8 +911,9 @@ app.post("/yonoo/chat", async (req, res) => {
     // 6. Sanitize response (strip any ## headings, fix bullets)
     const sanitizedText = sanitizeAIResponse(aiResponse.text);
     
-    // 7. Return response with tier info, sources, and attribution (if available)
+    // 7. Return typed response with tier info, sources, and attribution
     res.json({
+      type: 'text',
       response: sanitizedText,
       reply: sanitizedText,
       model: aiResponse.model || 'Yonoo AI',
@@ -942,6 +943,125 @@ async function getMessagesRemaining(userId, tier) {
   const usage = await getOrCreateUsage(userId);
   return Math.max(0, limits.messagesPerDay - usage.messages_used);
 }
+
+// Dedicated Image Generation Endpoint
+app.post("/api/image", async (req, res) => {
+  const { prompt, userEmail } = req.body;
+  const headerUserId = req.headers['x-user-id'];
+
+  try {
+    if (!prompt) {
+      return res.status(400).json({ type: 'error', error: "prompt is required" });
+    }
+
+    // Authenticate user - image generation requires authentication
+    let user;
+    let tier = 'free';
+    
+    if (userEmail) {
+      const userResult = await dbPool.query('SELECT id, email, tier FROM users WHERE email = $1', [userEmail]);
+      if (userResult.rows.length > 0) {
+        user = userResult.rows[0];
+        tier = user.tier || 'free';
+      }
+    }
+    
+    // Anonymous users cannot generate images (premium feature)
+    if (!user) {
+      return res.status(403).json({
+        type: 'error',
+        error: 'upgrade_required',
+        message: 'Image generation requires a paid subscription. Sign up and upgrade to create images!',
+        tier: 'free',
+        upgradeUrl: '/pricing'
+      });
+    }
+
+    // Check image limits for tier
+    const limits = getLimitsForTier(tier);
+    if (limits.imagesPerMonth === 0) {
+      return res.status(403).json({
+        type: 'error',
+        error: 'upgrade_required',
+        message: 'Image generation requires a paid subscription. Upgrade to create images!',
+        tier: tier,
+        upgradeUrl: '/pricing'
+      });
+    }
+    
+    // Check remaining image allowance before proceeding
+    if (user.id) {
+      const usage = await getOrCreateUsage(user.id);
+      if (usage.images_generated >= limits.imagesPerMonth) {
+        return res.status(403).json({
+          type: 'error',
+          error: 'limit_reached',
+          message: `You've used all ${limits.imagesPerMonth} images this month. Upgrade for more!`,
+          tier: tier,
+          upgradeUrl: '/pricing'
+        });
+      }
+    }
+
+    console.log(`🎨 Image generation request: "${prompt.substring(0, 50)}..."`);
+
+    // Call OpenAI DALL-E 3
+    const imageResponse = await openai.images.generate({
+      model: "dall-e-3",
+      prompt: prompt,
+      n: 1,
+      size: "1024x1024",
+      quality: "standard"
+    });
+
+    const imageUrl = imageResponse.data[0]?.url;
+    const revisedPrompt = imageResponse.data[0]?.revised_prompt;
+
+    if (!imageUrl) {
+      throw new Error('No image URL returned from OpenAI');
+    }
+
+    // Increment image usage
+    if (user?.id) {
+      await incrementUsage(user.id, {
+        messages: 0,
+        tokens: 0,
+        images: 1
+      });
+    }
+
+    console.log(`✅ Image generated successfully`);
+
+    // Return typed image response
+    res.json({
+      type: 'image',
+      provider: 'openai',
+      model: 'DALL-E 3',
+      mode: 'create_image',
+      imageUrl: imageUrl,
+      promptUsed: revisedPrompt || prompt,
+      tier: tier
+    });
+
+  } catch (error) {
+    console.error('Image generation error:', error);
+    
+    // Handle specific OpenAI errors
+    if (error.code === 'content_policy_violation') {
+      return res.status(400).json({
+        type: 'error',
+        error: 'content_policy',
+        message: 'Your request was rejected due to content policy. Please try a different description.'
+      });
+    }
+    
+    res.status(500).json({ 
+      type: 'error',
+      error: 'Failed to generate image', 
+      details: error.message 
+    });
+  }
+});
 
 app.post("/api/waitlist/signup", async (req, res) => {
   try {

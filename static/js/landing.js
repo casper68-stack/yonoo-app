@@ -303,12 +303,24 @@ function renderChatHistory() {
     
     chatContainer.innerHTML = '';
     
-    chatHistory.forEach(msg => {
+    // De-duplicate using message ID if available, otherwise fallback to content+index
+    const renderedIds = new Set();
+    
+    chatHistory.forEach((msg, index) => {
+        // Use message ID if available, otherwise create composite key with index
+        const msgId = msg.id || `${index}-${msg.role}`;
+        if (renderedIds.has(msgId)) return;
+        renderedIds.add(msgId);
+        
         if (msg.role === 'user') {
             addMessageToUI('user', msg.content);
         } else if (msg.role === 'assistant') {
-            // Pass modelInfo if available in chat history
-            addMessageToUI('assistant', msg.content, msg.modelInfo || null);
+            // Handle image messages from history
+            if (msg.type === 'image' && msg.imageUrl) {
+                addImageMessageToUI(msg.imageUrl, msg.promptUsed || msg.content?.replace('[Image: ', '').replace(']', '') || 'Generated image', msg.modelInfo || null);
+            } else {
+                addMessageToUI('assistant', msg.content, msg.modelInfo || null);
+            }
         }
     });
     
@@ -486,8 +498,9 @@ async function sendMessage(text) {
         return;
     }
     
+    const userMsgId = 'msg-' + Date.now();
     addMessageToUI('user', text);
-    chatHistory.push({ role: 'user', content: text });
+    chatHistory.push({ id: userMsgId, role: 'user', type: 'text', content: text });
     saveChatHistory();
     
     if (!isAuthenticated) {
@@ -495,43 +508,89 @@ async function sendMessage(text) {
     }
     
     const loadingId = showLoading();
+    const modeUsed = currentComposerMode;
     
     try {
-        const response = await fetch('/yonoo/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                message: text,
-                taskType: currentTask,
-                composerMode: currentComposerMode,
-                conversationHistory: chatHistory.slice(0, -1), // Send history BEFORE current message
-                model: 'gpt',
-                userEmail: userEmail,
-                userId: userId
-            })
-        });
+        let response, data;
+        
+        // Route image requests to dedicated endpoint
+        if (modeUsed === 'image') {
+            response = await fetch('/api/image', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    prompt: text,
+                    userEmail: userEmail
+                })
+            });
+            data = await response.json();
+        } else {
+            response = await fetch('/yonoo/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: text,
+                    taskType: currentTask,
+                    composerMode: modeUsed,
+                    conversationHistory: chatHistory.slice(0, -1),
+                    model: 'gpt',
+                    userEmail: userEmail,
+                    userId: userId
+                })
+            });
+            data = await response.json();
+        }
         
         // Clear composer mode after sending
-        if (currentComposerMode !== 'default') {
+        if (modeUsed !== 'default') {
             clearComposerMode();
         }
         
-        const data = await response.json();
-        
         removeLoading(loadingId);
         
-        if (response.ok && data.response) {
-            const modelInfo = {
-                model: data.model || 'Yonoo AI',
-                provider: data.provider || 'yonoo'
-            };
-            addMessageToUI('assistant', data.response, modelInfo);
-            chatHistory.push({ role: 'assistant', content: data.response, modelInfo });
-            saveChatHistory();
+        // Handle typed responses
+        if (response.ok) {
+            const messageId = 'msg-' + Date.now();
+            
+            if (data.type === 'image' && data.imageUrl) {
+                // Image response - render as image card
+                const modelInfo = {
+                    model: data.model || 'DALL-E 3',
+                    provider: data.provider || 'openai'
+                };
+                addImageMessageToUI(data.imageUrl, data.promptUsed, modelInfo);
+                chatHistory.push({ 
+                    id: messageId,
+                    role: 'assistant', 
+                    type: 'image',
+                    content: `[Image: ${data.promptUsed}]`,
+                    promptUsed: data.promptUsed,
+                    imageUrl: data.imageUrl,
+                    modelInfo 
+                });
+                saveChatHistory();
+            } else if (data.response) {
+                // Text response
+                const modelInfo = {
+                    model: data.model || 'Yonoo AI',
+                    provider: data.provider || 'yonoo'
+                };
+                addMessageToUI('assistant', data.response, modelInfo);
+                chatHistory.push({ 
+                    id: messageId,
+                    role: 'assistant', 
+                    type: 'text', 
+                    content: data.response, 
+                    modelInfo 
+                });
+                saveChatHistory();
+            }
         } else if (data.error === 'signup_required') {
             showSignupModal();
+        } else if (data.error === 'upgrade_required') {
+            addMessageToUI('assistant', data.message || 'This feature requires an upgrade. Check out our plans!');
         } else {
-            addMessageToUI('assistant', 'Sorry, something went wrong. Please try again.');
+            addMessageToUI('assistant', data.message || 'Sorry, something went wrong. Please try again.');
         }
     } catch (error) {
         console.error('Chat error:', error);
@@ -690,6 +749,61 @@ function addMessageToUI(role, content, modelInfo = null) {
             
             messageDiv.appendChild(followUpDiv);
         }
+    }
+    
+    chatContainer.appendChild(messageDiv);
+    scrollToBottom();
+}
+
+// Add image message to UI (for DALL-E responses)
+function addImageMessageToUI(imageUrl, promptUsed, modelInfo = null) {
+    const chatContainer = document.getElementById('chatContainer');
+    if (!chatContainer) return;
+    
+    const messageId = 'msg-' + Date.now();
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'message assistant-message image-message';
+    messageDiv.id = messageId;
+    messageDiv.dataset.type = 'image';
+    messageDiv.dataset.imageUrl = imageUrl;
+    
+    const bubbleDiv = document.createElement('div');
+    bubbleDiv.className = 'message-bubble image-bubble';
+    bubbleDiv.innerHTML = `
+        <div class="image-card">
+            <img src="${imageUrl}" alt="${promptUsed}" class="generated-image" loading="lazy" />
+            <div class="image-caption">${promptUsed}</div>
+            <div class="image-actions">
+                <a href="${imageUrl}" download="yonoo-image.png" class="image-action-btn" title="Download">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Download
+                </a>
+                <button class="image-action-btn" onclick="window.open('${imageUrl}', '_blank')" title="Open">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                    Open
+                </button>
+            </div>
+        </div>
+    `;
+    
+    messageDiv.appendChild(bubbleDiv);
+    
+    // Add AI attribution badge
+    if (modelInfo) {
+        const badgeDiv = document.createElement('div');
+        badgeDiv.className = 'ai-badge';
+        const modelName = modelInfo.model || 'DALL-E 3';
+        const providerName = modelInfo.provider || 'openai';
+        badgeDiv.innerHTML = `<span class="ai-badge-icon">&#127912;</span> ${modelName} · ${providerName}`;
+        messageDiv.appendChild(badgeDiv);
     }
     
     chatContainer.appendChild(messageDiv);

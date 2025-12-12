@@ -1,0 +1,177 @@
+Yep. I see exactly what’s going wrong, and it’s fixable with a couple of surgical changes.
+
+### 1) Direct answer
+
+When you ask “create me an image”, Yonoo is **treating it like a normal chat request** (text mode), then your UI tries to render the response and/or mode state in a way that **breaks layout/state** (you get those repeated “Want unlimited?” strips and weird disturbances).
+
+This is not “the aggregator can’t do it”. It’s:
+
+* **routing isn’t strict enough** (image requests must force image mode)
+* **UI state isn’t isolated** (mode overlays/footers/chips are duplicating on rerender)
+* **response types aren’t typed** (text response is being rendered where you need an image job + result)
+
+---
+
+### 2) What Yonoo must become (your principle is correct)
+
+Yonoo should be able to do everything all 7 can do, but **through one interface**. That means Yonoo needs:
+
+**A strict router + typed outputs**
+
+* Text answer (normal)
+* Web research answer (with citations)
+* Code answer (with code blocks)
+* Image job (returns `image_url` or `image_base64`)
+* File analysis job (returns extracted text + summary)
+
+Right now, you have routing, but you don’t have **hard gating** per capability.
+
+---
+
+### 3) What I see in the screenshots (the real issues)
+
+**A) “Create image” is not a separate pipeline**
+It should not hit the text chat endpoint. It should hit an image endpoint and return a renderable image object.
+
+**B) UI duplication bug is still there**
+Your repeated “Want unlimited?” bands mean a component is being mounted multiple times, likely due to:
+
+* a footer component inside the message list (so it repeats per message)
+* or a layout component re-rendering per state update
+* or a `map()` render without stable keys
+
+**C) The + menu looks right now**
+So we keep that. We just need it to **actually switch the backend pipeline**.
+
+---
+
+## 4) The fix: strict capability routing + typed responses
+
+Here’s the rule set Yonoo needs:
+
+### Capability routing (hard)
+
+* If mode is **Create image** → always route to **image provider** (OpenAI image, or whichever you choose)
+* If user asks for coding → route to Claude (or your “Code” mode)
+* If user asks web research → route to Perplexity pipeline
+* If user asks translation → route to best translation model
+
+And crucially:
+**User-selected mode overrides auto routing.**
+Auto routing only happens when mode is default.
+
+### Typed response contract (must)
+
+Backend should return:
+
+```json
+{
+  "type": "text" | "image" | "web" | "file",
+  "provider": "openai" | "anthropic" | "...",
+  "model": "gpt-..." ,
+  "mode": "create_image",
+  "content": "...",
+  "imageUrl": "https://...",
+  "citations": []
+}
+```
+
+Frontend renders by type, not by guessing.
+
+---
+
+## 5) Replit prompt: fix image mode so the app doesn’t “disturb”
+
+Copy-paste this into Replit Claude:
+
+> **URGENT: Fix Image Generation Flow (Create image)**
+>
+> Current problem: when user requests an image (or selects “Create image”), the app UI becomes unstable (duplicate sections/footers, disturbed layout). Also image requests are handled like text chat.
+>
+> Implement these changes:
+>
+> 1. **Strict routing**
+>
+> * If `composerMode === 'create_image'` OR user intent matches image generation (“generate an image”, “create an image”, “make a logo”, “render”), do NOT call the normal chat endpoint.
+>
+> * Call a dedicated endpoint: `POST /api/image`
+>
+> 2. **Dedicated image endpoint**
+>
+> * Implement `/api/image` that calls the chosen image-capable provider (OpenAI image generation recommended).
+>
+> * Return a typed response:
+>   `{ type: "image", provider, model, mode, imageUrl, promptUsed }`
+>
+> 3. **Frontend typed rendering**
+>
+> * Update message rendering to switch on `message.type`:
+>
+>   * `text`: render markdown/text
+>   * `image`: render an image card with the image preview + “Download/Open” button
+>
+> * Ensure image messages do not go through markdown renderer.
+>
+> 4. **UI stability**
+>
+> * Find and fix duplication: the “Want unlimited?” strip or footer is rendering multiple times.
+>
+> * Ensure footer is rendered once outside the message list.
+>
+> * Ensure list rendering uses stable `key` values for messages (message.id).
+>
+> * Add de-duplication in state updates: prevent adding the same message twice.
+>
+> 5. **Mode UX**
+>
+> * When Create image mode is active:
+>
+>   * input placeholder changes to “Describe the image you want…”
+>   * show a small badge “Mode: Create image”
+>
+> Deliverables:
+>
+> * List the files modified
+> * Demonstrate one successful image generation without UI duplication
+> * Confirm message type contract is implemented end-to-end
+
+---
+
+## 6) Replit prompt: “guide question to the right AI” (coding → Claude etc.)
+
+Paste this too:
+
+> **Improve Router: capability-based + intent-based**
+>
+> Implement strict router rules:
+>
+> * Code/HTML/UI/UX/build/debug → Claude (Code mode)
+> * Web research / current info / citations → Perplexity (Web or Deep research)
+> * Creative writing / poems → Claude Opus (Creative mode)
+> * Fast quick replies → Groq/Llama (Fast mode)
+> * Image generation → Image provider via /api/image
+>
+> Add a one-line explanation shown in UI:
+> “Routed to Claude (Code) because your request is about HTML/CSS and UI engineering.”
+>
+> IMPORTANT:
+>
+> * If user manually selects a mode, respect it.
+> * Only auto-route in default mode.
+
+---
+
+## 7) One more blunt truth (this matters)
+
+If Yonoo is going to win, users must feel:
+
+1. “It chose the right brain for my task.”
+2. “I can see who answered.”
+3. “It never breaks when I switch tasks.”
+
+Right now you have (2) partially, (1) inconsistently, (3) not yet.
+These two prompts fix (1) and (3).
+
+---
+
+If you want to go even faster: tell Replit to first implement **typed messages** + **/api/image**. Once that’s stable, we tune routing behavior and style.

@@ -1467,6 +1467,70 @@ body {
     border-top: 1px solid rgba(255,255,255,0.08);
 }
 
+/* Image Message Styles */
+.image-message .image-bubble {
+    padding: 12px;
+    max-width: 100%;
+}
+
+.image-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.generated-image {
+    width: 100%;
+    max-width: 512px;
+    height: auto;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.generated-image:hover {
+    transform: scale(1.02);
+}
+
+.image-caption {
+    padding: 0 8px;
+    font-size: 13px;
+    color: var(--mist-grey);
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.image-actions {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.image-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(182, 255, 0, 0.1);
+    border: 1px solid rgba(182, 255, 0, 0.3);
+    border-radius: 8px;
+    color: var(--neon-mint);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.image-action-btn:hover {
+    background: rgba(182, 255, 0, 0.2);
+    border-color: var(--neon-mint);
+}
+
 .follow-up-chip {
     background: rgba(61, 248, 198, 0.08);
     border: 1px solid rgba(61, 248, 198, 0.25);

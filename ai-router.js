@@ -198,17 +198,34 @@ function analyzeQueryIntent(message) {
       patterns: [
         { keyword: 'write code', weight: 3 },
         { keyword: 'debug code', weight: 3 },
+        { keyword: 'fix the code', weight: 3 },
+        { keyword: 'build a website', weight: 3 },
+        { keyword: 'build an app', weight: 3 },
+        { keyword: 'create a website', weight: 3 },
         { keyword: 'programming', weight: 2 },
         { keyword: 'python', weight: 2 },
         { keyword: 'javascript', weight: 2 },
         { keyword: 'typescript', weight: 2 },
+        { keyword: 'html', weight: 2 },
+        { keyword: 'css', weight: 2 },
+        { keyword: 'react', weight: 2 },
+        { keyword: 'vue', weight: 2 },
+        { keyword: 'angular', weight: 2 },
+        { keyword: 'nodejs', weight: 2 },
         { keyword: 'function', weight: 2 },
         { keyword: 'code', weight: 2 },
         { keyword: 'debug', weight: 2 },
         { keyword: 'algorithm', weight: 2 },
         { keyword: 'syntax', weight: 1 },
         { keyword: 'api endpoint', weight: 2 },
-        { keyword: 'bug', weight: 1 }
+        { keyword: 'api', weight: 1 },
+        { keyword: 'bug', weight: 1 },
+        { keyword: 'frontend', weight: 2 },
+        { keyword: 'backend', weight: 2 },
+        { keyword: 'database', weight: 1 },
+        { keyword: 'sql', weight: 2 },
+        { keyword: 'ui', weight: 1 },
+        { keyword: 'ux', weight: 1 }
       ],
       score: 0
     },
@@ -678,6 +695,13 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     reasoning = 'Creative writing detected - using Claude for superior storytelling';
   }
   
+  // Coding tasks → Claude (best for code generation, debugging, and UI/UX)
+  else if (analysis.intent === 'coding' && anthropic) {
+    selectedModel = anthropic;
+    modelName = 'Claude Sonnet 4';
+    reasoning = 'Code/programming detected - using Claude for best code quality';
+  }
+  
   // Research & latest info → Perplexity (has online search, real-time data)
   else if (analysis.intent === 'research' && perplexity) {
     selectedModel = perplexity;
@@ -690,13 +714,6 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     selectedModel = deepseek;
     modelName = 'DeepSeek';
     reasoning = 'Complex reasoning detected - using DeepSeek for analytical power';
-  }
-  
-  // Coding tasks → GPT-4o (excellent for code generation and debugging)
-  else if (analysis.intent === 'coding' && openai) {
-    selectedModel = openai;
-    modelName = 'GPT-4o';
-    reasoning = 'Coding task detected - using GPT-4o for code expertise';
   }
   
   // Long context → Gemini (has large context window)
