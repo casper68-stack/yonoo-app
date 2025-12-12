@@ -332,6 +332,12 @@ const COMPOSER_MODES = {
 
 // Handle composer mode selection
 function handleComposerMode(action, mode) {
+    // Special handling for upload - trigger file picker
+    if (mode === 'upload') {
+        triggerFilePicker();
+        return;
+    }
+    
     const config = COMPOSER_MODES[mode];
     if (!config) {
         // Fallback to legacy action handling
@@ -356,6 +362,59 @@ function handleComposerMode(action, mode) {
         // Show mode badge
         showModeBadge(mode, config.label, config.icon);
     }, 150);
+}
+
+// Trigger native file picker for upload
+function triggerFilePicker() {
+    // Create hidden file input if not exists
+    let fileInput = document.getElementById('yonooFileInput');
+    if (!fileInput) {
+        fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.id = 'yonooFileInput';
+        fileInput.accept = 'image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx,.xls';
+        fileInput.multiple = true;
+        fileInput.style.display = 'none';
+        document.body.appendChild(fileInput);
+        
+        // Handle file selection
+        fileInput.addEventListener('change', handleFileSelection);
+    }
+    
+    // Trigger click to open file picker
+    fileInput.click();
+}
+
+// Handle selected files
+function handleFileSelection(e) {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    
+    // Set composer mode
+    currentComposerMode = 'upload';
+    
+    // Load chat interface
+    loadChatInterface();
+    
+    setTimeout(() => {
+        // Show file names in badge
+        const fileNames = Array.from(files).map(f => f.name).join(', ');
+        const truncatedNames = fileNames.length > 30 ? fileNames.substring(0, 30) + '...' : fileNames;
+        showModeBadge('upload', truncatedNames, '📎');
+        
+        // Update placeholder
+        const chatInput = document.getElementById('chatInput');
+        if (chatInput) {
+            chatInput.placeholder = `Ask about: ${truncatedNames}`;
+            chatInput.focus();
+        }
+        
+        // Store files for later use (would be used when sending message)
+        window.pendingFiles = files;
+    }, 150);
+    
+    // Reset input so same file can be selected again
+    e.target.value = '';
 }
 
 // Show mode badge above input
