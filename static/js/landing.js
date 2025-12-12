@@ -207,7 +207,7 @@ function initializeEventListeners() {
         const homePlusBtn = document.getElementById('homePlusBtn');
         if (homeQuickActionsMenu && homePlusBtn) {
             if (!homeQuickActionsMenu.contains(e.target) && !homePlusBtn.contains(e.target)) {
-                homeQuickActionsMenu.classList.remove('show');
+                homeQuickActionsMenu.classList.remove('open');
                 homePlusBtn.classList.remove('active');
             }
         }
@@ -220,16 +220,16 @@ function initializeEventListeners() {
     if (homePlusBtn && homeQuickActionsMenu) {
         homePlusBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            homeQuickActionsMenu.classList.toggle('show');
+            homeQuickActionsMenu.classList.toggle('open');
             homePlusBtn.classList.toggle('active');
         });
         
         // Handle quick action clicks in home menu
-        homeQuickActionsMenu.querySelectorAll('.quick-action-item').forEach(item => {
+        homeQuickActionsMenu.querySelectorAll('.composer-dropdown-item').forEach(item => {
             item.addEventListener('click', () => {
                 const action = item.dataset.action;
                 handleQuickAction(action);
-                homeQuickActionsMenu.classList.remove('show');
+                homeQuickActionsMenu.classList.remove('open');
                 homePlusBtn.classList.remove('active');
             });
         });

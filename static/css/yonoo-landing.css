@@ -143,20 +143,20 @@ body {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--yonoo-brand);
+    background: var(--yonoo-action);
     box-shadow: 
-        0 0 10px rgba(122, 92, 255, 0.5),
-        0 0 20px rgba(122, 92, 255, 0.4),
-        0 0 30px rgba(122, 92, 255, 0.2);
+        0 0 10px rgba(182, 255, 0, 0.5),
+        0 0 20px rgba(182, 255, 0, 0.4),
+        0 0 30px rgba(182, 255, 0, 0.2);
     transition: all var(--transition-fast);
 }
 
 .eye:hover {
     transform: scale(1.3);
     box-shadow: 
-        0 0 15px rgba(122, 92, 255, 0.6),
-        0 0 30px rgba(122, 92, 255, 0.5),
-        0 0 45px rgba(122, 92, 255, 0.3);
+        0 0 15px rgba(182, 255, 0, 0.6),
+        0 0 30px rgba(182, 255, 0, 0.5),
+        0 0 45px rgba(182, 255, 0, 0.3);
 }
 
 /* Right eye - blink-blink, wink together, stays open during solo */
@@ -1763,6 +1763,79 @@ body {
     padding: 3px 8px;
     border-radius: 6px;
     white-space: nowrap;
+}
+
+/* ChatGPT-style Composer Dropdown */
+.composer-dropdown {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    background: var(--yonoo-panel);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 8px;
+    min-width: 220px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+    z-index: 1000;
+}
+
+.composer-dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.composer-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    text-align: left;
+    transition: all 0.15s ease;
+}
+
+.composer-dropdown-item:hover {
+    background: rgba(182, 255, 0, 0.1);
+}
+
+.composer-dropdown-item svg {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.composer-dropdown-item:hover svg {
+    color: var(--yonoo-action);
+}
+
+.composer-dropdown-item span {
+    flex: 1;
+}
+
+.composer-dropdown-item.has-submenu {
+    justify-content: space-between;
+}
+
+.composer-dropdown-item .submenu-arrow {
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+.composer-dropdown-divider {
+    height: 1px;
+    background: var(--border-light);
+    margin: 6px 0;
 }
 
 .input-wrapper-chat {
