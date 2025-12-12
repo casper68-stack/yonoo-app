@@ -164,35 +164,28 @@ function initializeEventListeners() {
         });
     });
     
-    // Quick Actions Menu
+    // Composer Mode Dropdown (ChatGPT-style)
     const plusBtn = document.getElementById('plusBtn');
     const quickActionsMenu = document.getElementById('quickActionsMenu');
-    const quickActionsClose = document.getElementById('quickActionsClose');
-    const quickActionItems = document.querySelectorAll('.quick-action-item');
     
     if (plusBtn && quickActionsMenu) {
-        plusBtn.addEventListener('click', () => {
-            const isOpen = quickActionsMenu.classList.contains('open');
+        plusBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             quickActionsMenu.classList.toggle('open');
             plusBtn.classList.toggle('active');
         });
-    }
-    
-    if (quickActionsClose) {
-        quickActionsClose.addEventListener('click', () => {
-            quickActionsMenu.classList.remove('open');
-            plusBtn.classList.remove('active');
+        
+        // Handle composer mode item clicks
+        quickActionsMenu.querySelectorAll('.composer-dropdown-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const action = item.dataset.action;
+                const mode = item.dataset.mode;
+                handleComposerMode(action, mode);
+                quickActionsMenu.classList.remove('open');
+                plusBtn.classList.remove('active');
+            });
         });
     }
-    
-    quickActionItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const action = item.dataset.action;
-            handleQuickAction(action);
-            quickActionsMenu.classList.remove('open');
-            plusBtn.classList.remove('active');
-        });
-    });
     
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
@@ -322,43 +315,32 @@ function renderChatHistory() {
     scrollToBottom();
 }
 
-// Quick Action handlers - routes to specific AI models
-function handleQuickAction(action) {
-    const actionPrompts = {
-        'research': {
-            placeholder: 'What would you like me to research in depth?',
-            prefix: '[Deep Research] ',
-            task: 'ask'
-        },
-        'web': {
-            placeholder: 'What do you want to search the web for?',
-            prefix: '[Web Search] ',
-            task: 'ask'
-        },
-        'analyze': {
-            placeholder: 'What would you like me to analyze?',
-            prefix: '[Analyze] ',
-            task: 'fix'
-        },
-        'code': {
-            placeholder: 'Describe the code you need help with...',
-            prefix: '[Code] ',
-            task: 'fix'
-        },
-        'creative': {
-            placeholder: 'What creative content should I help with?',
-            prefix: '[Creative] ',
-            task: 'create'
-        },
-        'fast': {
-            placeholder: 'Ask anything for a quick response...',
-            prefix: '[Fast] ',
-            task: 'default'
-        }
-    };
+// Current composer mode state
+let currentComposerMode = 'default';
+
+// Composer mode configurations
+const COMPOSER_MODES = {
+    'upload': { label: 'Upload', placeholder: 'Describe what you want to analyze...', icon: '📎' },
+    'image': { label: 'Create Image', placeholder: 'Describe the image you want to create...', icon: '🖼️' },
+    'deep_research': { label: 'Deep Research', placeholder: 'What would you like me to research in depth?', icon: '🔍' },
+    'shopping': { label: 'Shopping', placeholder: 'What product are you looking for?', icon: '🛒' },
+    'agent': { label: 'Agent', placeholder: 'What multi-step task should I help with?', icon: '🤖' },
+    'study': { label: 'Study', placeholder: 'What would you like to learn about?', icon: '📚' },
+    'web_search': { label: 'Web Search', placeholder: 'What do you want to search for?', icon: '🌐' },
+    'canvas': { label: 'Canvas', placeholder: 'What would you like to create or edit?', icon: '✏️' }
+};
+
+// Handle composer mode selection
+function handleComposerMode(action, mode) {
+    const config = COMPOSER_MODES[mode];
+    if (!config) {
+        // Fallback to legacy action handling
+        handleQuickAction(action);
+        return;
+    }
     
-    const config = actionPrompts[action];
-    if (!config) return;
+    // Set the composer mode
+    currentComposerMode = mode;
     
     // First, make sure chat interface is loaded
     loadChatInterface();
@@ -368,17 +350,71 @@ function handleQuickAction(action) {
         const chatInput = document.getElementById('chatInput');
         if (chatInput) {
             chatInput.placeholder = config.placeholder;
-            chatInput.value = config.prefix;
             chatInput.focus();
-            
-            // Update the current task to route to appropriate AI
+        }
+        
+        // Show mode badge
+        showModeBadge(mode, config.label, config.icon);
+    }, 150);
+}
+
+// Show mode badge above input
+function showModeBadge(mode, label, icon) {
+    // Remove existing badge if any
+    const existingBadge = document.querySelector('.composer-mode-badge');
+    if (existingBadge) existingBadge.remove();
+    
+    // Create badge
+    const badge = document.createElement('div');
+    badge.className = 'composer-mode-badge';
+    badge.innerHTML = `
+        <span class="mode-icon">${icon}</span>
+        <span class="mode-label">${label}</span>
+        <button class="mode-clear" onclick="clearComposerMode()">×</button>
+    `;
+    
+    // Insert before input wrapper
+    const inputArea = document.querySelector('.chat-input-area');
+    const inputWrapper = document.querySelector('.input-wrapper-chat');
+    if (inputArea && inputWrapper) {
+        inputArea.insertBefore(badge, inputWrapper);
+    }
+}
+
+// Clear composer mode
+function clearComposerMode() {
+    currentComposerMode = 'default';
+    const badge = document.querySelector('.composer-mode-badge');
+    if (badge) badge.remove();
+    
+    const chatInput = document.getElementById('chatInput');
+    if (chatInput) {
+        chatInput.placeholder = 'Type your message...';
+    }
+}
+
+// Legacy Quick Action handlers (kept for backwards compatibility)
+function handleQuickAction(action) {
+    const actionPrompts = {
+        'research': { placeholder: 'What would you like me to research in depth?', task: 'ask' },
+        'web': { placeholder: 'What do you want to search the web for?', task: 'ask' },
+        'analyze': { placeholder: 'What would you like me to analyze?', task: 'fix' },
+        'code': { placeholder: 'Describe the code you need help with...', task: 'fix' },
+        'creative': { placeholder: 'What creative content should I help with?', task: 'create' },
+        'fast': { placeholder: 'Ask anything for a quick response...', task: 'default' }
+    };
+    
+    const config = actionPrompts[action];
+    if (!config) return;
+    
+    loadChatInterface();
+    
+    setTimeout(() => {
+        const chatInput = document.getElementById('chatInput');
+        if (chatInput) {
+            chatInput.placeholder = config.placeholder;
+            chatInput.focus();
             currentTask = config.task;
-            
-            // Update task tile selection visually
-            const taskTiles = document.querySelectorAll('.task-tile');
-            taskTiles.forEach(t => t.classList.remove('active'));
-            const matchingTile = document.querySelector(`[data-task="${config.task}"]`);
-            if (matchingTile) matchingTile.classList.add('active');
         }
     }, 150);
 }
@@ -408,12 +444,18 @@ async function sendMessage(text) {
             body: JSON.stringify({
                 message: text,
                 taskType: currentTask,
+                composerMode: currentComposerMode,
                 conversationHistory: chatHistory.slice(0, -1), // Send history BEFORE current message
                 model: 'gpt',
                 userEmail: userEmail,
                 userId: userId
             })
         });
+        
+        // Clear composer mode after sending
+        if (currentComposerMode !== 'default') {
+            clearComposerMode();
+        }
         
         const data = await response.json();
         
