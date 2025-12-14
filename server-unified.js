@@ -43,8 +43,13 @@ function getOpenAIClient() {
   return openaiClient;
 }
 
-async function detectImageIntent(message) {
+async function detectImageIntent(message, conversationHistory = []) {
   const openai = getOpenAIClient();
+  
+  // Check if the previous assistant message was an image - strong signal for follow-up
+  const lastAssistantMsg = [...conversationHistory].reverse().find(m => m.role === 'assistant');
+  const previousWasImage = lastAssistantMsg && (lastAssistantMsg.type === 'image' || lastAssistantMsg.content?.startsWith('[Image:'));
+  
   try {
     const response = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
@@ -53,21 +58,30 @@ async function detectImageIntent(message) {
           role: 'system',
           content: `You are an intent classifier. Determine if the user wants to GENERATE/CREATE a new image.
 
-Return "YES" only if they explicitly want you to CREATE, GENERATE, DRAW, DESIGN, or MAKE an image/picture/photo/illustration/logo/artwork.
+Return "YES" if:
+- They explicitly want to CREATE, GENERATE, DRAW, DESIGN, or MAKE an image/picture/photo/illustration/logo/artwork
+- They mention a famous painting, artwork, or visual scene AND ${previousWasImage ? 'the previous message was an image (FOLLOW-UP IMAGE REQUEST)' : 'seem to want it recreated'}
+- They name an artist followed by a subject (e.g., "van Gogh style sunset", "Picasso cats")
 
 Return "NO" if they:
 - Ask questions ABOUT images or art (e.g., "what is the image of AI in society?")
 - Use idioms like "draw conclusions", "make sure", "draw attention"
-- Discuss existing images or paintings
-- Ask for descriptions or explanations
+- Ask for descriptions, history, or explanations about art
+- Ask "what is..." or "tell me about..." regarding artwork
+
+${previousWasImage ? 'IMPORTANT: The previous message was an image generation. Short follow-ups naming artworks, scenes, or subjects are likely requesting another image.' : ''}
 
 Examples:
 "create me an image of a cat" → YES
 "generate a logo for my company" → YES  
 "draw me a picture of a sunset" → YES
+"the Mona Lisa" (after previous image) → YES
+"de nachtwacht of rembrandt" (after previous image) → YES
+"starry night van gogh style" → YES
 "what is the image of AI?" → NO
 "draw conclusions from this data" → NO
 "describe the Mona Lisa" → NO
+"tell me about the nachtwacht" → NO
 "how to make an image in photoshop" → NO
 
 Reply with only YES or NO.`
@@ -921,7 +935,7 @@ app.post("/yonoo/chat", async (req, res) => {
     // 3. Smart Image Intent Detection (BEFORE message limit check)
     // Image requests bypass message quota and only use image quota
     if (composerMode === 'default' && user.id) {
-      const isImageIntent = await detectImageIntent(message);
+      const isImageIntent = await detectImageIntent(message, conversationHistory);
       if (isImageIntent) {
         console.log('🎨 Image intent detected by LLM classifier');
         const limits = getLimitsForTier(tier);

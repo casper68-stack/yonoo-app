@@ -276,6 +276,44 @@
         </div>
 
         <div id="chatSection" class="chat-section" style="display: none;">
+            <div class="chat-task-strip" id="chatTaskStrip">
+                <button class="chat-task-tile active" data-task="default" title="General">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M28 16C28 22.6274 22.6274 28 16 28C13.4722 28 11.1388 27.1653 9.27778 25.7778L4 28L6.22222 22.7222C4.83472 20.8611 4 18.5278 4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>General</span>
+                </button>
+                <button class="chat-task-tile" data-task="write" title="Write">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M4 28H28M6 22.0001L20 8.00012L24 12.0001L10 26.0001H6V22.0001Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 11L21 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Write</span>
+                </button>
+                <button class="chat-task-tile" data-task="learn" title="Learn">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M6 4H18L26 12V28H6V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4V12H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17H22M10 21H22M10 25H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Learn</span>
+                </button>
+                <button class="chat-task-tile" data-task="ask" title="Ask">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 20L27 27" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Ask</span>
+                </button>
+                <button class="chat-task-tile" data-task="create" title="Create">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 4L18.472 13.528L28 16L18.472 18.472L16 28L13.528 18.472L4 16L13.528 13.528L16 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Create</span>
+                </button>
+                <button class="chat-task-tile" data-task="translate" title="Translate">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><path d="M4 16H28M16 4C12.5 8.5 12.5 23.5 16 28M16 4C19.5 8.5 19.5 23.5 16 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Translate</span>
+                </button>
+                <button class="chat-task-tile" data-task="plan" title="Plan">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M6 4H26V28H6V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 4V2M21 4V2M6 10H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Plan</span>
+                </button>
+                <button class="chat-task-tile" data-task="fix" title="Fix">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M24 9L14 19L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20L3 25M20 8L25 3M28 11L24 7L11 20L7 24L11 28L24 15L28 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Fix</span>
+                </button>
+                <button class="chat-task-tile" data-task="kids" title="Kids">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/><circle cx="20" cy="14" r="1.5" fill="currentColor"/><path d="M11 20C11 20 12.5 23 16 23C19.5 23 21 20 21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Kids</span>
+                </button>
+            </div>
             <div class="chat-container" id="chatContainer">
             </div>
             

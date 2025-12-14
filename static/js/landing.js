@@ -164,6 +164,16 @@ function initializeEventListeners() {
         });
     });
     
+    // Chat Task Strip (in-chat task tiles)
+    const chatTaskTiles = document.querySelectorAll('.chat-task-tile');
+    chatTaskTiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+            currentTask = tile.dataset.task;
+            chatTaskTiles.forEach(t => t.classList.remove('active'));
+            tile.classList.add('active');
+        });
+    });
+    
     // Composer Mode Dropdown (ChatGPT-style)
     const plusBtn = document.getElementById('plusBtn');
     const quickActionsMenu = document.getElementById('quickActionsMenu');
@@ -978,42 +988,45 @@ function updateMessageCountIndicator() {
     if (!indicator) return;
     
     if (isAuthenticated) {
-        // Authenticated user - show remaining chats from API
+        // Authenticated user - show remaining chats from API (hide until data loaded)
         const remaining = localStorage.getItem('yonoo_chats_remaining');
-        const tier = localStorage.getItem('yonoo_user_tier') || 'free';
         
         if (remaining === 'unlimited' || remaining === '-1') {
-            indicator.textContent = 'Unlimited chats';
-            indicator.style.display = 'block';
-            indicator.style.color = '#9BFF5E'; // Lime green
-        } else if (remaining !== null) {
+            indicator.innerHTML = '<span class="indicator-icon">∞</span> Unlimited chats';
+            indicator.style.display = 'flex';
+            indicator.className = 'message-count-indicator unlimited';
+        } else if (remaining !== null && remaining !== '') {
             const num = parseInt(remaining);
-            if (num <= 5) {
-                indicator.textContent = `${num} chat${num === 1 ? '' : 's'} left today`;
-                indicator.style.display = 'block';
-                indicator.style.color = num <= 2 ? '#FF4DED' : '#30F6FF'; // Pink if critical, cyan otherwise
+            if (num === 0) {
+                indicator.innerHTML = '<span class="indicator-icon">⚠️</span> Daily limit reached';
+                indicator.style.display = 'flex';
+                indicator.className = 'message-count-indicator critical';
             } else {
-                indicator.textContent = '';
-                indicator.style.display = 'none';
+                const statusClass = num <= 2 ? 'critical' : (num <= 5 ? 'low' : 'normal');
+                indicator.innerHTML = `<span class="indicator-icon">💬</span> ${num} chat${num === 1 ? '' : 's'} left today`;
+                indicator.style.display = 'flex';
+                indicator.className = `message-count-indicator ${statusClass}`;
             }
         } else {
-            indicator.textContent = '';
-            indicator.style.display = 'none';
-        }
-    } else if (anonMessageCount > 0) {
-        // Anonymous user - show countdown
-        const remaining = Math.max(0, 20 - anonMessageCount);
-        if (remaining > 0 && remaining <= 10) {
-            indicator.textContent = `${remaining} free message${remaining === 1 ? '' : 's'} remaining`;
-            indicator.style.display = 'block';
-            indicator.style.color = '#30F6FF'; // Cyan
-        } else {
-            indicator.textContent = '';
+            // No data yet - hide indicator until first API response
             indicator.style.display = 'none';
         }
     } else {
-        indicator.textContent = '';
-        indicator.style.display = 'none';
+        // Anonymous user
+        const remaining = Math.max(0, 20 - anonMessageCount);
+        if (remaining === 0) {
+            // Quota exhausted - hide indicator (modal handles signup prompt)
+            indicator.style.display = 'none';
+        } else if (anonMessageCount > 0) {
+            // Show countdown after first message
+            const statusClass = remaining <= 3 ? 'critical' : (remaining <= 7 ? 'low' : 'normal');
+            indicator.innerHTML = `<span class="indicator-icon">💬</span> ${remaining} free chat${remaining === 1 ? '' : 's'} left`;
+            indicator.style.display = 'flex';
+            indicator.className = `message-count-indicator ${statusClass}`;
+        } else {
+            // First time anonymous user - hide until they use a message
+            indicator.style.display = 'none';
+        }
     }
 }
 
