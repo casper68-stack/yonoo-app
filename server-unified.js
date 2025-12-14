@@ -280,14 +280,14 @@ function checkAnonymousMessageLimit(ip) {
     limit.resetTime = now + oneDay;
   }
   
-  if (limit.count >= 25) {
+  if (limit.count >= 20) {
     return { allowed: false, remaining: 0 };
   }
   
   limit.count++;
   anonMessageLimits.set(ip, limit);
   
-  return { allowed: true, remaining: 25 - limit.count };
+  return { allowed: true, remaining: 20 - limit.count };
 }
 
 function getAIConfig(taskType) {
@@ -835,7 +835,7 @@ app.post("/yonoo/chat", async (req, res) => {
         console.log(`🚫 Anonymous user from ${clientIp} reached message limit`);
         return res.status(403).json({ 
           error: 'signup_required',
-          message: 'You have used your 25 free messages. Sign up to get 20 chats/day with GPT-4o, Claude, and 5 more AIs - forever free!',
+          message: 'You have used your 20 free chats. Sign up to get 20 chats/day with GPT-4o, Claude, and 5 more AIs - forever free!',
           messagesRemaining: 0
         });
       }

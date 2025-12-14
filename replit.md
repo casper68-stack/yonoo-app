@@ -4,7 +4,15 @@
 Yonoo is a web-based AI chat assistant offering specialized help across various task types (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids). It features a clean chat interface allowing users to select a task category and interact with a tailored AI. Built as a single-page application with a Node.js/Express backend, Yonoo integrates with multiple frontier AI models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama) to deliver intelligent, context-aware responses. The project's vision is to provide a comprehensive, versatile, and user-friendly AI solution, aiming for significant market presence. It includes a token-based authentication system, a subscription model with a Spotify-style family invite system, and a marketing approach offering 25 anonymous messages before an email gate.
 
 ## Recent Changes (December 2025)
-- **Dedicated Image Generation**: New `/api/image` endpoint using DALL-E 3 (requires paid subscription)
+- **DEMOCRATIZED ACCESS MODEL**: All users get ALL 7 AI models (GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama). The only difference is daily chat limits - like Spotify/Netflix, everyone gets the same quality, you pay for more access.
+- **New Tier Limits**:
+  - Free: 20 chats/day, 3 images/month
+  - Student: 100 chats/day, 20 images/month  
+  - One: Unlimited chats, 50 images/month
+  - Family: Unlimited chats, 100 images/month
+  - Pro: Unlimited chats, 200 images/month
+- **Remaining Chats Indicator**: Frontend shows color-coded remaining chats (Cyan=normal, Pink=critical, Lime=unlimited)
+- **Dedicated Image Generation**: New `/api/image` endpoint using DALL-E 3
 - **Typed Response Contract**: All responses include `type` field ('text', 'image', 'error')
 - **Image Message UI**: Image responses render as cards with download/open buttons
 - **Enhanced Router**: Coding tasks now route to Claude, expanded keyword detection
@@ -73,7 +81,7 @@ Admin endpoints for monitoring and testing:
 - `POST /api/diagnostics/ping`: Live ping test for individual providers
 
 ### Technical Implementations
-The frontend is a Single-Page Application built with vanilla JavaScript, using direct DOM manipulation and an event-driven architecture. The backend uses Express.js, providing an HTTP server, static file serving, and a single `POST /yonoo/chat` endpoint. AI integration leverages a multi-provider architecture with an intelligent routing system (`getAIConfig()`) that maps task types and query intent to the optimal AI model among 7 frontier models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama). A robust fallback system ensures service continuity, with free-tier users routed to GPT-4o-mini for cost efficiency. Token-based authentication secures premium access, integrated with Stripe for a 4-tier subscription management system (Free, Student, One, Family), including webhooks and a family invite system. Chat history is persisted in LocalStorage, organized by task type. Analytics capture user IDs and send them with chat requests for backend tracking. A waitlist system with PostgreSQL integration is also in place.
+The frontend is a Single-Page Application built with vanilla JavaScript, using direct DOM manipulation and an event-driven architecture. The backend uses Express.js, providing an HTTP server, static file serving, and a single `POST /yonoo/chat` endpoint. AI integration leverages a multi-provider architecture with an intelligent routing system (`routeAI()`) that maps task types and query intent to the optimal AI model among 7 frontier models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama). **DEMOCRATIZED ACCESS**: ALL tiers (including free) get access to all 7 AI models - the only restriction is daily chat count. Token-based authentication secures access, integrated with Stripe for a 5-tier subscription management system (Free, Student, One, Family, Pro), including webhooks and a family invite system. Chat history is persisted in LocalStorage, organized by task type. Analytics capture user IDs and send them with chat requests for backend tracking. A waitlist system with PostgreSQL integration is also in place.
 
 ### System Design Choices
 The project utilizes ES Modules for modern JavaScript. It employs a single-endpoint API design for all chat interactions, simplifying routing. Client-side state is managed via global variables and CSS classes, while the server-side remains stateless. Robust error handling includes try-catch blocks, loading states, and button state management.
