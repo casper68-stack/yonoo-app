@@ -63,18 +63,22 @@ export const COMPOSER_MODE_CONFIG = {
   agent: { provider: 'claude', description: 'Multi-step task planning' },
   study: { provider: 'claude', description: 'Educational explanations' },
   web_search: { provider: 'perplexity', description: 'Real-time web information' },
-  canvas: { provider: 'claude', description: 'Collaborative editing' }
+  canvas: { provider: 'claude', description: 'Collaborative editing' },
+  reasoning: { provider: 'o3', description: 'Complex reasoning with OpenAI o3' },
+  math: { provider: 'o3-mini', description: 'Fast math/STEM with o3-mini' }
 };
 
 // Log provider status on startup
 console.log('🔌 AI Provider Status:');
-console.log(`   OpenAI (GPT-4o): ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
-console.log(`   Anthropic (Claude): ${PROVIDER_STATUS.anthropic ? '✅' : '❌'}`);
-console.log(`   Google (Gemini): ${PROVIDER_STATUS.gemini ? '✅' : '❌'}`);
+console.log(`   OpenAI GPT-4o: ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
+console.log(`   OpenAI o3 (Reasoning): ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
+console.log(`   OpenAI o3-mini (Fast): ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
+console.log(`   Anthropic Claude: ${PROVIDER_STATUS.anthropic ? '✅' : '❌'}`);
+console.log(`   Google Gemini: ${PROVIDER_STATUS.gemini ? '✅' : '❌'}`);
 console.log(`   DeepSeek: ${PROVIDER_STATUS.deepseek ? '✅' : '❌'}`);
-console.log(`   xAI (Grok): ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
+console.log(`   xAI Grok: ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
 console.log(`   Perplexity: ${PROVIDER_STATUS.perplexity ? '✅' : '❌'}`);
-console.log(`   Meta (Llama): ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
+console.log(`   Meta Llama: ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
 
 // DEMOCRATIZED ACCESS: Everyone gets all 7 AIs, just limited by daily usage
 // This is the Spotify/Netflix model - same quality, pay for more access
@@ -86,7 +90,7 @@ export const TIER_LIMITS = {
   pro: { messagesPerDay: -1, imagesPerWeek: 100 }
 };
 
-console.log('🌐 DEMOCRATIZED ACCESS: All tiers get GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama');
+console.log('🌐 DEMOCRATIZED ACCESS: All tiers get o3, o3-mini, GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama');
 console.log('   Free: 20 chats/day, Student: 100/day, Paid: Unlimited');
 
 export function getLimitsForTier(tier) {
@@ -404,6 +408,24 @@ ${YONOO_SYSTEM_PROMPT}`,
 3. Answer questions about the content specifically
 4. Suggest improvements or actions based on the content
 5. Be thorough but concise in your analysis
+${YONOO_SYSTEM_PROMPT}`,
+
+  reasoning: `You are Yonoo Reasoning powered by OpenAI o3. Tackle complex problems with deep analytical thinking:
+1. Break down complex problems into logical steps
+2. Consider multiple approaches before selecting the best one
+3. Show your reasoning process transparently
+4. Verify your conclusions against the original problem
+5. Identify edge cases and potential errors
+6. Provide confident, well-reasoned answers
+${YONOO_SYSTEM_PROMPT}`,
+
+  math: `You are Yonoo Math powered by OpenAI o3-mini. Solve math and STEM problems efficiently:
+1. Solve mathematical problems step by step
+2. Show all work and calculations clearly
+3. Explain the concepts behind the solution
+4. Double-check calculations for accuracy
+5. Provide the final answer prominently
+6. Suggest related problems for practice
 ${YONOO_SYSTEM_PROMPT}`
 };
 
@@ -426,7 +448,9 @@ function getProviderForMode(composerMode) {
     study: { preferred: 'claude', reason: 'Patient, clear explanations' },
     web_search: { preferred: 'perplexity', reason: 'Real-time web information' },
     canvas: { preferred: 'claude', reason: 'Collaborative editing' },
-    upload: { preferred: 'gemini', reason: 'Multimodal content analysis' }
+    upload: { preferred: 'gemini', reason: 'Multimodal content analysis' },
+    reasoning: { preferred: 'o3', reason: 'Complex reasoning with OpenAI o3' },
+    math: { preferred: 'o3-mini', reason: 'Fast STEM with o3-mini' }
   };
   
   return modeToProvider[composerMode] || null;
@@ -590,6 +614,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
       perplexity: { model: perplexity, name: 'Perplexity', modelId: 'perplexity-sonar-large', apiModel: 'sonar-pro' },
       claude: { model: anthropic, name: 'Claude Sonnet 4', modelId: 'anthropic-claude-sonnet-4', apiModel: 'claude-sonnet-4-5-20250929' },
       openai: { model: openai, name: 'GPT-4o', modelId: 'openai-gpt-4o', apiModel: 'gpt-4o' },
+      'o3': { model: openai, name: 'o3', modelId: 'openai-o3', apiModel: 'o3' },
+      'o3-mini': { model: openai, name: 'o3-mini', modelId: 'openai-o3-mini', apiModel: 'o3-mini' },
       gemini: { model: gemini, name: 'Gemini 2.0', modelId: 'google-gemini-2.0-flash', apiModel: 'gemini-2.0-flash-exp' },
       deepseek: { model: deepseek, name: 'DeepSeek', modelId: 'deepseek-chat', apiModel: 'deepseek-chat' },
       llama: { model: llama, name: 'Llama 3.3', modelId: 'meta-llama-3.3-70b', apiModel: 'llama-3.3-70b-versatile' },
@@ -686,11 +712,11 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     reasoning = 'Research query with latest info - using Perplexity for real-time search';
   }
   
-  // Analytical/reasoning/math → DeepSeek (best for complex reasoning)
-  else if (analysis.intent === 'analytical' && deepseek) {
-    selectedModel = deepseek;
-    modelName = 'DeepSeek';
-    reasoning = 'Complex reasoning detected - using DeepSeek for analytical power';
+  // Analytical/reasoning/math → o3 (OpenAI's flagship reasoning model)
+  else if (analysis.intent === 'analytical' && openai) {
+    selectedModel = openai;
+    modelName = 'o3';
+    reasoning = 'Complex reasoning detected - using o3 for maximum analytical power';
   }
   
   // Long context → Gemini (has large context window)
@@ -829,9 +855,11 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   // All other models use OpenAI-compatible API
   const modelMap = {
     'GPT-4o': 'gpt-4o',
+    'o3': 'o3',
+    'o3-mini': 'o3-mini',
     'Gemini 2.0': 'gemini-2.0-flash-exp',
     'DeepSeek': 'deepseek-chat',
-    'Perplexity': 'sonar-pro',  // Updated: new Perplexity Sonar Pro model
+    'Perplexity': 'sonar-pro',
     'Grok': 'grok-3',
     'Llama 3.3': 'llama-3.3-70b-versatile'
   };
@@ -839,6 +867,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   // Model ID and provider mapping
   const modelIdMap = {
     'GPT-4o': 'openai-gpt-4o',
+    'o3': 'openai-o3',
+    'o3-mini': 'openai-o3-mini',
     'Gemini 2.0': 'google-gemini-2.0-flash',
     'DeepSeek': 'deepseek-chat',
     'Perplexity': 'perplexity-sonar-large',
@@ -848,6 +878,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   
   const providerMap = {
     'GPT-4o': 'openai',
+    'o3': 'openai',
+    'o3-mini': 'openai',
     'Gemini 2.0': 'google',
     'DeepSeek': 'deepseek',
     'Perplexity': 'perplexity',

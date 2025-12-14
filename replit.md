@@ -4,7 +4,8 @@
 Yonoo is a web-based AI chat assistant offering specialized help across various task types (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids). It features a clean chat interface allowing users to select a task category and interact with a tailored AI. Built as a single-page application with a Node.js/Express backend, Yonoo integrates with multiple frontier AI models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama) to deliver intelligent, context-aware responses. The project's vision is to provide a comprehensive, versatile, and user-friendly AI solution, aiming for significant market presence. It includes a token-based authentication system, a subscription model with a Spotify-style family invite system, and a marketing approach offering 20 free chats/day before requiring signup.
 
 ## Recent Changes (December 2025)
-- **DEMOCRATIZED ACCESS MODEL**: All users get ALL 7 AI models (GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama). The only difference is daily chat limits - like Spotify/Netflix, everyone gets the same quality, you pay for more access.
+- **LATEST AI MODELS (Dec 14)**: Added OpenAI o3 (flagship reasoning) and o3-mini (fast STEM) to the model lineup. All models now use the latest API versions.
+- **DEMOCRATIZED ACCESS MODEL**: All users get ALL 9 AI models (o3, o3-mini, GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama). The only difference is daily chat limits - like Spotify/Netflix, everyone gets the same quality, you pay for more access.
 - **New Tier Limits**:
   - Free: 20 chats/day, 3 images/month
   - Student: 100 chats/day, 20 images/month  
@@ -58,7 +59,7 @@ The layout includes a compact horizontal dashboard with 9 task tiles, each with 
 **Pitch & Manifesto pages use horizontal swipe navigation** - slide-by-slide presentation with navigation dots, arrow buttons, and keyboard support (arrow keys). Deep dark slides with neon accent highlights.
 
 ### ChatGPT-Style Composer Feature
-The chat input features a "+" button that opens a composer menu with 9 specialized modes:
+The chat input features a "+" button that opens a composer menu with 11 specialized modes:
 - **default**: Auto-routes to best AI based on query intent
 - **upload**: Multimodal content analysis (routes to Gemini)
 - **image**: Image generation with DALL-E (routes to OpenAI)
@@ -68,6 +69,8 @@ The chat input features a "+" button that opens a composer menu with 9 specializ
 - **study**: Educational explanations (routes to Claude)
 - **web_search**: Real-time web information (routes to Perplexity)
 - **canvas**: Collaborative editing (routes to Claude)
+- **reasoning**: Complex analytical problems (routes to o3)
+- **math**: Fast STEM/math solving (routes to o3-mini)
 
 Each mode changes: routing priority, system prompts (COMPOSER_MODE_PROMPTS in ai-router.js), and response attribution.
 

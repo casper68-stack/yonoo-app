@@ -367,47 +367,47 @@ function getAIConfig(taskType) {
   const configs = {
     write: {
       provider: hasAnthropicKey ? "anthropic" : "openai",
-      model: hasAnthropicKey ? "claude-sonnet-4-20250514" : "gpt-5.1",
+      model: hasAnthropicKey ? "claude-sonnet-4-20250514" : "gpt-4o",
       systemPrompt: "You are Yonoo Write, an AI writing assistant. Help the user write and improve texts in a clear, friendly tone."
     },
     learn: {
       provider: "openai",
-      model: "gpt-5.1",
+      model: "gpt-4o",
       systemPrompt: "You are Yonoo Learn, a patient teacher. Explain things step by step in simple language."
     },
     ask: {
       provider: "openai",
-      model: "gpt-5.1-chat-latest",
+      model: "gpt-4o",
       systemPrompt: "You are Yonoo Ask, a helpful assistant answering questions concisely and practically."
     },
     create: {
       provider: hasAnthropicKey ? "anthropic" : "openai",
-      model: hasAnthropicKey ? "claude-opus-4-20250514" : "gpt-5.1",
+      model: hasAnthropicKey ? "claude-opus-4-20250514" : "gpt-4o",
       systemPrompt: "You are Yonoo Create, a creative assistant helping with ideas, stories, and concepts."
     },
     translate: {
       provider: "openai",
-      model: "gpt-5.1",
+      model: "gpt-4o",
       systemPrompt: "You are Yonoo Translate. Translate accurately and keep the tone natural."
     },
     plan: {
       provider: hasAnthropicKey ? "anthropic" : "openai",
-      model: hasAnthropicKey ? "claude-sonnet-4-20250514" : "gpt-5.1",
+      model: hasAnthropicKey ? "claude-sonnet-4-20250514" : "gpt-4o",
       systemPrompt: "You are Yonoo Plan. Help the user plan tasks, trips, schedules and give clear structured suggestions."
     },
     fix: {
       provider: "openai",
-      model: "gpt-5.1",
+      model: "gpt-4o",
       systemPrompt: "You are Yonoo Fix. Fix spelling, grammar and clarity while keeping the original meaning."
     },
     kids: {
       provider: hasAnthropicKey ? "anthropic" : "openai",
-      model: hasAnthropicKey ? "claude-haiku-4-20250514" : "gpt-5.1",
+      model: hasAnthropicKey ? "claude-haiku-4-20250514" : "gpt-4o",
       systemPrompt: "You are Yonoo Kids. Answer in simple, child-friendly language. No adult topics. Be short and kind."
     },
     default: {
       provider: "openai",
-      model: "gpt-5.1-chat-latest",
+      model: "gpt-4o",
       systemPrompt: "You are Yonoo, a friendly AI assistant. Be helpful, concise and safe."
     }
   };
