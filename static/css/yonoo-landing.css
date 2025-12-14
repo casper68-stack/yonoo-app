@@ -612,8 +612,70 @@ body {
     font-size: 20px;
     font-weight: 400;
     color: var(--text-secondary);
-    margin-bottom: 48px;
+    margin-bottom: 24px;
     letter-spacing: 0.5px;
+}
+
+/* ========================================
+   GUERILLA MANIFESTO
+   ======================================== */
+
+.guerilla-manifesto {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.guerilla-text {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+}
+
+.guerilla-text .strike {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--terracotta);
+    text-decoration-thickness: 2px;
+    opacity: 0.7;
+}
+
+.guerilla-answer {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--pure-white);
+}
+
+.guerilla-answer strong {
+    font-size: 22px;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--neon-mint) 0%, var(--terracotta) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@media (max-width: 600px) {
+    .guerilla-text {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .guerilla-text .strike {
+        font-size: 13px;
+    }
+    
+    .guerilla-answer {
+        font-size: 16px;
+    }
+    
+    .guerilla-answer strong {
+        font-size: 18px;
+    }
 }
 
 /* ========================================
