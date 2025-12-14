@@ -969,29 +969,31 @@ app.post("/api/image", async (req, res) => {
       }
     }
     
-    // Anonymous users cannot generate images (premium feature)
+    // Anonymous users must sign up first
     if (!user) {
       return res.status(403).json({
         type: 'error',
-        error: 'upgrade_required',
-        message: 'Image generation requires a paid subscription. Sign up and upgrade to create images!',
+        error: 'signup_required',
+        message: 'Sign up free to create images! You get 3 images per week.',
         tier: 'free',
         upgradeUrl: '/pricing'
       });
     }
 
-    // Check image limits for tier (democratized: free tier gets 3/month)
+    // Check image limits for tier (democratized: free tier gets 3/week)
     const limits = getLimitsForTier(tier);
+    const weeklyLimit = limits.imagesPerWeek || 3;
     
     // Check remaining image allowance before proceeding
     if (user.id) {
       const usage = await getOrCreateUsage(user.id);
-      if (usage.images_generated >= limits.imagesPerMonth) {
+      if (usage.images_generated >= weeklyLimit) {
         return res.status(403).json({
           type: 'error',
           error: 'limit_reached',
-          message: `You've used all ${limits.imagesPerMonth} images this month. Upgrade for more!`,
+          message: `You've used all ${weeklyLimit} images this week. Upgrade for more!`,
           tier: tier,
+          imagesRemaining: 0,
           upgradeUrl: '/pricing'
         });
       }
@@ -1015,18 +1017,21 @@ app.post("/api/image", async (req, res) => {
       throw new Error('No image URL returned from OpenAI');
     }
 
-    // Increment image usage
+    // Increment image usage and calculate remaining
+    let imagesRemaining = weeklyLimit - 1;
     if (user?.id) {
       await incrementUsage(user.id, {
         messages: 0,
         tokens: 0,
         images: 1
       });
+      const updatedUsage = await getOrCreateUsage(user.id);
+      imagesRemaining = Math.max(0, weeklyLimit - updatedUsage.images_generated);
     }
 
-    console.log(`✅ Image generated successfully`);
+    console.log(`✅ Image generated successfully - ${imagesRemaining} images remaining this week`);
 
-    // Return typed image response
+    // Return typed image response with remaining count
     res.json({
       type: 'image',
       provider: 'openai',
@@ -1034,7 +1039,9 @@ app.post("/api/image", async (req, res) => {
       mode: 'create_image',
       imageUrl: imageUrl,
       promptUsed: revisedPrompt || prompt,
-      tier: tier
+      tier: tier,
+      imagesRemaining: imagesRemaining,
+      weeklyLimit: weeklyLimit
     });
 
   } catch (error) {
