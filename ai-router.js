@@ -76,19 +76,18 @@ console.log(`   xAI (Grok): ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
 console.log(`   Perplexity: ${PROVIDER_STATUS.perplexity ? '✅' : '❌'}`);
 console.log(`   Meta (Llama): ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
 
-// Security warning for demo mode in production
-if (process.env.YONOO_DEMO_MODE === 'true') {
-  console.warn('⚠️  WARNING: DEMO MODE ENABLED - Free tier has access to all premium models!');
-  console.warn('⚠️  This should ONLY be enabled in development/testing. Disable for production.');
-}
-
+// DEMOCRATIZED ACCESS: Everyone gets all 7 AIs, just limited by daily usage
+// This is the Spotify/Netflix model - same quality, pay for more access
 export const TIER_LIMITS = {
-  free: { messagesPerDay: 50, imagesPerMonth: 0 },
+  free: { messagesPerDay: 20, imagesPerMonth: 3 },
+  student: { messagesPerDay: 100, imagesPerMonth: 20 },
   one: { messagesPerDay: -1, imagesPerMonth: 50 },
-  family: { messagesPerDay: -1, imagesPerMonth: 80 },
-  student: { messagesPerDay: -1, imagesPerMonth: 30 },
+  family: { messagesPerDay: -1, imagesPerMonth: 100 },
   pro: { messagesPerDay: -1, imagesPerMonth: 200 }
 };
+
+console.log('🌐 DEMOCRATIZED ACCESS: All tiers get GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama');
+console.log('   Free: 20 chats/day, Student: 100/day, Paid: Unlimited');
 
 export function getLimitsForTier(tier) {
   return TIER_LIMITS[tier] || TIER_LIMITS.free;
@@ -579,31 +578,9 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   
   console.log(`🎨 Composer Mode: ${composerMode}, Mode Routing: ${modeRouting ? modeRouting.preferred : 'auto'}`);
   
-  // Free tier uses GPT-4o-mini UNLESS demo mode is enabled
-  if (tier === 'free' && !isDemoMode) {
-    const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: [
-        { role: 'system', content: systemPrompt },
-        ...messages,
-        { role: 'user', content: userMessage }
-      ]
-    });
-    
-    return {
-      text: completion.choices[0].message.content,
-      tokens: completion.usage?.total_tokens || 0,
-      model: 'GPT-4o Mini',
-      modelId: 'openai-gpt-4o-mini',
-      provider: 'openai',
-      reasoning: 'Free tier - optimized for speed and cost',
-      modeUsed: composerMode
-    };
-  }
-  
-  if (isDemoMode && tier === 'free') {
-    console.log('🎭 DEMO MODE: Enabling intelligent routing for free tier');
-  }
+  // DEMOCRATIZED: All tiers get intelligent routing to the best AI for their query
+  // No more GPT-4o-mini restriction - everyone gets GPT-4o, Claude, Perplexity, etc.
+  console.log(`🌐 Democratized routing for tier: ${tier}`);
   
   // PRIORITY 0: Composer Mode routing (user explicitly selected a mode)
   if (composerMode !== 'default' && modeRouting) {
