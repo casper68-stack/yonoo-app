@@ -510,14 +510,8 @@ async function sendMessage(text) {
     const loadingId = showLoading();
     let modeUsed = currentComposerMode;
     
-    // Auto-detect image generation requests
-    const lowerText = text.toLowerCase();
-    const imageKeywords = ['create an image', 'create me an image', 'create a picture', 'create me a picture', 'generate an image', 'generate me an image', 'generate a picture', 'make an image', 'make me an image', 'make a picture', 'draw me', 'create a photo', 'generate a photo', 'make me a photo'];
-    const isImageRequest = imageKeywords.some(kw => lowerText.includes(kw));
-    if (isImageRequest && modeUsed === 'default') {
-        modeUsed = 'image';
-        console.log('🎨 Auto-detected image request');
-    }
+    // Image generation requires explicit mode selection via + menu
+    // Auto-detection disabled to prevent false positives on normal text prompts
     
     try {
         let response, data;
