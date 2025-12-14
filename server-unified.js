@@ -29,6 +29,63 @@ function sanitizeAIResponse(text) {
     .replace(/  +/g, ' ')
     .trim();
 }
+
+/**
+ * Smart Image Intent Detection using GPT-4o-mini
+ * Returns true if the message is requesting image generation
+ * Note: Uses global openai client defined below
+ */
+let openaiClient = null;
+function getOpenAIClient() {
+  if (!openaiClient) {
+    openaiClient = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  }
+  return openaiClient;
+}
+
+async function detectImageIntent(message) {
+  const openai = getOpenAIClient();
+  try {
+    const response = await openai.chat.completions.create({
+      model: 'gpt-4o-mini',
+      messages: [
+        {
+          role: 'system',
+          content: `You are an intent classifier. Determine if the user wants to GENERATE/CREATE a new image.
+
+Return "YES" only if they explicitly want you to CREATE, GENERATE, DRAW, DESIGN, or MAKE an image/picture/photo/illustration/logo/artwork.
+
+Return "NO" if they:
+- Ask questions ABOUT images or art (e.g., "what is the image of AI in society?")
+- Use idioms like "draw conclusions", "make sure", "draw attention"
+- Discuss existing images or paintings
+- Ask for descriptions or explanations
+
+Examples:
+"create me an image of a cat" → YES
+"generate a logo for my company" → YES  
+"draw me a picture of a sunset" → YES
+"what is the image of AI?" → NO
+"draw conclusions from this data" → NO
+"describe the Mona Lisa" → NO
+"how to make an image in photoshop" → NO
+
+Reply with only YES or NO.`
+        },
+        { role: 'user', content: message }
+      ],
+      max_tokens: 3,
+      temperature: 0
+    });
+    
+    const answer = response.choices[0]?.message?.content?.trim().toUpperCase();
+    return answer === 'YES';
+  } catch (error) {
+    console.error('Image intent detection failed:', error.message);
+    return false; // Default to text on error
+  }
+}
+
 const __dirname = path.dirname(__filename);
 
 const app = express();
@@ -861,12 +918,65 @@ app.post("/yonoo/chat", async (req, res) => {
       }
     }
     
-    // 3. Check usage limits BEFORE processing request
+    // 3. Smart Image Intent Detection (BEFORE message limit check)
+    // Image requests bypass message quota and only use image quota
+    if (composerMode === 'default' && user.id) {
+      const isImageIntent = await detectImageIntent(message);
+      if (isImageIntent) {
+        console.log('🎨 Image intent detected by LLM classifier');
+        const limits = getLimitsForTier(tier);
+        const usage = await getOrCreateUsage(user.id);
+        
+        if (usage.images_generated < (limits.imagesPerWeek || 3)) {
+          try {
+            const imageResponse = await openai.images.generate({
+              model: "dall-e-3",
+              prompt: message,
+              n: 1,
+              size: "1024x1024",
+              quality: "standard"
+            });
+            
+            const imageUrl = imageResponse.data[0]?.url;
+            const revisedPrompt = imageResponse.data[0]?.revised_prompt;
+            
+            if (imageUrl) {
+              await incrementUsage(user.id, { messages: 0, tokens: 0, images: 1 });
+              const updatedUsage = await getOrCreateUsage(user.id);
+              const imagesRemaining = Math.max(0, (limits.imagesPerWeek || 3) - updatedUsage.images_generated);
+              
+              return res.json({
+                type: 'image',
+                provider: 'openai',
+                model: 'DALL-E 3',
+                mode: 'auto_detected',
+                imageUrl: imageUrl,
+                promptUsed: revisedPrompt || message,
+                tier: tier,
+                imagesRemaining: imagesRemaining,
+                messagesRemaining: await getMessagesRemaining(user.id, tier)
+              });
+            }
+          } catch (imageError) {
+            console.error('Auto image generation failed, falling back to text:', imageError.message);
+          }
+        } else {
+          return res.status(403).json({
+            type: 'error',
+            error: 'image_limit_reached',
+            message: `You've used all ${limits.imagesPerWeek || 3} images this week. Upgrade for more!`,
+            tier: tier,
+            imagesRemaining: 0
+          });
+        }
+      }
+    }
+    
+    // 4. Check message limits BEFORE processing text request
     if (user.id) {
       const limits = getLimitsForTier(tier);
       const usage = await getOrCreateUsage(user.id);
       
-      // Enforce daily message limit (only for tiers with limits)
       if (limits.messagesPerDay !== -1 && usage.messages_used >= limits.messagesPerDay) {
         return res.status(403).json({
           error: 'limit_reached',
@@ -880,11 +990,9 @@ app.post("/yonoo/chat", async (req, res) => {
       }
     }
 
-    // 4. Use tier-based AI routing for ALL users (including anonymous)
-    // This ensures quick action prefixes like [Web Search] route to correct AI
+    // 5. Use tier-based AI routing for ALL users (including anonymous)
     let aiResponse;
     
-    // Truncate conversation history to prevent token overflow
     const MAX_HISTORY_MESSAGES = 20;
     let truncatedHistory = conversationHistory;
     if (conversationHistory.length > MAX_HISTORY_MESSAGES) {
