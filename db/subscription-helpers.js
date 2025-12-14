@@ -99,6 +99,39 @@ export async function verifyUserToken(email, token) {
   }
 }
 
+// Check if user has remaining daily chats based on their tier
+export async function checkDailyLimit(userId, tier, tierLimits) {
+  const client = await pool.connect();
+  const today = new Date().toISOString().slice(0, 10);
+  
+  try {
+    // Get today's usage
+    const usageResult = await client.query(
+      'SELECT messages_used FROM usage WHERE user_id = $1 AND date = $2',
+      [userId, today]
+    );
+    
+    const messagesUsed = usageResult.rows.length > 0 ? usageResult.rows[0].messages_used : 0;
+    const limit = tierLimits[tier]?.messagesPerDay || tierLimits.free.messagesPerDay;
+    
+    // -1 means unlimited
+    if (limit === -1) {
+      return { allowed: true, remaining: -1, used: messagesUsed, limit: -1 };
+    }
+    
+    const remaining = Math.max(0, limit - messagesUsed);
+    
+    return {
+      allowed: messagesUsed < limit,
+      remaining: remaining,
+      used: messagesUsed,
+      limit: limit
+    };
+  } finally {
+    client.release();
+  }
+}
+
 // Backfill tokens for existing users
 export async function backfillTokens() {
   const client = await pool.connect();

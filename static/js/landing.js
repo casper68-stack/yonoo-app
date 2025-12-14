@@ -552,6 +552,12 @@ async function sendMessage(text) {
         if (response.ok) {
             const messageId = 'msg-' + Date.now();
             
+            // Update remaining chats from API response
+            if (data.messagesRemaining !== undefined) {
+                localStorage.setItem('yonoo_chats_remaining', data.messagesRemaining);
+                updateMessageCountIndicator();
+            }
+            
             if (data.type === 'image' && data.imageUrl) {
                 // Image response - render as image card
                 const modelInfo = {
@@ -587,6 +593,11 @@ async function sendMessage(text) {
             }
         } else if (data.error === 'signup_required') {
             showSignupModal();
+        } else if (data.error === 'limit_reached') {
+            // Daily limit reached - show upgrade prompt
+            addMessageToUI('assistant', data.message || 'You\'ve reached your daily limit. Upgrade for more chats!');
+            localStorage.setItem('yonoo_chats_remaining', '0');
+            updateMessageCountIndicator();
         } else if (data.error === 'upgrade_required') {
             addMessageToUI('assistant', data.message || 'This feature requires an upgrade. Check out our plans!');
         } else {
@@ -963,12 +974,36 @@ function updateMessageCountIndicator() {
     const indicator = document.getElementById('messageCountIndicator');
     if (!indicator) return;
     
-    if (!isAuthenticated && anonMessageCount > 0) {
+    if (isAuthenticated) {
+        // Authenticated user - show remaining chats from API
+        const remaining = localStorage.getItem('yonoo_chats_remaining');
+        const tier = localStorage.getItem('yonoo_user_tier') || 'free';
+        
+        if (remaining === 'unlimited' || remaining === '-1') {
+            indicator.textContent = 'Unlimited chats';
+            indicator.style.display = 'block';
+            indicator.style.color = '#9BFF5E'; // Lime green
+        } else if (remaining !== null) {
+            const num = parseInt(remaining);
+            if (num <= 5) {
+                indicator.textContent = `${num} chat${num === 1 ? '' : 's'} left today`;
+                indicator.style.display = 'block';
+                indicator.style.color = num <= 2 ? '#FF4DED' : '#30F6FF'; // Pink if critical, cyan otherwise
+            } else {
+                indicator.textContent = '';
+                indicator.style.display = 'none';
+            }
+        } else {
+            indicator.textContent = '';
+            indicator.style.display = 'none';
+        }
+    } else if (anonMessageCount > 0) {
+        // Anonymous user - show countdown
         const remaining = Math.max(0, 25 - anonMessageCount);
         if (remaining > 0 && remaining <= 10) {
-            // Only show countdown when close to limit (10 or fewer remaining)
             indicator.textContent = `${remaining} free message${remaining === 1 ? '' : 's'} remaining`;
             indicator.style.display = 'block';
+            indicator.style.color = '#30F6FF'; // Cyan
         } else {
             indicator.textContent = '';
             indicator.style.display = 'none';

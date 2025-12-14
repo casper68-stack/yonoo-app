@@ -835,7 +835,7 @@ app.post("/yonoo/chat", async (req, res) => {
         console.log(`🚫 Anonymous user from ${clientIp} reached message limit`);
         return res.status(403).json({ 
           error: 'signup_required',
-          message: 'You have used your 25 free messages. Enter your email to continue with 50 messages/day, forever free!',
+          message: 'You have used your 25 free messages. Sign up to get 20 chats/day with GPT-4o, Claude, and 5 more AIs - forever free!',
           messagesRemaining: 0
         });
       }
@@ -870,8 +870,11 @@ app.post("/yonoo/chat", async (req, res) => {
       if (limits.messagesPerDay !== -1 && usage.messages_used >= limits.messagesPerDay) {
         return res.status(403).json({
           error: 'limit_reached',
-          message: `You've reached your daily limit of ${limits.messagesPerDay} messages. Upgrade to continue chatting!`,
+          message: `You've used all ${limits.messagesPerDay} chats for today. Upgrade to get more chats with the same great AIs!`,
           tier: tier,
+          used: usage.messages_used,
+          limit: limits.messagesPerDay,
+          resetsAt: 'midnight UTC',
           upgradeUrl: '/pricing'
         });
       }
@@ -977,17 +980,8 @@ app.post("/api/image", async (req, res) => {
       });
     }
 
-    // Check image limits for tier
+    // Check image limits for tier (democratized: free tier gets 3/month)
     const limits = getLimitsForTier(tier);
-    if (limits.imagesPerMonth === 0) {
-      return res.status(403).json({
-        type: 'error',
-        error: 'upgrade_required',
-        message: 'Image generation requires a paid subscription. Upgrade to create images!',
-        tier: tier,
-        upgradeUrl: '/pricing'
-      });
-    }
     
     // Check remaining image allowance before proceeding
     if (user.id) {
