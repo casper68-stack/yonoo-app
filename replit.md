@@ -94,14 +94,18 @@ The project utilizes ES Modules for modern JavaScript. It employs a single-endpo
 ## External Dependencies
 
 ### Third-Party Services
-- **OpenAI API:** For GPT-4o, GPT-4o-mini models.
-- **Anthropic API:** For Claude models (Opus, Sonnet, Haiku).
+- **OpenAI API:** For o3, o3-mini, GPT-4o models and DALL-E image generation.
+- **Anthropic API:** For Claude Sonnet 4, Opus 4, Haiku 4 models.
 - **Perplexity AI:** For research and real-time information.
 - **DeepSeek AI:** For analytical and reasoning tasks.
-- **Gemini AI:** For long context window handling.
+- **Gemini AI:** For long context window handling and multimodal.
+- **xAI:** For Grok 3 integration.
 - **Groq:** For Llama 3.3 70B integration and ultra-fast inference.
 - **Stripe:** For payment processing, subscription management, and webhooks.
 - **PostgreSQL:** Used for the waitlist system and family group management.
+
+### Model Update Guide
+See `docs/AI_MODEL_UPDATE_GUIDE.md` for instructions on updating to new AI model versions.
 
 ### NPM Packages
 - `express`: Web server framework.
