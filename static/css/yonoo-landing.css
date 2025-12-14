@@ -13,6 +13,15 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Responsive visibility utilities */
+.mobile-only { display: none; }
+.desktop-only { display: inline; }
+
+@media (max-width: 768px) {
+    .mobile-only { display: inline; }
+    .desktop-only { display: none; }
+}
+
 /* ========================================
    YONOO DARK NEON THEME
    Bold, Alive, TikTok + Spotify Energy
