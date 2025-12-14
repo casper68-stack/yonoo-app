@@ -1,7 +1,7 @@
 # Yonoo AI Assistant
 
 ## Overview
-Yonoo is a web-based AI chat assistant offering specialized help across various task types (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids). It features a clean chat interface allowing users to select a task category and interact with a tailored AI. Built as a single-page application with a Node.js/Express backend, Yonoo integrates with multiple frontier AI models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama) to deliver intelligent, context-aware responses. The project's vision is to provide a comprehensive, versatile, and user-friendly AI solution, aiming for significant market presence. It includes a token-based authentication system, a subscription model with a Spotify-style family invite system, and a marketing approach offering 25 anonymous messages before an email gate.
+Yonoo is a web-based AI chat assistant offering specialized help across various task types (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids). It features a clean chat interface allowing users to select a task category and interact with a tailored AI. Built as a single-page application with a Node.js/Express backend, Yonoo integrates with multiple frontier AI models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama) to deliver intelligent, context-aware responses. The project's vision is to provide a comprehensive, versatile, and user-friendly AI solution, aiming for significant market presence. It includes a token-based authentication system, a subscription model with a Spotify-style family invite system, and a marketing approach offering 20 free chats/day before requiring signup.
 
 ## Recent Changes (December 2025)
 - **DEMOCRATIZED ACCESS MODEL**: All users get ALL 7 AI models (GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama). The only difference is daily chat limits - like Spotify/Netflix, everyone gets the same quality, you pay for more access.
@@ -22,6 +22,8 @@ Yonoo is a web-based AI chat assistant offering specialized help across various 
 - **Cookie Consent (EU/GDPR)**: Added banner with accept/reject/customize options
 - **Legal Pages**: Added Impressum, Terms (AGB), Privacy links in footer
 - **Stable Message IDs**: Fixed duplicate message rendering with de-duplication logic
+- **Compact Task Tiles**: Redesigned from 3x3 grid to compact horizontal strip with smaller icons
+- **Explicit Image Mode**: Image generation requires explicit mode selection via + menu (auto-detection disabled)
 
 ## User Preferences
 - Preferred communication style: Simple, everyday language
