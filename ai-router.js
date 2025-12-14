@@ -79,11 +79,11 @@ console.log(`   Meta (Llama): ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
 // DEMOCRATIZED ACCESS: Everyone gets all 7 AIs, just limited by daily usage
 // This is the Spotify/Netflix model - same quality, pay for more access
 export const TIER_LIMITS = {
-  free: { messagesPerDay: 20, imagesPerMonth: 3 },
-  student: { messagesPerDay: 100, imagesPerMonth: 20 },
-  one: { messagesPerDay: -1, imagesPerMonth: 50 },
-  family: { messagesPerDay: -1, imagesPerMonth: 100 },
-  pro: { messagesPerDay: -1, imagesPerMonth: 200 }
+  free: { messagesPerDay: 20, imagesPerWeek: 3 },
+  student: { messagesPerDay: 100, imagesPerWeek: 10 },
+  one: { messagesPerDay: -1, imagesPerWeek: 25 },
+  family: { messagesPerDay: -1, imagesPerWeek: 50 },
+  pro: { messagesPerDay: -1, imagesPerWeek: 100 }
 };
 
 console.log('🌐 DEMOCRATIZED ACCESS: All tiers get GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama');
