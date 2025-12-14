@@ -50,6 +50,13 @@ async function detectImageIntent(message, conversationHistory = []) {
   const lastAssistantMsg = [...conversationHistory].reverse().find(m => m.role === 'assistant');
   const previousWasImage = lastAssistantMsg && (lastAssistantMsg.type === 'image' || lastAssistantMsg.content?.startsWith('[Image:'));
   
+  // Get last 3 messages for context (helps with follow-up requests)
+  const recentContext = conversationHistory.slice(-3).map(m => 
+    `${m.role}: ${m.content?.substring(0, 150)}${m.content?.length > 150 ? '...' : ''}`
+  ).join('\n');
+  
+  console.log(`🔍 Image intent check: "${message.substring(0, 50)}..." | previousWasImage: ${previousWasImage}`);
+  
   try {
     const response = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
@@ -60,8 +67,10 @@ async function detectImageIntent(message, conversationHistory = []) {
 
 Return "YES" if:
 - They explicitly want to CREATE, GENERATE, DRAW, DESIGN, or MAKE an image/picture/photo/illustration/logo/artwork
-- They mention a famous painting, artwork, or visual scene AND ${previousWasImage ? 'the previous message was an image (FOLLOW-UP IMAGE REQUEST)' : 'seem to want it recreated'}
+- Follow-up requests like "create it", "make that", "create me the picture", "now make it" after discussing art/visuals
+- They mention a famous painting, artwork, or visual scene AND ${previousWasImage ? 'the previous message was an image (FOLLOW-UP)' : 'seem to want it recreated'}
 - They name an artist followed by a subject (e.g., "van Gogh style sunset", "Picasso cats")
+- Requests that reference a previous topic with CREATE verbs: "create me the picture please", "make that image"
 
 Return "NO" if they:
 - Ask questions ABOUT images or art (e.g., "what is the image of AI in society?")
@@ -69,12 +78,17 @@ Return "NO" if they:
 - Ask for descriptions, history, or explanations about art
 - Ask "what is..." or "tell me about..." regarding artwork
 
-${previousWasImage ? 'IMPORTANT: The previous message was an image generation. Short follow-ups naming artworks, scenes, or subjects are likely requesting another image.' : ''}
+${previousWasImage ? 'IMPORTANT: The previous message was an image generation. Follow-ups are likely requesting another image.' : ''}
+
+${recentContext ? `RECENT CONVERSATION CONTEXT:\n${recentContext}\n` : ''}
 
 Examples:
 "create me an image of a cat" → YES
 "generate a logo for my company" → YES  
 "draw me a picture of a sunset" → YES
+"create me the picture please" → YES (follow-up to previous art discussion)
+"now make it" → YES (follow-up to previous art discussion)
+"create that for me" → YES
 "the Mona Lisa" (after previous image) → YES
 "de nachtwacht of rembrandt" (after previous image) → YES
 "starry night van gogh style" → YES
@@ -93,6 +107,7 @@ Reply with only YES or NO.`
     });
     
     const answer = response.choices[0]?.message?.content?.trim().toUpperCase();
+    console.log(`🔍 Image intent result: ${answer}`);
     return answer === 'YES';
   } catch (error) {
     console.error('Image intent detection failed:', error.message);
