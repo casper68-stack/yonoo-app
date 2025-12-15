@@ -59,26 +59,27 @@
       position: relative;
     }
     .slide-content {
-      max-width: 900px;
+      max-width: 1100px;
       width: 100%;
       text-align: center;
+      padding: 0 20px;
     }
     .slide-light { background: var(--bg-alt); color: var(--text); }
     .slide-dark { background: var(--bg-dark); color: var(--text-light); }
     .slide-accent { background: linear-gradient(135deg, var(--neon-lime) 0%, var(--neon-cyan) 100%); color: #0A0A1A; }
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(3rem, 8vw, 6rem);
+      font-size: clamp(4rem, 10vw, 8rem);
       font-weight: 700;
-      margin-bottom: 20px;
-      letter-spacing: -2px;
+      margin-bottom: 30px;
+      letter-spacing: -3px;
     }
     h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(2.5rem, 7vw, 5rem);
       font-weight: 600;
-      margin-bottom: 30px;
-      letter-spacing: -1px;
+      margin-bottom: 40px;
+      letter-spacing: -2px;
     }
     h3 {
       font-size: 1.5rem;
@@ -88,18 +89,18 @@
     }
     .slide-dark h3 { color: var(--accent); }
     p {
-      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
       line-height: 1.7;
-      margin-bottom: 20px;
-      max-width: 700px;
+      margin-bottom: 25px;
+      max-width: 900px;
       margin-left: auto;
       margin-right: auto;
     }
     .tagline {
-      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
       color: var(--accent);
       font-weight: 500;
-      margin-bottom: 15px;
+      margin-bottom: 20px;
     }
     .slide-dark .tagline { color: var(--accent); }
     .subtitle { color: var(--text-muted); }
@@ -123,12 +124,12 @@
     .stat { padding: 30px; }
     .stat-number {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 3rem;
+      font-size: clamp(3rem, 6vw, 5rem);
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 15px;
     }
-    .stat-label { font-size: 0.9rem; color: var(--text-muted); }
+    .stat-label { font-size: clamp(1rem, 2vw, 1.3rem); color: var(--text-muted); }
     .slide-dark .stat-label { color: rgba(255,255,255,0.6); }
     ul {
       list-style: none;
@@ -179,7 +180,7 @@
     }
     .ask-amount {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 4rem;
+      font-size: clamp(4rem, 10vw, 7rem);
       font-weight: 800;
     }
     .nav-dots {
@@ -445,7 +446,7 @@
             <div class="stat-label">Scale: 100K users</div>
           </div>
         </div>
-        <p class="subtitle" style="margin-top: 30px;">6 AIs integrated. MVP live. Ready to scale.</p>
+        <p class="subtitle" style="margin-top: 30px;">7 AIs integrated. MVP live. Ready to scale.</p>
       </div>
     </div>
 
@@ -455,8 +456,8 @@
         <h2>The Ask</h2>
         <div class="ask-box">
           <p style="margin-bottom: 10px;">Raising</p>
-          <div class="ask-amount">€1,000,000</div>
-          <p style="margin-top: 10px; font-size: 1rem;">at €5M Pre-Money Valuation</p>
+          <div class="ask-amount">€100,000</div>
+          <p style="margin-top: 10px; font-size: 1rem;">Pre-Seed Round</p>
         </div>
         <p>40% Product · 30% Growth · 20% Team · 10% Ops</p>
       </div>
