@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonoo - Product Showcase</title>
+    <meta name="description" content="Yonoo in action - See how 7 frontier AIs work together in one simple interface.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/static/images/yonoo-favicon.svg">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #0A0A1A;
+            --bg-card: #15122E;
+            --text: #F4F6FF;
+            --text-muted: #A8A8C0;
+            --accent: #B6FF00;
+            --accent-glow: rgba(182, 255, 0, 0.3);
+            --cyan: #3DF2FF;
+            --violet: #7A5CFF;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 40px;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .logo-eyes {
+            display: inline-flex;
+            gap: 4px;
+        }
+        
+        .eye {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        
+        .highlight {
+            color: var(--accent);
+        }
+        
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .screenshot-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .screenshot-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .screenshot-card.featured {
+            grid-column: span 2;
+        }
+        
+        @media (max-width: 768px) {
+            .screenshot-card.featured {
+                grid-column: span 1;
+            }
+        }
+        
+        .screenshot-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: linear-gradient(135deg, #1a1830 0%, #0f0e1f 100%);
+            min-height: 200px;
+            object-fit: cover;
+        }
+        
+        .screenshot-placeholder {
+            width: 100%;
+            min-height: 280px;
+            background: linear-gradient(135deg, #1a1830 0%, #0f0e1f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .screenshot-label {
+            padding: 16px 20px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .screenshot-label span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 4px;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin-top: 40px;
+        }
+        
+        .cta-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #0A0A1A;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="/" class="logo">
+                Yonoo
+                <span class="logo-eyes">
+                    <span class="eye"></span>
+                    <span class="eye"></span>
+                </span>
+            </a>
+            
+            <h1>Yonoo <span class="highlight">in Action</span></h1>
+            <p class="subtitle">One interface. Seven frontier AIs. See how simple powerful AI can be.</p>
+            
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">AI Models</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Interface</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Task Modes</div>
+                </div>
+            </div>
+        </header>
+        
+        <section class="screenshot-grid">
+            <div class="screenshot-card featured">
+                <div class="screenshot-placeholder">Desktop screenshot here</div>
+                <div class="screenshot-label">
+                    Desktop Experience
+                    <span>Clean, focused interface with all 7 AIs accessible</span>
+                </div>
+            </div>
+            
+            <div class="screenshot-card">
+                <div class="screenshot-placeholder">Mobile home</div>
+                <div class="screenshot-label">
+                    Mobile Home
+                    <span>Task tiles for quick access</span>
+                </div>
+            </div>
+            
+            <div class="screenshot-card">
+                <div class="screenshot-placeholder">Chat interface</div>
+                <div class="screenshot-label">
+                    AI Chat
+                    <span>Smart routing to the best AI</span>
+                </div>
+            </div>
+            
+            <div class="screenshot-card">
+                <div class="screenshot-placeholder">Image generation</div>
+                <div class="screenshot-label">
+                    Image Creation
+                    <span>DALL-E 3 powered visuals</span>
+                </div>
+            </div>
+            
+            <div class="screenshot-card">
+                <div class="screenshot-placeholder">Composer modes</div>
+                <div class="screenshot-label">
+                    Composer Modes
+                    <span>11 specialized modes for any task</span>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta-section">
+            <h2 class="cta-title">Ready to see more?</h2>
+            <div class="cta-buttons">
+                <a href="/" class="btn btn-primary">Try Yonoo Free</a>
+                <a href="/pitch.html" class="btn btn-secondary">View Pitch Deck</a>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Yonoo &bull; <a href="/">yonoo.ai</a></p>
+    </footer>
+</body>
+</html>
