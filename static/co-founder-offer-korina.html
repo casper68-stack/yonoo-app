@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Co-Founder Offer - Korina | Yonoo.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0A0A1A 0%, #0F0E1F 100%);
+      color: #F5F8FF;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #1A1830 0%, #201E3A 100%);
+      border-radius: 24px;
+      padding: 48px;
+      border: 1px solid rgba(155, 255, 94, 0.2);
+      box-shadow: 0 0 60px rgba(155, 255, 94, 0.1);
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #9BFF5E;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: #A8A8C0;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      margin: 24px 0 8px;
+      color: #F5F8FF;
+    }
+    
+    .recipient {
+      color: #30F6FF;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    
+    .date {
+      color: #A8A8C0;
+      font-size: 14px;
+      margin-top: 16px;
+    }
+    
+    .section {
+      margin: 32px 0;
+    }
+    
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      color: #9BFF5E;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: #9BFF5E;
+      border-radius: 2px;
+    }
+    
+    p {
+      line-height: 1.7;
+      color: #D0D0E0;
+      margin-bottom: 12px;
+    }
+    
+    .highlight-box {
+      background: rgba(155, 255, 94, 0.08);
+      border: 1px solid rgba(155, 255, 94, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+    
+    .equity-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    
+    .equity-item {
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .equity-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #9BFF5E;
+    }
+    
+    .equity-label {
+      color: #A8A8C0;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    
+    .vesting-timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 24px 0;
+      position: relative;
+    }
+    
+    .vesting-timeline::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #9BFF5E 25%, #30F6FF 50%, #A45CFF 75%, #FF4DED 100%);
+      border-radius: 2px;
+    }
+    
+    .vesting-point {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .vesting-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1A1830;
+      border: 3px solid #9BFF5E;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    
+    .vesting-point:nth-child(2) .vesting-dot { border-color: #30F6FF; }
+    .vesting-point:nth-child(3) .vesting-dot { border-color: #A45CFF; }
+    .vesting-point:nth-child(4) .vesting-dot { border-color: #FF4DED; }
+    
+    .vesting-label {
+      font-size: 12px;
+      color: #A8A8C0;
+    }
+    
+    .vesting-value {
+      font-weight: 600;
+      color: #F5F8FF;
+      font-size: 14px;
+    }
+    
+    .scenario-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+    
+    .scenario-table th,
+    .scenario-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .scenario-table th {
+      color: #A8A8C0;
+      font-weight: 500;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .scenario-table td {
+      color: #F5F8FF;
+    }
+    
+    .scenario-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .scenario-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: #9BFF5E;
+    }
+    
+    .role-box {
+      background: rgba(48, 246, 255, 0.08);
+      border: 1px solid rgba(48, 246, 255, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+    
+    .role-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      color: #30F6FF;
+      margin-bottom: 12px;
+    }
+    
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    ul li {
+      padding: 8px 0;
+      padding-left: 24px;
+      position: relative;
+      color: #D0D0E0;
+    }
+    
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 8px;
+      height: 8px;
+      background: #9BFF5E;
+      border-radius: 50%;
+    }
+    
+    .footer {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    
+    .company-info {
+      color: #A8A8C0;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    
+    .signature-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .signature-box {
+      text-align: center;
+    }
+    
+    .signature-line {
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      height: 60px;
+      margin-bottom: 8px;
+    }
+    
+    .signature-name {
+      color: #F5F8FF;
+      font-weight: 500;
+    }
+    
+    .signature-role {
+      color: #A8A8C0;
+      font-size: 13px;
+    }
+    
+    .confidential {
+      background: rgba(255, 77, 237, 0.1);
+      border: 1px solid rgba(255, 77, 237, 0.3);
+      color: #FF4DED;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+    
+    @media print {
+      body {
+        background: white;
+        color: #1a1a1a;
+        padding: 20px;
+      }
+      .container {
+        background: white;
+        border: 1px solid #ddd;
+        box-shadow: none;
+      }
+      .logo, .section-title, .equity-value, .scenario-value {
+        color: #2a5a1a;
+      }
+      .recipient, .role-title {
+        color: #1a4a5a;
+      }
+      p, ul li, .equity-label, .vesting-label {
+        color: #333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="confidential">Confidential</div>
+      <div class="logo">Yonoo.ai</div>
+      <div class="subtitle">Co-Founder Equity Proposal</div>
+      <h1>Stock Option Grant Agreement</h1>
+      <div class="recipient">For: Korina</div>
+      <div class="date">Date: December 16, 2025</div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">The Opportunity</div>
+      <p>Yonoo.ai is building the world's most accessible AI platform - one interface to access all frontier AI models (GPT-4o, Claude, Gemini, Perplexity, DeepSeek, Grok, Llama, and more). We're democratizing AI access the way Spotify democratized music.</p>
+      <p>We're inviting you to join as a <strong>Co-Founder</strong> with meaningful equity participation in our success.</p>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Equity Grant Proposal</div>
+      <div class="highlight-box">
+        <div class="equity-details">
+          <div class="equity-item">
+            <div class="equity-value">5%</div>
+            <div class="equity-label">Equity Stake</div>
+          </div>
+          <div class="equity-item">
+            <div class="equity-value">4 Years</div>
+            <div class="equity-label">Vesting Period</div>
+          </div>
+          <div class="equity-item">
+            <div class="equity-value">1 Year</div>
+            <div class="equity-label">Cliff Period</div>
+          </div>
+          <div class="equity-item">
+            <div class="equity-value">Monthly</div>
+            <div class="equity-label">Vesting Schedule</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Vesting Schedule</div>
+      <p>Your equity vests over 4 years with a 1-year cliff. This is the standard structure used by major tech companies (Google, Meta, Stripe) to align long-term incentives.</p>
+      
+      <div class="vesting-timeline">
+        <div class="vesting-point">
+          <div class="vesting-dot">0%</div>
+          <div class="vesting-label">Day 1</div>
+          <div class="vesting-value">Start</div>
+        </div>
+        <div class="vesting-point">
+          <div class="vesting-dot">25%</div>
+          <div class="vesting-label">Year 1</div>
+          <div class="vesting-value">Cliff</div>
+        </div>
+        <div class="vesting-point">
+          <div class="vesting-dot">50%</div>
+          <div class="vesting-label">Year 2</div>
+          <div class="vesting-value">Monthly</div>
+        </div>
+        <div class="vesting-point">
+          <div class="vesting-dot">100%</div>
+          <div class="vesting-label">Year 4</div>
+          <div class="vesting-value">Fully Vested</div>
+        </div>
+      </div>
+      
+      <ul>
+        <li><strong>1-Year Cliff:</strong> After 12 months, 25% of your shares (1.25% of total company) vest immediately</li>
+        <li><strong>Monthly Vesting:</strong> After the cliff, shares vest monthly over the remaining 36 months</li>
+        <li><strong>Acceleration Clause:</strong> 100% acceleration on acquisition (if you're terminated within 12 months of acquisition, all shares vest)</li>
+      </ul>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">What Your Stake Could Be Worth</div>
+      <p>Based on comparable AI platform valuations (Jasper, Copy.ai, Character.AI), here's what your 5% stake could be worth at different company valuations:</p>
+      
+      <table class="scenario-table">
+        <tr>
+          <th>Company Valuation</th>
+          <th>Your 5% Stake</th>
+          <th>Scenario</th>
+        </tr>
+        <tr>
+          <td>$10 Million</td>
+          <td class="scenario-value">$500,000</td>
+          <td>Seed Stage Success</td>
+        </tr>
+        <tr>
+          <td>$50 Million</td>
+          <td class="scenario-value">$2,500,000</td>
+          <td>Series A</td>
+        </tr>
+        <tr>
+          <td>$100 Million</td>
+          <td class="scenario-value">$5,000,000</td>
+          <td>Series B</td>
+        </tr>
+        <tr>
+          <td>$500 Million</td>
+          <td class="scenario-value">$25,000,000</td>
+          <td>Late Stage / Pre-IPO</td>
+        </tr>
+        <tr>
+          <td>$1 Billion</td>
+          <td class="scenario-value">$50,000,000</td>
+          <td>Unicorn Exit</td>
+        </tr>
+      </table>
+      
+      <p style="font-size: 13px; color: #A8A8C0; margin-top: 16px;">*Note: Actual value depends on dilution from future funding rounds. With typical dilution, expect 40-60% of the above values. This is not a guarantee of future value.</p>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Your Role</div>
+      <div class="role-box">
+        <div class="role-title">Co-Founder</div>
+        <p>As Co-Founder, you'll be instrumental in shaping Yonoo's future:</p>
+        <ul>
+          <li>Strategic decision-making and company direction</li>
+          <li>Building and leading your area of expertise</li>
+          <li>Investor relations and fundraising support</li>
+          <li>Culture and team building</li>
+          <li>Product vision and user experience</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Key Terms</div>
+      <ul>
+        <li><strong>Type:</strong> Incentive Stock Options (ISOs) where possible, Non-Qualified Stock Options (NSOs) otherwise</li>
+        <li><strong>Exercise Price:</strong> Fair Market Value at grant date (to be determined by 409A valuation)</li>
+        <li><strong>Exercise Window:</strong> 10 years from grant date</li>
+        <li><strong>Post-Termination Exercise:</strong> 90 days (standard), extended to 10 years if employed 2+ years</li>
+        <li><strong>Board Seat:</strong> Observer seat, converting to full board seat at Series A</li>
+        <li><strong>Founder Vesting:</strong> All founders subject to same vesting schedule</li>
+      </ul>
+    </div>
+    
+    <div class="signature-area">
+      <div class="signature-box">
+        <div class="signature-line"></div>
+        <div class="signature-name">Korina</div>
+        <div class="signature-role">Co-Founder</div>
+      </div>
+      <div class="signature-box">
+        <div class="signature-line"></div>
+        <div class="signature-name">[Founder Name]</div>
+        <div class="signature-role">CEO & Founder, Yonoo.ai</div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <div class="company-info">
+        <strong>Lyvo Health Group GmbH</strong><br>
+        Bahnhofstrasse 21, 6300 Zug, Switzerland<br>
+        Operating as Yonoo.ai
+      </div>
+    </div>
+  </div>
+</body>
+</html>
