@@ -1,0 +1,27 @@
+YONOO
+
+- [x] COLOR POSSIBILITY CHANGE
+- [x] - [x] Function add: adding files, photos etc. 
+- [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] “ask Chat Gpt” function
+- [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] take the best of all the chats what they are doing and pull it in YONOO
+- [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] send to SLUSH email for promotion of YONOO
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Update yonoo to have chat gpt 5.2
+- [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] Couldn’t get images (couldn’t get map) and  then crashed
+- [x] - [x] - [x] - [x] - [x] - [x] - [x] Stuck on one model 
+- [ ] - [ ] - [ ] - [ ] Couldn’t get the link 
+- [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] - [x] Good thing: it already guessed what the person wanted to ask next
+- [x] - [x] - [x] - [x] - [x] - [x] - [x] Good thing: complex thinking
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Which link do you mean? 
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Metrics add: Metrics of users and visiotrs not only subscription
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Edit the UI here: 
+￼
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Wording in PRO version - to be clearly framed that with PRO version of YONOO you are getting all AIs unlimited - and which versions? Example: “All AI models in premium/PRO version”
+- [ ] 
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Check if in PRO version customer is getting the “distinguish between PRO & not PRO subscriptions”
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] maybe to remove “technical terms” in the package deals and use more simpler /street language so everyobody understands
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Needing to build: Login and password profile creation so it also enables login to couple of users devices 
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Visable user name and version package
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Needing to build: Confirmation email of the purchase
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Impressium!!!!! Company info missing https://yonoo.ai/static/impressum.html
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Company subscription/ B2B billing 
+- [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] - [ ] Maybe to create a feedback system on the yonoo page for the beginning phase
