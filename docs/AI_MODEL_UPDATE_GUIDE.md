@@ -8,11 +8,10 @@ When a new AI model version is released, update these files:
 
 | Line Location | What to Update |
 |---------------|----------------|
-| Lines 595-607 | `providerMap` - model names for composer modes |
-| Lines 841-850 | `modelMap` - API model IDs |
-| Lines 853-862 | `modelIdMap` - internal model identifiers |
-| Line 781 | Claude model: `claude-sonnet-4-5-20250929` |
-| Line 471 | Claude quick action: `claude-sonnet-4-5-20250929` |
+| Lines 613-626 | `providerMap` - model names for composer modes |
+| Lines 867-876 | `modelMap` - API model IDs |
+| Lines 879-888 | `modelIdMap` - internal model identifiers |
+| Line 807 | Claude model: `claude-sonnet-4-20250514` |
 
 ### Fallback File: `server-unified.js`
 
@@ -22,19 +21,19 @@ When a new AI model version is released, update these files:
 
 ---
 
-## Current Models (Last Updated: Dec 14, 2025)
+## Current Models (Last Updated: Dec 16, 2025)
 
-| Provider | Model Name | API ID | Check for Updates |
-|----------|------------|--------|-------------------|
+| Provider | Display Name | API Model ID | Check for Updates |
+|----------|--------------|--------------|-------------------|
 | **OpenAI** | o3 | `o3` | [platform.openai.com/docs/models](https://platform.openai.com/docs/models) |
 | **OpenAI** | o3-mini | `o3-mini` | Same as above |
 | **OpenAI** | GPT-4o | `gpt-4o` | Same as above |
-| **Anthropic** | Claude Sonnet 4 | `claude-sonnet-4-5-20250929` | [docs.anthropic.com](https://docs.anthropic.com/claude/docs/models-overview) |
-| **Google** | Gemini 2.0 | `gemini-2.0-flash-exp` | [ai.google.dev/models](https://ai.google.dev/models) |
+| **Anthropic** | Claude 4 Sonnet | `claude-sonnet-4-20250514` | [docs.anthropic.com](https://docs.anthropic.com/claude/docs/models-overview) |
+| **Google** | Gemini 2.0 Flash | `gemini-2.0-flash` | [ai.google.dev/models](https://ai.google.dev/models) |
 | **Perplexity** | Sonar Pro | `sonar-pro` | [docs.perplexity.ai](https://docs.perplexity.ai) |
 | **xAI** | Grok 3 | `grok-3` | [x.ai/api](https://x.ai/api) |
-| **DeepSeek** | DeepSeek Chat | `deepseek-chat` | [platform.deepseek.com](https://platform.deepseek.com) |
-| **Groq** | Llama 3.3 | `llama-3.3-70b-versatile` | [console.groq.com/docs/models](https://console.groq.com/docs/models) |
+| **DeepSeek** | DeepSeek V3 | `deepseek-chat` | [platform.deepseek.com](https://platform.deepseek.com) |
+| **Groq** | Llama 3.3 70B | `llama-3.3-70b-versatile` | [console.groq.com/docs/models](https://console.groq.com/docs/models) |
 
 ---
 
@@ -81,9 +80,9 @@ Subscribe to stay updated:
 - **OpenAI**: [openai.com/blog](https://openai.com/blog) + Twitter @OpenAI
 - **Anthropic**: [anthropic.com/news](https://anthropic.com/news)
 - **Google AI**: [blog.google/technology/ai](https://blog.google/technology/ai)
-- **xAI**: Twitter @xikilik
-- **Perplexity**: Twitter @peraborgsec_ai
+- **xAI**: Twitter @xAI
+- **Perplexity**: Twitter @perplexity_ai
 
 ---
 
-*Last updated: December 14, 2025*
+*Last updated: December 16, 2025*

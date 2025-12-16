@@ -470,12 +470,12 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   // This ensures Web Search ALWAYS goes to Perplexity with online search
   if (quickAction) {
     const providerToModel = {
-      perplexity: { model: perplexity, name: 'Perplexity', modelId: 'perplexity-sonar-large', provider: 'perplexity' },
-      deepseek: { model: deepseek, name: 'DeepSeek', modelId: 'deepseek-chat', provider: 'deepseek' },
-      claude: { model: anthropic, name: 'Claude Sonnet 4', modelId: 'anthropic-claude-sonnet-4', provider: 'anthropic' },
-      llama: { model: llama, name: 'Llama 3.3', modelId: 'meta-llama-3.3-70b', provider: 'meta' },
-      grok: { model: grok, name: 'Grok', modelId: 'xai-grok-3', provider: 'xai' },
-      gemini: { model: gemini, name: 'Gemini 2.0', modelId: 'google-gemini-2.0-flash', provider: 'google' }
+      perplexity: { model: perplexity, name: 'Perplexity Sonar Pro', modelId: 'perplexity-sonar-pro', provider: 'perplexity' },
+      deepseek: { model: deepseek, name: 'DeepSeek V3', modelId: 'deepseek-v3', provider: 'deepseek' },
+      claude: { model: anthropic, name: 'Claude 4 Sonnet', modelId: 'anthropic-claude-4-sonnet', provider: 'anthropic' },
+      llama: { model: llama, name: 'Llama 3.3 70B', modelId: 'meta-llama-3.3-70b', provider: 'meta' },
+      grok: { model: grok, name: 'Grok 3', modelId: 'xai-grok-3', provider: 'xai' },
+      gemini: { model: gemini, name: 'Gemini 2.0 Flash', modelId: 'google-gemini-2.0-flash', provider: 'google' }
     };
     
     const target = providerToModel[quickAction.forceProvider];
@@ -611,15 +611,15 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     console.log(`🎯 Composer Mode routing: ${composerMode} → ${modeRouting.preferred}`);
     
     const providerMap = {
-      perplexity: { model: perplexity, name: 'Perplexity', modelId: 'perplexity-sonar-large', apiModel: 'sonar-pro' },
-      claude: { model: anthropic, name: 'Claude Sonnet 4', modelId: 'anthropic-claude-sonnet-4', apiModel: 'claude-sonnet-4-5-20250929' },
+      perplexity: { model: perplexity, name: 'Perplexity Sonar Pro', modelId: 'perplexity-sonar-pro', apiModel: 'sonar-pro' },
+      claude: { model: anthropic, name: 'Claude 4 Sonnet', modelId: 'anthropic-claude-4-sonnet', apiModel: 'claude-sonnet-4-20250514' },
       openai: { model: openai, name: 'GPT-4o', modelId: 'openai-gpt-4o', apiModel: 'gpt-4o' },
       'o3': { model: openai, name: 'o3', modelId: 'openai-o3', apiModel: 'o3' },
       'o3-mini': { model: openai, name: 'o3-mini', modelId: 'openai-o3-mini', apiModel: 'o3-mini' },
-      gemini: { model: gemini, name: 'Gemini 2.0', modelId: 'google-gemini-2.0-flash', apiModel: 'gemini-2.0-flash-exp' },
-      deepseek: { model: deepseek, name: 'DeepSeek', modelId: 'deepseek-chat', apiModel: 'deepseek-chat' },
-      llama: { model: llama, name: 'Llama 3.3', modelId: 'meta-llama-3.3-70b', apiModel: 'llama-3.3-70b-versatile' },
-      grok: { model: grok, name: 'Grok', modelId: 'xai-grok-3', apiModel: 'grok-3-turbo' }
+      gemini: { model: gemini, name: 'Gemini 2.0 Flash', modelId: 'google-gemini-2.0-flash', apiModel: 'gemini-2.0-flash' },
+      deepseek: { model: deepseek, name: 'DeepSeek V3', modelId: 'deepseek-v3', apiModel: 'deepseek-chat' },
+      llama: { model: llama, name: 'Llama 3.3 70B', modelId: 'meta-llama-3.3-70b', apiModel: 'llama-3.3-70b-versatile' },
+      grok: { model: grok, name: 'Grok 3', modelId: 'xai-grok-3', apiModel: 'grok-3' }
     };
     
     const preferredProvider = providerMap[modeRouting.preferred];
@@ -708,7 +708,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   // Research & latest info → Perplexity (has online search, real-time data)
   else if (analysis.intent === 'research' && perplexity) {
     selectedModel = perplexity;
-    modelName = 'Perplexity';
+    modelName = 'Perplexity Sonar Pro';
     reasoning = 'Research query with latest info - using Perplexity for real-time search';
   }
   
@@ -722,21 +722,21 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   // Long context → Gemini (has large context window)
   else if (analysis.needsLongContext && gemini) {
     selectedModel = gemini;
-    modelName = 'Gemini 2.0';
+    modelName = 'Gemini 2.0 Flash';
     reasoning = 'Long context detected - using Gemini for extended context handling';
   }
   
   // Translation → Grok (multilingual capabilities)
   else if (analysis.intent === 'translation' && grok) {
     selectedModel = grok;
-    modelName = 'Grok';
+    modelName = 'Grok 3';
     reasoning = 'Translation detected - using Grok for multilingual processing';
   }
   
   // Conversational/Quick → Llama (ultra-fast, efficient for casual chat)
   else if (analysis.intent === 'conversational' && llama) {
     selectedModel = llama;
-    modelName = 'Llama 3.3';
+    modelName = 'Llama 3.3 70B';
     reasoning = 'Conversational query - using Llama for fast, friendly responses';
   }
   
@@ -748,12 +748,12 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   }
   else if (taskType === 'learn' && perplexity) {
     selectedModel = perplexity;
-    modelName = 'Perplexity';
+    modelName = 'Perplexity Sonar Pro';
     reasoning = 'Learning task - using Perplexity for comprehensive research';
   }
   else if (taskType === 'ask' && deepseek) {
     selectedModel = deepseek;
-    modelName = 'DeepSeek';
+    modelName = 'DeepSeek V3';
     reasoning = 'Question task - using DeepSeek for deep reasoning';
   }
   else if (taskType === 'fix' && openai) {
@@ -763,12 +763,12 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   }
   else if (taskType === 'plan' && gemini) {
     selectedModel = gemini;
-    modelName = 'Gemini 2.0';
+    modelName = 'Gemini 2.0 Flash';
     reasoning = 'Planning task - using Gemini for strategic thinking';
   }
   else if (taskType === 'translate' && grok) {
     selectedModel = grok;
-    modelName = 'Grok';
+    modelName = 'Grok 3';
     reasoning = 'Translation task - using Grok for language processing';
   }
   else if (taskType === 'kids' && anthropic) {
@@ -782,12 +782,12 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   else {
     const availableModels = [];
     
-    if (anthropic) availableModels.push({ model: anthropic, name: 'Claude Sonnet 4', reason: 'Creative and nuanced responses' });
-    if (perplexity) availableModels.push({ model: perplexity, name: 'Perplexity', reason: 'Research capabilities' });
-    if (deepseek) availableModels.push({ model: deepseek, name: 'DeepSeek', reason: 'Analytical reasoning' });
-    if (gemini) availableModels.push({ model: gemini, name: 'Gemini 2.0', reason: 'Long context handling' });
-    if (grok) availableModels.push({ model: grok, name: 'Grok', reason: 'Conversational and witty' });
-    if (llama) availableModels.push({ model: llama, name: 'Llama 3.3', reason: 'Ultra-fast open-source AI' });
+    if (anthropic) availableModels.push({ model: anthropic, name: 'Claude 4 Sonnet', reason: 'Creative and nuanced responses' });
+    if (perplexity) availableModels.push({ model: perplexity, name: 'Perplexity Sonar Pro', reason: 'Research capabilities' });
+    if (deepseek) availableModels.push({ model: deepseek, name: 'DeepSeek V3', reason: 'Analytical reasoning' });
+    if (gemini) availableModels.push({ model: gemini, name: 'Gemini 2.0 Flash', reason: 'Long context handling' });
+    if (grok) availableModels.push({ model: grok, name: 'Grok 3', reason: 'Conversational and witty' });
+    if (llama) availableModels.push({ model: llama, name: 'Llama 3.3 70B', reason: 'Ultra-fast open-source AI' });
     availableModels.push({ model: openai, name: 'GPT-4o', reason: 'Versatile general performance' });
     
     // Use a simple hash of the message to distribute queries
@@ -804,7 +804,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   if (selectedModel === anthropic) {
     try {
       const msg = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5-20250929',
+        model: 'claude-sonnet-4-20250514',
         max_tokens: 4000,
         system: systemPrompt,
         messages: [
@@ -819,7 +819,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
         text: msg.content[0].text,
         tokens: 0,
         model: modelName,
-        modelId: 'anthropic-claude-sonnet-4',
+        modelId: 'anthropic-claude-4-sonnet',
         provider: 'anthropic',
         reasoning: reasoning,
         modeUsed: composerMode
@@ -853,15 +853,23 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   }
   
   // All other models use OpenAI-compatible API
+  // LATEST MODELS (Updated Dec 2024):
+  // - GPT-4o: gpt-4o (auto-updates to latest)
+  // - o3/o3-mini: OpenAI's flagship reasoning models
+  // - Gemini 2.0 Flash: gemini-2.0-flash (GA release)
+  // - DeepSeek V3: deepseek-chat (685B MoE model)
+  // - Perplexity Sonar Pro: sonar-pro (with citations)
+  // - Grok 3: grok-3 (xAI's latest)
+  // - Llama 3.3: llama-3.3-70b-versatile (via Groq)
   const modelMap = {
     'GPT-4o': 'gpt-4o',
     'o3': 'o3',
     'o3-mini': 'o3-mini',
-    'Gemini 2.0': 'gemini-2.0-flash-exp',
-    'DeepSeek': 'deepseek-chat',
-    'Perplexity': 'sonar-pro',
-    'Grok': 'grok-3',
-    'Llama 3.3': 'llama-3.3-70b-versatile'
+    'Gemini 2.0 Flash': 'gemini-2.0-flash',
+    'DeepSeek V3': 'deepseek-chat',
+    'Perplexity Sonar Pro': 'sonar-pro',
+    'Grok 3': 'grok-3',
+    'Llama 3.3 70B': 'llama-3.3-70b-versatile'
   };
   
   // Model ID and provider mapping
@@ -869,22 +877,22 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     'GPT-4o': 'openai-gpt-4o',
     'o3': 'openai-o3',
     'o3-mini': 'openai-o3-mini',
-    'Gemini 2.0': 'google-gemini-2.0-flash',
-    'DeepSeek': 'deepseek-chat',
-    'Perplexity': 'perplexity-sonar-large',
-    'Grok': 'xai-grok-3',
-    'Llama 3.3': 'meta-llama-3.3-70b'
+    'Gemini 2.0 Flash': 'google-gemini-2.0-flash',
+    'DeepSeek V3': 'deepseek-v3',
+    'Perplexity Sonar Pro': 'perplexity-sonar-pro',
+    'Grok 3': 'xai-grok-3',
+    'Llama 3.3 70B': 'meta-llama-3.3-70b'
   };
   
   const providerMap = {
     'GPT-4o': 'openai',
     'o3': 'openai',
     'o3-mini': 'openai',
-    'Gemini 2.0': 'google',
-    'DeepSeek': 'deepseek',
-    'Perplexity': 'perplexity',
-    'Grok': 'xai',
-    'Llama 3.3': 'meta'
+    'Gemini 2.0 Flash': 'google',
+    'DeepSeek V3': 'deepseek',
+    'Perplexity Sonar Pro': 'perplexity',
+    'Grok 3': 'xai',
+    'Llama 3.3 70B': 'meta'
   };
   
   let completion;
@@ -919,7 +927,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   }
   
   // Extract sources from Perplexity responses (they include citations)
-  const sources = modelName === 'Perplexity' && completion.citations ? completion.citations : null;
+  const sources = modelName.includes('Perplexity') && completion.citations ? completion.citations : null;
   
   return {
     text: completion.choices[0].message.content,
