@@ -315,6 +315,191 @@
       margin-bottom: 24px;
     }
     
+    /* Mobile responsive styles */
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px;
+      }
+      
+      .container {
+        padding: 24px 16px;
+        border-radius: 16px;
+      }
+      
+      .header {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+      }
+      
+      .logo {
+        font-size: 28px;
+      }
+      
+      .subtitle {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+      }
+      
+      h1 {
+        font-size: 22px;
+        margin: 16px 0 6px;
+      }
+      
+      .recipient {
+        font-size: 18px;
+      }
+      
+      .confidential {
+        font-size: 10px;
+        padding: 6px 12px;
+      }
+      
+      .section {
+        margin: 24px 0;
+      }
+      
+      .section-title {
+        font-size: 16px;
+      }
+      
+      p {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      
+      .highlight-box {
+        padding: 16px;
+        margin: 16px 0;
+      }
+      
+      .equity-details {
+        gap: 12px;
+      }
+      
+      .equity-item {
+        padding: 14px 10px;
+      }
+      
+      .equity-value {
+        font-size: 24px;
+      }
+      
+      .equity-label {
+        font-size: 12px;
+      }
+      
+      /* Vesting timeline mobile */
+      .vesting-timeline {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+      }
+      
+      .vesting-timeline::before {
+        display: none;
+      }
+      
+      .vesting-point {
+        width: 22%;
+        min-width: 70px;
+      }
+      
+      .vesting-dot {
+        width: 36px;
+        height: 36px;
+        font-size: 11px;
+      }
+      
+      .vesting-label {
+        font-size: 10px;
+      }
+      
+      .vesting-value {
+        font-size: 12px;
+      }
+      
+      /* Table mobile */
+      .scenario-table th,
+      .scenario-table td {
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+      
+      .scenario-table th {
+        font-size: 10px;
+      }
+      
+      .scenario-value {
+        font-size: 14px;
+      }
+      
+      /* Role box mobile */
+      .role-box {
+        padding: 16px;
+      }
+      
+      .role-title {
+        font-size: 18px;
+      }
+      
+      ul li {
+        font-size: 14px;
+        padding: 6px 0;
+        padding-left: 20px;
+      }
+      
+      ul li::before {
+        width: 6px;
+        height: 6px;
+        top: 12px;
+      }
+      
+      /* Signature mobile */
+      .signature-area {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      
+      .signature-line {
+        height: 40px;
+      }
+      
+      .footer {
+        margin-top: 24px;
+        padding-top: 20px;
+      }
+      
+      .company-info {
+        font-size: 12px;
+      }
+    }
+    
+    /* Extra small screens */
+    @media (max-width: 380px) {
+      .equity-details {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      
+      .equity-value {
+        font-size: 20px;
+      }
+      
+      .equity-label {
+        font-size: 11px;
+      }
+      
+      .scenario-table th,
+      .scenario-table td {
+        padding: 8px 4px;
+        font-size: 12px;
+      }
+      
+      .scenario-table th {
+        font-size: 9px;
+      }
+    }
+
     @media print {
       body {
         background: white;
