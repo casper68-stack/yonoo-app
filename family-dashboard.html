@@ -18,12 +18,17 @@
         }
 
         :root {
-            --deep-space-black: #050507;
-            --midnight-graphite: #0A0D10;
-            --pure-white: #FFFFFF;
-            --mist-grey: #A9B3C1;
-            --neon-mint: #3DF8C6;
-            --sky-blue: #74D0FF;
+            --deep-space-black: #0A0A1A;
+            --midnight-graphite: #0F0E1F;
+            --bg-card: #1A1830;
+            --bg-elevated: #201E3A;
+            --pure-white: #F5F8FF;
+            --mist-grey: #6B6B85;
+            --neon-mint: #9BFF5E;
+            --neon-lime: #9BFF5E;
+            --sky-blue: #30F6FF;
+            --neon-cyan: #30F6FF;
+            --neon-violet: #A45CFF;
         }
 
         body {
@@ -80,7 +85,7 @@
             height: 8px;
             border-radius: 50%;
             background: var(--neon-mint);
-            box-shadow: 0 0 10px rgba(61, 248, 198, 0.6);
+            box-shadow: 0 0 10px rgba(155, 255, 94, 0.6);
         }
 
         .nav-links {
@@ -147,7 +152,7 @@
         }
 
         .member-count {
-            background: rgba(61, 248, 198, 0.1);
+            background: rgba(155, 255, 94, 0.1);
             border: 1px solid var(--neon-mint);
             padding: 6px 16px;
             border-radius: 20px;
@@ -157,8 +162,8 @@
         }
 
         .invite-section {
-            background: rgba(61, 248, 198, 0.05);
-            border: 1px solid rgba(61, 248, 198, 0.2);
+            background: rgba(155, 255, 94, 0.05);
+            border: 1px solid rgba(155, 255, 94, 0.2);
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 32px;
@@ -257,7 +262,7 @@
         .role-badge {
             display: inline-block;
             padding: 3px 10px;
-            background: rgba(61, 248, 198, 0.1);
+            background: rgba(155, 255, 94, 0.1);
             border: 1px solid var(--neon-mint);
             border-radius: 12px;
             font-size: 11px;
@@ -273,7 +278,7 @@
         }
 
         .welcome-banner {
-            background: linear-gradient(135deg, rgba(61, 248, 198, 0.1) 0%, rgba(177, 151, 255, 0.1) 100%);
+            background: linear-gradient(135deg, rgba(155, 255, 94, 0.1) 0%, rgba(177, 151, 255, 0.1) 100%);
             border: 1px solid var(--neon-mint);
             border-radius: 16px;
             padding: 24px 32px;
@@ -353,7 +358,7 @@
         .loading-spinner {
             width: 40px;
             height: 40px;
-            border: 3px solid rgba(61, 248, 198, 0.2);
+            border: 3px solid rgba(155, 255, 94, 0.2);
             border-top-color: var(--neon-mint);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
@@ -500,7 +505,7 @@
         <div id="welcomeBanner" class="welcome-banner">
             <div class="welcome-title">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                    <path d="M12 2L15 8.5L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L9 8.5L12 2Z" fill="#3DF8C6" stroke="#3DF8C6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 2L15 8.5L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L9 8.5L12 2Z" fill="#9BFF5E" stroke="#9BFF5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 Welcome to Your Family Plan!
             </div>
@@ -518,7 +523,7 @@
         <div id="errorState" class="error-state" style="display: none;">
             <div class="error-icon">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18C1.63771 18.3024 1.53515 18.6453 1.52179 18.9973C1.50843 19.3493 1.58468 19.6989 1.74401 20.0141C1.90335 20.3293 2.14062 20.6003 2.4343 20.8023C2.72798 21.0043 3.0696 21.1309 3.43 21.17H20.57C20.9304 21.1309 21.272 21.0043 21.5657 20.8023C21.8594 20.6003 22.0967 20.3293 22.256 20.0141C22.4153 19.6989 22.4916 19.3493 22.4782 18.9973C22.4649 18.6453 22.3623 18.3024 22.18 18L13.71 3.86C13.5317 3.5756 13.2807 3.3447 12.9812 3.18946C12.6817 3.03421 12.3437 2.95001 12 2.95001C11.6563 2.95001 11.3183 3.03421 11.0188 3.18946C10.7193 3.3447 10.4683 3.5756 10.29 3.86Z" stroke="#3DF8C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18C1.63771 18.3024 1.53515 18.6453 1.52179 18.9973C1.50843 19.3493 1.58468 19.6989 1.74401 20.0141C1.90335 20.3293 2.14062 20.6003 2.4343 20.8023C2.72798 21.0043 3.0696 21.1309 3.43 21.17H20.57C20.9304 21.1309 21.272 21.0043 21.5657 20.8023C21.8594 20.6003 22.0967 20.3293 22.256 20.0141C22.4153 19.6989 22.4916 19.3493 22.4782 18.9973C22.4649 18.6453 22.3623 18.3024 22.18 18L13.71 3.86C13.5317 3.5756 13.2807 3.3447 12.9812 3.18946C12.6817 3.03421 12.3437 2.95001 12 2.95001C11.6563 2.95001 11.3183 3.03421 11.0188 3.18946C10.7193 3.3447 10.4683 3.5756 10.29 3.86Z" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </div>
             <p class="error-message" id="errorMessage">Failed to load family details</p>
@@ -528,12 +533,12 @@
         <div id="upgradePrompt" class="upgrade-prompt" style="display: none;">
             <div class="upgrade-icon">
                 <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="40" cy="25" r="12" stroke="#3DF8C6" stroke-width="3" fill="none"/>
-                    <path d="M20 65 C20 50, 30 45, 40 45 C50 45, 60 50, 60 65" stroke="#3DF8C6" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <circle cx="20" cy="35" r="8" stroke="#3DF8C6" stroke-width="2.5" fill="none" opacity="0.7"/>
-                    <circle cx="60" cy="35" r="8" stroke="#3DF8C6" stroke-width="2.5" fill="none" opacity="0.7"/>
-                    <path d="M8 70 C8 60, 12 55, 20 55" stroke="#3DF8C6" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
-                    <path d="M72 70 C72 60, 68 55, 60 55" stroke="#3DF8C6" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+                    <circle cx="40" cy="25" r="12" stroke="#9BFF5E" stroke-width="3" fill="none"/>
+                    <path d="M20 65 C20 50, 30 45, 40 45 C50 45, 60 50, 60 65" stroke="#9BFF5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <circle cx="20" cy="35" r="8" stroke="#9BFF5E" stroke-width="2.5" fill="none" opacity="0.7"/>
+                    <circle cx="60" cy="35" r="8" stroke="#9BFF5E" stroke-width="2.5" fill="none" opacity="0.7"/>
+                    <path d="M8 70 C8 60, 12 55, 20 55" stroke="#9BFF5E" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M72 70 C72 60, 68 55, 60 55" stroke="#9BFF5E" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
                 </svg>
             </div>
             <h2 class="upgrade-title">Start Your Family Plan</h2>
@@ -549,7 +554,7 @@
                 <div class="invite-section">
                     <div class="invite-label">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
-                            <path d="M3 8L10.89 13.26C11.2187 13.4793 11.6049 13.5963 12 13.5963C12.3951 13.5963 12.7813 13.4793 13.11 13.26L21 8M5 19H19C19.5304 19 20.0391 18.7893 20.4142 18.4142C20.7893 18.0391 21 17.5304 21 17V7C21 6.46957 20.7893 5.96086 20.4142 5.58579C20.0391 5.21071 19.5304 5 19 5H5C4.46957 5 3.96086 5.21071 3.58579 5.58579C3.21071 5.96086 3 6.46957 3 7V17C3 17.5304 3.21071 18.0391 3.58579 18.4142C3.96086 18.7893 4.46957 19 5 19Z" stroke="#3DF8C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 8L10.89 13.26C11.2187 13.4793 11.6049 13.5963 12 13.5963C12.3951 13.5963 12.7813 13.4793 13.11 13.26L21 8M5 19H19C19.5304 19 20.0391 18.7893 20.4142 18.4142C20.7893 18.0391 21 17.5304 21 17V7C21 6.46957 20.7893 5.96086 20.4142 5.58579C20.0391 5.21071 19.5304 5 19 5H5C4.46957 5 3.96086 5.21071 3.58579 5.58579C3.21071 5.96086 3 6.46957 3 7V17C3 17.5304 3.21071 18.0391 3.58579 18.4142C3.96086 18.7893 4.46957 19 5 19Z" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                         Share this link to invite family members
                     </div>
@@ -663,7 +668,7 @@
                 emptySlot.className = 'empty-slot';
                 emptySlot.innerHTML = `
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px; opacity: 0.5;">
-                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13M16 3.13C16.8604 3.3503 17.623 3.8507 18.1676 4.55231C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="#3DF8C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13M16 3.13C16.8604 3.3503 17.623 3.8507 18.1676 4.55231C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     Empty slot - Share invite link to add member
                 `;

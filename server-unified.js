@@ -1833,6 +1833,10 @@ app.get('/auth', (req, res) => {
   res.sendFile(path.join(__dirname, 'auth.html'));
 });
 
+app.get('/cofounder', (req, res) => {
+  res.sendFile(path.join(__dirname, 'cofounder.html'));
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });

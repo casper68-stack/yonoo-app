@@ -10,13 +10,17 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
     <style>
         :root {
-            --yonoo-deep-black: #050507;
-            --yonoo-midnight: #0A0D10;
-            --yonoo-white: #FFFFFF;
-            --yonoo-mist: #A9B3C1;
-            --yonoo-mint: #3DF8C6;
-            --yonoo-sky: #74D0FF;
-            --yonoo-violet: #B197FF;
+            --yonoo-deep-black: #0A0A1A;
+            --yonoo-midnight: #0F0E1F;
+            --yonoo-card: #1A1830;
+            --yonoo-elevated: #201E3A;
+            --yonoo-white: #F5F8FF;
+            --yonoo-mist: #6B6B85;
+            --yonoo-mint: #9BFF5E;
+            --yonoo-lime: #9BFF5E;
+            --yonoo-sky: #30F6FF;
+            --yonoo-cyan: #30F6FF;
+            --yonoo-violet: #A45CFF;
         }
 
         * {
@@ -160,7 +164,7 @@
         }
 
         thead {
-            background: rgba(61, 248, 198, 0.1);
+            background: rgba(155, 255, 94, 0.1);
         }
 
         th {
@@ -191,7 +195,7 @@
         }
 
         .badge-free {
-            background: rgba(61, 248, 198, 0.2);
+            background: rgba(155, 255, 94, 0.2);
             color: var(--yonoo-mint);
         }
 
@@ -206,7 +210,7 @@
         }
 
         .badge-active {
-            background: rgba(61, 248, 198, 0.2);
+            background: rgba(155, 255, 94, 0.2);
             color: var(--yonoo-mint);
         }
 
@@ -321,9 +325,9 @@
                     <div class="stat-label">Total Feedback</div>
                     <div class="stat-value" id="feedbackTotal">-</div>
                 </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, rgba(61, 248, 198, 0.1) 0%, rgba(61, 248, 198, 0.05) 100%); border-color: rgba(61, 248, 198, 0.3);">
-                    <div class="stat-label" style="color: #3DF8C6;">Positive</div>
-                    <div class="stat-value" id="feedbackPositive" style="color: #3DF8C6;">-</div>
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(155, 255, 94, 0.1) 0%, rgba(155, 255, 94, 0.05) 100%); border-color: rgba(155, 255, 94, 0.3);">
+                    <div class="stat-label" style="color: #9BFF5E;">Positive</div>
+                    <div class="stat-value" id="feedbackPositive" style="color: #9BFF5E;">-</div>
                 </div>
                 <div class="stat-card" style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%); border-color: rgba(255, 107, 107, 0.3);">
                     <div class="stat-label" style="color: #FF6B6B;">Negative</div>
@@ -405,9 +409,9 @@
                     <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 8px;">
                         <span style="min-width: 120px; font-weight: 500;">${model}</span>
                         <div style="flex: 1; height: 8px; background: rgba(255,107,107,0.3); border-radius: 4px; overflow: hidden;">
-                            <div style="width: ${positivePercent}%; height: 100%; background: #3DF8C6; border-radius: 4px;"></div>
+                            <div style="width: ${positivePercent}%; height: 100%; background: #9BFF5E; border-radius: 4px;"></div>
                         </div>
-                        <span style="font-size: 12px; color: #3DF8C6;">+${stats.positive}</span>
+                        <span style="font-size: 12px; color: #9BFF5E;">+${stats.positive}</span>
                         <span style="font-size: 12px; color: #FF6B6B;">-${stats.negative}</span>
                     </div>
                 `;
@@ -438,7 +442,7 @@
                     <tbody>
                         ${recent.map(item => `
                             <tr>
-                                <td><span class="badge ${item.feedback_type === 'positive' ? 'badge-active' : 'badge-free'}" style="background: ${item.feedback_type === 'positive' ? 'rgba(61,248,198,0.15)' : 'rgba(255,107,107,0.15)'}; color: ${item.feedback_type === 'positive' ? '#3DF8C6' : '#FF6B6B'};">${item.feedback_type === 'positive' ? '👍' : '👎'}</span></td>
+                                <td><span class="badge ${item.feedback_type === 'positive' ? 'badge-active' : 'badge-free'}" style="background: ${item.feedback_type === 'positive' ? 'rgba(155,255,94,0.15)' : 'rgba(255,107,107,0.15)'}; color: ${item.feedback_type === 'positive' ? '#9BFF5E' : '#FF6B6B'};">${item.feedback_type === 'positive' ? '👍' : '👎'}</span></td>
                                 <td>${item.model || 'unknown'}</td>
                                 <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${(item.content || '').substring(0, 100)}...</td>
                                 <td>${item.user_email || 'anonymous'}</td>
