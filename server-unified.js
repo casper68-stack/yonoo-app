@@ -1821,6 +1821,18 @@ app.get('/family-join', (req, res) => {
   res.sendFile(path.join(__dirname, 'family-join.html'));
 });
 
+app.get('/sitemap', (req, res) => {
+  res.sendFile(path.join(__dirname, 'static', 'sitemap.html'));
+});
+
+app.get('/email-overview', (req, res) => {
+  res.sendFile(path.join(__dirname, 'static', 'email-overview.html'));
+});
+
+app.get('/auth', (req, res) => {
+  res.sendFile(path.join(__dirname, 'auth.html'));
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
