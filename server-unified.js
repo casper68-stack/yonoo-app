@@ -1140,57 +1140,59 @@ app.post("/yonoo/chat", async (req, res) => {
       }
     }
     
-    // 3. Smart Image Intent Detection (BEFORE message limit check)
+    // 3. Handle explicit image mode OR auto-detected image intent
     // Image requests bypass message quota and only use image quota
-    if (composerMode === 'default' && user.id) {
-      const isImageIntent = await detectImageIntent(message, conversationHistory);
-      if (isImageIntent) {
-        console.log('🎨 Image intent detected by LLM classifier');
-        const limits = getLimitsForTier(tier);
-        const usage = await getOrCreateUsage(user.id);
-        
-        if (usage.images_generated < (limits.imagesPerWeek || 3)) {
-          try {
-            const imageResponse = await openai.images.generate({
-              model: "dall-e-3",
-              prompt: message,
-              n: 1,
-              size: "1024x1024",
-              quality: "standard"
-            });
-            
-            const imageUrl = imageResponse.data[0]?.url;
-            const revisedPrompt = imageResponse.data[0]?.revised_prompt;
-            
-            if (imageUrl) {
-              await incrementUsage(user.id, { messages: 0, tokens: 0, images: 1 });
-              const updatedUsage = await getOrCreateUsage(user.id);
-              const imagesRemaining = Math.max(0, (limits.imagesPerWeek || 3) - updatedUsage.images_generated);
-              
-              return res.json({
-                type: 'image',
-                provider: 'openai',
-                model: 'DALL-E 3',
-                mode: 'auto_detected',
-                imageUrl: imageUrl,
-                promptUsed: revisedPrompt || message,
-                tier: tier,
-                imagesRemaining: imagesRemaining,
-                messagesRemaining: await getMessagesRemaining(user.id, tier)
-              });
-            }
-          } catch (imageError) {
-            console.error('Auto image generation failed, falling back to text:', imageError.message);
-          }
-        } else {
-          return res.status(403).json({
-            type: 'error',
-            error: 'image_limit_reached',
-            message: `You've used all ${limits.imagesPerWeek || 3} images this week. Upgrade for more!`,
-            tier: tier,
-            imagesRemaining: 0
+    const isExplicitImageMode = composerMode === 'image';
+    const isAutoImageIntent = composerMode === 'default' && user.id && await detectImageIntent(message, conversationHistory);
+    
+    if (isExplicitImageMode || isAutoImageIntent) {
+      console.log(isExplicitImageMode ? '🎨 Explicit image mode selected' : '🎨 Image intent detected by LLM classifier');
+      const limits = getLimitsForTier(tier);
+      const usage = user.id ? await getOrCreateUsage(user.id) : { images_generated: 0 };
+      
+      if (usage.images_generated < (limits.imagesPerWeek || 3)) {
+        try {
+          const imageResponse = await openai.images.generate({
+            model: "dall-e-3",
+            prompt: message,
+            n: 1,
+            size: "1024x1024",
+            quality: "standard"
           });
+          
+          const imageUrl = imageResponse.data[0]?.url;
+          const revisedPrompt = imageResponse.data[0]?.revised_prompt;
+          
+          if (imageUrl) {
+            if (user.id) {
+              await incrementUsage(user.id, { messages: 0, tokens: 0, images: 1 });
+            }
+            const updatedUsage = user.id ? await getOrCreateUsage(user.id) : { images_generated: 1 };
+            const imagesRemaining = Math.max(0, (limits.imagesPerWeek || 3) - updatedUsage.images_generated);
+            
+            return res.json({
+              type: 'image',
+              provider: 'openai',
+              model: 'DALL-E 3',
+              mode: isExplicitImageMode ? 'image' : 'auto_detected',
+              imageUrl: imageUrl,
+              promptUsed: revisedPrompt || message,
+              tier: tier,
+              imagesRemaining: imagesRemaining,
+              messagesRemaining: user.id ? await getMessagesRemaining(user.id, tier) : null
+            });
+          }
+        } catch (imageError) {
+          console.error('Image generation failed, falling back to text:', imageError.message);
         }
+      } else {
+        return res.status(403).json({
+          type: 'error',
+          error: 'image_limit_reached',
+          message: `You've used all ${limits.imagesPerWeek || 3} images this week. Upgrade for more!`,
+          tier: tier,
+          imagesRemaining: 0
+        });
       }
     }
     

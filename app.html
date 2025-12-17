@@ -248,27 +248,31 @@
         }
 
         .task-tiles {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            max-width: 900px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 600px;
+            justify-content: center;
         }
 
         .task-btn {
             background: var(--midnight-graphite, #0A0D10);
             border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 12px;
-            padding: 16px;
+            border-radius: 8px;
+            padding: 8px 12px;
             cursor: pointer;
             transition: all 0.2s;
             color: var(--pure-white, #FFFFFF);
             font-family: 'Inter', sans-serif;
             text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .task-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(61, 248, 198, 0.1);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(61, 248, 198, 0.1);
             border-color: var(--neon-mint, #3DF8C6);
         }
 
@@ -278,12 +282,12 @@
         }
 
         .task-icon {
-            margin-bottom: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--pure-white, #FFFFFF);
             transition: color 0.2s;
+            font-size: 16px;
         }
         
         .task-btn:hover .task-icon {
@@ -295,8 +299,8 @@
         }
 
         .task-name {
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 500;
         }
 
         .powered-by {
@@ -766,7 +770,7 @@
 
         @media (max-width: 1024px) {
             .task-tiles {
-                grid-template-columns: repeat(2, 1fr);
+                max-width: 100%;
             }
 
             .sidebar {
@@ -784,20 +788,18 @@
 
         @media (max-width: 768px) {
             .task-tiles {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
+                gap: 6px;
                 max-width: 100%;
                 transition: opacity 0.2s ease, transform 0.2s ease;
             }
 
             .task-btn {
-                padding: 10px 8px;
-                border-radius: 10px;
+                padding: 6px 10px;
+                border-radius: 8px;
             }
 
-            .task-icon svg {
-                width: 24px;
-                height: 24px;
+            .task-icon {
+                font-size: 14px;
             }
 
             .task-name {
@@ -899,17 +901,15 @@
 
         @media (max-width: 480px) {
             .task-tiles {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 6px;
+                gap: 4px;
             }
 
             .task-btn {
-                padding: 8px 6px;
+                padding: 5px 8px;
             }
 
-            .task-icon svg {
-                width: 20px;
-                height: 20px;
+            .task-icon {
+                font-size: 12px;
             }
 
             .task-name {
