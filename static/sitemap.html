@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitemap | Yonoo.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0A0A1A 0%, #0F0E1F 100%);
+      color: #F5F8FF;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #9BFF5E;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: #A8A8C0;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      margin: 24px 0 8px;
+      color: #F5F8FF;
+    }
+    
+    .section {
+      background: linear-gradient(145deg, #1A1830 0%, #201E3A 100%);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(155, 255, 94, 0.15);
+    }
+    
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      color: #9BFF5E;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: #9BFF5E;
+      border-radius: 2px;
+    }
+    
+    .section-title.cyan::before { background: #30F6FF; }
+    .section-title.cyan { color: #30F6FF; }
+    .section-title.violet::before { background: #A45CFF; }
+    .section-title.violet { color: #A45CFF; }
+    .section-title.pink::before { background: #FF4DED; }
+    .section-title.pink { color: #FF4DED; }
+    
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 10px;
+      text-decoration: none;
+      color: #F5F8FF;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+    
+    .link-item:hover {
+      border-color: rgba(155, 255, 94, 0.4);
+      background: rgba(155, 255, 94, 0.05);
+      transform: translateX(4px);
+    }
+    
+    .link-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(155, 255, 94, 0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    
+    .link-content {
+      flex: 1;
+    }
+    
+    .link-title {
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    
+    .link-url {
+      font-size: 12px;
+      color: #A8A8C0;
+    }
+    
+    .link-arrow {
+      color: #9BFF5E;
+      font-size: 18px;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-left: 8px;
+    }
+    
+    .status-badge.live {
+      background: rgba(155, 255, 94, 0.2);
+      color: #9BFF5E;
+    }
+    
+    .status-badge.coming {
+      background: rgba(255, 193, 7, 0.2);
+      color: #FFC107;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .company-info {
+      color: #A8A8C0;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    
+    .back-link {
+      display: inline-block;
+      color: #9BFF5E;
+      text-decoration: none;
+      margin-top: 16px;
+      font-size: 14px;
+      transition: opacity 0.3s;
+    }
+    
+    .back-link:hover {
+      opacity: 0.8;
+    }
+    
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px;
+      }
+      
+      .section {
+        padding: 20px 16px;
+      }
+      
+      .logo {
+        font-size: 28px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      .link-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">Yonoo.ai</div>
+      <div class="subtitle">Complete Website Overview</div>
+      <h1>Sitemap</h1>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Main Pages</div>
+      <div class="link-grid">
+        <a href="/" class="link-item">
+          <div class="link-icon">🏠</div>
+          <div class="link-content">
+            <div class="link-title">Home <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="/app.html" class="link-item">
+          <div class="link-icon">💬</div>
+          <div class="link-content">
+            <div class="link-title">AI Chat App <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/app.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="/pricing.html" class="link-item">
+          <div class="link-icon">💎</div>
+          <div class="link-content">
+            <div class="link-title">Pricing <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/pricing.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title cyan">About & Company</div>
+      <div class="link-grid">
+        <a href="/pitch.html" class="link-item">
+          <div class="link-icon">🎯</div>
+          <div class="link-content">
+            <div class="link-title">Investor Pitch <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/pitch.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="/manifesto.html" class="link-item">
+          <div class="link-icon">📜</div>
+          <div class="link-content">
+            <div class="link-title">Manifesto <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/manifesto.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="/waitlist.html" class="link-item">
+          <div class="link-icon">📝</div>
+          <div class="link-content">
+            <div class="link-title">Waitlist <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/waitlist.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title violet">Legal Pages</div>
+      <div class="link-grid">
+        <a href="/static/impressum.html" class="link-item">
+          <div class="link-icon">🏢</div>
+          <div class="link-content">
+            <div class="link-title">Impressum <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/static/impressum.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="/static/terms.html" class="link-item">
+          <div class="link-icon">📋</div>
+          <div class="link-content">
+            <div class="link-title">Terms of Service (AGB) <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/static/terms.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="/static/privacy.html" class="link-item">
+          <div class="link-icon">🔒</div>
+          <div class="link-content">
+            <div class="link-title">Privacy Policy <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/static/privacy.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title pink">Internal & Admin</div>
+      <div class="link-grid">
+        <a href="/static/email-overview.html" class="link-item">
+          <div class="link-icon">📧</div>
+          <div class="link-content">
+            <div class="link-title">Email Overview <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/static/email-overview.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="/static/sitemap.html" class="link-item">
+          <div class="link-icon">🗺️</div>
+          <div class="link-content">
+            <div class="link-title">Sitemap <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/static/sitemap.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="/static/co-founder-offer-korina.html" class="link-item">
+          <div class="link-icon">🤝</div>
+          <div class="link-content">
+            <div class="link-title">Co-Founder Offer <span class="status-badge live">Live</span></div>
+            <div class="link-url">yonoo.ai/static/co-founder-offer-korina.html</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">All Yonoo Domains</div>
+      <div class="link-grid">
+        <a href="https://yonoo.ai" class="link-item">
+          <div class="link-icon">🌐</div>
+          <div class="link-content">
+            <div class="link-title">yonoo.ai <span class="status-badge live">Primary</span></div>
+            <div class="link-url">Main domain</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="https://yonoo.it" class="link-item">
+          <div class="link-icon">🇮🇹</div>
+          <div class="link-content">
+            <div class="link-title">yonoo.it <span class="status-badge coming">Setup</span></div>
+            <div class="link-url">Italian market</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="https://yonoo.me" class="link-item">
+          <div class="link-icon">👤</div>
+          <div class="link-content">
+            <div class="link-title">yonoo.me <span class="status-badge coming">Setup</span></div>
+            <div class="link-url">Personal branding</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <div class="company-info">
+        <strong>Yonoo.ai</strong><br>
+        Operated by Lyvo Health Group GmbH<br>
+        Bahnhofstrasse 21, 6300 Zug, Switzerland
+      </div>
+      <a href="/" class="back-link">Back to Yonoo.ai</a>
+    </div>
+  </div>
+</body>
+</html>

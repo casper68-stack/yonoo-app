@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email & Contact Overview | Yonoo.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0A0A1A 0%, #0F0E1F 100%);
+      color: #F5F8FF;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #9BFF5E;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: #A8A8C0;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      margin: 24px 0 8px;
+      color: #F5F8FF;
+    }
+    
+    .section {
+      background: linear-gradient(145deg, #1A1830 0%, #201E3A 100%);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(155, 255, 94, 0.15);
+    }
+    
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      color: #9BFF5E;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: #9BFF5E;
+      border-radius: 2px;
+    }
+    
+    .email-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    
+    .email-card {
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+    
+    .email-card:hover {
+      border-color: rgba(155, 255, 94, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .email-address {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      color: #30F6FF;
+      margin-bottom: 6px;
+    }
+    
+    .email-purpose {
+      color: #A8A8C0;
+      font-size: 13px;
+    }
+    
+    .email-category {
+      display: inline-block;
+      background: rgba(155, 255, 94, 0.15);
+      color: #9BFF5E;
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 10px;
+    }
+    
+    .email-category.support { background: rgba(48, 246, 255, 0.15); color: #30F6FF; }
+    .email-category.legal { background: rgba(164, 92, 255, 0.15); color: #A45CFF; }
+    .email-category.team { background: rgba(255, 77, 237, 0.15); color: #FF4DED; }
+    
+    .info-box {
+      background: rgba(48, 246, 255, 0.08);
+      border: 1px solid rgba(48, 246, 255, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    
+    .info-box p {
+      color: #D0D0E0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .domain-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(155, 255, 94, 0.1);
+      border: 1px solid rgba(155, 255, 94, 0.3);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #9BFF5E;
+      margin: 8px 4px;
+    }
+    
+    .domain-badge .status {
+      width: 8px;
+      height: 8px;
+      background: #9BFF5E;
+      border-radius: 50%;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .company-info {
+      color: #A8A8C0;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    
+    .back-link {
+      display: inline-block;
+      color: #9BFF5E;
+      text-decoration: none;
+      margin-top: 16px;
+      font-size: 14px;
+      transition: opacity 0.3s;
+    }
+    
+    .back-link:hover {
+      opacity: 0.8;
+    }
+    
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px;
+      }
+      
+      .section {
+        padding: 20px 16px;
+      }
+      
+      .logo {
+        font-size: 28px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      .section-title {
+        font-size: 18px;
+      }
+      
+      .email-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">Yonoo.ai</div>
+      <div class="subtitle">Email & Contact Overview</div>
+      <h1>Official Email Addresses</h1>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Verified Email Domains</div>
+      <p style="color: #D0D0E0; margin-bottom: 16px;">All emails are sent via Resend with DKIM & SPF verification for maximum deliverability.</p>
+      <div>
+        <span class="domain-badge"><span class="status"></span> mail.yonoo.ai</span>
+        <span class="domain-badge"><span class="status"></span> mail.lyvohealth.com</span>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Team Contacts</div>
+      <div class="email-grid">
+        <div class="email-card">
+          <div class="email-address">casper@yonoo.ai</div>
+          <div class="email-purpose">CEO & Founder - Business inquiries, partnerships, press</div>
+          <span class="email-category team">Leadership</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">korina@yonoo.ai</div>
+          <div class="email-purpose">Co-Founder - Product, design, user experience</div>
+          <span class="email-category team">Leadership</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Support & General</div>
+      <div class="email-grid">
+        <div class="email-card">
+          <div class="email-address">support@yonoo.ai</div>
+          <div class="email-purpose">Customer support, technical issues, account help</div>
+          <span class="email-category support">Support</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">hello@yonoo.ai</div>
+          <div class="email-purpose">General inquiries, feedback, suggestions</div>
+          <span class="email-category support">General</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">info@yonoo.ai</div>
+          <div class="email-purpose">Company information, media requests</div>
+          <span class="email-category support">General</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Automated & System Emails</div>
+      <div class="email-grid">
+        <div class="email-card">
+          <div class="email-address">noreply@yonoo.ai</div>
+          <div class="email-purpose">Automated notifications, password resets, confirmations</div>
+          <span class="email-category">System</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">welcome@yonoo.ai</div>
+          <div class="email-purpose">Welcome emails for new users</div>
+          <span class="email-category">System</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">billing@yonoo.ai</div>
+          <div class="email-purpose">Payment confirmations, invoices, subscription updates</div>
+          <span class="email-category">System</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">newsletter@yonoo.ai</div>
+          <div class="email-purpose">Product updates, AI news, feature announcements</div>
+          <span class="email-category">Marketing</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">Legal & Compliance</div>
+      <div class="email-grid">
+        <div class="email-card">
+          <div class="email-address">legal@yonoo.ai</div>
+          <div class="email-purpose">Legal inquiries, contracts, compliance matters</div>
+          <span class="email-category legal">Legal</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">privacy@yonoo.ai</div>
+          <div class="email-purpose">GDPR requests, data deletion, privacy concerns</div>
+          <span class="email-category legal">Legal</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">impressum@yonoo.ai</div>
+          <div class="email-purpose">Regulatory contact as per Swiss/EU law</div>
+          <span class="email-category legal">Legal</span>
+        </div>
+        <div class="email-card">
+          <div class="email-address">terms@yonoo.ai</div>
+          <div class="email-purpose">Terms of service inquiries</div>
+          <span class="email-category legal">Legal</span>
+        </div>
+      </div>
+      
+      <div class="info-box">
+        <p><strong>Note:</strong> All email addresses are aliases that forward to the appropriate team member or department. You don't need to create separate mailboxes in Hostpoint - just set up forwarding rules or use Resend's inbox feature.</p>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <div class="company-info">
+        <strong>Yonoo.ai</strong><br>
+        Operated by Lyvo Health Group GmbH<br>
+        Bahnhofstrasse 21, 6300 Zug, Switzerland<br>
+        CHE-XXX.XXX.XXX
+      </div>
+      <a href="/" class="back-link">Back to Yonoo.ai</a>
+    </div>
+  </div>
+</body>
+</html>
