@@ -9,6 +9,8 @@ import { initializeDatabase, createPool } from "./db/init.js";
 import { getOrCreateUser, updateUserTier, getOrCreateUsage, incrementUsage, verifyUserToken } from './db/subscription-helpers.js';
 import { routeAI, getLimitsForTier, PROVIDER_STATUS, COMPOSER_MODE_CONFIG } from './ai-router.js';
 import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup } from './db/family-helpers.js';
+import { registerUser, loginUser, createSession, validateSession, destroySession, generatePasswordResetToken, resetPassword, getUserById, cleanupExpiredSessions } from './db/auth-helpers.js';
+import cookieParser from 'cookie-parser';
 
 const __filename = fileURLToPath(import.meta.url);
 
@@ -296,8 +298,199 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(cookieParser());
 app.use('/static', express.static(path.join(__dirname, 'static')));
 app.use(express.static(__dirname));
+
+// ========================================
+// AUTH ENDPOINTS
+// ========================================
+
+// Auth middleware - adds user to request if session cookie exists
+async function authMiddleware(req, res, next) {
+  const sessionId = req.cookies?.yonoo_session;
+  if (sessionId) {
+    try {
+      const user = await validateSession(sessionId);
+      if (user) {
+        req.user = user;
+      }
+    } catch (error) {
+      console.error('Session validation error:', error.message);
+    }
+  }
+  next();
+}
+
+// Apply auth middleware globally
+app.use(authMiddleware);
+
+// Register endpoint
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { email, password, name } = req.body;
+    
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' });
+    }
+    
+    if (password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    }
+    
+    const result = await registerUser(email, password, name);
+    const session = await createSession(
+      result.user.id,
+      req.get('User-Agent'),
+      req.ip
+    );
+    
+    res.cookie('yonoo_session', session.sessionId, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
+    });
+    
+    res.status(201).json({
+      success: true,
+      user: result.user,
+      isNew: result.isNew
+    });
+  } catch (error) {
+    console.error('Registration error:', error.message);
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Login endpoint
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' });
+    }
+    
+    const user = await loginUser(email, password);
+    const session = await createSession(
+      user.id,
+      req.get('User-Agent'),
+      req.ip
+    );
+    
+    res.cookie('yonoo_session', session.sessionId, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
+    });
+    
+    res.json({
+      success: true,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        tier: user.tier
+      }
+    });
+  } catch (error) {
+    console.error('Login error:', error.message);
+    res.status(401).json({ error: error.message });
+  }
+});
+
+// Logout endpoint
+app.post('/api/auth/logout', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (sessionId) {
+      await destroySession(sessionId);
+    }
+    
+    res.clearCookie('yonoo_session');
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Logout error:', error.message);
+    res.status(500).json({ error: 'Logout failed' });
+  }
+});
+
+// Get current user endpoint
+app.get('/api/auth/me', async (req, res) => {
+  if (!req.user) {
+    return res.status(401).json({ error: 'Not authenticated' });
+  }
+  
+  res.json({
+    user: {
+      id: req.user.id,
+      email: req.user.email,
+      name: req.user.name,
+      tier: req.user.tier
+    }
+  });
+});
+
+// Request password reset
+app.post('/api/auth/forgot-password', async (req, res) => {
+  try {
+    const { email } = req.body;
+    
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+    
+    const resetToken = await generatePasswordResetToken(email);
+    
+    // In production, send email with reset link
+    // For now, just return success (don't reveal if email exists)
+    console.log(`Password reset requested for ${email}, token: ${resetToken}`);
+    
+    res.json({ 
+      success: true, 
+      message: 'If an account exists with this email, you will receive a password reset link.' 
+    });
+  } catch (error) {
+    console.error('Password reset error:', error.message);
+    res.status(500).json({ error: 'Failed to process request' });
+  }
+});
+
+// Reset password
+app.post('/api/auth/reset-password', async (req, res) => {
+  try {
+    const { token, password } = req.body;
+    
+    if (!token || !password) {
+      return res.status(400).json({ error: 'Token and password are required' });
+    }
+    
+    if (password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    }
+    
+    await resetPassword(token, password);
+    
+    res.json({ success: true, message: 'Password reset successfully' });
+  } catch (error) {
+    console.error('Password reset error:', error.message);
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Cleanup expired sessions every hour
+setInterval(async () => {
+  try {
+    const deleted = await cleanupExpiredSessions();
+    if (deleted > 0) {
+      console.log(`Cleaned up ${deleted} expired sessions`);
+    }
+  } catch (error) {
+    console.error('Session cleanup error:', error.message);
+  }
+}, 60 * 60 * 1000);
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,

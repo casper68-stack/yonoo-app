@@ -7,24 +7,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #0A0A1A;
+      --bg-alt: #0F0E1F;
+      --bg-card: #1A1830;
+      --bg-elevated: #201E3A;
+      --neon-lime: #9BFF5E;
+      --neon-cyan: #30F6FF;
+      --neon-violet: #A45CFF;
+      --neon-pink: #FF4DED;
+      --text: #F5F8FF;
+      --text-muted: #6B6B85;
+      --border: rgba(255,255,255,0.1);
     }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     
     body {
       font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #0A0A1A 0%, #0F0E1F 100%);
-      color: #F5F8FF;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+      color: var(--text);
       min-height: 100vh;
       padding: 40px 20px;
     }
     
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
+    .container { max-width: 900px; margin: 0 auto; }
     
     .header {
       text-align: center;
@@ -35,12 +42,12 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 36px;
       font-weight: 700;
-      color: #9BFF5E;
+      color: var(--neon-lime);
       margin-bottom: 8px;
     }
     
     .subtitle {
-      color: #A8A8C0;
+      color: var(--text-muted);
       font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -50,11 +57,11 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 32px;
       margin: 24px 0 8px;
-      color: #F5F8FF;
+      color: var(--text);
     }
     
     .section {
-      background: linear-gradient(145deg, #1A1830 0%, #201E3A 100%);
+      background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
       border-radius: 16px;
       padding: 32px;
       margin-bottom: 24px;
@@ -64,7 +71,7 @@
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 20px;
-      color: #9BFF5E;
+      color: var(--neon-lime);
       margin-bottom: 20px;
       display: flex;
       align-items: center;
@@ -75,16 +82,16 @@
       content: '';
       width: 4px;
       height: 24px;
-      background: #9BFF5E;
+      background: var(--neon-lime);
       border-radius: 2px;
     }
     
-    .section-title.cyan::before { background: #30F6FF; }
-    .section-title.cyan { color: #30F6FF; }
-    .section-title.violet::before { background: #A45CFF; }
-    .section-title.violet { color: #A45CFF; }
-    .section-title.pink::before { background: #FF4DED; }
-    .section-title.pink { color: #FF4DED; }
+    .section-title.cyan::before { background: var(--neon-cyan); }
+    .section-title.cyan { color: var(--neon-cyan); }
+    .section-title.violet::before { background: var(--neon-violet); }
+    .section-title.violet { color: var(--neon-violet); }
+    .section-title.pink::before { background: var(--neon-pink); }
+    .section-title.pink { color: var(--neon-pink); }
     
     .link-grid {
       display: grid;
@@ -100,7 +107,7 @@
       background: rgba(0,0,0,0.3);
       border-radius: 10px;
       text-decoration: none;
-      color: #F5F8FF;
+      color: var(--text);
       border: 1px solid rgba(255,255,255,0.08);
       transition: all 0.3s ease;
     }
@@ -119,12 +126,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      flex-shrink: 0;
     }
     
-    .link-content {
-      flex: 1;
+    .link-icon svg {
+      width: 20px;
+      height: 20px;
     }
+    
+    .link-icon svg[aria-hidden="true"] {
+      pointer-events: none;
+    }
+    
+    .link-icon.cyan { background: rgba(48, 246, 255, 0.15); }
+    .link-icon.violet { background: rgba(164, 92, 255, 0.15); }
+    .link-icon.pink { background: rgba(255, 77, 237, 0.15); }
+    
+    .link-content { flex: 1; }
     
     .link-title {
       font-weight: 500;
@@ -133,11 +151,11 @@
     
     .link-url {
       font-size: 12px;
-      color: #A8A8C0;
+      color: var(--text-muted);
     }
     
     .link-arrow {
-      color: #9BFF5E;
+      color: var(--neon-lime);
       font-size: 18px;
     }
     
@@ -153,7 +171,7 @@
     
     .status-badge.live {
       background: rgba(155, 255, 94, 0.2);
-      color: #9BFF5E;
+      color: var(--neon-lime);
     }
     
     .status-badge.coming {
@@ -165,48 +183,32 @@
       text-align: center;
       margin-top: 48px;
       padding-top: 32px;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      border-top: 1px solid var(--border);
     }
     
     .company-info {
-      color: #A8A8C0;
+      color: var(--text-muted);
       font-size: 13px;
       line-height: 1.8;
     }
     
     .back-link {
       display: inline-block;
-      color: #9BFF5E;
+      color: var(--neon-lime);
       text-decoration: none;
       margin-top: 16px;
       font-size: 14px;
       transition: opacity 0.3s;
     }
     
-    .back-link:hover {
-      opacity: 0.8;
-    }
+    .back-link:hover { opacity: 0.8; }
     
     @media (max-width: 600px) {
-      body {
-        padding: 20px 12px;
-      }
-      
-      .section {
-        padding: 20px 16px;
-      }
-      
-      .logo {
-        font-size: 28px;
-      }
-      
-      h1 {
-        font-size: 24px;
-      }
-      
-      .link-grid {
-        grid-template-columns: 1fr;
-      }
+      body { padding: 20px 12px; }
+      .section { padding: 20px 16px; }
+      .logo { font-size: 28px; }
+      h1 { font-size: 24px; }
+      .link-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -222,7 +224,12 @@
       <div class="section-title">Main Pages</div>
       <div class="link-grid">
         <a href="/" class="link-item">
-          <div class="link-icon">🏠</div>
+          <div class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Home <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/</div>
@@ -230,7 +237,12 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="/app.html" class="link-item">
-          <div class="link-icon">💬</div>
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">AI Chat App <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/app.html</div>
@@ -238,7 +250,11 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="/pricing.html" class="link-item">
-          <div class="link-icon">💎</div>
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Pricing <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/pricing.html</div>
@@ -252,7 +268,12 @@
       <div class="section-title cyan">About & Company</div>
       <div class="link-grid">
         <a href="/pitch.html" class="link-item">
-          <div class="link-icon">🎯</div>
+          <div class="link-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#30F6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Investor Pitch <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/pitch.html</div>
@@ -260,7 +281,14 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="/manifesto.html" class="link-item">
-          <div class="link-icon">📜</div>
+          <div class="link-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#30F6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Manifesto <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/manifesto.html</div>
@@ -268,7 +296,14 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="/waitlist.html" class="link-item">
-          <div class="link-icon">📝</div>
+          <div class="link-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#30F6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Waitlist <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/waitlist.html</div>
@@ -282,7 +317,14 @@
       <div class="section-title violet">Legal Pages</div>
       <div class="link-grid">
         <a href="/static/impressum.html" class="link-item">
-          <div class="link-icon">🏢</div>
+          <div class="link-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A45CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="9" x2="15" y2="9"></line>
+              <line x1="9" y1="13" x2="15" y2="13"></line>
+              <line x1="9" y1="17" x2="13" y2="17"></line>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Impressum <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/static/impressum.html</div>
@@ -290,7 +332,12 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="/static/terms.html" class="link-item">
-          <div class="link-icon">📋</div>
+          <div class="link-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A45CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Terms of Service (AGB) <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/static/terms.html</div>
@@ -298,7 +345,13 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="/static/privacy.html" class="link-item">
-          <div class="link-icon">🔒</div>
+          <div class="link-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A45CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              <circle cx="12" cy="16" r="1"></circle>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Privacy Policy <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/static/privacy.html</div>
@@ -312,7 +365,12 @@
       <div class="section-title pink">Internal & Admin</div>
       <div class="link-grid">
         <a href="/static/email-overview.html" class="link-item">
-          <div class="link-icon">📧</div>
+          <div class="link-icon pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF4DED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Email Overview <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/static/email-overview.html</div>
@@ -320,7 +378,13 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="/static/sitemap.html" class="link-item">
-          <div class="link-icon">🗺️</div>
+          <div class="link-icon pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF4DED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Sitemap <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/static/sitemap.html</div>
@@ -328,7 +392,14 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="/static/co-founder-offer-korina.html" class="link-item">
-          <div class="link-icon">🤝</div>
+          <div class="link-icon pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF4DED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">Co-Founder Offer <span class="status-badge live">Live</span></div>
             <div class="link-url">yonoo.ai/static/co-founder-offer-korina.html</div>
@@ -342,7 +413,11 @@
       <div class="section-title">All Yonoo Domains</div>
       <div class="link-grid">
         <a href="https://yonoo.ai" class="link-item">
-          <div class="link-icon">🌐</div>
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">yonoo.ai <span class="status-badge live">Primary</span></div>
             <div class="link-url">Main domain</div>
@@ -350,7 +425,13 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="https://yonoo.it" class="link-item">
-          <div class="link-icon">🇮🇹</div>
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">yonoo.it <span class="status-badge coming">Setup</span></div>
             <div class="link-url">Italian market</div>
@@ -358,7 +439,12 @@
           <div class="link-arrow">→</div>
         </a>
         <a href="https://yonoo.me" class="link-item">
-          <div class="link-icon">👤</div>
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9BFF5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
           <div class="link-content">
             <div class="link-title">yonoo.me <span class="status-badge coming">Setup</span></div>
             <div class="link-url">Personal branding</div>

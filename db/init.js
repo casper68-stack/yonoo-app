@@ -36,6 +36,11 @@ export async function initializeDatabase() {
     await pool.query(feedbackSchema);
     console.log('✓ Feedback schema initialized');
     
+    const authSchemaPath = path.join(__dirname, 'auth-schema.sql');
+    const authSchema = fs.readFileSync(authSchemaPath, 'utf8');
+    await pool.query(authSchema);
+    console.log('✓ Auth schema initialized');
+    
     // Backfill tokens for existing users
     await backfillTokens();
     

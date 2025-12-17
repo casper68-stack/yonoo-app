@@ -27,36 +27,40 @@ html {
    Bold, Alive, TikTok + Spotify Energy
    ======================================== */
 :root {
-    /* Yonoo Base - Deep Indigo (NOT pure black) */
-    --yonoo-bg: #0B0E1A;
-    --yonoo-panel: #15122E;
-    --yonoo-text: #F4F6FF;
-    --yonoo-muted: rgba(244, 246, 255, 0.65);
+    /* Yonoo Base - Deep Indigo (Aligned with Pitch) */
+    --yonoo-bg: #0A0A1A;
+    --yonoo-bg-alt: #0F0E1F;
+    --yonoo-bg-dark: #070415;
+    --yonoo-panel: #1A1830;
+    --yonoo-elevated: #201E3A;
+    --yonoo-text: #F5F8FF;
+    --yonoo-muted: rgba(245, 248, 255, 0.65);
     
-    /* Yonoo Signature Accents - 3-Color System */
-    --yonoo-action: #B6FF00;    /* Electric Lime → actions, CTAs, send button */
-    --yonoo-think: #3DF2FF;     /* Cyan Pulse → thinking, streaming, loading */
-    --yonoo-brand: #7A5CFF;     /* Ultraviolet → brand, eyes, focus rings */
+    /* Yonoo Signature Accents - Pitch-Aligned Colors */
+    --yonoo-action: #9BFF5E;    /* Neon Lime → actions, CTAs, send button */
+    --yonoo-think: #30F6FF;     /* Cyan Pulse → thinking, streaming, loading */
+    --yonoo-brand: #A45CFF;     /* Ultraviolet → brand, eyes, focus rings */
+    --yonoo-pink: #FF4DED;      /* Neon Pink → highlights, alerts */
     --yonoo-error: #FF2E2E;
     
     /* Legacy mappings for compatibility */
     --background: var(--yonoo-bg);
-    --background-soft: #0F0E1F;
-    --background-alt: #141326;
+    --background-soft: var(--yonoo-bg-alt);
+    --background-alt: var(--yonoo-bg-alt);
     --background-card: var(--yonoo-panel);
-    --background-elevated: #201E3A;
+    --background-elevated: var(--yonoo-elevated);
     
     /* Accent mappings - action color is primary */
     --neon-lime: var(--yonoo-action);
     --neon-cyan: var(--yonoo-think);
     --neon-violet: var(--yonoo-brand);
-    --neon-pink: #FF4DED;
+    --neon-pink: var(--yonoo-pink);
     --neon-orange: #FF8A3D;
     
     /* Primary accent = action color */
     --accent: var(--yonoo-action);
-    --accent-glow: rgba(182, 255, 0, 0.4);
-    --accent-soft: rgba(182, 255, 0, 0.15);
+    --accent-glow: rgba(155, 255, 94, 0.4);
+    --accent-soft: rgba(155, 255, 94, 0.15);
     
     /* Text on dark */
     --text-primary: var(--yonoo-text);
@@ -66,21 +70,21 @@ html {
     /* Borders with glow potential */
     --border-light: rgba(255, 255, 255, 0.08);
     --border-medium: rgba(255, 255, 255, 0.12);
-    --border-glow: rgba(182, 255, 0, 0.3);
-    --border-brand: rgba(122, 92, 255, 0.3);
+    --border-glow: rgba(155, 255, 94, 0.3);
+    --border-brand: rgba(164, 92, 255, 0.3);
     
     /* Legacy compatibility */
     --neon-mint: var(--yonoo-action);
     --neon-mint-light: var(--accent-soft);
-    --neon-mint-dark: #8FD900;
+    --neon-mint-dark: #7FD94E;
     --terracotta: var(--yonoo-action);
     --terracotta-light: var(--accent-soft);
-    --terracotta-dark: #8FD900;
+    --terracotta-dark: #7FD94E;
     --soft-violet: var(--yonoo-brand);
-    --soft-violet-light: rgba(122, 92, 255, 0.15);
+    --soft-violet-light: rgba(164, 92, 255, 0.15);
     --sky-blue: var(--yonoo-think);
     --deep-space-black: var(--yonoo-bg);
-    --midnight-graphite: #0F0E1F;
+    --midnight-graphite: var(--yonoo-bg-alt);
     --pure-white: var(--yonoo-text);
     --mist-grey: #A8A8C0;
     
@@ -154,18 +158,18 @@ body {
     border-radius: 50%;
     background: var(--yonoo-action);
     box-shadow: 
-        0 0 10px rgba(182, 255, 0, 0.5),
-        0 0 20px rgba(182, 255, 0, 0.4),
-        0 0 30px rgba(182, 255, 0, 0.2);
+        0 0 10px rgba(155, 255, 94, 0.5),
+        0 0 20px rgba(155, 255, 94, 0.4),
+        0 0 30px rgba(155, 255, 94, 0.2);
     transition: all var(--transition-fast);
 }
 
 .eye:hover {
     transform: scale(1.3);
     box-shadow: 
-        0 0 15px rgba(182, 255, 0, 0.6),
-        0 0 30px rgba(182, 255, 0, 0.5),
-        0 0 45px rgba(182, 255, 0, 0.3);
+        0 0 15px rgba(155, 255, 94, 0.6),
+        0 0 30px rgba(155, 255, 94, 0.5),
+        0 0 45px rgba(155, 255, 94, 0.3);
 }
 
 /* Right eye - blink-blink, wink together, stays open during solo */
