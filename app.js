@@ -396,10 +396,28 @@ async function sendMessage() {
         }
         
         loadingDiv.remove();
-        console.log('🔍 DEBUG: Model received from server:', data.model, 'ModelId:', data.modelId, 'Reasoning:', data.reasoning, 'Mode:', data.modeUsed);
+        console.log('🔍 DEBUG: Response type:', data.type, 'Model:', data.model, 'ModelId:', data.modelId, 'Mode:', data.modeUsed || data.mode);
         const assistantMsgId = generateMessageId();
-        conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources, reasoning: data.reasoning, modeUsed: data.modeUsed, id: assistantMsgId });
-        addMessage('assistant', data.reply, data.model, data.modelId, data.sources, data.reasoning, data.modeUsed, assistantMsgId);
+        
+        // Handle image responses
+        if (data.type === 'image' && data.imageUrl) {
+            const imageContent = `![Generated Image](${data.imageUrl})`;
+            conversationHistory.push({ 
+                role: 'assistant', 
+                content: imageContent, 
+                model: data.model, 
+                modelId: 'openai-dalle-3',
+                type: 'image',
+                imageUrl: data.imageUrl,
+                modeUsed: data.mode,
+                id: assistantMsgId 
+            });
+            addImageMessage(data.imageUrl, data.model, data.promptUsed, data.mode, assistantMsgId);
+        } else {
+            // Handle text responses
+            conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources, reasoning: data.reasoning, modeUsed: data.modeUsed, id: assistantMsgId });
+            addMessage('assistant', data.reply, data.model, data.modelId, data.sources, data.reasoning, data.modeUsed, assistantMsgId);
+        }
         
         ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);
         renderChatList();
@@ -498,6 +516,81 @@ function addMessage(role, content, modelName = null, modelId = null, sources = n
         wrapperDiv.appendChild(actionsDiv);
     }
     
+    messageDiv.appendChild(wrapperDiv);
+    chatContainer.appendChild(messageDiv);
+    
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+function addImageMessage(imageUrl, modelName, promptUsed, modeUsed, messageId) {
+    const msgId = messageId || generateMessageId();
+    
+    if (document.querySelector(`[data-message-id="${msgId}"]`)) {
+        return;
+    }
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'message assistant';
+    messageDiv.setAttribute('data-message-id', msgId);
+    
+    const wrapperDiv = document.createElement('div');
+    wrapperDiv.className = 'message-wrapper';
+    
+    // Image container
+    const imageContainer = document.createElement('div');
+    imageContainer.className = 'image-message-container';
+    imageContainer.style.cssText = 'max-width: 512px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(155, 255, 94, 0.2);';
+    
+    const img = document.createElement('img');
+    img.src = imageUrl;
+    img.alt = promptUsed || 'Generated image';
+    img.style.cssText = 'width: 100%; height: auto; display: block;';
+    img.loading = 'lazy';
+    
+    imageContainer.appendChild(img);
+    wrapperDiv.appendChild(imageContainer);
+    
+    // Image actions
+    const imageActions = document.createElement('div');
+    imageActions.style.cssText = 'display: flex; gap: 8px; margin-top: 8px;';
+    
+    const downloadBtn = document.createElement('a');
+    downloadBtn.href = imageUrl;
+    downloadBtn.target = '_blank';
+    downloadBtn.rel = 'noopener noreferrer';
+    downloadBtn.className = 'attribution-badge model-badge';
+    downloadBtn.style.cssText = 'text-decoration: none; cursor: pointer;';
+    downloadBtn.innerHTML = '<span class="material-icons" style="font-size: 12px;">download</span> Download';
+    imageActions.appendChild(downloadBtn);
+    
+    const openBtn = document.createElement('a');
+    openBtn.href = imageUrl;
+    openBtn.target = '_blank';
+    openBtn.rel = 'noopener noreferrer';
+    openBtn.className = 'attribution-badge mode-badge';
+    openBtn.style.cssText = 'text-decoration: none; cursor: pointer;';
+    openBtn.innerHTML = '<span class="material-icons" style="font-size: 12px;">open_in_new</span> Open';
+    imageActions.appendChild(openBtn);
+    
+    wrapperDiv.appendChild(imageActions);
+    
+    // Attribution
+    const attributionDiv = document.createElement('div');
+    attributionDiv.className = 'message-attribution';
+    
+    const modelBadge = document.createElement('span');
+    modelBadge.className = 'attribution-badge model-badge';
+    modelBadge.innerHTML = '<span class="material-icons" style="font-size: 12px;">image</span>DALL-E 3';
+    attributionDiv.appendChild(modelBadge);
+    
+    if (modeUsed) {
+        const modeBadge = document.createElement('span');
+        modeBadge.className = 'attribution-badge mode-badge';
+        modeBadge.innerHTML = '<span class="material-icons" style="font-size: 12px;">auto_awesome</span>Create Image';
+        attributionDiv.appendChild(modeBadge);
+    }
+    
+    wrapperDiv.appendChild(attributionDiv);
     messageDiv.appendChild(wrapperDiv);
     chatContainer.appendChild(messageDiv);
     
