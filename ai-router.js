@@ -256,6 +256,26 @@ function analyzeQueryIntent(message) {
         { keyword: 'auf deutsch', weight: 2 }
       ],
       score: 0
+    },
+    general: {
+      patterns: [
+        { keyword: 'what is the', weight: 3 },
+        { keyword: 'what is a', weight: 3 },
+        { keyword: 'what are', weight: 2 },
+        { keyword: 'who is', weight: 3 },
+        { keyword: 'who was', weight: 3 },
+        { keyword: 'where is', weight: 3 },
+        { keyword: 'when did', weight: 2 },
+        { keyword: 'when was', weight: 2 },
+        { keyword: 'how many', weight: 2 },
+        { keyword: 'how much', weight: 2 },
+        { keyword: 'define', weight: 2 },
+        { keyword: 'explain', weight: 2 },
+        { keyword: 'tell me about', weight: 2 },
+        { keyword: 'capital of', weight: 3 },
+        { keyword: 'meaning of', weight: 2 }
+      ],
+      score: 0
     }
   };
   
@@ -719,6 +739,13 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     reasoning = 'Complex reasoning detected - using GPT-5.2 Pro for maximum analytical power';
   }
   
+  // General knowledge → GPT-5.2 (best all-around for simple questions)
+  else if (analysis.intent === 'general' && openai) {
+    selectedModel = openai;
+    modelName = 'GPT-5.2';
+    reasoning = 'General knowledge query - using GPT-5.2 for versatile answers';
+  }
+  
   // Long context → Gemini (has large context window)
   else if (analysis.needsLongContext && gemini) {
     selectedModel = gemini;
@@ -751,15 +778,20 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     modelName = 'Perplexity Sonar Pro';
     reasoning = 'Learning task - using Perplexity for comprehensive research';
   }
-  else if (taskType === 'ask' && deepseek) {
-    selectedModel = deepseek;
-    modelName = 'DeepSeek V3.2';
-    reasoning = 'Question task - using DeepSeek for deep reasoning';
+  else if (taskType === 'ask' && openai) {
+    selectedModel = openai;
+    modelName = 'GPT-5.2';
+    reasoning = 'Question task - using GPT-5.2 for general knowledge';
   }
   else if (taskType === 'fix' && openai) {
     selectedModel = openai;
     modelName = 'GPT-5.2';
     reasoning = 'Fix task - using GPT-5.2 for debugging and problem-solving';
+  }
+  else if (taskType === 'general' && openai) {
+    selectedModel = openai;
+    modelName = 'GPT-5.2';
+    reasoning = 'General task - using GPT-5.2 for versatile responses';
   }
   else if (taskType === 'plan' && gemini) {
     selectedModel = gemini;
