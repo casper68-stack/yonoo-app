@@ -893,9 +893,9 @@ app.post('/api/visitor/track', async (req, res) => {
       const visitor = result.rows[0];
       
       // Calculate remaining
-      const chatsRemaining = Math.max(0, 100 - visitor.chats_used);
+      const chatsRemaining = Math.max(0, 50 - visitor.chats_used);
       const imagesRemaining = Math.max(0, 10 - visitor.images_used);
-      const requiresEmail = visitor.chats_used >= 100 || visitor.images_used >= 10;
+      const requiresEmail = visitor.chats_used >= 50 || visitor.images_used >= 10;
       
       res.json({
         success: true,
@@ -955,9 +955,9 @@ app.get('/api/visitor/limits/:visitorId', async (req, res) => {
       res.json({
         chatsUsed,
         imagesUsed,
-        chatsRemaining: Math.max(0, 100 - chatsUsed),
+        chatsRemaining: Math.max(0, 50 - chatsUsed),
         imagesRemaining: Math.max(0, 10 - imagesUsed),
-        requiresEmail: chatsUsed >= 100 || imagesUsed >= 10,
+        requiresEmail: chatsUsed >= 50 || imagesUsed >= 10,
         weekResetsAt: getNextMondayDate()
       });
     } finally {
@@ -2089,6 +2089,10 @@ app.get('/admin', (req, res) => {
 
 app.get('/investor', (req, res) => {
   res.sendFile(path.join(__dirname, 'investor.html'));
+});
+
+app.get('/settings', (req, res) => {
+  res.sendFile(path.join(__dirname, 'settings.html'));
 });
 
 app.get('/app', (req, res) => {

@@ -7,12 +7,13 @@ Yonoo is a web-based AI chat assistant offering specialized help across various 
 - **CUTTING-EDGE AI MODELS (Dec 18)**: Updated to the absolute latest AI models - GPT-5.2 (released Dec 11), Claude 4.5 Sonnet, Gemini 2.5 Flash, DeepSeek V3.2, Perplexity Sonar Pro, Grok 3, Llama 3.3. Yonoo is among the first platforms to offer GPT-5.2!
 - **Email/Password Auth System (Dec 17)**: Added complete login/registration system at /auth.html with sessions, bcrypt password hashing, and httpOnly cookies. Endpoints: /api/auth/register, /api/auth/login, /api/auth/logout, /api/auth/me, /api/auth/forgot-password, /api/auth/reset-password
 - **DEMOCRATIZED ACCESS MODEL**: All users get ALL frontier AI models (GPT-5.2, Claude 4.5, Perplexity, DeepSeek V3.2, Gemini 2.5, Grok 3, Llama 3.3). The only difference is daily chat limits - like Spotify/Netflix, everyone gets the same quality, you pay for more access.
-- **New Tier Limits**:
-  - Free: 20 chats/day, 3 images/month
-  - Student: 100 chats/day, 20 images/month  
-  - One: Unlimited chats, 50 images/month
-  - Family: Unlimited chats, 100 images/month
-  - Pro: Unlimited chats, 200 images/month
+- **Settings Page (Dec 18)**: ChatGPT-style settings at /settings showing profile, subscription tier, weekly usage with progress bars, and account settings. Shows "Sign in" prompt for non-logged users.
+- **New Tier Limits (WEEKLY)**:
+  - Free: 50 chats/week, 10 images/week (email wall after limits)
+  - Student: 100 chats/week, 20 images/week  
+  - One: Unlimited chats, 50 images/week
+  - Family: Unlimited chats, 100 images/week
+  - Pro: Unlimited chats, 200 images/week
 - **Remaining Chats Indicator**: Frontend shows color-coded remaining chats (Cyan=normal, Pink=critical, Lime=unlimited)
 - **Dedicated Image Generation**: New `/api/image` endpoint using DALL-E 3
 - **Typed Response Contract**: All responses include `type` field ('text', 'image', 'error')

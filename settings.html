@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Yonoo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A1A;
+      --bg-alt: #0F0E1F;
+      --bg-card: #1A1830;
+      --bg-elevated: #201E3A;
+      --neon-lime: #9BFF5E;
+      --neon-cyan: #30F6FF;
+      --neon-violet: #A45CFF;
+      --neon-pink: #FF4DED;
+      --text: #F5F8FF;
+      --text-muted: #A8A8C0;
+      --border: rgba(255,255,255,0.1);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    
+    .settings-container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    
+    .settings-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    
+    .close-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--neon-lime);
+    }
+    
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-lime) 0%, var(--neon-cyan) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--bg);
+      margin-bottom: 16px;
+    }
+    
+    .user-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .user-id {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    
+    .edit-profile-btn {
+      padding: 10px 24px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .edit-profile-btn:hover {
+      border-color: var(--neon-lime);
+      color: var(--neon-lime);
+    }
+    
+    .section-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 20px 0 12px;
+    }
+    
+    .menu-list {
+      list-style: none;
+    }
+    
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .menu-item:hover {
+      background: rgba(155, 255, 94, 0.03);
+    }
+    
+    .menu-icon {
+      width: 24px;
+      height: 24px;
+      margin-right: 16px;
+      color: var(--text-muted);
+    }
+    
+    .menu-content {
+      flex: 1;
+    }
+    
+    .menu-label {
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+    
+    .menu-value {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .menu-arrow {
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+    
+    .subscription-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    
+    .badge-free {
+      background: rgba(168, 168, 192, 0.2);
+      color: var(--text-muted);
+    }
+    
+    .badge-student {
+      background: rgba(48, 246, 255, 0.2);
+      color: var(--neon-cyan);
+    }
+    
+    .badge-one {
+      background: rgba(155, 255, 94, 0.2);
+      color: var(--neon-lime);
+    }
+    
+    .badge-family {
+      background: rgba(164, 92, 255, 0.2);
+      color: var(--neon-violet);
+    }
+    
+    .badge-pro {
+      background: rgba(255, 77, 237, 0.2);
+      color: var(--neon-pink);
+    }
+    
+    .usage-section {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+    }
+    
+    .usage-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .usage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+    }
+    
+    .usage-label {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    
+    .usage-value {
+      font-weight: 500;
+    }
+    
+    .usage-value.warning {
+      color: #FFC107;
+    }
+    
+    .usage-value.critical {
+      color: var(--neon-pink);
+    }
+    
+    .usage-value.ok {
+      color: var(--neon-lime);
+    }
+    
+    .usage-value.unlimited {
+      color: var(--neon-cyan);
+    }
+    
+    .progress-bar {
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    
+    .progress-fill.ok { background: var(--neon-lime); }
+    .progress-fill.warning { background: #FFC107; }
+    .progress-fill.critical { background: var(--neon-pink); }
+    
+    .upgrade-banner {
+      background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--neon-lime);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .upgrade-banner h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--neon-lime);
+    }
+    
+    .upgrade-banner p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    
+    .upgrade-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: var(--neon-lime);
+      color: var(--bg);
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    
+    .upgrade-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(155, 255, 94, 0.4);
+    }
+    
+    .logout-btn {
+      width: 100%;
+      padding: 16px;
+      background: transparent;
+      border: 1px solid rgba(255, 77, 237, 0.3);
+      border-radius: 12px;
+      color: var(--neon-pink);
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: all 0.2s;
+    }
+    
+    .logout-btn:hover {
+      background: rgba(255, 77, 237, 0.1);
+      border-color: var(--neon-pink);
+    }
+    
+    .back-link {
+      display: block;
+      text-align: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 20px;
+      font-size: 14px;
+    }
+    
+    .back-link:hover {
+      color: var(--neon-lime);
+    }
+    
+    .not-logged-in {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    
+    .not-logged-in h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    
+    .not-logged-in p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    
+    .login-btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: var(--neon-lime);
+      color: var(--bg);
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    
+    .login-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(155, 255, 94, 0.4);
+    }
+    
+    .tier-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .resets-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+    
+    @media (max-width: 500px) {
+      .settings-container {
+        padding: 12px;
+      }
+      
+      .avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 28px;
+      }
+      
+      .user-name {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <div class="settings-header">
+      <span></span>
+      <span class="settings-title">Settings</span>
+      <button class="close-btn" onclick="window.location.href='/app'">&times;</button>
+    </div>
+    
+    <div id="logged-in-view" style="display: none;">
+      <div class="profile-section">
+        <div class="avatar" id="user-avatar">YU</div>
+        <div class="user-name" id="user-name">Yonoo User</div>
+        <div class="user-id" id="user-id">user123</div>
+        <button class="edit-profile-btn">Edit profile</button>
+      </div>
+      
+      <div class="usage-section">
+        <div class="usage-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20V10"/>
+            <path d="M18 20V4"/>
+            <path d="M6 20v-4"/>
+          </svg>
+          Weekly Usage
+        </div>
+        <div class="usage-row">
+          <span class="usage-label">Chats</span>
+          <span class="usage-value" id="chats-usage">0 / 50</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill ok" id="chats-progress" style="width: 0%"></div>
+        </div>
+        <div class="usage-row" style="margin-top: 16px;">
+          <span class="usage-label">Images</span>
+          <span class="usage-value" id="images-usage">0 / 10</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill ok" id="images-progress" style="width: 0%"></div>
+        </div>
+        <div class="resets-text" id="reset-text">Resets every Monday</div>
+      </div>
+      
+      <div id="upgrade-banner" class="upgrade-banner" style="display: none;">
+        <h3>Upgrade for more</h3>
+        <p>Get unlimited chats and more images with a subscription</p>
+        <a href="/pricing" class="upgrade-btn">View Plans</a>
+      </div>
+      
+      <div class="section-title">Account</div>
+      <ul class="menu-list">
+        <li class="menu-item">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <div class="menu-content">
+            <div class="menu-label">Email</div>
+            <div class="menu-value" id="user-email">user@example.com</div>
+          </div>
+        </li>
+        <li class="menu-item" onclick="window.location.href='/pricing'">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <div class="menu-content">
+            <div class="menu-label">Subscription</div>
+          </div>
+          <div class="tier-info">
+            <span class="subscription-badge badge-free" id="subscription-badge">Free</span>
+            <span class="menu-arrow">›</span>
+          </div>
+        </li>
+        <li class="menu-item" onclick="window.location.href='/pricing'">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          <div class="menu-content">
+            <div class="menu-label">Upgrade to Yonoo Pro</div>
+          </div>
+          <span class="menu-arrow">›</span>
+        </li>
+      </ul>
+      
+      <div class="section-title">Settings</div>
+      <ul class="menu-list">
+        <li class="menu-item">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <div class="menu-content">
+            <div class="menu-label">Notifications</div>
+          </div>
+          <span class="menu-arrow">›</span>
+        </li>
+        <li class="menu-item">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <div class="menu-content">
+            <div class="menu-label">Preferences</div>
+          </div>
+          <span class="menu-arrow">›</span>
+        </li>
+        <li class="menu-item" onclick="window.location.href='/family-dashboard'">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <div class="menu-content">
+            <div class="menu-label">Family</div>
+          </div>
+          <span class="menu-arrow">›</span>
+        </li>
+      </ul>
+      
+      <button class="logout-btn" onclick="logout()">Log out</button>
+    </div>
+    
+    <div id="not-logged-in-view" class="not-logged-in">
+      <div class="avatar" style="margin: 0 auto 24px;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <h2>Sign in to Yonoo</h2>
+      <p>Access your account settings and subscription</p>
+      <a href="/auth" class="login-btn">Sign In</a>
+      <a href="/app" class="back-link">← Back to Yonoo</a>
+    </div>
+  </div>
+  
+  <script>
+    const TIER_LIMITS = {
+      free: { chats: 50, images: 10 },
+      student: { chats: 100, images: 20 },
+      one: { chats: Infinity, images: 50 },
+      family: { chats: Infinity, images: 100 },
+      pro: { chats: Infinity, images: 200 }
+    };
+    
+    const TIER_NAMES = {
+      free: 'Free',
+      student: 'Student',
+      one: 'One',
+      family: 'Family',
+      pro: 'Pro'
+    };
+    
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (res.ok) {
+          const user = await res.json();
+          showLoggedInView(user);
+        } else {
+          showNotLoggedInView();
+        }
+      } catch (err) {
+        showNotLoggedInView();
+      }
+    }
+    
+    function showLoggedInView(user) {
+      document.getElementById('logged-in-view').style.display = 'block';
+      document.getElementById('not-logged-in-view').style.display = 'none';
+      
+      const name = user.name || user.email.split('@')[0];
+      const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+      
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-name').textContent = name;
+      document.getElementById('user-id').textContent = user.email.split('@')[0];
+      document.getElementById('user-email').textContent = user.email;
+      
+      const tier = user.subscription_tier || 'free';
+      const badge = document.getElementById('subscription-badge');
+      badge.textContent = TIER_NAMES[tier] || 'Free';
+      badge.className = 'subscription-badge badge-' + tier;
+      
+      updateUsage(user, tier);
+      
+      if (tier === 'free') {
+        document.getElementById('upgrade-banner').style.display = 'block';
+      }
+    }
+    
+    function updateUsage(user, tier) {
+      const limits = TIER_LIMITS[tier] || TIER_LIMITS.free;
+      const chatsUsed = user.weekly_chats || 0;
+      const imagesUsed = user.weekly_images || 0;
+      
+      const chatsUsage = document.getElementById('chats-usage');
+      const imagesUsage = document.getElementById('images-usage');
+      const chatsProgress = document.getElementById('chats-progress');
+      const imagesProgress = document.getElementById('images-progress');
+      
+      if (limits.chats === Infinity) {
+        chatsUsage.textContent = chatsUsed + ' (Unlimited)';
+        chatsUsage.className = 'usage-value unlimited';
+        chatsProgress.style.width = '100%';
+        chatsProgress.className = 'progress-fill ok';
+      } else {
+        const chatsPercent = Math.min((chatsUsed / limits.chats) * 100, 100);
+        chatsUsage.textContent = chatsUsed + ' / ' + limits.chats;
+        chatsProgress.style.width = chatsPercent + '%';
+        
+        if (chatsPercent >= 90) {
+          chatsUsage.className = 'usage-value critical';
+          chatsProgress.className = 'progress-fill critical';
+        } else if (chatsPercent >= 70) {
+          chatsUsage.className = 'usage-value warning';
+          chatsProgress.className = 'progress-fill warning';
+        } else {
+          chatsUsage.className = 'usage-value ok';
+          chatsProgress.className = 'progress-fill ok';
+        }
+      }
+      
+      if (limits.images === Infinity) {
+        imagesUsage.textContent = imagesUsed + ' (Unlimited)';
+        imagesUsage.className = 'usage-value unlimited';
+        imagesProgress.style.width = '100%';
+        imagesProgress.className = 'progress-fill ok';
+      } else {
+        const imagesPercent = Math.min((imagesUsed / limits.images) * 100, 100);
+        imagesUsage.textContent = imagesUsed + ' / ' + limits.images;
+        imagesProgress.style.width = imagesPercent + '%';
+        
+        if (imagesPercent >= 90) {
+          imagesUsage.className = 'usage-value critical';
+          imagesProgress.className = 'progress-fill critical';
+        } else if (imagesPercent >= 70) {
+          imagesUsage.className = 'usage-value warning';
+          imagesProgress.className = 'progress-fill warning';
+        } else {
+          imagesUsage.className = 'usage-value ok';
+          imagesProgress.className = 'progress-fill ok';
+        }
+      }
+    }
+    
+    function showNotLoggedInView() {
+      document.getElementById('logged-in-view').style.display = 'none';
+      document.getElementById('not-logged-in-view').style.display = 'block';
+    }
+    
+    async function logout() {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = '/';
+      } catch (err) {
+        console.error('Logout error:', err);
+        window.location.href = '/';
+      }
+    }
+    
+    checkAuth();
+  </script>
+</body>
+</html>
