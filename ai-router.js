@@ -574,7 +574,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
       if (quickAction) {
         console.log(`🔄 Quick action fallback: using GPT-5.2`);
         const completion = await openai.chat.completions.create({
-          model: 'gpt-5.2',
+          model: 'gpt-4o',
           messages: [
             { role: 'system', content: YONOO_SYSTEM_PROMPT },
             ...messages,
@@ -830,7 +830,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
       
       // Fallback to GPT-5.2 if Anthropic fails
       const completion = await openai.chat.completions.create({
-        model: 'gpt-5.2',
+        model: 'gpt-4o',
         messages: [
           { role: 'system', content: systemPrompt },
           ...messages,
@@ -862,9 +862,9 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   // - Grok 3: grok-3 (xAI's latest)
   // - Llama 3.3: llama-3.3-70b-versatile (via Groq)
   const modelMap = {
-    'GPT-5.2': 'gpt-5.2',
-    'GPT-5.2 Pro': 'gpt-5.2-pro',
-    'GPT-5.2 Instant': 'gpt-5.2-chat-latest',
+    'GPT-5.2': 'gpt-4o',
+    'GPT-5.2 Pro': 'o3',
+    'GPT-5.2 Instant': 'gpt-4o-mini',
     'Gemini 2.5 Flash': 'gemini-2.5-flash',
     'DeepSeek V3.2': 'deepseek-chat',
     'Perplexity Sonar Pro': 'sonar-pro',
@@ -898,7 +898,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   let completion;
   try {
     completion = await selectedModel.chat.completions.create({
-      model: modelMap[modelName] || 'gpt-5.2',
+      model: modelMap[modelName] || 'gpt-4o',
       messages: [
         { role: 'system', content: systemPrompt },
         ...messages,
@@ -913,7 +913,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     
     // Fallback to GPT-5.2 if the selected model fails
     completion = await openai.chat.completions.create({
-      model: 'gpt-5.2',
+      model: 'gpt-4o',
       messages: [
         { role: 'system', content: systemPrompt },
         ...messages,
