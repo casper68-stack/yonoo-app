@@ -10,6 +10,7 @@ import { getOrCreateUser, updateUserTier, getOrCreateUsage, incrementUsage, veri
 import { routeAI, getLimitsForTier, PROVIDER_STATUS, COMPOSER_MODE_CONFIG } from './ai-router.js';
 import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup } from './db/family-helpers.js';
 import { registerUser, loginUser, createSession, validateSession, destroySession, generatePasswordResetToken, resetPassword, getUserById, cleanupExpiredSessions } from './db/auth-helpers.js';
+import { sendSubscriptionConfirmation, sendWelcomeEmail } from './db/email-helpers.js';
 import cookieParser from 'cookie-parser';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -188,9 +189,20 @@ app.post(
           );
           
           // If this is a Family plan purchase, create a family group
+          let inviteCode = null;
           if (tier === 'family') {
             const familyResult = await createFamilyGroup(dbPool, parseInt(userId), session.subscription);
-            console.log(`✅ Family group created for user ${userId} - Invite code: ${familyResult.inviteCode}`);
+            inviteCode = familyResult.inviteCode;
+            console.log(`✅ Family group created for user ${userId} - Invite code: ${inviteCode}`);
+          }
+          
+          // Send branded confirmation email via Resend
+          try {
+            const userName = session.metadata?.userName || session.customer_details?.name || null;
+            await sendSubscriptionConfirmation(email, userName, tier, inviteCode);
+            console.log(`📧 Confirmation email sent to ${email}`);
+          } catch (emailError) {
+            console.error(`⚠️ Failed to send confirmation email: ${emailError.message}`);
           }
           
           console.log(`✅ User ${userId} (${email}) upgraded to ${tier} - Subscription: ${session.subscription}`);
@@ -351,6 +363,16 @@ app.post('/api/auth/register', async (req, res) => {
       sameSite: 'lax',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
+    
+    // Send welcome email to new users
+    if (result.isNew) {
+      try {
+        await sendWelcomeEmail(email, name || email.split('@')[0]);
+        console.log(`📧 Welcome email sent to ${email}`);
+      } catch (emailError) {
+        console.error(`⚠️ Failed to send welcome email: ${emailError.message}`);
+      }
+    }
     
     res.status(201).json({
       success: true,

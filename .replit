@@ -1,5 +1,5 @@
 entrypoint = "index.js"
-modules = ["nodejs-22", "postgresql-16"]
+modules = ["nodejs-22", "postgresql-16", "python-3.11"]
 hidden = [".config", "package-lock.json"]
 
 [gitHubImport]
@@ -16,6 +16,7 @@ ignorePorts = false
 
 [agent]
 expertMode = true
+integrations = ["resend:1.0.0"]
 
 [[ports]]
 localPort = 3000
