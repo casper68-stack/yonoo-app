@@ -600,7 +600,14 @@ function addMessage(role, content, modelName = null, modelId = null, sources = n
     
     const contentDiv = document.createElement('div');
     contentDiv.className = 'message-content';
-    contentDiv.textContent = content;
+    // Format content: escape HTML, convert newlines to <br>, and render markdown-style bold
+    const formattedContent = content
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\n/g, '<br>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    contentDiv.innerHTML = formattedContent;
     
     wrapperDiv.appendChild(contentDiv);
     
