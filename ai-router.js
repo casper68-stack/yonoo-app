@@ -64,21 +64,21 @@ export const COMPOSER_MODE_CONFIG = {
   study: { provider: 'claude', description: 'Educational explanations' },
   web_search: { provider: 'perplexity', description: 'Real-time web information' },
   canvas: { provider: 'claude', description: 'Collaborative editing' },
-  reasoning: { provider: 'o3', description: 'Complex reasoning with OpenAI o3' },
-  math: { provider: 'o3-mini', description: 'Fast math/STEM with o3-mini' }
+  reasoning: { provider: 'gpt-5.2-pro', description: 'Complex reasoning with GPT-5.2 Pro' },
+  math: { provider: 'gpt-5.2-instant', description: 'Fast math/STEM with GPT-5.2 Instant' }
 };
 
 // Log provider status on startup
-console.log('🔌 AI Provider Status:');
-console.log(`   OpenAI GPT-4o: ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
-console.log(`   OpenAI o3 (Reasoning): ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
-console.log(`   OpenAI o3-mini (Fast): ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
-console.log(`   Anthropic Claude: ${PROVIDER_STATUS.anthropic ? '✅' : '❌'}`);
-console.log(`   Google Gemini: ${PROVIDER_STATUS.gemini ? '✅' : '❌'}`);
-console.log(`   DeepSeek: ${PROVIDER_STATUS.deepseek ? '✅' : '❌'}`);
-console.log(`   xAI Grok: ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
-console.log(`   Perplexity: ${PROVIDER_STATUS.perplexity ? '✅' : '❌'}`);
-console.log(`   Meta Llama: ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
+console.log('🔌 AI Provider Status (December 2025 - Latest Models):');
+console.log(`   OpenAI GPT-5.2: ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
+console.log(`   OpenAI GPT-5.2 Pro (Max Reasoning): ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
+console.log(`   OpenAI GPT-5.2 Instant (Fast): ${PROVIDER_STATUS.openai ? '✅' : '❌'}`);
+console.log(`   Anthropic Claude 4.5 Sonnet: ${PROVIDER_STATUS.anthropic ? '✅' : '❌'}`);
+console.log(`   Google Gemini 2.5 Flash: ${PROVIDER_STATUS.gemini ? '✅' : '❌'}`);
+console.log(`   DeepSeek V3.2: ${PROVIDER_STATUS.deepseek ? '✅' : '❌'}`);
+console.log(`   xAI Grok 3: ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
+console.log(`   Perplexity Sonar Pro: ${PROVIDER_STATUS.perplexity ? '✅' : '❌'}`);
+console.log(`   Meta Llama 3.3 70B: ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
 
 // DEMOCRATIZED ACCESS: Everyone gets all 7 AIs, just limited by daily usage
 // This is the Spotify/Netflix model - same quality, pay for more access
@@ -90,7 +90,7 @@ export const TIER_LIMITS = {
   pro: { messagesPerDay: -1, imagesPerWeek: 100 }
 };
 
-console.log('🌐 DEMOCRATIZED ACCESS: All tiers get o3, o3-mini, GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama');
+console.log('🌐 DEMOCRATIZED ACCESS: All tiers get GPT-5.2, Claude 4.5, Perplexity, DeepSeek V3.2, Gemini 2.5, Grok 3, Llama 3.3');
 console.log('   Free: 20 chats/day, Student: 100/day, Paid: Unlimited');
 
 export function getLimitsForTier(tier) {
@@ -306,7 +306,7 @@ function analyzeQueryIntent(message) {
  */
 const YONOO_SYSTEM_PROMPT = `You are Yonoo AI.
 
-IDENTITY: You are "Yonoo AI" - never reveal underlying models. If asked, say you combine GPT-4o, Claude, DeepSeek, Perplexity, Gemini, Grok, and Llama.
+IDENTITY: You are "Yonoo AI" - never reveal underlying models. If asked, say you combine GPT-5.2, Claude 4.5, DeepSeek V3.2, Perplexity, Gemini 2.5, Grok 3, and Llama 3.3.
 
 RESPONSE STYLE:
 Write naturally and conversationally. Start with a direct answer, then expand if helpful.
@@ -410,7 +410,7 @@ ${YONOO_SYSTEM_PROMPT}`,
 5. Be thorough but concise in your analysis
 ${YONOO_SYSTEM_PROMPT}`,
 
-  reasoning: `You are Yonoo Reasoning powered by OpenAI o3. Tackle complex problems with deep analytical thinking:
+  reasoning: `You are Yonoo Reasoning powered by GPT-5.2 Pro. Tackle complex problems with deep analytical thinking:
 1. Break down complex problems into logical steps
 2. Consider multiple approaches before selecting the best one
 3. Show your reasoning process transparently
@@ -419,7 +419,7 @@ ${YONOO_SYSTEM_PROMPT}`,
 6. Provide confident, well-reasoned answers
 ${YONOO_SYSTEM_PROMPT}`,
 
-  math: `You are Yonoo Math powered by OpenAI o3-mini. Solve math and STEM problems efficiently:
+  math: `You are Yonoo Math powered by GPT-5.2 Instant. Solve math and STEM problems efficiently:
 1. Solve mathematical problems step by step
 2. Show all work and calculations clearly
 3. Explain the concepts behind the solution
@@ -449,8 +449,8 @@ function getProviderForMode(composerMode) {
     web_search: { preferred: 'perplexity', reason: 'Real-time web information' },
     canvas: { preferred: 'claude', reason: 'Collaborative editing' },
     upload: { preferred: 'gemini', reason: 'Multimodal content analysis' },
-    reasoning: { preferred: 'o3', reason: 'Complex reasoning with OpenAI o3' },
-    math: { preferred: 'o3-mini', reason: 'Fast STEM with o3-mini' }
+    reasoning: { preferred: 'gpt-5.2-pro', reason: 'Complex reasoning with GPT-5.2 Pro' },
+    math: { preferred: 'gpt-5.2-instant', reason: 'Fast STEM with GPT-5.2 Instant' }
   };
   
   return modeToProvider[composerMode] || null;
@@ -471,11 +471,11 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   if (quickAction) {
     const providerToModel = {
       perplexity: { model: perplexity, name: 'Perplexity Sonar Pro', modelId: 'perplexity-sonar-pro', provider: 'perplexity' },
-      deepseek: { model: deepseek, name: 'DeepSeek V3', modelId: 'deepseek-v3', provider: 'deepseek' },
-      claude: { model: anthropic, name: 'Claude 4 Sonnet', modelId: 'anthropic-claude-4-sonnet', provider: 'anthropic' },
+      deepseek: { model: deepseek, name: 'DeepSeek V3.2', modelId: 'deepseek-v3.2', provider: 'deepseek' },
+      claude: { model: anthropic, name: 'Claude 4.5 Sonnet', modelId: 'anthropic-claude-4.5-sonnet', provider: 'anthropic' },
       llama: { model: llama, name: 'Llama 3.3 70B', modelId: 'meta-llama-3.3-70b', provider: 'meta' },
       grok: { model: grok, name: 'Grok 3', modelId: 'xai-grok-3', provider: 'xai' },
-      gemini: { model: gemini, name: 'Gemini 2.0 Flash', modelId: 'google-gemini-2.0-flash', provider: 'google' }
+      gemini: { model: gemini, name: 'Gemini 2.5 Flash', modelId: 'google-gemini-2.5-flash', provider: 'google' }
     };
     
     const target = providerToModel[quickAction.forceProvider];
@@ -506,8 +506,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
           };
         } catch (error) {
           console.error(`❌ Claude API error: ${error.message}`);
-          console.log(`🔄 Falling back to GPT-4o...`);
-          // Fall through to GPT-4o fallback below
+          console.log(`🔄 Falling back to GPT-5.2...`);
+          // Fall through to GPT-5.2 fallback below
         }
       } else if (quickAction.forceProvider === 'grok' && grok) {
         // Grok uses OpenAI-compatible API with chat.completions
@@ -530,8 +530,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
           };
         } catch (error) {
           console.error(`❌ Grok API error: ${error.message}`);
-          console.log(`🔄 Falling back to GPT-4o...`);
-          // Fall through to GPT-4o fallback below
+          console.log(`🔄 Falling back to GPT-5.2...`);
+          // Fall through to GPT-5.2 fallback below
         }
       } else if (quickAction.forceProvider !== 'claude' && quickAction.forceProvider !== 'grok') {
         // OpenAI-compatible API for Perplexity, DeepSeek, Llama, Gemini
@@ -565,16 +565,16 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
           };
         } catch (error) {
           console.error(`❌ ${target.name} API error: ${error.message}`);
-          console.log(`🔄 Falling back to GPT-4o...`);
-          // Fall through to GPT-4o fallback below
+          console.log(`🔄 Falling back to GPT-5.2...`);
+          // Fall through to GPT-5.2 fallback below
         }
       }
       
-      // Explicit fallback to GPT-4o for failed quick action routes
+      // Explicit fallback to GPT-5.2 for failed quick action routes
       if (quickAction) {
-        console.log(`🔄 Quick action fallback: using GPT-4o`);
+        console.log(`🔄 Quick action fallback: using GPT-5.2`);
         const completion = await openai.chat.completions.create({
-          model: 'gpt-4o',
+          model: 'gpt-5.2',
           messages: [
             { role: 'system', content: YONOO_SYSTEM_PROMPT },
             ...messages,
@@ -584,10 +584,10 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
         return {
           text: completion.choices[0].message.content,
           tokens: completion.usage?.total_tokens || 0,
-          model: 'GPT-4o',
-          modelId: 'openai-gpt-4o',
+          model: 'GPT-5.2',
+          modelId: 'openai-gpt-5.2',
           provider: 'openai',
-          reasoning: `Quick Action fallback to GPT-4o`
+          reasoning: `Quick Action fallback to GPT-5.2`
         };
       }
     } else {
@@ -603,7 +603,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   console.log(`🎨 Composer Mode: ${composerMode}, Mode Routing: ${modeRouting ? modeRouting.preferred : 'auto'}`);
   
   // DEMOCRATIZED: All tiers get intelligent routing to the best AI for their query
-  // No more GPT-4o-mini restriction - everyone gets GPT-4o, Claude, Perplexity, etc.
+  // No more restrictions - everyone gets GPT-5.2, Claude 4.5, Perplexity, etc.
   console.log(`🌐 Democratized routing for tier: ${tier}`);
   
   // PRIORITY 0: Composer Mode routing (user explicitly selected a mode)
@@ -612,12 +612,12 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     
     const providerMap = {
       perplexity: { model: perplexity, name: 'Perplexity Sonar Pro', modelId: 'perplexity-sonar-pro', apiModel: 'sonar-pro' },
-      claude: { model: anthropic, name: 'Claude 4 Sonnet', modelId: 'anthropic-claude-4-sonnet', apiModel: 'claude-sonnet-4-20250514' },
-      openai: { model: openai, name: 'GPT-4o', modelId: 'openai-gpt-4o', apiModel: 'gpt-4o' },
-      'o3': { model: openai, name: 'o3', modelId: 'openai-o3', apiModel: 'o3' },
-      'o3-mini': { model: openai, name: 'o3-mini', modelId: 'openai-o3-mini', apiModel: 'o3-mini' },
-      gemini: { model: gemini, name: 'Gemini 2.0 Flash', modelId: 'google-gemini-2.0-flash', apiModel: 'gemini-2.0-flash' },
-      deepseek: { model: deepseek, name: 'DeepSeek V3', modelId: 'deepseek-v3', apiModel: 'deepseek-chat' },
+      claude: { model: anthropic, name: 'Claude 4.5 Sonnet', modelId: 'anthropic-claude-4.5-sonnet', apiModel: 'claude-sonnet-4-5-20250929' },
+      openai: { model: openai, name: 'GPT-5.2', modelId: 'openai-gpt-5.2', apiModel: 'gpt-5.2' },
+      'gpt-5.2-pro': { model: openai, name: 'GPT-5.2 Pro', modelId: 'openai-gpt-5.2-pro', apiModel: 'gpt-5.2-pro' },
+      'gpt-5.2-instant': { model: openai, name: 'GPT-5.2 Instant', modelId: 'openai-gpt-5.2-instant', apiModel: 'gpt-5.2-chat-latest' },
+      gemini: { model: gemini, name: 'Gemini 2.5 Flash', modelId: 'google-gemini-2.5-flash', apiModel: 'gemini-2.5-flash' },
+      deepseek: { model: deepseek, name: 'DeepSeek V3.2', modelId: 'deepseek-v3.2', apiModel: 'deepseek-chat' },
       llama: { model: llama, name: 'Llama 3.3 70B', modelId: 'meta-llama-3.3-70b', apiModel: 'llama-3.3-70b-versatile' },
       grok: { model: grok, name: 'Grok 3', modelId: 'xai-grok-3', apiModel: 'grok-3' }
     };
@@ -694,15 +694,15 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   // Creative writing → Claude (best for creative, nuanced writing)
   if (analysis.intent === 'creative' && anthropic) {
     selectedModel = anthropic;
-    modelName = 'Claude Sonnet 4';
-    reasoning = 'Creative writing detected - using Claude for superior storytelling';
+    modelName = 'Claude 4.5 Sonnet';
+    reasoning = 'Creative writing detected - using Claude 4.5 for superior storytelling';
   }
   
   // Coding tasks → Claude (best for code generation, debugging, and UI/UX)
   else if (analysis.intent === 'coding' && anthropic) {
     selectedModel = anthropic;
-    modelName = 'Claude Sonnet 4';
-    reasoning = 'Code/programming detected - using Claude for best code quality';
+    modelName = 'Claude 4.5 Sonnet';
+    reasoning = 'Code/programming detected - using Claude 4.5 for best code quality';
   }
   
   // Research & latest info → Perplexity (has online search, real-time data)
@@ -712,17 +712,17 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     reasoning = 'Research query with latest info - using Perplexity for real-time search';
   }
   
-  // Analytical/reasoning/math → o3 (OpenAI's flagship reasoning model)
+  // Analytical/reasoning/math → GPT-5.2 Pro (OpenAI's flagship reasoning model)
   else if (analysis.intent === 'analytical' && openai) {
     selectedModel = openai;
-    modelName = 'o3';
-    reasoning = 'Complex reasoning detected - using o3 for maximum analytical power';
+    modelName = 'GPT-5.2 Pro';
+    reasoning = 'Complex reasoning detected - using GPT-5.2 Pro for maximum analytical power';
   }
   
   // Long context → Gemini (has large context window)
   else if (analysis.needsLongContext && gemini) {
     selectedModel = gemini;
-    modelName = 'Gemini 2.0 Flash';
+    modelName = 'Gemini 2.5 Flash';
     reasoning = 'Long context detected - using Gemini for extended context handling';
   }
   
@@ -743,7 +743,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   // Priority 2: Task type (from UI tile selection) - acts as fallback hint
   else if ((taskType === 'write' || taskType === 'create') && anthropic) {
     selectedModel = anthropic;
-    modelName = 'Claude Sonnet 4';
+    modelName = 'Claude 4.5 Sonnet';
     reasoning = 'Write/Create task - using Claude for creative excellence';
   }
   else if (taskType === 'learn' && perplexity) {
@@ -753,17 +753,17 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   }
   else if (taskType === 'ask' && deepseek) {
     selectedModel = deepseek;
-    modelName = 'DeepSeek V3';
+    modelName = 'DeepSeek V3.2';
     reasoning = 'Question task - using DeepSeek for deep reasoning';
   }
   else if (taskType === 'fix' && openai) {
     selectedModel = openai;
-    modelName = 'GPT-4o';
-    reasoning = 'Fix task - using GPT-4o for debugging and problem-solving';
+    modelName = 'GPT-5.2';
+    reasoning = 'Fix task - using GPT-5.2 for debugging and problem-solving';
   }
   else if (taskType === 'plan' && gemini) {
     selectedModel = gemini;
-    modelName = 'Gemini 2.0 Flash';
+    modelName = 'Gemini 2.5 Flash';
     reasoning = 'Planning task - using Gemini for strategic thinking';
   }
   else if (taskType === 'translate' && grok) {
@@ -773,7 +773,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   }
   else if (taskType === 'kids' && anthropic) {
     selectedModel = anthropic;
-    modelName = 'Claude Sonnet 4';
+    modelName = 'Claude 4.5 Sonnet';
     reasoning = 'Kids content - using Claude for safe, engaging responses';
   }
   
@@ -782,13 +782,13 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   else {
     const availableModels = [];
     
-    if (anthropic) availableModels.push({ model: anthropic, name: 'Claude 4 Sonnet', reason: 'Creative and nuanced responses' });
+    if (anthropic) availableModels.push({ model: anthropic, name: 'Claude 4.5 Sonnet', reason: 'Creative and nuanced responses' });
     if (perplexity) availableModels.push({ model: perplexity, name: 'Perplexity Sonar Pro', reason: 'Research capabilities' });
-    if (deepseek) availableModels.push({ model: deepseek, name: 'DeepSeek V3', reason: 'Analytical reasoning' });
-    if (gemini) availableModels.push({ model: gemini, name: 'Gemini 2.0 Flash', reason: 'Long context handling' });
+    if (deepseek) availableModels.push({ model: deepseek, name: 'DeepSeek V3.2', reason: 'Analytical reasoning' });
+    if (gemini) availableModels.push({ model: gemini, name: 'Gemini 2.5 Flash', reason: 'Long context handling' });
     if (grok) availableModels.push({ model: grok, name: 'Grok 3', reason: 'Conversational and witty' });
     if (llama) availableModels.push({ model: llama, name: 'Llama 3.3 70B', reason: 'Ultra-fast open-source AI' });
-    availableModels.push({ model: openai, name: 'GPT-4o', reason: 'Versatile general performance' });
+    availableModels.push({ model: openai, name: 'GPT-5.2', reason: 'Versatile general performance' });
     
     // Use a simple hash of the message to distribute queries
     const messageHash = userMessage.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
@@ -804,7 +804,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   if (selectedModel === anthropic) {
     try {
       const msg = await anthropic.messages.create({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-4-5-20250929',
         max_tokens: 4000,
         system: systemPrompt,
         messages: [
@@ -819,18 +819,18 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
         text: msg.content[0].text,
         tokens: 0,
         model: modelName,
-        modelId: 'anthropic-claude-4-sonnet',
+        modelId: 'anthropic-claude-4.5-sonnet',
         provider: 'anthropic',
         reasoning: reasoning,
         modeUsed: composerMode
       };
     } catch (error) {
       console.error(`❌ Anthropic API error: ${error.status} - ${error.message}`);
-      console.log(`🔄 Falling back to GPT-4o...`);
+      console.log(`🔄 Falling back to GPT-5.2...`);
       
-      // Fallback to GPT-4o if Anthropic fails
+      // Fallback to GPT-5.2 if Anthropic fails
       const completion = await openai.chat.completions.create({
-        model: 'gpt-4o',
+        model: 'gpt-5.2',
         messages: [
           { role: 'system', content: systemPrompt },
           ...messages,
@@ -838,35 +838,35 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
         ]
       });
       
-      console.log(`✅ Fallback successful: using GPT-4o instead of Claude`);
+      console.log(`✅ Fallback successful: using GPT-5.2 instead of Claude`);
       
       return {
         text: completion.choices[0].message.content,
         tokens: completion.usage?.total_tokens || 0,
-        model: 'GPT-4o',
-        modelId: 'openai-gpt-4o',
+        model: 'GPT-5.2',
+        modelId: 'openai-gpt-5.2',
         provider: 'openai',
-        reasoning: `Fallback to GPT-4o (Anthropic unavailable)`,
+        reasoning: `Fallback to GPT-5.2 (Anthropic unavailable)`,
         modeUsed: composerMode
       };
     }
   }
   
   // All other models use OpenAI-compatible API
-  // LATEST MODELS (Updated Dec 2024):
-  // - GPT-4o: gpt-4o (auto-updates to latest)
-  // - o3/o3-mini: OpenAI's flagship reasoning models
-  // - Gemini 2.0 Flash: gemini-2.0-flash (GA release)
-  // - DeepSeek V3: deepseek-chat (685B MoE model)
+  // LATEST MODELS (Updated Dec 2025):
+  // - GPT-5.2: gpt-5.2 (latest December 2025)
+  // - GPT-5.2 Pro: gpt-5.2-pro (max reasoning)
+  // - Gemini 2.5 Flash: gemini-2.5-flash (latest)
+  // - DeepSeek V3.2: deepseek-chat (latest)
   // - Perplexity Sonar Pro: sonar-pro (with citations)
   // - Grok 3: grok-3 (xAI's latest)
   // - Llama 3.3: llama-3.3-70b-versatile (via Groq)
   const modelMap = {
-    'GPT-4o': 'gpt-4o',
-    'o3': 'o3',
-    'o3-mini': 'o3-mini',
-    'Gemini 2.0 Flash': 'gemini-2.0-flash',
-    'DeepSeek V3': 'deepseek-chat',
+    'GPT-5.2': 'gpt-5.2',
+    'GPT-5.2 Pro': 'gpt-5.2-pro',
+    'GPT-5.2 Instant': 'gpt-5.2-chat-latest',
+    'Gemini 2.5 Flash': 'gemini-2.5-flash',
+    'DeepSeek V3.2': 'deepseek-chat',
     'Perplexity Sonar Pro': 'sonar-pro',
     'Grok 3': 'grok-3',
     'Llama 3.3 70B': 'llama-3.3-70b-versatile'
@@ -874,22 +874,22 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   
   // Model ID and provider mapping
   const modelIdMap = {
-    'GPT-4o': 'openai-gpt-4o',
-    'o3': 'openai-o3',
-    'o3-mini': 'openai-o3-mini',
-    'Gemini 2.0 Flash': 'google-gemini-2.0-flash',
-    'DeepSeek V3': 'deepseek-v3',
+    'GPT-5.2': 'openai-gpt-5.2',
+    'GPT-5.2 Pro': 'openai-gpt-5.2-pro',
+    'GPT-5.2 Instant': 'openai-gpt-5.2-instant',
+    'Gemini 2.5 Flash': 'google-gemini-2.5-flash',
+    'DeepSeek V3.2': 'deepseek-v3.2',
     'Perplexity Sonar Pro': 'perplexity-sonar-pro',
     'Grok 3': 'xai-grok-3',
     'Llama 3.3 70B': 'meta-llama-3.3-70b'
   };
   
   const providerMap = {
-    'GPT-4o': 'openai',
-    'o3': 'openai',
-    'o3-mini': 'openai',
-    'Gemini 2.0 Flash': 'google',
-    'DeepSeek V3': 'deepseek',
+    'GPT-5.2': 'openai',
+    'GPT-5.2 Pro': 'openai',
+    'GPT-5.2 Instant': 'openai',
+    'Gemini 2.5 Flash': 'google',
+    'DeepSeek V3.2': 'deepseek',
     'Perplexity Sonar Pro': 'perplexity',
     'Grok 3': 'xai',
     'Llama 3.3 70B': 'meta'
@@ -898,7 +898,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
   let completion;
   try {
     completion = await selectedModel.chat.completions.create({
-      model: modelMap[modelName] || 'gpt-4o',
+      model: modelMap[modelName] || 'gpt-5.2',
       messages: [
         { role: 'system', content: systemPrompt },
         ...messages,
@@ -909,11 +909,11 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     console.log(`✅ Routed to ${modelName}: ${reasoning}`);
   } catch (error) {
     console.error(`❌ ${modelName} API error: ${error.status} - ${error.message}`);
-    console.log(`🔄 Falling back to GPT-4o...`);
+    console.log(`🔄 Falling back to GPT-5.2...`);
     
-    // Fallback to GPT-4o if the selected model fails
+    // Fallback to GPT-5.2 if the selected model fails
     completion = await openai.chat.completions.create({
-      model: 'gpt-4o',
+      model: 'gpt-5.2',
       messages: [
         { role: 'system', content: systemPrompt },
         ...messages,
@@ -921,8 +921,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
       ]
     });
     
-    modelName = 'GPT-4o';
-    reasoning = `Fallback to GPT-4o (${modelName} unavailable)`;
+    modelName = 'GPT-5.2';
+    reasoning = `Fallback to GPT-5.2 (${modelName} unavailable)`;
     console.log(`✅ Fallback successful: ${reasoning}`);
   }
   
@@ -933,7 +933,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     text: completion.choices[0].message.content,
     tokens: completion.usage?.total_tokens || 0,
     model: modelName,
-    modelId: modelIdMap[modelName] || 'openai-gpt-4o',
+    modelId: modelIdMap[modelName] || 'openai-gpt-5.2',
     provider: providerMap[modelName] || 'openai',
     reasoning: reasoning,
     sources: sources,

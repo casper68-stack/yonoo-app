@@ -4,9 +4,9 @@
 Yonoo is a web-based AI chat assistant offering specialized help across various task types (General, Write, Learn, Ask, Create, Translate, Plan, Fix, Kids). It features a clean chat interface allowing users to select a task category and interact with a tailored AI. Built as a single-page application with a Node.js/Express backend, Yonoo integrates with multiple frontier AI models (OpenAI, Anthropic, Perplexity, DeepSeek, Gemini, Groq, Llama) to deliver intelligent, context-aware responses. The project's vision is to provide a comprehensive, versatile, and user-friendly AI solution, aiming for significant market presence. It includes a token-based authentication system, a subscription model with a Spotify-style family invite system, and a marketing approach offering 20 free chats/day before requiring signup.
 
 ## Recent Changes (December 2025)
+- **CUTTING-EDGE AI MODELS (Dec 18)**: Updated to the absolute latest AI models - GPT-5.2 (released Dec 11), Claude 4.5 Sonnet, Gemini 2.5 Flash, DeepSeek V3.2, Perplexity Sonar Pro, Grok 3, Llama 3.3. Yonoo is among the first platforms to offer GPT-5.2!
 - **Email/Password Auth System (Dec 17)**: Added complete login/registration system at /auth.html with sessions, bcrypt password hashing, and httpOnly cookies. Endpoints: /api/auth/register, /api/auth/login, /api/auth/logout, /api/auth/me, /api/auth/forgot-password, /api/auth/reset-password
-- **LATEST AI MODELS (Dec 14)**: Added OpenAI o3 (flagship reasoning) and o3-mini (fast STEM) to the model lineup. All models now use the latest API versions.
-- **DEMOCRATIZED ACCESS MODEL**: All users get ALL 9 AI models (o3, o3-mini, GPT-4o, Claude, Perplexity, DeepSeek, Gemini, Grok, Llama). The only difference is daily chat limits - like Spotify/Netflix, everyone gets the same quality, you pay for more access.
+- **DEMOCRATIZED ACCESS MODEL**: All users get ALL frontier AI models (GPT-5.2, Claude 4.5, Perplexity, DeepSeek V3.2, Gemini 2.5, Grok 3, Llama 3.3). The only difference is daily chat limits - like Spotify/Netflix, everyone gets the same quality, you pay for more access.
 - **New Tier Limits**:
   - Free: 20 chats/day, 3 images/month
   - Student: 100 chats/day, 20 images/month  
@@ -70,14 +70,14 @@ The chat input features a "+" button that opens a composer menu with 11 speciali
 - **study**: Educational explanations (routes to Claude)
 - **web_search**: Real-time web information (routes to Perplexity)
 - **canvas**: Collaborative editing (routes to Claude)
-- **reasoning**: Complex analytical problems (routes to o3)
-- **math**: Fast STEM/math solving (routes to o3-mini)
+- **reasoning**: Complex analytical problems (routes to GPT-5.2 Pro)
+- **math**: Fast STEM/math solving (routes to GPT-5.2 Instant)
 
 Each mode changes: routing priority, system prompts (COMPOSER_MODE_PROMPTS in ai-router.js), and response attribution.
 
 ### Attribution System
 Every AI response displays:
-- Model/provider badge (e.g., "GPT-4o via OpenAI")
+- Model/provider badge (e.g., "GPT-5.2 via OpenAI")
 - Active composer mode used
 - One-line routing reasoning explaining why this model was chosen
 
@@ -95,11 +95,11 @@ The project utilizes ES Modules for modern JavaScript. It employs a single-endpo
 ## External Dependencies
 
 ### Third-Party Services
-- **OpenAI API:** For o3, o3-mini, GPT-4o models and DALL-E image generation.
-- **Anthropic API:** For Claude Sonnet 4, Opus 4, Haiku 4 models.
-- **Perplexity AI:** For research and real-time information.
-- **DeepSeek AI:** For analytical and reasoning tasks.
-- **Gemini AI:** For long context window handling and multimodal.
+- **OpenAI API:** For GPT-5.2 (released Dec 11, 2025), GPT-5.2 Pro, GPT-5.2 Instant models and DALL-E image generation.
+- **Anthropic API:** For Claude 4.5 Sonnet model.
+- **Perplexity AI:** For Sonar Pro with real-time web search and citations.
+- **DeepSeek AI:** For DeepSeek V3.2 analytical and reasoning tasks.
+- **Gemini AI:** For Gemini 2.5 Flash with 1M context window and multimodal.
 - **xAI:** For Grok 3 integration.
 - **Groq:** For Llama 3.3 70B integration and ultra-fast inference.
 - **Stripe:** For payment processing, subscription management, and webhooks.
