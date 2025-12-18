@@ -15,6 +15,13 @@ import cookieParser from 'cookie-parser';
 
 const __filename = fileURLToPath(import.meta.url);
 
+// Test admin accounts - always get Pro tier access without needing Stripe subscription
+// Set via environment variable for security (comma-separated emails)
+const TEST_ADMIN_EMAILS = (process.env.TEST_ADMIN_EMAILS || '')
+  .split(',')
+  .map(e => e.trim().toLowerCase())
+  .filter(e => e.length > 0);
+
 /**
  * Sanitize AI Response - Strips markdown headings and fixes bullet formatting
  * This is a failsafe to ensure clean, consistent responses regardless of AI model
@@ -1458,8 +1465,16 @@ app.post("/yonoo/chat", async (req, res) => {
 
     let tier = user.tier || 'free';
     
+    // Test admin accounts always get Pro tier access
+    const isTestAdmin = user.email && TEST_ADMIN_EMAILS.includes(user.email.toLowerCase());
+    if (isTestAdmin) {
+      tier = 'pro';
+      console.log(`👑 Test admin ${user.email} - granted Pro tier access`);
+    }
+    
     // 2. For premium tiers, verify active subscription (security check)
-    if (tier !== 'free' && user.id) {
+    // Skip check for test admin accounts
+    if (tier !== 'free' && user.id && !isTestAdmin) {
       const hasSubscription = await hasActiveSubscription(user.id);
       
       if (!hasSubscription) {
