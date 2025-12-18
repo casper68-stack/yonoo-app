@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yonoo Investor Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/static/images/yonoo-favicon.svg">
+  <style>
+    :root {
+      --bg: #0A0A1A;
+      --bg-alt: #0F0E1F;
+      --bg-card: #1A1830;
+      --bg-elevated: #201E3A;
+      --neon-lime: #9BFF5E;
+      --neon-cyan: #30F6FF;
+      --neon-violet: #A45CFF;
+      --neon-pink: #FF4DED;
+      --text: #F5F8FF;
+      --text-muted: #6B6B85;
+      --border: rgba(255,255,255,0.1);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--neon-lime);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .logo-eyes {
+      display: flex;
+      gap: 6px;
+    }
+    
+    .eye {
+      width: 14px;
+      height: 14px;
+      background: var(--neon-lime);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--neon-lime);
+    }
+    
+    .header-badge {
+      background: linear-gradient(135deg, var(--neon-violet), var(--neon-pink));
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    
+    .last-updated {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    
+    .metric-card {
+      background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(155, 255, 94, 0.1);
+    }
+    
+    .metric-card.highlight {
+      border-color: var(--neon-lime);
+      box-shadow: 0 0 20px rgba(155, 255, 94, 0.15);
+    }
+    
+    .metric-card.cyan {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(48, 246, 255, 0.15);
+    }
+    
+    .metric-card.violet {
+      border-color: var(--neon-violet);
+      box-shadow: 0 0 20px rgba(164, 92, 255, 0.15);
+    }
+    
+    .metric-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .metric-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    
+    .metric-value.lime { color: var(--neon-lime); }
+    .metric-value.cyan { color: var(--neon-cyan); }
+    .metric-value.violet { color: var(--neon-violet); }
+    .metric-value.pink { color: var(--neon-pink); }
+    
+    .metric-subtext {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+    
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: var(--neon-lime);
+      border-radius: 2px;
+    }
+    
+    .tier-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    
+    .tier-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    
+    .tier-name {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    
+    .tier-count {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    
+    .tier-card.free .tier-count { color: var(--text-muted); }
+    .tier-card.student .tier-count { color: var(--neon-cyan); }
+    .tier-card.one .tier-count { color: var(--neon-lime); }
+    .tier-card.family .tier-count { color: var(--neon-violet); }
+    .tier-card.pro .tier-count { color: var(--neon-pink); }
+    
+    .recent-signups {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+    
+    .signup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .signup-row:last-child {
+      border-bottom: none;
+    }
+    
+    .signup-email {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    
+    .signup-tier {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .signup-tier.free { background: rgba(107, 107, 133, 0.2); color: var(--text-muted); }
+    .signup-tier.student { background: rgba(48, 246, 255, 0.2); color: var(--neon-cyan); }
+    .signup-tier.one { background: rgba(155, 255, 94, 0.2); color: var(--neon-lime); }
+    .signup-tier.family { background: rgba(164, 92, 255, 0.2); color: var(--neon-violet); }
+    .signup-tier.pro { background: rgba(255, 77, 237, 0.2); color: var(--neon-pink); }
+    
+    .signup-time {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    
+    .refresh-btn {
+      background: transparent;
+      border: 1px solid var(--neon-lime);
+      color: var(--neon-lime);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .refresh-btn:hover {
+      background: var(--neon-lime);
+      color: var(--bg);
+    }
+    
+    .loading {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    
+    .two-col {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+    
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      body { padding: 16px; }
+      .header { flex-direction: column; gap: 16px; text-align: center; }
+      .metric-value { font-size: 2rem; }
+    }
+    
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+    
+    .back-link:hover {
+      color: var(--neon-lime);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <a href="/" class="back-link">← Back to Yonoo</a>
+        <div class="logo">
+          <span>Yonoo</span>
+          <div class="logo-eyes">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+        </div>
+      </div>
+      <div class="header-badge">Investor Dashboard</div>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span class="last-updated" id="lastUpdated">Loading...</span>
+        <button class="refresh-btn" onclick="loadMetrics()">Refresh</button>
+      </div>
+    </header>
+    
+    <h2 class="section-title">Overview</h2>
+    <div class="metrics-grid">
+      <div class="metric-card highlight">
+        <div class="metric-label">Total Users</div>
+        <div class="metric-value lime" id="totalUsers">-</div>
+        <div class="metric-subtext">Registered + Anonymous visitors</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Registered (with email)</div>
+        <div class="metric-value" id="registeredUsers">-</div>
+        <div class="metric-subtext">Converted to accounts</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Anonymous Visitors</div>
+        <div class="metric-value" id="anonymousVisitors">-</div>
+        <div class="metric-subtext">Testing without email</div>
+      </div>
+      <div class="metric-card cyan">
+        <div class="metric-label">Conversion Rate</div>
+        <div class="metric-value cyan" id="conversionRate">-</div>
+        <div class="metric-subtext">Anonymous → Registered</div>
+      </div>
+    </div>
+    
+    <h2 class="section-title">Engagement</h2>
+    <div class="metrics-grid">
+      <div class="metric-card violet">
+        <div class="metric-label">Total Chats (All Time)</div>
+        <div class="metric-value violet" id="totalChats">-</div>
+        <div class="metric-subtext">AI conversations</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Chats This Week</div>
+        <div class="metric-value" id="weeklyChats">-</div>
+        <div class="metric-subtext">7-day activity</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg Session Duration</div>
+        <div class="metric-value" id="avgSession">-</div>
+        <div class="metric-subtext">Time spent per visit</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Daily Active Users</div>
+        <div class="metric-value" id="dau">-</div>
+        <div class="metric-subtext">Users active today</div>
+      </div>
+    </div>
+    
+    <h2 class="section-title">Growth</h2>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">New Users Today</div>
+        <div class="metric-value lime" id="newUsersToday">-</div>
+        <div class="metric-subtext">Last 24 hours</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Visitors Today</div>
+        <div class="metric-value" id="visitorsToday">-</div>
+        <div class="metric-subtext">Site traffic</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Weekly Growth</div>
+        <div class="metric-value cyan" id="weeklyGrowth">-</div>
+        <div class="metric-subtext">User base growth</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Waitlist Signups</div>
+        <div class="metric-value" id="waitlistCount">-</div>
+        <div class="metric-subtext">Pre-launch interest</div>
+      </div>
+    </div>
+    
+    <div class="two-col">
+      <div>
+        <h2 class="section-title">Users by Tier</h2>
+        <div class="tier-breakdown" id="tierBreakdown">
+          <div class="tier-card free">
+            <div class="tier-name">Free</div>
+            <div class="tier-count" id="tierFree">-</div>
+          </div>
+          <div class="tier-card student">
+            <div class="tier-name">Student</div>
+            <div class="tier-count" id="tierStudent">-</div>
+          </div>
+          <div class="tier-card one">
+            <div class="tier-name">One</div>
+            <div class="tier-count" id="tierOne">-</div>
+          </div>
+          <div class="tier-card family">
+            <div class="tier-name">Family</div>
+            <div class="tier-count" id="tierFamily">-</div>
+          </div>
+          <div class="tier-card pro">
+            <div class="tier-name">Pro</div>
+            <div class="tier-count" id="tierPro">-</div>
+          </div>
+        </div>
+      </div>
+      
+      <div>
+        <h2 class="section-title">Recent Signups</h2>
+        <div class="recent-signups" id="recentSignups">
+          <div class="signup-row">
+            <span class="signup-email">Loading...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function formatNumber(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+      if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+      return num.toString();
+    }
+    
+    function formatTime(date) {
+      const now = new Date();
+      const diff = now - new Date(date);
+      const mins = Math.floor(diff / 60000);
+      const hours = Math.floor(diff / 3600000);
+      const days = Math.floor(diff / 86400000);
+      
+      if (mins < 1) return 'Just now';
+      if (mins < 60) return `${mins}m ago`;
+      if (hours < 24) return `${hours}h ago`;
+      return `${days}d ago`;
+    }
+    
+    async function loadMetrics() {
+      const container = document.querySelector('.container');
+      container.classList.add('loading');
+      
+      try {
+        const res = await fetch('/api/investor/metrics');
+        const data = await res.json();
+        
+        document.getElementById('totalUsers').textContent = formatNumber(data.overview.totalUsers);
+        document.getElementById('registeredUsers').textContent = formatNumber(data.overview.registeredUsers);
+        document.getElementById('anonymousVisitors').textContent = formatNumber(data.overview.anonymousVisitors);
+        document.getElementById('conversionRate').textContent = data.overview.conversionRate + '%';
+        document.getElementById('waitlistCount').textContent = formatNumber(data.overview.waitlistSignups);
+        
+        document.getElementById('totalChats').textContent = formatNumber(data.engagement.totalChatsAllTime);
+        document.getElementById('weeklyChats').textContent = formatNumber(data.engagement.weeklyChats);
+        document.getElementById('avgSession').textContent = data.engagement.avgSessionMinutes + ' min';
+        document.getElementById('dau').textContent = formatNumber(data.engagement.dailyActiveUsers);
+        
+        document.getElementById('newUsersToday').textContent = formatNumber(data.growth.newUsersToday);
+        document.getElementById('visitorsToday').textContent = formatNumber(data.growth.visitorsToday);
+        document.getElementById('weeklyGrowth').textContent = '+' + data.growth.weeklyGrowthPercent + '%';
+        
+        document.getElementById('tierFree').textContent = data.tiers.free || 0;
+        document.getElementById('tierStudent').textContent = data.tiers.student || 0;
+        document.getElementById('tierOne').textContent = data.tiers.one || 0;
+        document.getElementById('tierFamily').textContent = data.tiers.family || 0;
+        document.getElementById('tierPro').textContent = data.tiers.pro || 0;
+        
+        const signupsHtml = data.recentSignups.map(s => `
+          <div class="signup-row">
+            <span class="signup-email">${s.email}</span>
+            <span class="signup-tier ${s.tier}">${s.tier}</span>
+            <span class="signup-time">${formatTime(s.created_at)}</span>
+          </div>
+        `).join('') || '<div class="signup-row"><span class="signup-email">No signups yet</span></div>';
+        
+        document.getElementById('recentSignups').innerHTML = signupsHtml;
+        document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date(data.timestamp).toLocaleTimeString();
+        
+      } catch (error) {
+        console.error('Failed to load metrics:', error);
+      }
+      
+      container.classList.remove('loading');
+    }
+    
+    loadMetrics();
+    setInterval(loadMetrics, 60000);
+  </script>
+</body>
+</html>

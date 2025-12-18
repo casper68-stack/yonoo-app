@@ -1,5 +1,133 @@
 import { i18n } from './translations.js';
 
+// ==================== VISITOR TRACKING ====================
+const VisitorTracker = {
+    VISITOR_ID_KEY: 'yonoo_visitor_id',
+    SESSION_START_KEY: 'yonoo_session_start',
+    CHAT_COUNT_KEY: 'yonoo_session_chats',
+    
+    getVisitorId() {
+        let visitorId = localStorage.getItem(this.VISITOR_ID_KEY);
+        if (!visitorId) {
+            visitorId = 'v_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem(this.VISITOR_ID_KEY, visitorId);
+        }
+        return visitorId;
+    },
+    
+    async startSession() {
+        const visitorId = this.getVisitorId();
+        localStorage.setItem(this.SESSION_START_KEY, Date.now().toString());
+        localStorage.setItem(this.CHAT_COUNT_KEY, '0');
+        
+        try {
+            await fetch('/api/session/log', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId, action: 'start' })
+            });
+            await fetch('/api/visitor/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId, action: 'visit' })
+            });
+        } catch (e) {
+            console.log('Session tracking skipped');
+        }
+    },
+    
+    async trackChat() {
+        const visitorId = this.getVisitorId();
+        const chatCount = parseInt(localStorage.getItem(this.CHAT_COUNT_KEY) || '0') + 1;
+        localStorage.setItem(this.CHAT_COUNT_KEY, chatCount.toString());
+        
+        try {
+            const res = await fetch('/api/visitor/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId, action: 'chat' })
+            });
+            return await res.json();
+        } catch (e) {
+            return { requiresEmail: false };
+        }
+    },
+    
+    async trackImage() {
+        const visitorId = this.getVisitorId();
+        try {
+            const res = await fetch('/api/visitor/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId, action: 'image' })
+            });
+            return await res.json();
+        } catch (e) {
+            return { requiresEmail: false };
+        }
+    },
+    
+    async getLimits() {
+        const visitorId = this.getVisitorId();
+        try {
+            const res = await fetch(`/api/visitor/limits/${visitorId}`);
+            return await res.json();
+        } catch (e) {
+            return { chatsRemaining: 100, imagesRemaining: 10, requiresEmail: false };
+        }
+    },
+    
+    async endSession() {
+        const visitorId = this.getVisitorId();
+        const sessionStart = parseInt(localStorage.getItem(this.SESSION_START_KEY) || Date.now().toString());
+        const duration = Math.round((Date.now() - sessionStart) / 1000);
+        const chats = parseInt(localStorage.getItem(this.CHAT_COUNT_KEY) || '0');
+        
+        try {
+            await fetch('/api/session/log', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId, action: 'end', duration, chats })
+            });
+        } catch (e) {
+            console.log('Session end tracking skipped');
+        }
+    },
+    
+    async convertToUser(userId) {
+        const visitorId = this.getVisitorId();
+        try {
+            await fetch('/api/visitor/convert', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId, userId })
+            });
+        } catch (e) {
+            console.log('Conversion tracking skipped');
+        }
+    }
+};
+
+// Start session tracking
+VisitorTracker.startSession();
+window.addEventListener('beforeunload', () => VisitorTracker.endSession());
+
+// Show email wall when limit reached
+function showEmailWall(message) {
+    const modal = document.getElementById('email-modal');
+    const title = document.getElementById('emailModalTitle');
+    const desc = document.getElementById('emailModalDesc');
+    
+    title.textContent = 'Keep chatting for free!';
+    desc.textContent = message || 'You\'ve used your free chats this week. Enter your email to continue with unlimited access.';
+    modal.style.display = 'flex';
+}
+
+// Check if user is logged in
+function isLoggedIn() {
+    return !!localStorage.getItem('yonoo_user_email') || !!localStorage.getItem('yonoo_user_id');
+}
+
 // Model display labels with provider names
 const MODEL_LABELS = {
   "openai-gpt-4o": "GPT-4o · OpenAI",
@@ -332,6 +460,15 @@ async function sendMessage() {
     
     if (!message) return;
     
+    // Check limits for anonymous users
+    if (!isLoggedIn()) {
+        const limits = await VisitorTracker.getLimits();
+        if (limits.requiresEmail) {
+            showEmailWall('You\'ve used your 100 free chats this week. Sign up to continue with unlimited access to all 7 AI models!');
+            return;
+        }
+    }
+    
     const welcomeMsg = document.querySelector('.welcome-message');
     if (welcomeMsg) {
         welcomeMsg.remove();
@@ -413,10 +550,20 @@ async function sendMessage() {
                 id: assistantMsgId 
             });
             addImageMessage(data.imageUrl, data.model, data.promptUsed, data.mode, assistantMsgId);
+            
+            // Track image usage for anonymous users
+            if (!isLoggedIn()) {
+                VisitorTracker.trackImage();
+            }
         } else {
             // Handle text responses
             conversationHistory.push({ role: 'assistant', content: data.reply, model: data.model, modelId: data.modelId, sources: data.sources, reasoning: data.reasoning, modeUsed: data.modeUsed, id: assistantMsgId });
             addMessage('assistant', data.reply, data.model, data.modelId, data.sources, data.reasoning, data.modeUsed, assistantMsgId);
+            
+            // Track chat usage for anonymous users
+            if (!isLoggedIn()) {
+                VisitorTracker.trackChat();
+            }
         }
         
         ChatState.saveChat(currentChatId, currentTaskType, conversationHistory);

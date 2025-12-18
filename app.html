@@ -1158,9 +1158,13 @@
     <div id="email-modal" class="modal-overlay" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Welcome to Yonoo!</h2>
+                <div class="modal-eyes">
+                    <span class="modal-eye"></span>
+                    <span class="modal-eye"></span>
+                </div>
+                <h2 id="emailModalTitle">Welcome to Yonoo!</h2>
             </div>
-            <p class="modal-description">Enter your email to continue and save your chat history.</p>
+            <p class="modal-description" id="emailModalDesc">Enter your email to continue and save your chat history.</p>
             <div class="modal-form">
                 <input 
                     type="email" 
@@ -1169,11 +1173,148 @@
                     placeholder="your@email.com"
                     autocomplete="email"
                 >
-                <button id="emailModalSubmitBtn" class="modal-signup-btn">Continue</button>
+                <button id="emailModalSubmitBtn" class="modal-signup-btn">Continue Free</button>
             </div>
-            <p class="modal-note">No credit card required • Free forever plan available</p>
+            <p class="modal-note">No credit card required • 100 chats + 10 images/week FREE</p>
+            <div class="modal-benefits">
+                <span class="benefit-item">All 7 frontier AI models</span>
+                <span class="benefit-item">Save chat history</span>
+                <span class="benefit-item">Access everywhere</span>
+            </div>
         </div>
     </div>
+    
+    <style>
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background: linear-gradient(145deg, #1A1830 0%, #201E3A 100%);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            box-shadow: 0 0 60px rgba(155, 255, 94, 0.1);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-eyes {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .modal-eye {
+            width: 20px;
+            height: 20px;
+            background: #9BFF5E;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(155, 255, 94, 0.6);
+            animation: blink 3s infinite;
+        }
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .modal-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #F5F8FF;
+            margin: 0;
+        }
+        .modal-description {
+            color: #A8A8C0;
+            margin: 16px 0 24px;
+            line-height: 1.5;
+        }
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .modal-email-input {
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #F5F8FF;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .modal-email-input:focus {
+            border-color: #9BFF5E;
+        }
+        .modal-signup-btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #9BFF5E 0%, #7BE842 100%);
+            color: #0A0A1A;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .modal-signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(155, 255, 94, 0.3);
+        }
+        .modal-note {
+            color: #6B6B85;
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+        .modal-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        .benefit-item {
+            background: rgba(155, 255, 94, 0.1);
+            color: #9BFF5E;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .usage-indicator {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            background: rgba(26, 24, 48, 0.95);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            z-index: 100;
+            display: none;
+        }
+        .usage-indicator.visible { display: block; }
+        .usage-indicator .usage-text { color: #A8A8C0; }
+        .usage-indicator .usage-count { color: #9BFF5E; font-weight: 600; }
+        .usage-indicator .usage-count.warning { color: #FFD93D; }
+        .usage-indicator .usage-count.critical { color: #FF4D4D; }
+    </style>
 
     <script type="module" src="/app.js"></script>
 </body>

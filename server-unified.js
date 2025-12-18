@@ -849,6 +849,317 @@ app.get('/api/analytics', async (req, res) => {
   }
 });
 
+// ==================== VISITOR TRACKING & INVESTOR METRICS ====================
+
+// Track anonymous visitor
+app.post('/api/visitor/track', async (req, res) => {
+  try {
+    const { visitorId, action, duration } = req.body;
+    const ip = req.ip || req.connection.remoteAddress;
+    const userAgent = req.get('User-Agent');
+    
+    if (!visitorId) {
+      return res.status(400).json({ error: 'visitorId required' });
+    }
+    
+    const client = await dbPool.connect();
+    try {
+      // Get current week start (Monday) - correctly handles Sunday
+      const weekStart = new Date();
+      const day = weekStart.getDay();
+      const diff = (day === 0 ? 6 : day - 1); // Days since Monday (Sunday = 6 days ago)
+      weekStart.setDate(weekStart.getDate() - diff);
+      weekStart.setHours(0, 0, 0, 0);
+      
+      // Upsert visitor
+      const result = await client.query(`
+        INSERT INTO anonymous_visitors (visitor_id, ip_address, user_agent, week_start, last_visit)
+        VALUES ($1, $2, $3, $4, NOW())
+        ON CONFLICT (visitor_id) DO UPDATE SET
+          last_visit = NOW(),
+          total_session_seconds = anonymous_visitors.total_session_seconds + COALESCE($5, 0),
+          chats_used = CASE 
+            WHEN anonymous_visitors.week_start < $4 THEN 0 
+            ELSE anonymous_visitors.chats_used 
+          END + CASE WHEN $6 = 'chat' THEN 1 ELSE 0 END,
+          images_used = CASE 
+            WHEN anonymous_visitors.week_start < $4 THEN 0 
+            ELSE anonymous_visitors.images_used 
+          END + CASE WHEN $6 = 'image' THEN 1 ELSE 0 END,
+          week_start = $4
+        RETURNING *
+      `, [visitorId, ip, userAgent, weekStart.toISOString().slice(0, 10), duration || 0, action || 'visit']);
+      
+      const visitor = result.rows[0];
+      
+      // Calculate remaining
+      const chatsRemaining = Math.max(0, 100 - visitor.chats_used);
+      const imagesRemaining = Math.max(0, 10 - visitor.images_used);
+      const requiresEmail = visitor.chats_used >= 100 || visitor.images_used >= 10;
+      
+      res.json({
+        success: true,
+        chatsUsed: visitor.chats_used,
+        imagesUsed: visitor.images_used,
+        chatsRemaining,
+        imagesRemaining,
+        requiresEmail,
+        weekResetsAt: getNextMondayDate()
+      });
+    } finally {
+      client.release();
+    }
+  } catch (error) {
+    console.error('Visitor tracking error:', error);
+    res.status(500).json({ error: 'Tracking failed' });
+  }
+});
+
+// Get visitor limits
+app.get('/api/visitor/limits/:visitorId', async (req, res) => {
+  try {
+    const { visitorId } = req.params;
+    const client = await dbPool.connect();
+    
+    try {
+      const result = await client.query(
+        'SELECT * FROM anonymous_visitors WHERE visitor_id = $1',
+        [visitorId]
+      );
+      
+      if (result.rows.length === 0) {
+        return res.json({
+          chatsUsed: 0,
+          imagesUsed: 0,
+          chatsRemaining: 100,
+          imagesRemaining: 10,
+          requiresEmail: false
+        });
+      }
+      
+      const visitor = result.rows[0];
+      
+      // Check if week has reset - correctly handles Sunday
+      const weekStart = new Date();
+      const day = weekStart.getDay();
+      const diff = (day === 0 ? 6 : day - 1); // Days since Monday (Sunday = 6 days ago)
+      weekStart.setDate(weekStart.getDate() - diff);
+      weekStart.setHours(0, 0, 0, 0);
+      
+      const storedWeekStart = new Date(visitor.week_start);
+      const needsReset = storedWeekStart < weekStart;
+      
+      const chatsUsed = needsReset ? 0 : visitor.chats_used;
+      const imagesUsed = needsReset ? 0 : visitor.images_used;
+      
+      res.json({
+        chatsUsed,
+        imagesUsed,
+        chatsRemaining: Math.max(0, 100 - chatsUsed),
+        imagesRemaining: Math.max(0, 10 - imagesUsed),
+        requiresEmail: chatsUsed >= 100 || imagesUsed >= 10,
+        weekResetsAt: getNextMondayDate()
+      });
+    } finally {
+      client.release();
+    }
+  } catch (error) {
+    console.error('Get visitor limits error:', error);
+    res.status(500).json({ error: 'Failed to get limits' });
+  }
+});
+
+// Convert anonymous visitor to registered user
+app.post('/api/visitor/convert', async (req, res) => {
+  try {
+    const { visitorId, userId } = req.body;
+    
+    if (!visitorId || !userId) {
+      return res.status(400).json({ error: 'visitorId and userId required' });
+    }
+    
+    const client = await dbPool.connect();
+    try {
+      await client.query(
+        'UPDATE anonymous_visitors SET converted_to_user_id = $1 WHERE visitor_id = $2',
+        [userId, visitorId]
+      );
+      res.json({ success: true });
+    } finally {
+      client.release();
+    }
+  } catch (error) {
+    console.error('Visitor conversion error:', error);
+    res.status(500).json({ error: 'Conversion failed' });
+  }
+});
+
+// Log session for duration tracking
+app.post('/api/session/log', async (req, res) => {
+  try {
+    const { visitorId, userId, action, duration, chats, pages } = req.body;
+    const client = await dbPool.connect();
+    
+    try {
+      if (action === 'start') {
+        const result = await client.query(
+          'INSERT INTO session_logs (visitor_id, user_id) VALUES ($1, $2) RETURNING id',
+          [visitorId, userId || null]
+        );
+        res.json({ sessionId: result.rows[0].id });
+      } else if (action === 'end') {
+        await client.query(`
+          UPDATE session_logs 
+          SET session_end = NOW(), 
+              duration_seconds = $1,
+              chats_in_session = COALESCE($2, 0),
+              pages_visited = COALESCE($3, 1)
+          WHERE visitor_id = $4 AND session_end IS NULL
+          ORDER BY session_start DESC LIMIT 1
+        `, [duration, chats, pages, visitorId]);
+        res.json({ success: true });
+      }
+    } finally {
+      client.release();
+    }
+  } catch (error) {
+    console.error('Session log error:', error);
+    res.status(500).json({ error: 'Session logging failed' });
+  }
+});
+
+// INVESTOR DASHBOARD - Comprehensive metrics
+app.get('/api/investor/metrics', async (req, res) => {
+  try {
+    const client = await dbPool.connect();
+    
+    try {
+      // Total registered users (with email)
+      const registeredResult = await client.query('SELECT COUNT(*) FROM users');
+      const totalRegistered = parseInt(registeredResult.rows[0].count);
+      
+      // Anonymous visitors (no email yet)
+      const anonResult = await client.query('SELECT COUNT(*) FROM anonymous_visitors WHERE converted_to_user_id IS NULL');
+      const totalAnonymous = parseInt(anonResult.rows[0].count);
+      
+      // Conversion rate
+      const convertedResult = await client.query('SELECT COUNT(*) FROM anonymous_visitors WHERE converted_to_user_id IS NOT NULL');
+      const totalConverted = parseInt(convertedResult.rows[0].count);
+      const conversionRate = totalAnonymous + totalConverted > 0 
+        ? ((totalConverted / (totalAnonymous + totalConverted)) * 100).toFixed(1) 
+        : 0;
+      
+      // Total chats (all time)
+      const chatsResult = await client.query('SELECT COALESCE(SUM(messages_used), 0) as total FROM usage');
+      const totalChats = parseInt(chatsResult.rows[0].total);
+      
+      // Chats this week
+      const weeklyChatsResult = await client.query(`
+        SELECT COALESCE(SUM(messages_used), 0) as total FROM usage 
+        WHERE date >= DATE_TRUNC('week', NOW())
+      `);
+      const weeklyChats = parseInt(weeklyChatsResult.rows[0].total);
+      
+      // Anonymous chats this week
+      const anonChatsResult = await client.query(`
+        SELECT COALESCE(SUM(chats_used), 0) as total FROM anonymous_visitors 
+        WHERE week_start >= DATE_TRUNC('week', NOW())
+      `);
+      const anonWeeklyChats = parseInt(anonChatsResult.rows[0].total);
+      
+      // Average session duration
+      const avgSessionResult = await client.query(`
+        SELECT COALESCE(AVG(duration_seconds), 0) as avg_duration FROM session_logs 
+        WHERE duration_seconds IS NOT NULL AND duration_seconds > 0
+      `);
+      const avgSessionSeconds = Math.round(parseFloat(avgSessionResult.rows[0].avg_duration));
+      
+      // Users by tier
+      const tierResult = await client.query(`
+        SELECT tier, COUNT(*) as count FROM users GROUP BY tier
+      `);
+      const usersByTier = {};
+      tierResult.rows.forEach(row => {
+        usersByTier[row.tier] = parseInt(row.count);
+      });
+      
+      // Today's activity
+      const todayResult = await client.query(`
+        SELECT COUNT(*) as new_users FROM users WHERE created_at >= NOW() - INTERVAL '24 hours'
+      `);
+      const newUsersToday = parseInt(todayResult.rows[0].new_users);
+      
+      // Today's visitors
+      const todayVisitorsResult = await client.query(`
+        SELECT COUNT(*) as visitors FROM anonymous_visitors WHERE last_visit >= NOW() - INTERVAL '24 hours'
+      `);
+      const visitorsToday = parseInt(todayVisitorsResult.rows[0].visitors);
+      
+      // Weekly growth (users)
+      const weekAgoResult = await client.query(`
+        SELECT COUNT(*) as count FROM users WHERE created_at < NOW() - INTERVAL '7 days'
+      `);
+      const usersWeekAgo = parseInt(weekAgoResult.rows[0].count);
+      const weeklyGrowth = usersWeekAgo > 0 
+        ? (((totalRegistered - usersWeekAgo) / usersWeekAgo) * 100).toFixed(1) 
+        : totalRegistered > 0 ? 100 : 0;
+      
+      // Recent signups (last 10)
+      const recentSignupsResult = await client.query(`
+        SELECT email, tier, created_at FROM users ORDER BY created_at DESC LIMIT 10
+      `);
+      
+      // Daily active users (DAU) - users who chatted today
+      const dauResult = await client.query(`
+        SELECT COUNT(DISTINCT user_id) as dau FROM usage WHERE date = CURRENT_DATE
+      `);
+      const dau = parseInt(dauResult.rows[0].dau);
+      
+      // Waitlist count
+      const waitlistResult = await client.query('SELECT COUNT(*) FROM waitlist_signups');
+      const waitlistCount = parseInt(waitlistResult.rows[0].count);
+      
+      res.json({
+        overview: {
+          totalUsers: totalRegistered + totalAnonymous,
+          registeredUsers: totalRegistered,
+          anonymousVisitors: totalAnonymous,
+          conversionRate: parseFloat(conversionRate),
+          waitlistSignups: waitlistCount
+        },
+        engagement: {
+          totalChatsAllTime: totalChats + anonWeeklyChats,
+          weeklyChats: weeklyChats + anonWeeklyChats,
+          avgSessionMinutes: Math.round(avgSessionSeconds / 60),
+          dailyActiveUsers: dau
+        },
+        growth: {
+          newUsersToday,
+          visitorsToday,
+          weeklyGrowthPercent: parseFloat(weeklyGrowth)
+        },
+        tiers: usersByTier,
+        recentSignups: recentSignupsResult.rows,
+        timestamp: new Date().toISOString()
+      });
+    } finally {
+      client.release();
+    }
+  } catch (error) {
+    console.error('Investor metrics error:', error);
+    res.status(500).json({ error: 'Failed to load metrics' });
+  }
+});
+
+function getNextMondayDate() {
+  const now = new Date();
+  const daysUntilMonday = (8 - now.getDay()) % 7 || 7;
+  const nextMonday = new Date(now);
+  nextMonday.setDate(now.getDate() + daysUntilMonday);
+  nextMonday.setHours(0, 0, 0, 0);
+  return nextMonday.toISOString();
+}
+
 // Diagnostics endpoint for admin panel
 app.get('/api/diagnostics', async (req, res) => {
   try {
@@ -1774,6 +2085,10 @@ app.get('/waitlist', (req, res) => {
 
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'admin.html'));
+});
+
+app.get('/investor', (req, res) => {
+  res.sendFile(path.join(__dirname, 'investor.html'));
 });
 
 app.get('/app', (req, res) => {
