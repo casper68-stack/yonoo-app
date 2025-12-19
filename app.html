@@ -769,15 +769,48 @@
         }
         
         @media (max-width: 600px) {
+            .welcome-message {
+                padding: 20px 16px;
+            }
+            .welcome-message h2 {
+                font-size: 24px;
+            }
+            .welcome-subtitle {
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
             .ai-models-grid {
-                grid-template-columns: repeat(2, 1fr);
+                display: flex;
+                overflow-x: auto;
+                gap: 8px;
+                padding-bottom: 8px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .ai-models-grid::-webkit-scrollbar {
+                display: none;
+            }
+            .ai-model-card {
+                flex: 0 0 auto;
+                min-width: 110px;
+                padding: 10px;
+            }
+            .ai-badge {
+                font-size: 11px;
+                padding: 3px 6px;
+            }
+            .ai-specialty {
+                font-size: 10px;
             }
             .welcome-limits {
-                gap: 8px;
+                gap: 6px;
             }
             .limit-badge {
-                font-size: 11px;
-                padding: 5px 10px;
+                font-size: 10px;
+                padding: 4px 8px;
+            }
+            .welcome-cta {
+                font-size: 12px;
             }
         }
 
@@ -1474,12 +1507,26 @@
         }
 
         @media (max-width: 480px) {
+            .input-task-tiles .task-tiles {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: flex-start;
+                gap: 6px;
+                padding: 4px 0;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .input-task-tiles .task-tiles::-webkit-scrollbar {
+                display: none;
+            }
+
             .task-tiles {
                 gap: 4px;
             }
 
             .task-btn {
                 padding: 5px 8px;
+                flex-shrink: 0;
             }
 
             .task-icon {
