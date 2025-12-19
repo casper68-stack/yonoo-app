@@ -128,6 +128,126 @@ function isLoggedIn() {
     return !!localStorage.getItem('yonoo_user_email') || !!localStorage.getItem('yonoo_user_id');
 }
 
+// Current user data
+let currentUser = null;
+
+// Check auth state and update UI
+async function checkAuthState() {
+    try {
+        const response = await fetch('/api/auth/me', { credentials: 'include' });
+        
+        if (response.ok) {
+            const data = await response.json();
+            currentUser = data.user;
+            
+            // Store in localStorage for other checks
+            localStorage.setItem('yonoo_user_email', currentUser.email);
+            localStorage.setItem('yonoo_user_id', currentUser.id);
+            localStorage.setItem('yonoo_user_tier', currentUser.tier || 'free');
+            
+            updateUserUI(currentUser);
+        } else {
+            // Not logged in - clear localStorage
+            currentUser = null;
+            localStorage.removeItem('yonoo_user_email');
+            localStorage.removeItem('yonoo_user_id');
+            localStorage.removeItem('yonoo_user_tier');
+            updateUserUI(null);
+        }
+    } catch (error) {
+        console.log('Auth check failed:', error);
+        updateUserUI(null);
+    }
+}
+
+// Update UI based on auth state
+function updateUserUI(user) {
+    const loginBtn = document.getElementById('loginBtn');
+    const userMenu = document.getElementById('userMenu');
+    const userInitials = document.getElementById('userInitials');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    const userTierBadge = document.getElementById('userTierBadge');
+    
+    if (!loginBtn || !userMenu) return;
+    
+    if (user) {
+        // Logged in - show user menu
+        loginBtn.style.display = 'none';
+        userMenu.style.display = 'block';
+        
+        // Set user initials
+        const name = user.name || user.email;
+        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        userInitials.textContent = initials || 'U';
+        
+        // Set name and tier
+        userNameDisplay.textContent = user.name || user.email.split('@')[0];
+        userTierBadge.textContent = user.tier || 'Free';
+        
+        // Style tier badge based on tier
+        const tierColors = {
+            'free': { bg: 'rgba(168, 168, 192, 0.2)', color: '#A8A8C0' },
+            'student': { bg: 'rgba(48, 246, 255, 0.2)', color: '#30F6FF' },
+            'one': { bg: 'rgba(155, 255, 94, 0.2)', color: '#9BFF5E' },
+            'family': { bg: 'rgba(164, 92, 255, 0.2)', color: '#A45CFF' },
+            'pro': { bg: 'rgba(255, 77, 237, 0.2)', color: '#FF4DED' }
+        };
+        const colors = tierColors[user.tier] || tierColors.free;
+        userTierBadge.style.background = colors.bg;
+        userTierBadge.style.color = colors.color;
+    } else {
+        // Not logged in - show login button
+        loginBtn.style.display = 'flex';
+        userMenu.style.display = 'none';
+    }
+}
+
+// Setup user dropdown toggle
+function setupUserDropdown() {
+    const avatarBtn = document.getElementById('userAvatarBtn');
+    const dropdown = document.getElementById('userDropdown');
+    const logoutBtn = document.getElementById('logoutBtn');
+    
+    if (!avatarBtn || !dropdown) return;
+    
+    avatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', () => {
+        dropdown.classList.remove('open');
+    });
+    
+    // Logout handler
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await fetch('/api/auth/logout', { 
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                
+                // Clear localStorage
+                localStorage.removeItem('yonoo_user_email');
+                localStorage.removeItem('yonoo_user_id');
+                localStorage.removeItem('yonoo_user_tier');
+                currentUser = null;
+                
+                // Update UI
+                updateUserUI(null);
+                dropdown.classList.remove('open');
+                
+                // Reload to reset state
+                window.location.reload();
+            } catch (error) {
+                console.error('Logout failed:', error);
+            }
+        });
+    }
+}
+
 // Model display labels with provider names
 const MODEL_LABELS = {
   "openai-gpt-4o": "GPT-4o · OpenAI",
@@ -1310,6 +1430,8 @@ window.addEventListener('DOMContentLoaded', () => {
     updateLanguage();
     setupLanguageSwitcher();
     loadUserTier();
+    checkAuthState();
+    setupUserDropdown();
 });
 
 initializeApp();

@@ -398,6 +398,139 @@
         }
 
         .nav-links .nav-link:hover {
+            color: var(--text-white);
+        }
+        
+        /* User Controls */
+        .user-controls {
+            display: flex;
+            align-items: center;
+            margin-left: 16px;
+        }
+        
+        .login-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--neon-lime);
+            color: var(--dark-bg);
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(155, 255, 94, 0.4);
+        }
+        
+        .login-btn .material-icons {
+            font-size: 18px;
+        }
+        
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-avatar-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-lime));
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .user-avatar-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(48, 246, 255, 0.4);
+        }
+        
+        .user-initials {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark-bg);
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            border-radius: 12px;
+            min-width: 200px;
+            padding: 8px 0;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        .user-dropdown.open {
+            display: block;
+        }
+        
+        .user-dropdown-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: var(--text-white);
+        }
+        
+        .user-tier-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            background: rgba(155, 255, 94, 0.2);
+            color: var(--neon-lime);
+            border-radius: 10px;
+            width: fit-content;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border: none;
+            background: none;
+            width: 100%;
+            cursor: pointer;
+            text-align: left;
+        }
+        
+        .user-dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-white);
+        }
+        
+        .user-dropdown-item .material-icons {
+            font-size: 18px;
+        }
+        
+        .logout-item:hover {
+            color: #FF6B6B;
+        }
+        
+        .nav-links .nav-link:hover {
             color: var(--neon-mint, #9BFF5E);
         }
 
@@ -1055,6 +1188,35 @@
                     <a href="/static/trust.html" class="nav-link">Trust & Safety</a>
                     <a href="/pricing.html" class="nav-link">Pricing</a>
                 </div>
+                
+                <!-- User Controls -->
+                <div class="user-controls" id="userControls">
+                    <!-- Anonymous: Show Login button -->
+                    <a href="/auth" class="login-btn" id="loginBtn">
+                        <span class="material-icons">login</span>
+                        Sign In
+                    </a>
+                    <!-- Logged in: Show user menu -->
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="user-avatar-btn" id="userAvatarBtn">
+                            <span class="user-initials" id="userInitials">U</span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="user-dropdown-header">
+                                <span class="user-name" id="userNameDisplay">User</span>
+                                <span class="user-tier-badge" id="userTierBadge">Free</span>
+                            </div>
+                            <a href="/settings" class="user-dropdown-item">
+                                <span class="material-icons">settings</span>
+                                Settings
+                            </a>
+                            <button class="user-dropdown-item logout-item" id="logoutBtn">
+                                <span class="material-icons">logout</span>
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="chat-area" id="chatContainer">
@@ -1162,25 +1324,24 @@
                     <span class="modal-eye"></span>
                     <span class="modal-eye"></span>
                 </div>
-                <h2 id="emailModalTitle">Welcome to Yonoo!</h2>
+                <h2 id="emailModalTitle">You've used your free chats!</h2>
             </div>
-            <p class="modal-description" id="emailModalDesc">Enter your email to continue and save your chat history.</p>
+            <p class="modal-description" id="emailModalDesc">Create a free account to continue chatting with all 7 frontier AI models.</p>
             <div class="modal-form">
-                <input 
-                    type="email" 
-                    id="emailModalInput" 
-                    class="modal-email-input" 
-                    placeholder="your@email.com"
-                    autocomplete="email"
-                >
-                <button id="emailModalSubmitBtn" class="modal-signup-btn">Continue Free</button>
+                <a href="/auth" class="modal-signup-btn" style="display: block; text-decoration: none; text-align: center;">
+                    Create Free Account
+                </a>
+                <a href="/auth?mode=login" class="modal-login-link" style="color: #A8A8C0; font-size: 14px; margin-top: 12px; display: block;">
+                    Already have an account? <span style="color: #9BFF5E;">Sign in</span>
+                </a>
             </div>
-            <p class="modal-note">No credit card required • 100 chats + 10 images/week FREE</p>
+            <p class="modal-note">No credit card required • 50 chats + 10 images/week FREE</p>
             <div class="modal-benefits">
                 <span class="benefit-item">All 7 frontier AI models</span>
                 <span class="benefit-item">Save chat history</span>
                 <span class="benefit-item">Access everywhere</span>
             </div>
+            <button class="modal-close-btn" onclick="document.getElementById('email-modal').style.display='none'" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #A8A8C0; cursor: pointer; font-size: 24px;">×</button>
         </div>
     </div>
     

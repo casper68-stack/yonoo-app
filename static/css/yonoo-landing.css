@@ -404,6 +404,25 @@ body {
     background: var(--terracotta-light);
 }
 
+.sign-in-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    background: var(--neon-lime, #9BFF5E);
+    color: var(--dark-bg, #0A0A1A);
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.sign-in-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(155, 255, 94, 0.4);
+}
+
 @keyframes pulse-glow {
     0%, 100% {
         box-shadow: 0 0 5px var(--accent-glow);
