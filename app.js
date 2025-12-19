@@ -1718,6 +1718,10 @@ function createAskAIPopup() {
             copiedText = selection.toString().trim();
             selectedTask = detectBestTask(copiedText);
             
+            // Automatically put copied text in the input box
+            messageInput.value = copiedText;
+            messageInput.focus();
+            
             // Show popup near selection
             const range = selection.getRangeAt(0);
             const rect = range.getBoundingClientRect();
