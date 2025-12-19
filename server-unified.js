@@ -1521,6 +1521,8 @@ app.post("/yonoo/chat", async (req, res) => {
             const updatedUsage = user.id ? await getOrCreateUsage(user.id) : { images_generated: 1 };
             const imagesRemaining = Math.max(0, (limits.imagesPerWeek || 3) - updatedUsage.images_generated);
             
+            console.log(`✅ Image generated successfully for ${user.email || 'anonymous'} - ${imagesRemaining} images remaining`);
+            
             return res.json({
               type: 'image',
               provider: 'openai',
