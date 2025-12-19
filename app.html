@@ -770,47 +770,29 @@
         
         @media (max-width: 600px) {
             .welcome-message {
-                padding: 20px 16px;
+                padding: 30px 20px 20px;
             }
             .welcome-message h2 {
-                font-size: 24px;
+                font-size: 28px;
+                margin-bottom: 4px;
             }
             .welcome-subtitle {
-                font-size: 14px;
-                margin-bottom: 16px;
+                font-size: 13px;
+                margin-bottom: 20px;
             }
             .ai-models-grid {
-                display: flex;
-                overflow-x: auto;
-                gap: 8px;
-                padding-bottom: 8px;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-            }
-            .ai-models-grid::-webkit-scrollbar {
                 display: none;
             }
-            .ai-model-card {
-                flex: 0 0 auto;
-                min-width: 110px;
-                padding: 10px;
-            }
-            .ai-badge {
-                font-size: 11px;
-                padding: 3px 6px;
-            }
-            .ai-specialty {
-                font-size: 10px;
-            }
             .welcome-limits {
-                gap: 6px;
+                gap: 8px;
+                margin-bottom: 16px;
             }
             .limit-badge {
-                font-size: 10px;
-                padding: 4px 8px;
+                font-size: 11px;
+                padding: 6px 12px;
             }
             .welcome-cta {
-                font-size: 12px;
+                font-size: 13px;
             }
         }
 
@@ -1506,13 +1488,20 @@
 
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 600px) {
+            .input-task-tiles {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
             .input-task-tiles .task-tiles {
                 flex-wrap: nowrap;
                 overflow-x: auto;
                 justify-content: flex-start;
-                gap: 6px;
-                padding: 4px 0;
+                gap: 8px;
+                padding: 8px 4px;
+                width: max-content;
+                min-width: 100%;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
             }
@@ -1521,24 +1510,29 @@
             }
 
             .task-tiles {
-                gap: 4px;
+                gap: 6px;
             }
 
             .task-btn {
-                padding: 5px 8px;
+                padding: 8px 14px;
                 flex-shrink: 0;
+                white-space: nowrap;
             }
 
             .task-icon {
-                font-size: 12px;
+                display: none;
             }
 
             .task-name {
-                font-size: 10px;
+                font-size: 12px;
             }
 
             .top-bar {
-                padding: 10px 12px;
+                padding: 12px 16px;
+            }
+            
+            .input-area {
+                padding: 12px 16px 16px;
             }
         }
     </style>
