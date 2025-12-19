@@ -633,6 +633,13 @@
             }
 
             let planToPriceId = {};
+            let pricesLoaded = false;
+
+            // Disable buttons until prices load
+            const allPlanButtons = document.querySelectorAll(".upgrade-btn[data-plan]");
+            allPlanButtons.forEach(btn => {
+                btn.dataset.originalText = btn.textContent;
+            });
 
             fetch('/api/get-prices')
                 .then(res => {
@@ -643,7 +650,9 @@
                 })
                 .then(prices => {
                     planToPriceId = prices;
+                    pricesLoaded = true;
                     console.log('✓ Loaded dynamic prices:', prices);
+                    console.log('✓ Family price ID:', prices.family);
                 })
                 .catch(err => {
                     console.error('Failed to load prices:', err);
@@ -670,10 +679,35 @@
             buttons.forEach((btn) => {
                 btn.addEventListener("click", async () => {
                     const plan = btn.getAttribute("data-plan");
+                    
+                    // Wait for prices to load if not ready yet
+                    if (!pricesLoaded) {
+                        console.log('⏳ Prices not loaded yet, waiting...');
+                        btn.textContent = 'Loading...';
+                        btn.disabled = true;
+                        
+                        // Wait up to 5 seconds for prices to load
+                        let waited = 0;
+                        while (!pricesLoaded && waited < 5000) {
+                            await new Promise(r => setTimeout(r, 200));
+                            waited += 200;
+                        }
+                        
+                        btn.textContent = btn.dataset.originalText || 'Choose Plan';
+                        btn.disabled = false;
+                        
+                        if (!pricesLoaded) {
+                            alert('Please wait and try again. Prices are still loading.');
+                            return;
+                        }
+                    }
+                    
                     const priceId = planToPriceId[plan];
+                    console.log('🎯 Plan clicked:', plan, '→ priceId:', priceId);
                     
                     if (!priceId) {
-                        alert('Invalid plan selected');
+                        console.error('❌ No price found for plan:', plan, 'Available:', planToPriceId);
+                        alert('Plan configuration error. Please refresh the page and try again.');
                         return;
                     }
                     
