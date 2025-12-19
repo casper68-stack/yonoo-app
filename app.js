@@ -625,15 +625,18 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Handle mode selection
-document.querySelectorAll('.composer-menu-item').forEach(item => {
-    item.addEventListener('click', () => {
-        const mode = item.dataset.mode;
-        setComposerMode(mode);
-        composerMenu.classList.remove('show');
-        composerPlusBtn.classList.remove('active');
+// Handle mode selection using event delegation
+if (composerMenu) {
+    composerMenu.addEventListener('click', (e) => {
+        const item = e.target.closest('.composer-menu-item');
+        if (item) {
+            const mode = item.dataset.mode;
+            setComposerMode(mode);
+            composerMenu.classList.remove('show');
+            composerPlusBtn.classList.remove('active');
+        }
     });
-});
+}
 
 // Clear mode button
 if (modeClearBtn) {

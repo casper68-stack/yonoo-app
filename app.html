@@ -401,6 +401,63 @@
             color: var(--text-white);
         }
         
+        /* Header AI Models Strip - visible during active chat */
+        .header-ai-strip {
+            display: none;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 500px;
+        }
+        
+        body.has-chat .header-ai-strip {
+            display: flex;
+        }
+        
+        .header-ai-chip {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+        
+        .header-ai-chip.gpt {
+            background: rgba(16, 163, 127, 0.2);
+            color: #10A37F;
+        }
+        
+        .header-ai-chip.claude {
+            background: rgba(204, 120, 50, 0.2);
+            color: #CC7832;
+        }
+        
+        .header-ai-chip.perplexity {
+            background: rgba(32, 180, 172, 0.2);
+            color: #20B4AC;
+        }
+        
+        .header-ai-chip.gemini {
+            background: rgba(66, 133, 244, 0.2);
+            color: #4285F4;
+        }
+        
+        .header-ai-chip.deepseek {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667EEA;
+        }
+        
+        .header-ai-chip.grok {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+        }
+        
+        .header-ai-chip.llama {
+            background: rgba(168, 85, 247, 0.2);
+            color: #A855F7;
+        }
+        
         /* User Controls */
         .user-controls {
             display: flex;
@@ -1383,6 +1440,17 @@
                     <a href="/static/manifest.html" class="nav-link">Manifesto</a>
                     <a href="/static/trust.html" class="nav-link">Trust & Safety</a>
                     <a href="/pricing.html" class="nav-link">Pricing</a>
+                </div>
+                
+                <!-- Compact AI Models Strip (visible during active chat) -->
+                <div class="header-ai-strip" id="headerAiStrip">
+                    <span class="header-ai-chip gpt">GPT-5.2</span>
+                    <span class="header-ai-chip claude">Claude</span>
+                    <span class="header-ai-chip perplexity">Perplexity</span>
+                    <span class="header-ai-chip gemini">Gemini</span>
+                    <span class="header-ai-chip deepseek">DeepSeek</span>
+                    <span class="header-ai-chip grok">Grok</span>
+                    <span class="header-ai-chip llama">Llama</span>
                 </div>
                 
                 <!-- User Controls -->
