@@ -1426,12 +1426,22 @@ if (emailModalSubmitBtn && emailModalInput) {
     });
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
     updateLanguage();
     setupLanguageSwitcher();
     loadUserTier();
-    checkAuthState();
+    await checkAuthState();
     setupUserDropdown();
+    
+    // Check for pending message from landing page (saved before auth redirect)
+    const pendingMessage = localStorage.getItem('yonoo_pending_message');
+    if (pendingMessage && currentUser) {
+        localStorage.removeItem('yonoo_pending_message');
+        // Small delay to ensure UI is ready
+        setTimeout(() => {
+            sendMessage(pendingMessage);
+        }, 500);
+    }
 });
 
 initializeApp();

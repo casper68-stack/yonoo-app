@@ -112,9 +112,20 @@ function initializeEventListeners() {
         searchBtn.addEventListener('click', () => {
             const message = searchInput.value.trim();
             if (message) {
+                // Require signup first - save message and redirect to auth
+                if (!isAuthenticated) {
+                    localStorage.setItem('yonoo_pending_message', message);
+                    window.location.href = '/auth';
+                    return;
+                }
                 loadChatInterface();
                 sendMessage(message);
                 searchInput.value = '';
+            } else {
+                // No message - just redirect to auth
+                if (!isAuthenticated) {
+                    window.location.href = '/auth';
+                }
             }
         });
     }
@@ -125,6 +136,12 @@ function initializeEventListeners() {
                 e.preventDefault();
                 const message = searchInput.value.trim();
                 if (message) {
+                    // Require signup first - save message and redirect to auth
+                    if (!isAuthenticated) {
+                        localStorage.setItem('yonoo_pending_message', message);
+                        window.location.href = '/auth';
+                        return;
+                    }
                     loadChatInterface();
                     sendMessage(message);
                     searchInput.value = '';
