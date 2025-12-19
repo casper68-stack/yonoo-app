@@ -1166,7 +1166,51 @@ function deleteChat(chatId) {
 }
 
 function clearChatContainer() {
-    chatContainer.innerHTML = '';
+    chatContainer.innerHTML = `
+        <div class="welcome-message">
+            <h2>Welcome to Yonoo</h2>
+            <p class="welcome-subtitle">You Only Need One. 7 frontier AIs, 1 smart router.</p>
+            
+            <div class="ai-models-grid">
+                <div class="ai-model-card">
+                    <span class="ai-badge gpt">GPT-5.2</span>
+                    <span class="ai-specialty">General intelligence & reasoning</span>
+                </div>
+                <div class="ai-model-card">
+                    <span class="ai-badge claude">Claude 4.5</span>
+                    <span class="ai-specialty">Coding, writing & analysis</span>
+                </div>
+                <div class="ai-model-card">
+                    <span class="ai-badge perplexity">Perplexity</span>
+                    <span class="ai-specialty">Deep research with sources</span>
+                </div>
+                <div class="ai-model-card">
+                    <span class="ai-badge gemini">Gemini 2.5</span>
+                    <span class="ai-specialty">Multimodal & 1M context</span>
+                </div>
+                <div class="ai-model-card">
+                    <span class="ai-badge deepseek">DeepSeek V3</span>
+                    <span class="ai-specialty">Math & logical reasoning</span>
+                </div>
+                <div class="ai-model-card">
+                    <span class="ai-badge grok">Grok 3</span>
+                    <span class="ai-specialty">Real-time knowledge</span>
+                </div>
+                <div class="ai-model-card">
+                    <span class="ai-badge llama">Llama 3.3</span>
+                    <span class="ai-specialty">Fast & open-source</span>
+                </div>
+            </div>
+            
+            <div class="welcome-limits">
+                <span class="limit-badge">50 chats/week</span>
+                <span class="limit-badge">10 images/week</span>
+                <span class="limit-badge">All 7 AIs included</span>
+            </div>
+            
+            <p class="welcome-cta">Just ask anything. Yonoo picks the best AI for you.</p>
+        </div>
+    `;
 }
 
 function showLoading() {
