@@ -1707,54 +1707,65 @@ function createAskAIPopup() {
     popup.style.display = 'none';
     document.body.appendChild(popup);
     
-    // Track copied text
-    let copiedText = '';
+    // Track selected text
+    let selectedText = '';
     let selectedTask = 'default';
+    let hideTimeout = null;
     
-    // Listen for copy events
-    document.addEventListener('copy', (e) => {
-        const selection = window.getSelection();
-        if (selection && selection.toString().trim()) {
-            copiedText = selection.toString().trim();
-            selectedTask = detectBestTask(copiedText);
-            
-            // Automatically put copied text in the input box
-            messageInput.value = copiedText;
-            messageInput.focus();
-            
-            // Show popup near selection
-            const range = selection.getRangeAt(0);
-            const rect = range.getBoundingClientRect();
-            
-            popup.style.display = 'flex';
-            popup.style.left = `${rect.left + window.scrollX + (rect.width / 2) - 50}px`;
-            popup.style.top = `${rect.bottom + window.scrollY + 8}px`;
-            
-            // Highlight the appropriate task button
-            highlightTaskButton(selectedTask);
-            
-            // Auto-hide after 5 seconds
-            setTimeout(() => {
-                popup.style.display = 'none';
-                clearTaskHighlight();
-            }, 5000);
-        }
+    // Listen for text selection (mouseup)
+    document.addEventListener('mouseup', (e) => {
+        // Small delay to let selection complete
+        setTimeout(() => {
+            const selection = window.getSelection();
+            if (selection && selection.toString().trim().length > 3) {
+                // Don't trigger if clicking inside input or popup
+                if (e.target.closest('.message-input') || e.target.closest('.ask-ai-popup')) {
+                    return;
+                }
+                
+                selectedText = selection.toString().trim();
+                selectedTask = detectBestTask(selectedText);
+                
+                // Show popup near selection
+                const range = selection.getRangeAt(0);
+                const rect = range.getBoundingClientRect();
+                
+                popup.style.display = 'flex';
+                popup.style.left = `${Math.max(10, rect.left + window.scrollX + (rect.width / 2) - 50)}px`;
+                popup.style.top = `${rect.bottom + window.scrollY + 8}px`;
+                
+                // Highlight the appropriate task button
+                highlightTaskButton(selectedTask);
+                
+                // Clear previous timeout
+                if (hideTimeout) clearTimeout(hideTimeout);
+                
+                // Auto-hide after 8 seconds
+                hideTimeout = setTimeout(() => {
+                    popup.style.display = 'none';
+                    clearTaskHighlight();
+                }, 8000);
+            }
+        }, 10);
     });
     
     // Click to send to AI
     popup.addEventListener('click', () => {
-        if (copiedText) {
+        if (selectedText) {
             // Set the task
             setActiveTask(selectedTask);
             
             // Put text in input and send
-            messageInput.value = copiedText;
+            messageInput.value = selectedText;
             sendMessage();
             
             // Hide popup
             popup.style.display = 'none';
             clearTaskHighlight();
-            copiedText = '';
+            selectedText = '';
+            
+            // Clear the selection
+            window.getSelection().removeAllRanges();
         }
     });
     
