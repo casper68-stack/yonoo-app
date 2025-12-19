@@ -893,12 +893,6 @@ function addMessage(role, content, modelName = null, modelId = null, sources = n
         
         const actionsDiv = createMessageActions(content);
         wrapperDiv.appendChild(actionsDiv);
-        
-        // Add follow-up suggestion buttons
-        const followupDiv = createFollowupSuggestions(content);
-        if (followupDiv) {
-            wrapperDiv.appendChild(followupDiv);
-        }
     }
     
     messageDiv.appendChild(wrapperDiv);
@@ -1655,12 +1649,143 @@ if (emailModalSubmitBtn && emailModalInput) {
     });
 }
 
+// ==================== ASK AI ON COPY FEATURE ====================
+function detectBestTask(text) {
+    const lowerText = text.toLowerCase();
+    
+    // Code detection
+    if (/\b(function|const|let|var|class|import|export|def|return|if|else|for|while)\b/.test(text) ||
+        /[{}();=]/.test(text) || /```/.test(text)) {
+        return 'fix'; // Code goes to Fix task
+    }
+    
+    // Translation detection
+    if (/translate|übersetz|traduc|vertaal/i.test(lowerText) ||
+        /[\u4e00-\u9fff\u0400-\u04ff\u0600-\u06ff]/.test(text)) {
+        return 'translate';
+    }
+    
+    // Question detection
+    if (/^(what|how|why|when|where|who|which|can|is|are|do|does|will|would|could|should)/i.test(lowerText.trim()) ||
+        /\?$/.test(text.trim())) {
+        return 'ask';
+    }
+    
+    // Learning/education detection
+    if (/explain|teach|learn|understand|concept|theory|definition/i.test(lowerText)) {
+        return 'learn';
+    }
+    
+    // Creative/writing detection
+    if (/write|essay|story|poem|blog|article|draft|compose/i.test(lowerText)) {
+        return 'write';
+    }
+    
+    // Planning detection
+    if (/plan|schedule|organize|steps|roadmap|strategy|timeline/i.test(lowerText)) {
+        return 'plan';
+    }
+    
+    // Creative generation
+    if (/create|generate|design|make|build|imagine/i.test(lowerText)) {
+        return 'create';
+    }
+    
+    // Default to general
+    return 'default';
+}
+
+function createAskAIPopup() {
+    // Create the floating popup container
+    const popup = document.createElement('div');
+    popup.id = 'askAiPopup';
+    popup.className = 'ask-ai-popup';
+    popup.innerHTML = `
+        <span class="material-icons">smart_toy</span>
+        <span class="ask-ai-text">Ask AI</span>
+    `;
+    popup.style.display = 'none';
+    document.body.appendChild(popup);
+    
+    // Track copied text
+    let copiedText = '';
+    let selectedTask = 'default';
+    
+    // Listen for copy events
+    document.addEventListener('copy', (e) => {
+        const selection = window.getSelection();
+        if (selection && selection.toString().trim()) {
+            copiedText = selection.toString().trim();
+            selectedTask = detectBestTask(copiedText);
+            
+            // Show popup near selection
+            const range = selection.getRangeAt(0);
+            const rect = range.getBoundingClientRect();
+            
+            popup.style.display = 'flex';
+            popup.style.left = `${rect.left + window.scrollX + (rect.width / 2) - 50}px`;
+            popup.style.top = `${rect.bottom + window.scrollY + 8}px`;
+            
+            // Highlight the appropriate task button
+            highlightTaskButton(selectedTask);
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                popup.style.display = 'none';
+                clearTaskHighlight();
+            }, 5000);
+        }
+    });
+    
+    // Click to send to AI
+    popup.addEventListener('click', () => {
+        if (copiedText) {
+            // Set the task
+            setActiveTask(selectedTask);
+            
+            // Put text in input and send
+            messageInput.value = copiedText;
+            sendMessage();
+            
+            // Hide popup
+            popup.style.display = 'none';
+            clearTaskHighlight();
+            copiedText = '';
+        }
+    });
+    
+    // Hide when clicking elsewhere
+    document.addEventListener('click', (e) => {
+        if (!popup.contains(e.target)) {
+            popup.style.display = 'none';
+            clearTaskHighlight();
+        }
+    });
+}
+
+function highlightTaskButton(taskType) {
+    // Add glow effect to the matching task button
+    const taskBtns = document.querySelectorAll('.task-btn, .input-task-btn');
+    taskBtns.forEach(btn => {
+        if (btn.dataset.task === taskType) {
+            btn.classList.add('suggested-task');
+        }
+    });
+}
+
+function clearTaskHighlight() {
+    document.querySelectorAll('.suggested-task').forEach(btn => {
+        btn.classList.remove('suggested-task');
+    });
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
     updateLanguage();
     setupLanguageSwitcher();
     loadUserTier();
     await checkAuthState();
     setupUserDropdown();
+    createAskAIPopup();
     
     // Check for pending message from landing page (saved before auth redirect)
     const pendingMessage = localStorage.getItem('yonoo_pending_message');

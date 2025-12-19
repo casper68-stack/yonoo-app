@@ -888,6 +888,60 @@
             font-size: 18px;
         }
         
+        /* Suggested task highlight (when text is copied) */
+        .task-btn.suggested-task,
+        .input-task-btn.suggested-task {
+            animation: suggestPulse 1.5s ease-in-out infinite;
+            border-color: var(--neon-cyan, #30F6FF);
+            box-shadow: 0 0 20px rgba(48, 246, 255, 0.4);
+        }
+        
+        @keyframes suggestPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(48, 246, 255, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(48, 246, 255, 0.6); }
+        }
+        
+        /* Ask AI Popup (appears on copy) */
+        .ask-ai-popup {
+            position: absolute;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #1A1830, #252340);
+            border: 1px solid rgba(155, 255, 94, 0.4);
+            border-radius: 24px;
+            color: var(--neon-lime, #9BFF5E);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(155, 255, 94, 0.2);
+            transition: all 0.2s;
+            animation: popupAppear 0.2s ease-out;
+        }
+        
+        .ask-ai-popup:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6), 0 0 30px rgba(155, 255, 94, 0.4);
+        }
+        
+        .ask-ai-popup .material-icons {
+            font-size: 18px;
+        }
+        
+        @keyframes popupAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
         /* Hide header tiles on welcome screen, show when chatting */
         .top-bar .task-tiles {
             display: none;
