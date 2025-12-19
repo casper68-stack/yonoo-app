@@ -1007,6 +1007,77 @@
             cursor: not-allowed;
         }
 
+        /* File Preview Styles */
+        .file-preview-area {
+            max-width: 900px;
+            margin: 0 auto 12px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        .file-preview-items {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .file-preview-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(155, 255, 94, 0.1);
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            border-radius: 8px;
+        }
+
+        .file-preview-item img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .file-preview-item .file-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(155, 255, 94, 0.2);
+            border-radius: 4px;
+            color: var(--neon-lime, #9BFF5E);
+        }
+
+        .file-preview-item .file-name {
+            color: var(--pure-white, #FFFFFF);
+            font-size: 13px;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-preview-item .remove-file {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ff4d4d;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
         /* ========================================
            COMPOSER MODE STYLES
            ======================================== */
@@ -1661,6 +1732,14 @@
                                 </div>
                             </button>
                         </div>
+                    </div>
+                    
+                    <!-- Hidden file input for uploads -->
+                    <input type="file" id="fileInput" style="display: none;" accept="image/*,.pdf,.doc,.docx,.txt" multiple>
+                    
+                    <!-- File preview area -->
+                    <div class="file-preview-area" id="filePreviewArea" style="display: none;">
+                        <div class="file-preview-items" id="filePreviewItems"></div>
                     </div>
                     
                     <textarea 

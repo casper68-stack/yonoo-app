@@ -628,9 +628,11 @@ document.addEventListener('click', (e) => {
 // Handle mode selection using event delegation
 if (composerMenu) {
     composerMenu.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent document click from firing
         const item = e.target.closest('.composer-menu-item');
         if (item) {
             const mode = item.dataset.mode;
+            console.log('Composer mode selected:', mode);
             setComposerMode(mode);
             composerMenu.classList.remove('show');
             composerPlusBtn.classList.remove('active');
@@ -644,6 +646,12 @@ if (modeClearBtn) {
         setComposerMode('default');
     });
 }
+
+// File upload handling
+const fileInput = document.getElementById('fileInput');
+const filePreviewArea = document.getElementById('filePreviewArea');
+const filePreviewItems = document.getElementById('filePreviewItems');
+let selectedFiles = [];
 
 function setComposerMode(mode) {
     composerMode = mode;
@@ -659,8 +667,71 @@ function setComposerMode(mode) {
         messageInput.placeholder = config.description;
     }
     
+    // If upload mode, trigger file picker
+    if (mode === 'upload' && fileInput) {
+        fileInput.click();
+    }
+    
     // Focus input after mode change
     messageInput.focus();
+}
+
+// Handle file selection
+if (fileInput) {
+    fileInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files);
+        if (files.length === 0) return;
+        
+        files.forEach(file => {
+            // Add to selected files array
+            selectedFiles.push(file);
+            
+            // Create preview item
+            const previewItem = document.createElement('div');
+            previewItem.className = 'file-preview-item';
+            previewItem.dataset.fileName = file.name;
+            
+            // Check if image for thumbnail
+            if (file.type.startsWith('image/')) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                previewItem.appendChild(img);
+            } else {
+                const icon = document.createElement('div');
+                icon.className = 'file-icon';
+                icon.innerHTML = '<span class="material-icons">description</span>';
+                previewItem.appendChild(icon);
+            }
+            
+            // File name
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'file-name';
+            nameSpan.textContent = file.name;
+            previewItem.appendChild(nameSpan);
+            
+            // Remove button
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-file';
+            removeBtn.innerHTML = '×';
+            removeBtn.addEventListener('click', () => {
+                selectedFiles = selectedFiles.filter(f => f.name !== file.name);
+                previewItem.remove();
+                if (selectedFiles.length === 0) {
+                    filePreviewArea.style.display = 'none';
+                    setComposerMode('default');
+                }
+            });
+            previewItem.appendChild(removeBtn);
+            
+            filePreviewItems.appendChild(previewItem);
+        });
+        
+        // Show preview area
+        filePreviewArea.style.display = 'block';
+        
+        // Clear file input for next selection
+        fileInput.value = '';
+    });
 }
 
 // Handle prompt suggestion buttons
