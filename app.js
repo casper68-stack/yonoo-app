@@ -195,10 +195,46 @@ function updateUserUI(user) {
         const colors = tierColors[user.tier] || tierColors.free;
         userTierBadge.style.background = colors.bg;
         userTierBadge.style.color = colors.color;
+        
+        // Update welcome limits based on tier
+        updateWelcomeLimits(user.tier);
     } else {
         // Not logged in - show login button
         loginBtn.style.display = 'flex';
         userMenu.style.display = 'none';
+        
+        // Show free tier limits
+        updateWelcomeLimits('free');
+    }
+}
+
+// Update welcome message limits based on user tier
+function updateWelcomeLimits(tier) {
+    const chatLimitBadge = document.getElementById('chatLimitBadge');
+    const imageLimitBadge = document.getElementById('imageLimitBadge');
+    
+    if (!chatLimitBadge || !imageLimitBadge) return;
+    
+    // Tier limits: one, family, pro have unlimited chats
+    const tierLimits = {
+        'free': { chats: '50 chats/week', images: '10 images/week' },
+        'student': { chats: '100 chats/week', images: '20 images/week' },
+        'one': { chats: 'Unlimited chats', images: '50 images/week' },
+        'family': { chats: 'Unlimited chats', images: '100 images/week' },
+        'pro': { chats: 'Unlimited chats', images: '200 images/week' }
+    };
+    
+    const limits = tierLimits[tier] || tierLimits.free;
+    chatLimitBadge.textContent = limits.chats;
+    imageLimitBadge.textContent = limits.images;
+    
+    // Style unlimited badges with neon lime
+    if (limits.chats.includes('Unlimited')) {
+        chatLimitBadge.style.background = 'rgba(155, 255, 94, 0.2)';
+        chatLimitBadge.style.color = '#9BFF5E';
+    } else {
+        chatLimitBadge.style.background = '';
+        chatLimitBadge.style.color = '';
     }
 }
 
@@ -206,18 +242,40 @@ function updateUserUI(user) {
 function setupUserDropdown() {
     const avatarBtn = document.getElementById('userAvatarBtn');
     const dropdown = document.getElementById('userDropdown');
+    const backdrop = document.getElementById('userDropdownBackdrop');
     const logoutBtn = document.getElementById('logoutBtn');
     
     if (!avatarBtn || !dropdown) return;
     
+    function closeDropdown() {
+        dropdown.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('open');
+    }
+    
+    function openDropdown() {
+        dropdown.classList.add('open');
+        if (backdrop) backdrop.classList.add('open');
+    }
+    
     avatarBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        dropdown.classList.toggle('open');
+        if (dropdown.classList.contains('open')) {
+            closeDropdown();
+        } else {
+            openDropdown();
+        }
     });
     
+    // Close dropdown when clicking backdrop
+    if (backdrop) {
+        backdrop.addEventListener('click', closeDropdown);
+    }
+    
     // Close dropdown when clicking outside
-    document.addEventListener('click', () => {
-        dropdown.classList.remove('open');
+    document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
+            closeDropdown();
+        }
     });
     
     // Logout handler
@@ -470,6 +528,11 @@ taskButtons.forEach(btn => {
         btn.classList.add('active');
         currentTaskType = btn.dataset.task;
         
+        // Also sync the input task buttons
+        document.querySelectorAll('.input-task-btn').forEach(b => b.classList.remove('active'));
+        const matchingInputBtn = document.querySelector(`.input-task-btn[data-task="${currentTaskType}"]`);
+        if (matchingInputBtn) matchingInputBtn.classList.add('active');
+        
         const existingChats = ChatState.getChatsForTask(currentTaskType);
         if (existingChats.length === 0) {
             const newChat = ChatState.newChat(currentTaskType);
@@ -489,6 +552,42 @@ taskButtons.forEach(btn => {
         }
     });
 });
+
+// Wire up Gemini-style input task tiles
+const inputTaskButtons = document.querySelectorAll('.input-task-btn');
+inputTaskButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Update input task buttons
+        inputTaskButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Sync header task buttons
+        taskButtons.forEach(b => b.classList.remove('active'));
+        const matchingHeaderBtn = document.querySelector(`.task-btn[data-task="${btn.dataset.task}"]`);
+        if (matchingHeaderBtn) matchingHeaderBtn.classList.add('active');
+        
+        currentTaskType = btn.dataset.task;
+        
+        // Focus the input
+        messageInput.focus();
+    });
+});
+
+// Update has-chat class based on chat state
+function updateHasChatClass() {
+    const welcomeMsg = document.querySelector('.welcome-message');
+    const messageCount = chatContainer.querySelectorAll('.message').length;
+    
+    // If welcome message is visible OR no messages, we're in welcome state
+    if (welcomeMsg || messageCount === 0) {
+        document.body.classList.remove('has-chat');
+    } else {
+        document.body.classList.add('has-chat');
+    }
+}
+
+// Initial check
+updateHasChatClass();
 
 sendBtn.addEventListener('click', sendMessage);
 messageInput.addEventListener('keypress', (e) => {
@@ -593,6 +692,9 @@ async function sendMessage() {
     if (welcomeMsg) {
         welcomeMsg.remove();
     }
+    
+    // Update has-chat class to show header tiles
+    updateHasChatClass();
     
     const userMsgId = generateMessageId();
     conversationHistory.push({ role: 'user', content: message, id: userMsgId });
@@ -788,12 +890,21 @@ function addMessage(role, content, modelName = null, modelId = null, sources = n
         
         const actionsDiv = createMessageActions(content);
         wrapperDiv.appendChild(actionsDiv);
+        
+        // Add follow-up suggestion buttons
+        const followupDiv = createFollowupSuggestions(content);
+        if (followupDiv) {
+            wrapperDiv.appendChild(followupDiv);
+        }
     }
     
     messageDiv.appendChild(wrapperDiv);
     chatContainer.appendChild(messageDiv);
     
     chatContainer.scrollTop = chatContainer.scrollHeight;
+    
+    // Update has-chat state whenever a message is added
+    updateHasChatClass();
 }
 
 function addImageMessage(imageUrl, modelName, promptUsed, modeUsed, messageId) {
@@ -869,6 +980,9 @@ function addImageMessage(imageUrl, modelName, promptUsed, modeUsed, messageId) {
     chatContainer.appendChild(messageDiv);
     
     chatContainer.scrollTop = chatContainer.scrollHeight;
+    
+    // Update has-chat state whenever an image is added
+    updateHasChatClass();
 }
 
 function createMessageActions(content) {
@@ -907,6 +1021,69 @@ function createActionButton(icon, title, onClick) {
     btn.innerHTML = `<span class="material-icons">${icon}</span>`;
     btn.addEventListener('click', onClick);
     return btn;
+}
+
+function createFollowupSuggestions(content) {
+    // Generate context-aware follow-up questions based on the AI response
+    const suggestions = generateFollowupQuestions(content);
+    
+    if (!suggestions || suggestions.length === 0) return null;
+    
+    const followupDiv = document.createElement('div');
+    followupDiv.className = 'followup-suggestions';
+    
+    suggestions.forEach(suggestion => {
+        const btn = document.createElement('button');
+        btn.className = 'followup-btn';
+        btn.textContent = suggestion;
+        btn.addEventListener('click', () => {
+            messageInput.value = suggestion;
+            messageInput.focus();
+            sendMessage();
+        });
+        followupDiv.appendChild(btn);
+    });
+    
+    return followupDiv;
+}
+
+function generateFollowupQuestions(content) {
+    const lowerContent = content.toLowerCase();
+    const suggestions = [];
+    
+    // Code-related responses
+    if (lowerContent.includes('function') || lowerContent.includes('code') || lowerContent.includes('programming')) {
+        suggestions.push('Can you explain this in more detail?');
+        suggestions.push('Show me an example');
+        suggestions.push('What are common mistakes to avoid?');
+    }
+    // Research/factual responses
+    else if (lowerContent.includes('study') || lowerContent.includes('research') || lowerContent.includes('according to')) {
+        suggestions.push('What are the sources?');
+        suggestions.push('Tell me more about this');
+        suggestions.push('Are there alternative viewpoints?');
+    }
+    // Creative responses
+    else if (lowerContent.includes('story') || lowerContent.includes('poem') || lowerContent.includes('creative')) {
+        suggestions.push('Make it longer');
+        suggestions.push('Try a different style');
+        suggestions.push('Add more details');
+    }
+    // How-to / tutorial responses
+    else if (lowerContent.includes('step') || lowerContent.includes('first') || lowerContent.includes('then')) {
+        suggestions.push('What if I get stuck?');
+        suggestions.push('Any tips to do this faster?');
+        suggestions.push('What tools do I need?');
+    }
+    // Default suggestions
+    else {
+        suggestions.push('Tell me more');
+        suggestions.push('Can you give an example?');
+        suggestions.push('What else should I know?');
+    }
+    
+    // Return only 3 suggestions max
+    return suggestions.slice(0, 3);
 }
 
 async function copyToClipboard(text) {
@@ -1202,15 +1379,20 @@ function clearChatContainer() {
                 </div>
             </div>
             
-            <div class="welcome-limits">
-                <span class="limit-badge">50 chats/week</span>
-                <span class="limit-badge">10 images/week</span>
+            <div class="welcome-limits" id="welcomeLimits">
+                <span class="limit-badge" id="chatLimitBadge">50 chats/week</span>
+                <span class="limit-badge" id="imageLimitBadge">10 images/week</span>
                 <span class="limit-badge">All 7 AIs included</span>
             </div>
             
             <p class="welcome-cta">Just ask anything. Yonoo picks the best AI for you.</p>
         </div>
     `;
+    
+    // Update has-chat class and limits
+    updateHasChatClass();
+    const tier = localStorage.getItem('yonoo_user_tier') || 'free';
+    updateWelcomeLimits(tier);
 }
 
 function showLoading() {

@@ -459,18 +459,33 @@
             color: var(--dark-bg);
         }
         
+        .user-dropdown-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .user-dropdown-backdrop.open {
+            display: block;
+        }
+        
         .user-dropdown {
             position: absolute;
             top: 50px;
             right: 0;
-            background: var(--card-bg);
-            border: 1px solid rgba(155, 255, 94, 0.2);
+            background: #1A1830;
+            border: 1px solid rgba(155, 255, 94, 0.3);
             border-radius: 12px;
-            min-width: 200px;
+            min-width: 220px;
             padding: 8px 0;
             display: none;
-            z-index: 1000;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
         }
         
         .user-dropdown.open {
@@ -737,6 +752,96 @@
         .message-action-btn.active {
             border-color: var(--neon-mint, #9BFF5E);
             color: var(--neon-mint, #9BFF5E);
+        }
+
+        .followup-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .followup-btn {
+            background: rgba(155, 255, 94, 0.08);
+            border: 1px solid rgba(155, 255, 94, 0.25);
+            color: var(--text-white, #F5F8FF);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            max-width: 100%;
+            text-align: left;
+        }
+
+        .followup-btn:hover {
+            background: rgba(155, 255, 94, 0.15);
+            border-color: var(--neon-lime, #9BFF5E);
+            color: var(--neon-lime, #9BFF5E);
+            transform: translateY(-1px);
+        }
+
+        /* Gemini-style input task tiles */
+        .input-task-tiles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-width: 700px;
+            margin: 16px auto 0;
+            padding: 0 16px;
+        }
+        
+        .input-task-tiles.hidden {
+            display: none;
+        }
+
+        .input-task-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            color: var(--text-muted, #A8A8C0);
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .input-task-btn:hover {
+            background: rgba(155, 255, 94, 0.1);
+            border-color: rgba(155, 255, 94, 0.4);
+            color: var(--neon-lime, #9BFF5E);
+            transform: translateY(-1px);
+        }
+
+        .input-task-btn.active {
+            background: rgba(155, 255, 94, 0.15);
+            border-color: var(--neon-lime, #9BFF5E);
+            color: var(--neon-lime, #9BFF5E);
+        }
+
+        .input-task-btn .material-icons {
+            font-size: 18px;
+        }
+        
+        /* Hide header tiles on welcome screen, show when chatting */
+        .top-bar .task-tiles {
+            display: none;
+        }
+        
+        body.has-chat .top-bar .task-tiles {
+            display: flex;
+        }
+        
+        body.has-chat .input-task-tiles {
+            display: none;
         }
 
         .input-area {
@@ -1292,6 +1397,7 @@
                         <button class="user-avatar-btn" id="userAvatarBtn">
                             <span class="user-initials" id="userInitials">U</span>
                         </button>
+                        <div class="user-dropdown-backdrop" id="userDropdownBackdrop"></div>
                         <div class="user-dropdown" id="userDropdown">
                             <div class="user-dropdown-header">
                                 <span class="user-name" id="userNameDisplay">User</span>
@@ -1346,9 +1452,9 @@
                         </div>
                     </div>
                     
-                    <div class="welcome-limits">
-                        <span class="limit-badge">50 chats/week</span>
-                        <span class="limit-badge">10 images/week</span>
+                    <div class="welcome-limits" id="welcomeLimits">
+                        <span class="limit-badge" id="chatLimitBadge">50 chats/week</span>
+                        <span class="limit-badge" id="imageLimitBadge">10 images/week</span>
                         <span class="limit-badge">All 7 AIs included</span>
                     </div>
                     
@@ -1442,6 +1548,46 @@
                         rows="1"
                     ></textarea>
                     <button class="send-btn" id="sendBtn">Send</button>
+                </div>
+                
+                <!-- Gemini-style task tiles below input (shown only on welcome screen) -->
+                <div class="input-task-tiles" id="inputTaskTiles">
+                    <button class="input-task-btn" data-task="default">
+                        <span class="material-icons">chat</span>
+                        General
+                    </button>
+                    <button class="input-task-btn" data-task="write">
+                        <span class="material-icons">edit</span>
+                        Write
+                    </button>
+                    <button class="input-task-btn" data-task="learn">
+                        <span class="material-icons">menu_book</span>
+                        Learn
+                    </button>
+                    <button class="input-task-btn" data-task="ask">
+                        <span class="material-icons">search</span>
+                        Ask
+                    </button>
+                    <button class="input-task-btn" data-task="create">
+                        <span class="material-icons">auto_awesome</span>
+                        Create
+                    </button>
+                    <button class="input-task-btn" data-task="translate">
+                        <span class="material-icons">translate</span>
+                        Translate
+                    </button>
+                    <button class="input-task-btn" data-task="plan">
+                        <span class="material-icons">calendar_today</span>
+                        Plan
+                    </button>
+                    <button class="input-task-btn" data-task="fix">
+                        <span class="material-icons">build</span>
+                        Fix
+                    </button>
+                    <button class="input-task-btn" data-task="kids">
+                        <span class="material-icons">child_care</span>
+                        Kids
+                    </button>
                 </div>
             </div>
         </main>
