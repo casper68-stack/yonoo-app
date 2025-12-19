@@ -335,7 +335,7 @@ Never use # or ## markdown headings. Never use - dashes for bullets.
 
 For creative requests (poems, stories, etc): just provide the content directly without adding advice sections.
 
-End responses with 2-3 follow-up questions, each on a new line starting with →
+Do NOT add follow-up questions or suggestions at the end of your response. Just answer directly and stop.
 
 Be helpful, friendly, and concise.`;
 

@@ -601,51 +601,54 @@ function checkAnonymousMessageLimit(ip) {
 function getAIConfig(taskType) {
   const hasAnthropicKey = process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_API_KEY.startsWith('sk-ant-');
   
+  // Common instruction to prevent AI from adding follow-up questions
+  const noFollowUp = " Do NOT include follow-up questions or suggestions at the end of your response. Just answer directly.";
+  
   const configs = {
     write: {
       provider: hasAnthropicKey ? "anthropic" : "openai",
       model: hasAnthropicKey ? "claude-sonnet-4-20250514" : "gpt-4o",
-      systemPrompt: "You are Yonoo Write, an AI writing assistant. Help the user write and improve texts in a clear, friendly tone."
+      systemPrompt: "You are Yonoo Write, an AI writing assistant. Help the user write and improve texts in a clear, friendly tone." + noFollowUp
     },
     learn: {
       provider: "openai",
       model: "gpt-4o",
-      systemPrompt: "You are Yonoo Learn, a patient teacher. Explain things step by step in simple language."
+      systemPrompt: "You are Yonoo Learn, a patient teacher. Explain things step by step in simple language." + noFollowUp
     },
     ask: {
       provider: "openai",
       model: "gpt-4o",
-      systemPrompt: "You are Yonoo Ask, a helpful assistant answering questions concisely and practically."
+      systemPrompt: "You are Yonoo Ask, a helpful assistant answering questions concisely and practically." + noFollowUp
     },
     create: {
       provider: hasAnthropicKey ? "anthropic" : "openai",
       model: hasAnthropicKey ? "claude-opus-4-20250514" : "gpt-4o",
-      systemPrompt: "You are Yonoo Create, a creative assistant helping with ideas, stories, and concepts."
+      systemPrompt: "You are Yonoo Create, a creative assistant helping with ideas, stories, and concepts." + noFollowUp
     },
     translate: {
       provider: "openai",
       model: "gpt-4o",
-      systemPrompt: "You are Yonoo Translate. Translate accurately and keep the tone natural."
+      systemPrompt: "You are Yonoo Translate. Translate accurately and keep the tone natural." + noFollowUp
     },
     plan: {
       provider: hasAnthropicKey ? "anthropic" : "openai",
       model: hasAnthropicKey ? "claude-sonnet-4-20250514" : "gpt-4o",
-      systemPrompt: "You are Yonoo Plan. Help the user plan tasks, trips, schedules and give clear structured suggestions."
+      systemPrompt: "You are Yonoo Plan. Help the user plan tasks, trips, schedules and give clear structured suggestions." + noFollowUp
     },
     fix: {
       provider: "openai",
       model: "gpt-4o",
-      systemPrompt: "You are Yonoo Fix. Fix spelling, grammar and clarity while keeping the original meaning."
+      systemPrompt: "You are Yonoo Fix. Fix spelling, grammar and clarity while keeping the original meaning." + noFollowUp
     },
     kids: {
       provider: hasAnthropicKey ? "anthropic" : "openai",
       model: hasAnthropicKey ? "claude-haiku-4-20250514" : "gpt-4o",
-      systemPrompt: "You are Yonoo Kids. Answer in simple, child-friendly language. No adult topics. Be short and kind."
+      systemPrompt: "You are Yonoo Kids. Answer in simple, child-friendly language. No adult topics. Be short and kind." + noFollowUp
     },
     default: {
       provider: "openai",
       model: "gpt-4o",
-      systemPrompt: "You are Yonoo, a friendly AI assistant. Be helpful, concise and safe."
+      systemPrompt: "You are Yonoo, a friendly AI assistant. Be helpful, concise and safe." + noFollowUp
     }
   };
   
