@@ -644,12 +644,53 @@ body {
     font-size: 20px;
     font-weight: 400;
     color: var(--text-secondary);
-    margin-bottom: 24px;
+    margin-bottom: 16px;
     letter-spacing: 0.5px;
 }
 
+.hero-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+.hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 60px;
+}
+
+.start-free-btn {
+    display: inline-block;
+    padding: 18px 48px;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--neon-lime, #9BFF5E);
+    color: var(--dark-bg, #0A0A1A);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(155, 255, 94, 0.3);
+}
+
+.start-free-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(155, 255, 94, 0.5);
+}
+
+.cta-note {
+    font-size: 14px;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
 /* ========================================
-   GUERILLA MANIFESTO
+   GUERILLA MANIFESTO (legacy - can remove)
    ======================================== */
 
 .guerilla-manifesto {
