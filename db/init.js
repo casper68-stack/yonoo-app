@@ -41,6 +41,11 @@ export async function initializeDatabase() {
     await pool.query(authSchema);
     console.log('✓ Auth schema initialized');
     
+    const importSchemaPath = path.join(__dirname, 'import-schema.sql');
+    const importSchema = fs.readFileSync(importSchemaPath, 'utf8');
+    await pool.query(importSchema);
+    console.log('✓ Import schema initialized');
+    
     // Backfill tokens for existing users
     await backfillTokens();
     

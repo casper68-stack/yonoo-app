@@ -1360,6 +1360,129 @@ function renderChatList(chats = null) {
         
         chatList.appendChild(chatItem);
     });
+    
+    loadImportedConversations();
+}
+
+let importedConversationsCache = null;
+
+async function loadImportedConversations() {
+    try {
+        const res = await fetch('/api/import/conversations?limit=20');
+        if (!res.ok) return;
+        
+        const imported = await res.json();
+        if (!imported || imported.length === 0) return;
+        
+        importedConversationsCache = imported;
+        
+        const existingSection = chatList.querySelector('.imported-section');
+        if (existingSection) existingSection.remove();
+        
+        const section = document.createElement('div');
+        section.className = 'imported-section';
+        
+        const header = document.createElement('div');
+        header.className = 'imported-header';
+        header.innerHTML = `
+            <span class="material-icons" style="font-size: 14px; margin-right: 6px;">cloud_download</span>
+            Imported (${imported.length})
+        `;
+        section.appendChild(header);
+        
+        imported.forEach(conv => {
+            const chatItem = document.createElement('div');
+            chatItem.className = 'chat-item imported-chat';
+            chatItem.dataset.importedId = conv.id;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'chat-item-content';
+            
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'chat-item-title';
+            
+            const providerBadge = document.createElement('span');
+            providerBadge.className = `provider-badge provider-${conv.source_provider}`;
+            providerBadge.textContent = conv.source_provider.charAt(0).toUpperCase() + conv.source_provider.slice(1);
+            
+            const titleText = document.createElement('span');
+            titleText.textContent = conv.title || 'Untitled';
+            titleText.style.marginLeft = '6px';
+            
+            titleDiv.appendChild(providerBadge);
+            titleDiv.appendChild(titleText);
+            
+            const previewDiv = document.createElement('div');
+            previewDiv.className = 'chat-item-preview';
+            previewDiv.textContent = conv.message_count + ' messages';
+            
+            contentDiv.appendChild(titleDiv);
+            contentDiv.appendChild(previewDiv);
+            chatItem.appendChild(contentDiv);
+            
+            chatItem.addEventListener('click', () => {
+                loadImportedConversation(conv.id);
+            });
+            
+            section.appendChild(chatItem);
+        });
+        
+        chatList.appendChild(section);
+    } catch (e) {
+        console.log('Could not load imported conversations');
+    }
+}
+
+async function loadImportedConversation(convId) {
+    try {
+        const res = await fetch(`/api/import/conversation/${convId}`);
+        if (!res.ok) return;
+        
+        const conv = await res.json();
+        
+        currentChatId = 'imported_' + convId;
+        conversationHistory = conv.messages.map(msg => ({
+            id: 'imp_' + msg.id,
+            role: msg.role,
+            content: msg.content,
+            model: msg.model || conv.source_provider,
+            isImported: true
+        }));
+        
+        clearChatContainer();
+        
+        const importBanner = document.createElement('div');
+        importBanner.className = 'import-banner';
+        importBanner.innerHTML = `
+            <span class="material-icons">cloud_download</span>
+            <span>Imported from ${conv.source_provider.charAt(0).toUpperCase() + conv.source_provider.slice(1)}</span>
+            <span style="color: var(--text-muted); margin-left: auto; font-size: 12px;">
+                ${new Date(conv.created_at).toLocaleDateString()}
+            </span>
+        `;
+        chatContainer.appendChild(importBanner);
+        
+        conversationHistory.forEach(msg => {
+            addMessage(msg.role, msg.content, msg.model, null, null, null, null, msg.id);
+        });
+        
+        document.body.classList.add('has-chat');
+        
+        if (window.innerWidth <= 1024) {
+            sidebar.classList.add('collapsed');
+        }
+        
+        if (window.innerWidth <= 768) {
+            document.body.classList.add('mobile-chat-active');
+        }
+        
+        document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
+        const activeItem = document.querySelector(`[data-imported-id="${convId}"]`);
+        if (activeItem) activeItem.classList.add('active');
+        
+    } catch (e) {
+        console.error('Failed to load imported conversation:', e);
+    }
 }
 
 function switchToChat(chatId) {

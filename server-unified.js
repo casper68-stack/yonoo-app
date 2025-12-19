@@ -11,6 +11,7 @@ import { routeAI, getLimitsForTier, PROVIDER_STATUS, COMPOSER_MODE_CONFIG } from
 import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup } from './db/family-helpers.js';
 import { registerUser, loginUser, createSession, validateSession, destroySession, generatePasswordResetToken, resetPassword, getUserById, cleanupExpiredSessions } from './db/auth-helpers.js';
 import { sendSubscriptionConfirmation, sendWelcomeEmail } from './db/email-helpers.js';
+import { createImportJob, updateImportJob, importConversation, getImportedConversations, getImportedConversation, getImportStats, parseChatGPTExport, parseClaudeExport, parseGeminiExport } from './db/import-helpers.js';
 import cookieParser from 'cookie-parser';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -305,7 +306,7 @@ app.post(
   }
 );
 
-app.use(bodyParser.json());
+app.use(bodyParser.json({ limit: '50mb' }));
 
 // Prevent aggressive caching of HTML pages
 app.use((req, res, next) => {
@@ -1409,6 +1410,243 @@ app.post('/api/family/remove-member', async (req, res) => {
   } catch (error) {
     console.error('Remove family member error:', error);
     res.status(500).json({ error: 'Failed to remove family member' });
+  }
+});
+
+// ==================== IMPORT CHAT HISTORY ENDPOINTS ====================
+
+app.get('/api/import/stats', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const stats = await getImportStats(session.user_id);
+    res.json(stats);
+  } catch (error) {
+    console.error('Get import stats error:', error);
+    res.status(500).json({ error: 'Failed to get import stats' });
+  }
+});
+
+app.get('/api/import/conversations', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { limit = 50, offset = 0, provider } = req.query;
+    const conversations = await getImportedConversations(session.user_id, {
+      limit: parseInt(limit),
+      offset: parseInt(offset),
+      provider: provider || null
+    });
+    
+    res.json(conversations);
+  } catch (error) {
+    console.error('Get imported conversations error:', error);
+    res.status(500).json({ error: 'Failed to get imported conversations' });
+  }
+});
+
+app.get('/api/import/conversation/:id', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const conversation = await getImportedConversation(session.user_id, parseInt(req.params.id));
+    if (!conversation) {
+      return res.status(404).json({ error: 'Conversation not found' });
+    }
+    
+    res.json(conversation);
+  } catch (error) {
+    console.error('Get imported conversation error:', error);
+    res.status(500).json({ error: 'Failed to get conversation' });
+  }
+});
+
+app.post('/api/import/chatgpt', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { data } = req.body;
+    if (!data || !Array.isArray(data)) {
+      return res.status(400).json({ error: 'Invalid data format. Expected an array of conversations.' });
+    }
+    
+    console.log(`📥 ChatGPT import started for user ${session.user_id} - ${data.length} conversations`);
+    
+    const jobId = await createImportJob(session.user_id, 'chatgpt');
+    const conversations = parseChatGPTExport(data);
+    
+    let imported = 0;
+    let skipped = 0;
+    
+    for (const conv of conversations) {
+      const result = await importConversation(session.user_id, 'chatgpt', conv);
+      if (result.success) {
+        imported++;
+      } else if (result.reason === 'duplicate') {
+        skipped++;
+      }
+    }
+    
+    await updateImportJob(jobId, {
+      status: 'completed',
+      totalConversations: conversations.length,
+      importedConversations: imported,
+      skippedDuplicates: skipped
+    });
+    
+    console.log(`✅ ChatGPT import complete: ${imported} imported, ${skipped} skipped`);
+    
+    res.json({
+      success: true,
+      imported,
+      skipped,
+      total: conversations.length
+    });
+  } catch (error) {
+    console.error('ChatGPT import error:', error);
+    res.status(500).json({ error: 'Import failed: ' + error.message });
+  }
+});
+
+app.post('/api/import/claude', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { data } = req.body;
+    if (!data) {
+      return res.status(400).json({ error: 'Invalid data format' });
+    }
+    
+    console.log(`📥 Claude import started for user ${session.user_id}`);
+    
+    const jobId = await createImportJob(session.user_id, 'claude');
+    const conversations = parseClaudeExport(data);
+    
+    let imported = 0;
+    let skipped = 0;
+    
+    for (const conv of conversations) {
+      const result = await importConversation(session.user_id, 'claude', conv);
+      if (result.success) {
+        imported++;
+      } else if (result.reason === 'duplicate') {
+        skipped++;
+      }
+    }
+    
+    await updateImportJob(jobId, {
+      status: 'completed',
+      totalConversations: conversations.length,
+      importedConversations: imported,
+      skippedDuplicates: skipped
+    });
+    
+    console.log(`✅ Claude import complete: ${imported} imported, ${skipped} skipped`);
+    
+    res.json({
+      success: true,
+      imported,
+      skipped,
+      total: conversations.length
+    });
+  } catch (error) {
+    console.error('Claude import error:', error);
+    res.status(500).json({ error: 'Import failed: ' + error.message });
+  }
+});
+
+app.post('/api/import/gemini', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { data } = req.body;
+    if (!data) {
+      return res.status(400).json({ error: 'Invalid data format' });
+    }
+    
+    console.log(`📥 Gemini import started for user ${session.user_id}`);
+    
+    const jobId = await createImportJob(session.user_id, 'gemini');
+    const conversations = parseGeminiExport(data);
+    
+    let imported = 0;
+    let skipped = 0;
+    
+    for (const conv of conversations) {
+      const result = await importConversation(session.user_id, 'gemini', conv);
+      if (result.success) {
+        imported++;
+      } else if (result.reason === 'duplicate') {
+        skipped++;
+      }
+    }
+    
+    await updateImportJob(jobId, {
+      status: 'completed',
+      totalConversations: conversations.length,
+      importedConversations: imported,
+      skippedDuplicates: skipped
+    });
+    
+    console.log(`✅ Gemini import complete: ${imported} imported, ${skipped} skipped`);
+    
+    res.json({
+      success: true,
+      imported,
+      skipped,
+      total: conversations.length
+    });
+  } catch (error) {
+    console.error('Gemini import error:', error);
+    res.status(500).json({ error: 'Import failed: ' + error.message });
   }
 });
 
