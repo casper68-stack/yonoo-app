@@ -1061,18 +1061,42 @@
           return;
         }
         
-        // Handle JSON files
-        const text = await file.text();
-        jsonData = JSON.parse(text);
+        // Handle JSON files - use FormData upload (same as ZIP, bypasses body size limits)
+        const maxSize = 150 * 1024 * 1024; // 150MB for JSON
+        if (file.size > maxSize) {
+          showResult({ success: false, error: 'File too large. Maximum size is 150MB. Your file is ' + Math.round(file.size/1024/1024) + 'MB.' });
+          return;
+        }
         
-        const res = await fetch('/api/import/' + provider, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: jsonData }),
-          credentials: 'include'
-        });
+        const formData = new FormData();
+        formData.append('file', file);
         
-        const result = await res.json();
+        console.log('Uploading JSON file:', file.name, 'Size:', Math.round(file.size/1024/1024) + 'MB');
+        
+        let res;
+        try {
+          res = await fetch('/api/import/' + provider + '/file', {
+            method: 'POST',
+            body: formData,
+            credentials: 'include'
+          });
+        } catch (fetchErr) {
+          console.error('Fetch error:', fetchErr);
+          showResult({ success: false, error: 'Connection error. The file might be too large or the upload timed out.' });
+          return;
+        }
+        
+        let result;
+        try {
+          const text = await res.text();
+          console.log('Response:', text.substring(0, 200));
+          result = JSON.parse(text);
+        } catch (parseErr) {
+          console.error('Parse error:', parseErr);
+          showResult({ success: false, error: 'Server returned an unexpected response. Please try again.' });
+          return;
+        }
+        
         showResult(result);
         
       } catch (err) {

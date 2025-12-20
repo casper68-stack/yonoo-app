@@ -1819,6 +1819,76 @@ app.post('/api/import/chatgpt/zip', async (req, res) => {
   }
 });
 
+// ChatGPT JSON file upload (for conversations.json directly)
+app.post('/api/import/chatgpt/file', async (req, res) => {
+  try {
+    await handleUpload(req, res);
+  } catch (uploadErr) {
+    console.error('Upload error:', uploadErr.message);
+    return res.status(400).json({ error: 'File upload failed: ' + uploadErr.message });
+  }
+  
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
+    
+    console.log(`📄 ChatGPT JSON file import started for user ${session.user_id}, size: ${Math.round(req.file.size / 1024 / 1024)}MB`);
+    
+    // Parse JSON directly from file buffer
+    let conversationsJson;
+    try {
+      conversationsJson = JSON.parse(req.file.buffer.toString('utf8'));
+    } catch (parseErr) {
+      return res.status(400).json({ error: 'Invalid JSON file. Make sure you uploaded conversations.json' });
+    }
+    
+    const jobId = await createImportJob(session.user_id, 'chatgpt');
+    const conversations = parseChatGPTExport(conversationsJson);
+    
+    let imported = 0;
+    let skipped = 0;
+    
+    for (const conv of conversations) {
+      const result = await importConversation(session.user_id, 'chatgpt', conv);
+      if (result.success) {
+        imported++;
+      } else if (result.reason === 'duplicate') {
+        skipped++;
+      }
+    }
+    
+    await updateImportJob(jobId, {
+      status: 'completed',
+      totalConversations: conversations.length,
+      importedConversations: imported,
+      skippedDuplicates: skipped
+    });
+    
+    console.log(`✅ ChatGPT JSON import complete: ${imported} imported, ${skipped} skipped`);
+    
+    res.json({
+      success: true,
+      imported,
+      skipped,
+      total: conversations.length
+    });
+  } catch (error) {
+    console.error('ChatGPT JSON import error:', error);
+    res.status(500).json({ error: 'Import failed: ' + error.message });
+  }
+});
+
 app.post('/api/import/claude/zip', async (req, res) => {
   try {
     await handleUpload(req, res);
