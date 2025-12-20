@@ -1013,19 +1013,43 @@
         
         // Handle ZIP files
         if (file.name.toLowerCase().endsWith('.zip')) {
+          // Check file size (max 100MB)
+          const maxSize = 100 * 1024 * 1024;
+          if (file.size > maxSize) {
+            showResult({ success: false, error: 'File too large. Maximum size is 100MB. Your file is ' + Math.round(file.size/1024/1024) + 'MB.' });
+            return;
+          }
+          
           // For ZIP files, send as FormData
           const formData = new FormData();
           formData.append('file', file);
           
           console.log('Uploading ZIP file:', file.name, 'Size:', Math.round(file.size/1024/1024) + 'MB');
           
-          const res = await fetch('/api/import/' + provider + '/zip', {
-            method: 'POST',
-            body: formData,
-            credentials: 'include'
-          });
+          let res;
+          try {
+            res = await fetch('/api/import/' + provider + '/zip', {
+              method: 'POST',
+              body: formData,
+              credentials: 'include'
+            });
+          } catch (fetchErr) {
+            console.error('Fetch error:', fetchErr);
+            showResult({ success: false, error: 'Connection error. The file might be too large or the upload timed out. Try again?' });
+            return;
+          }
           
-          const result = await res.json();
+          let result;
+          try {
+            const text = await res.text();
+            console.log('Response:', text.substring(0, 200));
+            result = JSON.parse(text);
+          } catch (parseErr) {
+            console.error('Parse error:', parseErr);
+            showResult({ success: false, error: 'Server returned an unexpected response. The file might be too large or in an unsupported format.' });
+            return;
+          }
+          
           console.log('Import result:', result);
           
           if (!res.ok) {
