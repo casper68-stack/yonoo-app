@@ -1011,10 +1011,12 @@
         let jsonData;
         
         // Handle ZIP files
-        if (file.name.endsWith('.zip')) {
+        if (file.name.toLowerCase().endsWith('.zip')) {
           // For ZIP files, send as FormData
           const formData = new FormData();
           formData.append('file', file);
+          
+          console.log('Uploading ZIP file:', file.name, 'Size:', Math.round(file.size/1024/1024) + 'MB');
           
           const res = await fetch('/api/import/' + provider + '/zip', {
             method: 'POST',
@@ -1023,6 +1025,13 @@
           });
           
           const result = await res.json();
+          console.log('Import result:', result);
+          
+          if (!res.ok) {
+            showResult({ success: false, error: result.error || 'Server error: ' + res.status });
+            return;
+          }
+          
           showResult(result);
           return;
         }
@@ -1042,8 +1051,8 @@
         showResult(result);
         
       } catch (err) {
-        alert('Error reading file. Make sure it\'s the correct export file.');
-        console.error(err);
+        console.error('Import error:', err);
+        showResult({ success: false, error: err.message || 'Error reading file. Make sure it\'s the correct export file.' });
       } finally {
         uploadBtn.disabled = false;
         uploadBtn.textContent = 'Import My Chats';
@@ -1238,9 +1247,16 @@
       border-radius: 16px;
       max-width: 500px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 85vh;
       overflow-y: auto;
       border: 1px solid var(--border);
+      margin: auto;
+    }
+    
+    @media (max-height: 700px) {
+      .modal-content {
+        max-height: 80vh;
+      }
     }
     
     .modal-header {
