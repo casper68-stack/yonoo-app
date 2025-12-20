@@ -1925,6 +1925,18 @@
                     </button>
                 </div>
             </div>
+            <!-- Permanent Footer -->
+            <footer class="app-footer">
+                <div class="footer-content">
+                    <span class="footer-brand">Yonoo</span>
+                    <span class="footer-separator">•</span>
+                    <a href="/static/privacy.html" class="footer-link">Privacy</a>
+                    <span class="footer-separator">•</span>
+                    <a href="/static/impressum.html" class="footer-link">Impressum</a>
+                    <span class="footer-separator">•</span>
+                    <a href="/static/terms.html" class="footer-link">Terms</a>
+                </div>
+            </footer>
         </main>
     </div>
 
@@ -2086,6 +2098,82 @@
         .usage-indicator .usage-count { color: #9BFF5E; font-weight: 600; }
         .usage-indicator .usage-count.warning { color: #FFD93D; }
         .usage-indicator .usage-count.critical { color: #FF4D4D; }
+        
+        /* Permanent App Footer */
+        .app-footer {
+            background: rgba(10, 13, 16, 0.95);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 8px 16px;
+            flex-shrink: 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 11px;
+        }
+        
+        .footer-brand {
+            color: var(--neon-mint, #9BFF5E);
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .footer-separator {
+            color: rgba(255,255,255,0.3);
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-link:hover {
+            color: var(--neon-mint, #9BFF5E);
+        }
+        
+        @media (max-width: 600px) {
+            .app-footer {
+                padding: 6px 12px;
+            }
+            .footer-content {
+                font-size: 10px;
+                gap: 6px;
+            }
+        }
+        
+        /* Search Highlighting Styles */
+        .search-highlight {
+            background: rgba(155, 255, 94, 0.3);
+            color: var(--neon-mint, #9BFF5E);
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        
+        .chat-item-preview .search-highlight {
+            background: rgba(155, 255, 94, 0.25);
+        }
+        
+        .search-target {
+            animation: highlightPulse 0.5s ease 2;
+            box-shadow: 0 0 0 2px rgba(155, 255, 94, 0.5);
+            border-radius: 8px;
+        }
+        
+        @keyframes highlightPulse {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(155, 255, 94, 0.3); }
+            50% { box-shadow: 0 0 0 4px rgba(155, 255, 94, 0.6); }
+        }
+        
+        .message-content .search-highlight {
+            background: rgba(155, 255, 94, 0.4);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
     </style>
 
     <script type="module" src="/app.js"></script>

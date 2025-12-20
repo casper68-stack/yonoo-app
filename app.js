@@ -308,13 +308,14 @@ function setupUserDropdown() {
 
 // Model display labels with provider names
 const MODEL_LABELS = {
-  "openai-gpt-4o": "GPT-4o · OpenAI",
-  "openai-gpt-4o-mini": "GPT-4o Mini · OpenAI",
-  "anthropic-claude-sonnet-4": "Claude Sonnet 4 · Anthropic",
-  "google-gemini-2.0-flash": "Gemini 2.0 · Google",
+  "openai-gpt-5.2": "GPT-5.2 · OpenAI",
+  "openai-gpt-5.2-pro": "GPT-5.2 Pro · OpenAI",
+  "openai-gpt-5.2-instant": "GPT-5.2 Instant · OpenAI",
+  "anthropic-claude-4.5-sonnet": "Claude 4.5 Sonnet · Anthropic",
+  "google-gemini-2.5-flash": "Gemini 2.5 Flash · Google",
   "xai-grok-3": "Grok 3 · xAI",
-  "deepseek-chat": "DeepSeek Chat",
-  "perplexity-sonar-large": "Perplexity · Sonar",
+  "deepseek-v3.2": "DeepSeek V3.2",
+  "perplexity-sonar-pro": "Perplexity Sonar Pro",
   "meta-llama-3.3-70b": "Llama 3.3 · Meta"
 };
 
@@ -418,9 +419,42 @@ const ChatState = {
             return chat.messages.some(msg => 
                 msg.content.toLowerCase().includes(lowerQuery)
             );
+        }).map(chat => {
+            // Find the first matching message for navigation
+            const matchingMsg = chat.messages.find(msg => 
+                msg.content.toLowerCase().includes(lowerQuery)
+            );
+            return {
+                ...chat,
+                searchQuery: query,
+                matchingMessageId: matchingMsg?.id || null,
+                matchingPreview: matchingMsg ? getHighlightedPreview(matchingMsg.content, query) : null
+            };
         });
     }
 };
+
+// Helper function to get highlighted preview for search results
+function getHighlightedPreview(content, query) {
+    const lowerContent = content.toLowerCase();
+    const lowerQuery = query.toLowerCase();
+    const matchIndex = lowerContent.indexOf(lowerQuery);
+    
+    if (matchIndex === -1) return content.substring(0, 60) + '...';
+    
+    // Get context around the match
+    const start = Math.max(0, matchIndex - 20);
+    const end = Math.min(content.length, matchIndex + query.length + 40);
+    let preview = content.substring(start, end);
+    
+    if (start > 0) preview = '...' + preview;
+    if (end < content.length) preview = preview + '...';
+    
+    return preview;
+}
+
+// Track current search query for highlighting
+let currentSearchQuery = '';
 
 let currentTaskType = 'default';
 let currentChatId = null;
@@ -518,8 +552,9 @@ newChatBtn.addEventListener('click', () => {
 
 chatSearch.addEventListener('input', (e) => {
     const query = e.target.value;
+    currentSearchQuery = query;
     const filtered = ChatState.searchChats(currentTaskType, query);
-    renderChatList(filtered);
+    renderChatList(filtered, query);
 });
 
 taskButtons.forEach(btn => {
@@ -1333,7 +1368,7 @@ function showToast(message) {
     }, 2000);
 }
 
-function renderChatList(chats = null) {
+function renderChatList(chats = null, searchQuery = '') {
     const chatsToRender = chats || ChatState.getChatsForTask(currentTaskType);
     chatList.innerHTML = '';
     
@@ -1346,12 +1381,24 @@ function renderChatList(chats = null) {
         
         const titleDiv = document.createElement('div');
         titleDiv.className = 'chat-item-title';
-        titleDiv.textContent = chat.title;
+        
+        // Highlight search query in title
+        if (searchQuery && chat.title.toLowerCase().includes(searchQuery.toLowerCase())) {
+            titleDiv.innerHTML = highlightText(chat.title, searchQuery);
+        } else {
+            titleDiv.textContent = chat.title;
+        }
         
         const previewDiv = document.createElement('div');
         previewDiv.className = 'chat-item-preview';
-        const lastMsg = chat.messages[chat.messages.length - 1];
-        previewDiv.textContent = lastMsg ? (lastMsg.content.substring(0, 40) + '...') : 'No messages yet';
+        
+        // Show highlighted matching preview if available
+        if (searchQuery && chat.matchingPreview) {
+            previewDiv.innerHTML = highlightText(chat.matchingPreview, searchQuery);
+        } else {
+            const lastMsg = chat.messages[chat.messages.length - 1];
+            previewDiv.textContent = lastMsg ? (lastMsg.content.substring(0, 40) + '...') : 'No messages yet';
+        }
         
         contentDiv.appendChild(titleDiv);
         contentDiv.appendChild(previewDiv);
@@ -1368,13 +1415,25 @@ function renderChatList(chats = null) {
         chatItem.appendChild(deleteBtn);
         
         chatItem.addEventListener('click', () => {
-            switchToChat(chat.id);
+            // Pass matching message ID for scroll-to functionality
+            switchToChat(chat.id, chat.matchingMessageId, searchQuery);
         });
         
         chatList.appendChild(chatItem);
     });
     
     loadImportedConversations();
+}
+
+// Helper function to highlight search terms in text
+function highlightText(text, query) {
+    if (!query) return text;
+    const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+    return text.replace(regex, '<mark class="search-highlight">$1</mark>');
+}
+
+function escapeRegExp(string) {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 let importedConversationsCache = null;
@@ -1498,7 +1557,7 @@ async function loadImportedConversation(convId) {
     }
 }
 
-function switchToChat(chatId) {
+function switchToChat(chatId, scrollToMessageId = null, highlightQuery = null) {
     loadChatById(chatId);
     renderChatList();
     
@@ -1509,6 +1568,48 @@ function switchToChat(chatId) {
     // Enable chat mode on mobile
     if (window.innerWidth <= 768) {
         document.body.classList.add('mobile-chat-active');
+    }
+    
+    // Scroll to matching message and highlight search terms
+    if (scrollToMessageId) {
+        setTimeout(() => {
+            scrollToAndHighlightMessage(scrollToMessageId, highlightQuery);
+        }, 100);
+    }
+    
+    // Clear search after navigation
+    if (highlightQuery) {
+        chatSearch.value = '';
+        currentSearchQuery = '';
+    }
+}
+
+// Scroll to a specific message and highlight matching text
+function scrollToAndHighlightMessage(messageId, query) {
+    const messageEl = document.querySelector(`[data-message-id="${messageId}"]`);
+    if (!messageEl) return;
+    
+    // Scroll to the message
+    messageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Add highlight animation
+    messageEl.classList.add('search-target');
+    
+    // Highlight the query text within the message
+    if (query) {
+        const contentEl = messageEl.querySelector('.message-content');
+        if (contentEl) {
+            const originalHTML = contentEl.innerHTML;
+            contentEl.innerHTML = highlightText(originalHTML, query);
+            
+            // Remove highlights after 5 seconds
+            setTimeout(() => {
+                contentEl.innerHTML = originalHTML;
+                messageEl.classList.remove('search-target');
+            }, 5000);
+        }
+    } else {
+        setTimeout(() => messageEl.classList.remove('search-target'), 3000);
     }
 }
 
