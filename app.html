@@ -120,6 +120,33 @@
             opacity: 0.9;
         }
 
+        .import-chats-btn {
+            background: transparent;
+            color: var(--neon-cyan, #30F6FF);
+            border: 1px solid var(--neon-cyan, #30F6FF);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: calc(100% - 40px);
+            margin: 0 20px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .import-chats-btn:hover {
+            background: rgba(48, 246, 255, 0.1);
+            box-shadow: 0 0 12px rgba(48, 246, 255, 0.3);
+        }
+
+        .import-chats-btn .material-icons {
+            font-size: 16px;
+        }
+
         .chat-search {
             margin: 0 20px 12px;
             padding: 10px 16px;
@@ -1585,6 +1612,11 @@
             <button class="new-chat-btn" id="newChatBtn">
                 <span class="material-icons" style="vertical-align: middle; margin-right: 4px; font-size: 18px;">add</span>
                 New Chat
+            </button>
+            
+            <button class="import-chats-btn" id="importChatsBtn">
+                <span class="material-icons">cloud_download</span>
+                Import from ChatGPT, Claude...
             </button>
             
             <input 

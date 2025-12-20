@@ -481,6 +481,7 @@ const taskButtons = document.querySelectorAll('.task-btn');
 const sidebarToggle = document.getElementById('sidebarToggle');
 const sidebar = document.getElementById('sidebar');
 const newChatBtn = document.getElementById('newChatBtn');
+const importChatsBtn = document.getElementById('importChatsBtn');
 const chatList = document.getElementById('chatList');
 const chatSearch = document.getElementById('chatSearch');
 const backBtn = document.getElementById('backBtn');
@@ -549,6 +550,13 @@ newChatBtn.addEventListener('click', () => {
     
     messageInput.focus();
 });
+
+// Import chats button - redirect to settings import section
+if (importChatsBtn) {
+    importChatsBtn.addEventListener('click', () => {
+        window.location.href = '/settings#import';
+    });
+}
 
 chatSearch.addEventListener('input', (e) => {
     const query = e.target.value;

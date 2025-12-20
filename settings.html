@@ -942,6 +942,11 @@
     }
     
     loadImportStats();
+    
+    // Auto-open import modal if URL has #import hash
+    if (window.location.hash === '#import') {
+      setTimeout(() => showImportModal(), 100);
+    }
   </script>
   
   <div id="import-modal" class="modal" style="display: none;">
