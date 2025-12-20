@@ -874,12 +874,13 @@
     const providerConfig = {
       chatgpt: {
         name: 'ChatGPT',
-        exportUrl: 'https://chat.openai.com/settings/data-controls',
+        exportUrl: 'https://chatgpt.com',
         instructions: [
-          { icon: '1', text: 'Click the button below to open ChatGPT settings' },
-          { icon: '2', text: 'Click "Export data" and confirm' },
-          { icon: '3', text: 'Wait for email (usually 5-15 minutes)' },
-          { icon: '4', text: 'Download the file from the email and upload it here' }
+          { icon: '1', text: 'Click the button below to open ChatGPT' },
+          { icon: '2', text: 'Click your profile picture (bottom left) → Settings' },
+          { icon: '3', text: 'Go to "Data Controls" → Click "Export data" → Confirm' },
+          { icon: '4', text: 'Wait for email (5-30 minutes), download the ZIP file' },
+          { icon: '5', text: 'Upload that ZIP file here' }
         ],
         note: 'ChatGPT sends you an email with a download link. Look for "Your data export is ready"'
       },
