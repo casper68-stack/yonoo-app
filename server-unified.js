@@ -1737,7 +1737,27 @@ function safeExtractJson(zip, fileNamePattern, maxSize = MAX_DECOMPRESSED_SIZE) 
   return null;
 }
 
-app.post('/api/import/chatgpt/zip', upload.single('file'), async (req, res) => {
+// Wrapper for multer to handle errors as JSON
+const handleUpload = (req, res) => {
+  return new Promise((resolve, reject) => {
+    upload.single('file')(req, res, (err) => {
+      if (err) {
+        reject(err);
+      } else {
+        resolve();
+      }
+    });
+  });
+};
+
+app.post('/api/import/chatgpt/zip', async (req, res) => {
+  try {
+    await handleUpload(req, res);
+  } catch (uploadErr) {
+    console.error('Upload error:', uploadErr.message);
+    return res.status(400).json({ error: 'File upload failed: ' + uploadErr.message });
+  }
+  
   try {
     const sessionId = req.cookies?.session_id;
     if (!sessionId) {
@@ -1799,7 +1819,14 @@ app.post('/api/import/chatgpt/zip', upload.single('file'), async (req, res) => {
   }
 });
 
-app.post('/api/import/claude/zip', upload.single('file'), async (req, res) => {
+app.post('/api/import/claude/zip', async (req, res) => {
+  try {
+    await handleUpload(req, res);
+  } catch (uploadErr) {
+    console.error('Upload error:', uploadErr.message);
+    return res.status(400).json({ error: 'File upload failed: ' + uploadErr.message });
+  }
+  
   try {
     const sessionId = req.cookies?.session_id;
     if (!sessionId) {
@@ -1861,7 +1888,14 @@ app.post('/api/import/claude/zip', upload.single('file'), async (req, res) => {
   }
 });
 
-app.post('/api/import/gemini/zip', upload.single('file'), async (req, res) => {
+app.post('/api/import/gemini/zip', async (req, res) => {
+  try {
+    await handleUpload(req, res);
+  } catch (uploadErr) {
+    console.error('Upload error:', uploadErr.message);
+    return res.status(400).json({ error: 'File upload failed: ' + uploadErr.message });
+  }
+  
   try {
     const sessionId = req.cookies?.session_id;
     if (!sessionId) {
