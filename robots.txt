@@ -1,0 +1,25 @@
+# Yonoo AI Assistant - robots.txt
+# Protect server-side resources from crawlers
+
+User-agent: *
+Allow: /
+Allow: /app
+Allow: /pricing
+Allow: /auth
+
+# Disallow API endpoints
+Disallow: /api/
+Disallow: /admin
+Disallow: /yonoo/
+
+# Disallow sensitive pages
+Disallow: /family-dashboard
+Disallow: /family-join
+Disallow: /settings
+Disallow: /test-*
+
+# Crawl-delay for respectful bots
+Crawl-delay: 10
+
+# Sitemap (optional - add when you have one)
+# Sitemap: https://yonoo.ai/sitemap.xml

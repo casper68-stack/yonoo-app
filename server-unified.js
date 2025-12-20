@@ -308,6 +308,54 @@ app.post(
 
 app.use(bodyParser.json({ limit: '50mb' }));
 
+// ========================================
+// RATE LIMITING (Protection against abuse)
+// ========================================
+const rateLimitStore = new Map();
+
+function rateLimit(windowMs, maxRequests, keyGenerator = (req) => req.ip) {
+  return (req, res, next) => {
+    const key = keyGenerator(req);
+    const now = Date.now();
+    const windowStart = now - windowMs;
+    
+    if (!rateLimitStore.has(key)) {
+      rateLimitStore.set(key, []);
+    }
+    
+    const requests = rateLimitStore.get(key).filter(time => time > windowStart);
+    requests.push(now);
+    rateLimitStore.set(key, requests);
+    
+    if (requests.length > maxRequests) {
+      return res.status(429).json({ 
+        error: 'Too many requests. Please slow down.',
+        retryAfter: Math.ceil(windowMs / 1000)
+      });
+    }
+    
+    next();
+  };
+}
+
+// Clean up old rate limit entries every 5 minutes
+setInterval(() => {
+  const fiveMinutesAgo = Date.now() - 5 * 60 * 1000;
+  for (const [key, requests] of rateLimitStore.entries()) {
+    const filtered = requests.filter(time => time > fiveMinutesAgo);
+    if (filtered.length === 0) {
+      rateLimitStore.delete(key);
+    } else {
+      rateLimitStore.set(key, filtered);
+    }
+  }
+}, 5 * 60 * 1000);
+
+// API rate limits
+const apiRateLimit = rateLimit(60 * 1000, 60); // 60 requests per minute for general API
+const chatRateLimit = rateLimit(60 * 1000, 20); // 20 chat requests per minute
+const authRateLimit = rateLimit(15 * 60 * 1000, 10); // 10 auth attempts per 15 minutes
+
 // Prevent aggressive caching of HTML pages
 app.use((req, res, next) => {
   if (req.path === '/' || req.path.endsWith('.html')) {
@@ -346,7 +394,7 @@ async function authMiddleware(req, res, next) {
 app.use(authMiddleware);
 
 // Register endpoint
-app.post('/api/auth/register', async (req, res) => {
+app.post('/api/auth/register', authRateLimit, async (req, res) => {
   try {
     const { email, password, name } = req.body;
     
@@ -394,7 +442,7 @@ app.post('/api/auth/register', async (req, res) => {
 });
 
 // Login endpoint
-app.post('/api/auth/login', async (req, res) => {
+app.post('/api/auth/login', authRateLimit, async (req, res) => {
   try {
     const { email, password } = req.body;
     
@@ -1650,7 +1698,7 @@ app.post('/api/import/gemini', async (req, res) => {
   }
 });
 
-app.post("/yonoo/chat", async (req, res) => {
+app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
   const { message, taskType, aiModel, conversationHistory = [], userEmail, userId, composerMode = 'default' } = req.body;
   const headerUserId = req.headers['x-user-id'];
 
