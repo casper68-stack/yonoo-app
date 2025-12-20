@@ -13,6 +13,14 @@ import { registerUser, loginUser, createSession, validateSession, destroySession
 import { sendSubscriptionConfirmation, sendWelcomeEmail } from './db/email-helpers.js';
 import { createImportJob, updateImportJob, importConversation, getImportedConversations, getImportedConversation, getImportStats, parseChatGPTExport, parseClaudeExport, parseGeminiExport } from './db/import-helpers.js';
 import cookieParser from 'cookie-parser';
+import multer from 'multer';
+import AdmZip from 'adm-zip';
+
+// Configure multer for file uploads
+const upload = multer({ 
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 100 * 1024 * 1024 } // 100MB max
+});
 
 const __filename = fileURLToPath(import.meta.url);
 
@@ -1694,6 +1702,228 @@ app.post('/api/import/gemini', async (req, res) => {
     });
   } catch (error) {
     console.error('Gemini import error:', error);
+    res.status(500).json({ error: 'Import failed: ' + error.message });
+  }
+});
+
+// ZIP import endpoints - handle file uploads and extract JSON
+// Security: Max decompressed size to prevent zip bombs
+const MAX_DECOMPRESSED_SIZE = 200 * 1024 * 1024; // 200MB max after decompression
+
+function safeExtractJson(zip, fileNamePattern, maxSize = MAX_DECOMPRESSED_SIZE) {
+  const entries = zip.getEntries();
+  
+  for (const entry of entries) {
+    // Check if entry matches pattern
+    const matches = typeof fileNamePattern === 'string' 
+      ? entry.entryName.endsWith(fileNamePattern) || entry.entryName === fileNamePattern
+      : fileNamePattern.test(entry.entryName);
+    
+    if (matches) {
+      // Security: Check decompressed size before extracting
+      if (entry.header.size > maxSize) {
+        throw new Error(`File too large: ${entry.entryName} (${Math.round(entry.header.size / 1024 / 1024)}MB exceeds ${Math.round(maxSize / 1024 / 1024)}MB limit)`);
+      }
+      
+      const data = entry.getData();
+      if (data.length > maxSize) {
+        throw new Error('Decompressed file exceeds size limit');
+      }
+      
+      return JSON.parse(data.toString('utf8'));
+    }
+  }
+  
+  return null;
+}
+
+app.post('/api/import/chatgpt/zip', upload.single('file'), async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
+    
+    console.log(`📦 ChatGPT ZIP import started for user ${session.user_id}`);
+    
+    // Extract conversations.json from ZIP with size protection
+    const zip = new AdmZip(req.file.buffer);
+    const conversationsJson = safeExtractJson(zip, 'conversations.json');
+    
+    if (!conversationsJson) {
+      return res.status(400).json({ error: 'Could not find conversations.json in the ZIP file' });
+    }
+    
+    const jobId = await createImportJob(session.user_id, 'chatgpt');
+    const conversations = parseChatGPTExport(conversationsJson);
+    
+    let imported = 0;
+    let skipped = 0;
+    
+    for (const conv of conversations) {
+      const result = await importConversation(session.user_id, 'chatgpt', conv);
+      if (result.success) {
+        imported++;
+      } else if (result.reason === 'duplicate') {
+        skipped++;
+      }
+    }
+    
+    await updateImportJob(jobId, {
+      status: 'completed',
+      totalConversations: conversations.length,
+      importedConversations: imported,
+      skippedDuplicates: skipped
+    });
+    
+    console.log(`✅ ChatGPT ZIP import complete: ${imported} imported, ${skipped} skipped`);
+    
+    res.json({
+      success: true,
+      imported,
+      skipped,
+      total: conversations.length
+    });
+  } catch (error) {
+    console.error('ChatGPT ZIP import error:', error);
+    res.status(500).json({ error: 'Import failed: ' + error.message });
+  }
+});
+
+app.post('/api/import/claude/zip', upload.single('file'), async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
+    
+    console.log(`📦 Claude ZIP import started for user ${session.user_id}`);
+    
+    // Extract JSON from ZIP with size protection
+    const zip = new AdmZip(req.file.buffer);
+    const jsonData = safeExtractJson(zip, /\.json$/);
+    
+    if (!jsonData) {
+      return res.status(400).json({ error: 'Could not find JSON file in the ZIP' });
+    }
+    
+    const jobId = await createImportJob(session.user_id, 'claude');
+    const conversations = parseClaudeExport(jsonData);
+    
+    let imported = 0;
+    let skipped = 0;
+    
+    for (const conv of conversations) {
+      const result = await importConversation(session.user_id, 'claude', conv);
+      if (result.success) {
+        imported++;
+      } else if (result.reason === 'duplicate') {
+        skipped++;
+      }
+    }
+    
+    await updateImportJob(jobId, {
+      status: 'completed',
+      totalConversations: conversations.length,
+      importedConversations: imported,
+      skippedDuplicates: skipped
+    });
+    
+    console.log(`✅ Claude ZIP import complete: ${imported} imported, ${skipped} skipped`);
+    
+    res.json({
+      success: true,
+      imported,
+      skipped,
+      total: conversations.length
+    });
+  } catch (error) {
+    console.error('Claude ZIP import error:', error);
+    res.status(500).json({ error: 'Import failed: ' + error.message });
+  }
+});
+
+app.post('/api/import/gemini/zip', upload.single('file'), async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session_id;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
+    
+    console.log(`📦 Gemini ZIP import started for user ${session.user_id}`);
+    
+    // Extract JSON from ZIP (Google Takeout format) with size protection
+    const zip = new AdmZip(req.file.buffer);
+    
+    // Try Gemini-specific file first, then fall back to any JSON
+    let jsonData = safeExtractJson(zip, /Gemini.*\.json$/);
+    if (!jsonData) {
+      jsonData = safeExtractJson(zip, /\.json$/);
+    }
+    
+    if (!jsonData) {
+      return res.status(400).json({ error: 'Could not find Gemini data in the ZIP' });
+    }
+    
+    const jobId = await createImportJob(session.user_id, 'gemini');
+    const conversations = parseGeminiExport(jsonData);
+    
+    let imported = 0;
+    let skipped = 0;
+    
+    for (const conv of conversations) {
+      const result = await importConversation(session.user_id, 'gemini', conv);
+      if (result.success) {
+        imported++;
+      } else if (result.reason === 'duplicate') {
+        skipped++;
+      }
+    }
+    
+    await updateImportJob(jobId, {
+      status: 'completed',
+      totalConversations: conversations.length,
+      importedConversations: imported,
+      skippedDuplicates: skipped
+    });
+    
+    console.log(`✅ Gemini ZIP import complete: ${imported} imported, ${skipped} skipped`);
+    
+    res.json({
+      success: true,
+      imported,
+      skipped,
+      total: conversations.length
+    });
+  } catch (error) {
+    console.error('Gemini ZIP import error:', error);
     res.status(500).json({ error: 'Import failed: ' + error.message });
   }
 });
