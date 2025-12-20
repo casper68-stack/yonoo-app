@@ -876,31 +876,36 @@
         name: 'ChatGPT',
         exportUrl: 'https://chatgpt.com',
         instructions: [
-          { icon: '1', text: 'Profile pic (bottom left) → Settings → Data Controls' },
-          { icon: '2', text: 'Click "Export data" and confirm' },
-          { icon: '3', text: 'Check email, download the ZIP, upload here' }
+          { icon: '1', text: 'Open ChatGPT and click your profile picture (bottom left)' },
+          { icon: '2', text: 'Go to Settings → Data Controls' },
+          { icon: '3', text: 'Click "Export data" and confirm' },
+          { icon: '4', text: 'Wait for the email (5-30 minutes)' },
+          { icon: '5', text: 'Download the ZIP file and upload it here' }
         ],
-        note: 'Email arrives in 5-30 min with your download link'
+        note: 'Look for an email with subject "Your data export is ready"'
       },
       claude: {
         name: 'Claude',
         exportUrl: 'https://claude.ai/settings',
         instructions: [
-          { icon: '1', text: 'Click "Export Conversations" in settings' },
-          { icon: '2', text: 'Download starts automatically' },
-          { icon: '3', text: 'Upload the file here' }
+          { icon: '1', text: 'Open Claude settings (button below)' },
+          { icon: '2', text: 'Find "Export Conversations" and click it' },
+          { icon: '3', text: 'The download starts automatically' },
+          { icon: '4', text: 'Upload the downloaded file here' }
         ],
-        note: 'Downloads directly to your computer'
+        note: 'Claude downloads the file directly to your computer'
       },
       gemini: {
         name: 'Gemini',
         exportUrl: 'https://takeout.google.com/settings/takeout/custom/gemini',
         instructions: [
-          { icon: '1', text: 'Select "Gemini Apps" → Next step → Create export' },
-          { icon: '2', text: 'Wait for email (can take hours)' },
-          { icon: '3', text: 'Download and upload here' }
+          { icon: '1', text: 'Open Google Takeout (button below)' },
+          { icon: '2', text: 'Make sure "Gemini Apps" is selected' },
+          { icon: '3', text: 'Click "Next step" → "Create export"' },
+          { icon: '4', text: 'Wait for the email (can take a few hours)' },
+          { icon: '5', text: 'Download the file and upload it here' }
         ],
-        note: 'Google sends email when export is ready'
+        note: 'Google sends an email when your export is ready'
       }
     };
     
@@ -1502,19 +1507,20 @@
     .instruction-box {
       background: var(--bg-elevated);
       border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
     }
     
     .instruction-list {
       margin: 0;
-      padding-left: 24px;
+      padding-left: 20px;
       color: var(--text);
+      font-size: 13px;
     }
     
     .instruction-list li {
-      margin-bottom: 12px;
-      line-height: 1.5;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
     
     .instruction-list li:last-child {
@@ -1524,12 +1530,12 @@
     .instruction-note {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 16px;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12px;
     }
     
     .instruction-note .material-icons {
