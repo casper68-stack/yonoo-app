@@ -314,7 +314,7 @@ app.post(
   }
 );
 
-app.use(bodyParser.json({ limit: '50mb' }));
+app.use(bodyParser.json({ limit: '150mb' }));
 
 // ========================================
 // RATE LIMITING (Protection against abuse)
