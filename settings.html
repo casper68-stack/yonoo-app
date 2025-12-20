@@ -395,19 +395,155 @@
       margin-top: 8px;
     }
     
-    @media (max-width: 500px) {
+    @media (max-width: 600px) {
       .settings-container {
+        max-width: 100%;
         padding: 12px;
+        min-height: auto;
+        padding-bottom: 80px;
+      }
+      
+      .settings-header {
+        padding: 12px 0;
+        margin-bottom: 16px;
+      }
+      
+      .settings-title {
+        font-size: 18px;
+      }
+      
+      .close-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+      }
+      
+      .profile-section {
+        padding: 20px 0;
       }
       
       .avatar {
-        width: 80px;
-        height: 80px;
-        font-size: 28px;
+        width: 70px;
+        height: 70px;
+        font-size: 24px;
+        margin-bottom: 12px;
       }
       
       .user-name {
-        font-size: 20px;
+        font-size: 18px;
+      }
+      
+      .user-id {
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      
+      .edit-profile-btn {
+        padding: 8px 20px;
+        font-size: 13px;
+      }
+      
+      .section-title {
+        font-size: 11px;
+        padding: 16px 0 10px;
+      }
+      
+      .menu-item {
+        padding: 12px 0;
+      }
+      
+      .menu-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 12px;
+      }
+      
+      .menu-label {
+        font-size: 14px;
+      }
+      
+      .menu-value {
+        font-size: 12px;
+      }
+      
+      .subscription-badge {
+        padding: 3px 10px;
+        font-size: 11px;
+      }
+      
+      .usage-section {
+        padding: 16px;
+        margin: 16px 0;
+        border-radius: 12px;
+      }
+      
+      .usage-title {
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+      
+      .usage-title svg {
+        width: 16px;
+        height: 16px;
+      }
+      
+      .usage-row {
+        padding: 10px 0;
+        flex-wrap: wrap;
+      }
+      
+      .usage-label {
+        font-size: 13px;
+      }
+      
+      .usage-value {
+        font-size: 13px;
+      }
+      
+      .upgrade-banner {
+        padding: 16px;
+        margin: 16px 0;
+        border-radius: 12px;
+      }
+      
+      .upgrade-banner h3 {
+        font-size: 16px;
+      }
+      
+      .upgrade-banner p {
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      
+      .upgrade-btn {
+        padding: 10px 24px;
+        font-size: 14px;
+      }
+      
+      .logout-btn {
+        padding: 12px;
+        font-size: 14px;
+        margin-top: 16px;
+      }
+      
+      .login-btn {
+        padding: 12px 32px;
+        font-size: 14px;
+      }
+      
+      .back-link {
+        padding: 16px;
+        font-size: 13px;
+      }
+      
+      .tier-info {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+      
+      .resets-text {
+        font-size: 11px;
       }
     }
   </style>
@@ -1008,6 +1144,77 @@
     .upload-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+    
+    @media (max-width: 600px) {
+      .modal {
+        padding: 12px;
+        align-items: flex-start;
+        padding-top: 40px;
+      }
+      
+      .modal-content {
+        max-width: 100%;
+        border-radius: 12px;
+      }
+      
+      .modal-header {
+        padding: 16px;
+      }
+      
+      .modal-header h2 {
+        font-size: 16px;
+      }
+      
+      #import-upload-section {
+        padding: 16px;
+      }
+      
+      .provider-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      
+      .provider-card {
+        padding: 12px 8px;
+        border-radius: 10px;
+      }
+      
+      .provider-logo svg {
+        width: 28px;
+        height: 28px;
+      }
+      
+      .provider-card span {
+        font-size: 11px;
+      }
+      
+      .provider-instructions {
+        padding: 12px;
+        font-size: 12px;
+      }
+      
+      .file-drop {
+        padding: 24px 16px;
+      }
+      
+      .file-drop svg {
+        width: 24px;
+        height: 24px;
+      }
+      
+      .file-drop span {
+        font-size: 13px;
+      }
+      
+      .upload-btn {
+        padding: 12px;
+        font-size: 14px;
+      }
+      
+      #import-result {
+        padding: 24px 16px !important;
+      }
     }
   </style>
 </body>

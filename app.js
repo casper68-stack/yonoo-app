@@ -896,14 +896,27 @@ function addMessage(role, content, modelName = null, modelId = null, sources = n
     
     const contentDiv = document.createElement('div');
     contentDiv.className = 'message-content';
-    // Format content: escape HTML, convert newlines to <br>, and render markdown-style bold
-    const formattedContent = content
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/\n/g, '<br>')
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    contentDiv.innerHTML = formattedContent;
+    
+    // Check if content contains a markdown image (handle whitespace and text around it)
+    const imageMatch = content.trim().match(/!\[([^\]]*)\]\((https?:\/\/[^)]+)\)/);
+    if (imageMatch) {
+        // Render as actual image
+        const img = document.createElement('img');
+        img.src = imageMatch[2];
+        img.alt = imageMatch[1] || 'Generated image';
+        img.style.cssText = 'max-width: 100%; height: auto; border-radius: 12px; display: block;';
+        img.loading = 'lazy';
+        contentDiv.appendChild(img);
+    } else {
+        // Format content: escape HTML, convert newlines to <br>, and render markdown-style bold
+        const formattedContent = content
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/\n/g, '<br>')
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        contentDiv.innerHTML = formattedContent;
+    }
     
     wrapperDiv.appendChild(contentDiv);
     
@@ -1511,7 +1524,14 @@ function loadChatById(chatId) {
     clearChatContainer();
     
     conversationHistory.forEach(msg => {
-        addMessage(msg.role, msg.content, msg.model, msg.modelId, msg.sources, msg.reasoning, msg.modeUsed, msg.id);
+        // Check if this is an image message
+        if (msg.type === 'image' && msg.imageUrl) {
+            // Use stored model label, or modelId to look up label, or fallback to 'DALL-E 3'
+            const modelLabel = msg.model || (msg.modelId && MODEL_LABELS[msg.modelId]) || 'DALL-E 3';
+            addImageMessage(msg.imageUrl, modelLabel, msg.content, msg.modeUsed, msg.id);
+        } else {
+            addMessage(msg.role, msg.content, msg.model, msg.modelId, msg.sources, msg.reasoning, msg.modeUsed, msg.id);
+        }
     });
 }
 
