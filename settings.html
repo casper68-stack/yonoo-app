@@ -876,13 +876,13 @@
         name: 'ChatGPT',
         exportUrl: 'https://chatgpt.com',
         instructions: [
-          { icon: '1', text: 'Open ChatGPT and click your profile picture (bottom left)' },
-          { icon: '2', text: 'Go to Settings → Data Controls' },
-          { icon: '3', text: 'Click "Export data" and confirm' },
-          { icon: '4', text: 'Wait for the email (5-30 minutes)' },
-          { icon: '5', text: 'Download the ZIP file and upload it here' }
+          { icon: '1', text: 'Open ChatGPT → Profile pic (bottom left) → Settings' },
+          { icon: '2', text: 'Go to Data Controls → Click "Export data" → Confirm' },
+          { icon: '3', text: 'Wait for email (5-30 min), download the ZIP' },
+          { icon: '4', text: 'Unzip it and find "conversations.json"' },
+          { icon: '5', text: 'Upload that conversations.json file here' }
         ],
-        note: 'Look for an email with subject "Your data export is ready"'
+        note: 'Only upload conversations.json (not the whole ZIP) - max 100MB'
       },
       claude: {
         name: 'Claude',
