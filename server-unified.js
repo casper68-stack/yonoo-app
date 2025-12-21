@@ -386,11 +386,15 @@ app.use(express.static(__dirname));
 // Auth middleware - adds user to request if session cookie exists
 async function authMiddleware(req, res, next) {
   const sessionId = req.cookies?.yonoo_session;
+  if (req.path.includes('/api/auth') || req.path.includes('/api/import')) {
+    console.log(`[${req.method}] ${req.path} - Cookie: ${sessionId ? '✓' : '✗'}`);
+  }
   if (sessionId) {
     try {
       const user = await validateSession(sessionId);
       if (user) {
         req.user = user;
+        if (req.path === '/api/auth/me') console.log(`✓ Session valid for user ${user.email}`);
       }
     } catch (error) {
       console.error('Session validation error:', error.message);
@@ -422,12 +426,10 @@ app.post('/api/auth/register', authRateLimit, async (req, res) => {
       req.ip
     );
     
-    // Detect HTTPS from request (works behind proxies like Cloudflare)
-    const isSecure = req.secure || req.get('x-forwarded-proto') === 'https';
     res.cookie('yonoo_session', session.sessionId, {
       httpOnly: true,
-      secure: isSecure,
-      sameSite: 'lax',
+      secure: true,
+      sameSite: 'none',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
     
@@ -468,12 +470,10 @@ app.post('/api/auth/login', authRateLimit, async (req, res) => {
       req.ip
     );
     
-    // Detect HTTPS from request (works behind proxies like Cloudflare)
-    const isSecure = req.secure || req.get('x-forwarded-proto') === 'https';
     res.cookie('yonoo_session', session.sessionId, {
       httpOnly: true,
-      secure: isSecure,
-      sameSite: 'lax',
+      secure: true,
+      sameSite: 'none',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
     
