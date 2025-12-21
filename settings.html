@@ -1109,11 +1109,20 @@
         let result;
         try {
           const text = await res.text();
-          console.log('Response:', text.substring(0, 200));
+          console.log('Response status:', res.status, 'Text:', text.substring(0, 500));
+          
+          if (!text || text.trim() === '') {
+            showResult({ success: false, error: 'Server returned empty response. The file may be too large.' });
+            return;
+          }
+          
           result = JSON.parse(text);
         } catch (parseErr) {
           console.error('Parse error:', parseErr);
-          showResult({ success: false, error: 'Server returned an unexpected response. Please try again.' });
+          // Show the actual response for debugging
+          const rawText = await res.text().catch(() => 'Could not read response');
+          console.log('Raw response that failed to parse:', rawText.substring(0, 500));
+          showResult({ success: false, error: 'Server error. Status: ' + res.status + '. Check browser console for details.' });
           return;
         }
         
