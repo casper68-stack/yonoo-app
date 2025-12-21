@@ -137,6 +137,7 @@ Reply with only YES or NO.`
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('trust proxy', 1); // Trust first proxy (Cloudflare/Replit) for secure cookies
 const PORT = 5000;
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_dummy');
@@ -421,9 +422,11 @@ app.post('/api/auth/register', authRateLimit, async (req, res) => {
       req.ip
     );
     
+    // Detect HTTPS from request (works behind proxies like Cloudflare)
+    const isSecure = req.secure || req.get('x-forwarded-proto') === 'https';
     res.cookie('yonoo_session', session.sessionId, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: isSecure,
       sameSite: 'lax',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
@@ -465,9 +468,11 @@ app.post('/api/auth/login', authRateLimit, async (req, res) => {
       req.ip
     );
     
+    // Detect HTTPS from request (works behind proxies like Cloudflare)
+    const isSecure = req.secure || req.get('x-forwarded-proto') === 'https';
     res.cookie('yonoo_session', session.sessionId, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: isSecure,
       sameSite: 'lax',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
