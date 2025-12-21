@@ -423,8 +423,9 @@ app.post('/api/auth/register', authRateLimit, async (req, res) => {
     
     res.cookie('yonoo_session', session.sessionId, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: true,
       sameSite: 'lax',
+      path: '/',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
     
@@ -467,8 +468,9 @@ app.post('/api/auth/login', authRateLimit, async (req, res) => {
     
     res.cookie('yonoo_session', session.sessionId, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: true,
       sameSite: 'lax',
+      path: '/',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
     
