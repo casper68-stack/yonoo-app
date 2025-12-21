@@ -704,16 +704,27 @@
     </div>
     
     <div id="not-logged-in-view" class="not-logged-in">
-      <div class="avatar" style="margin: 0 auto 24px;">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
-        </svg>
+      <div class="section-title" style="margin-bottom: 16px;">Import Your Chats</div>
+      <ul class="menu-list" style="margin-bottom: 32px;">
+        <li class="menu-item" onclick="showImportModal()">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <div class="menu-content">
+            <div class="menu-label">Import Chat History</div>
+            <div class="menu-value">From ChatGPT, Claude, Gemini</div>
+          </div>
+          <span class="menu-arrow">›</span>
+        </li>
+      </ul>
+      
+      <div style="text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p style="color: var(--text-muted); margin-bottom: 16px;">Want to save your settings?</p>
+        <a href="/auth" class="login-btn">Sign In</a>
+        <a href="/app" class="back-link">← Back to Yonoo</a>
       </div>
-      <h2>Sign in to Yonoo</h2>
-      <p>Access your account settings and subscription</p>
-      <a href="/auth" class="login-btn">Sign In</a>
-      <a href="/app" class="back-link">← Back to Yonoo</a>
     </div>
   </div>
   
