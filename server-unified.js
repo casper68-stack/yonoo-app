@@ -1548,51 +1548,53 @@ app.get('/api/import/conversation/:id', async (req, res) => {
 
 app.post('/api/import/chatgpt', async (req, res) => {
   try {
-    const sessionId = req.cookies?.yonoo_session;
-    if (!sessionId) {
-      return res.status(401).json({ error: 'Not authenticated' });
-    }
-    
-    const session = await validateSession(sessionId);
-    if (!session) {
-      return res.status(401).json({ error: 'Invalid session' });
-    }
-    
     const { data } = req.body;
     if (!data || !Array.isArray(data)) {
       return res.status(400).json({ error: 'Invalid data format. Expected an array of conversations.' });
     }
     
-    console.log(`📥 ChatGPT import started for user ${session.user_id} - ${data.length} conversations`);
+    console.log(`📥 ChatGPT import started - ${data.length} conversations`);
     
-    const jobId = await createImportJob(session.user_id, 'chatgpt');
     const conversations = parseChatGPTExport(data);
     
-    let imported = 0;
-    let skipped = 0;
-    
-    for (const conv of conversations) {
-      const result = await importConversation(session.user_id, 'chatgpt', conv);
-      if (result.success) {
-        imported++;
-      } else if (result.reason === 'duplicate') {
-        skipped++;
+    // If user is authenticated, also save to database
+    const sessionId = req.cookies?.yonoo_session;
+    if (sessionId) {
+      try {
+        const session = await validateSession(sessionId);
+        if (session) {
+          const jobId = await createImportJob(session.user_id, 'chatgpt');
+          let imported = 0;
+          let skipped = 0;
+          
+          for (const conv of conversations) {
+            const result = await importConversation(session.user_id, 'chatgpt', conv);
+            if (result.success) {
+              imported++;
+            } else if (result.reason === 'duplicate') {
+              skipped++;
+            }
+          }
+          
+          await updateImportJob(jobId, {
+            status: 'completed',
+            totalConversations: conversations.length,
+            importedConversations: imported,
+            skippedDuplicates: skipped
+          });
+          
+          console.log(`✅ ChatGPT import saved to account: ${imported} imported, ${skipped} skipped`);
+        }
+      } catch (dbError) {
+        console.log('⚠️ Not saving to database, returning for localStorage:', dbError.message);
       }
     }
     
-    await updateImportJob(jobId, {
-      status: 'completed',
-      totalConversations: conversations.length,
-      importedConversations: imported,
-      skippedDuplicates: skipped
-    });
-    
-    console.log(`✅ ChatGPT import complete: ${imported} imported, ${skipped} skipped`);
+    console.log(`✅ ChatGPT import parsed: ${conversations.length} conversations`);
     
     res.json({
       success: true,
-      imported,
-      skipped,
+      conversations,
       total: conversations.length
     });
   } catch (error) {
@@ -1603,51 +1605,53 @@ app.post('/api/import/chatgpt', async (req, res) => {
 
 app.post('/api/import/claude', async (req, res) => {
   try {
-    const sessionId = req.cookies?.yonoo_session;
-    if (!sessionId) {
-      return res.status(401).json({ error: 'Not authenticated' });
-    }
-    
-    const session = await validateSession(sessionId);
-    if (!session) {
-      return res.status(401).json({ error: 'Invalid session' });
-    }
-    
     const { data } = req.body;
     if (!data) {
       return res.status(400).json({ error: 'Invalid data format' });
     }
     
-    console.log(`📥 Claude import started for user ${session.user_id}`);
+    console.log(`📥 Claude import started`);
     
-    const jobId = await createImportJob(session.user_id, 'claude');
     const conversations = parseClaudeExport(data);
     
-    let imported = 0;
-    let skipped = 0;
-    
-    for (const conv of conversations) {
-      const result = await importConversation(session.user_id, 'claude', conv);
-      if (result.success) {
-        imported++;
-      } else if (result.reason === 'duplicate') {
-        skipped++;
+    // If user is authenticated, also save to database
+    const sessionId = req.cookies?.yonoo_session;
+    if (sessionId) {
+      try {
+        const session = await validateSession(sessionId);
+        if (session) {
+          const jobId = await createImportJob(session.user_id, 'claude');
+          let imported = 0;
+          let skipped = 0;
+          
+          for (const conv of conversations) {
+            const result = await importConversation(session.user_id, 'claude', conv);
+            if (result.success) {
+              imported++;
+            } else if (result.reason === 'duplicate') {
+              skipped++;
+            }
+          }
+          
+          await updateImportJob(jobId, {
+            status: 'completed',
+            totalConversations: conversations.length,
+            importedConversations: imported,
+            skippedDuplicates: skipped
+          });
+          
+          console.log(`✅ Claude import saved to account: ${imported} imported, ${skipped} skipped`);
+        }
+      } catch (dbError) {
+        console.log('⚠️ Not saving to database, returning for localStorage:', dbError.message);
       }
     }
     
-    await updateImportJob(jobId, {
-      status: 'completed',
-      totalConversations: conversations.length,
-      importedConversations: imported,
-      skippedDuplicates: skipped
-    });
-    
-    console.log(`✅ Claude import complete: ${imported} imported, ${skipped} skipped`);
+    console.log(`✅ Claude import parsed: ${conversations.length} conversations`);
     
     res.json({
       success: true,
-      imported,
-      skipped,
+      conversations,
       total: conversations.length
     });
   } catch (error) {
@@ -1658,51 +1662,53 @@ app.post('/api/import/claude', async (req, res) => {
 
 app.post('/api/import/gemini', async (req, res) => {
   try {
-    const sessionId = req.cookies?.yonoo_session;
-    if (!sessionId) {
-      return res.status(401).json({ error: 'Not authenticated' });
-    }
-    
-    const session = await validateSession(sessionId);
-    if (!session) {
-      return res.status(401).json({ error: 'Invalid session' });
-    }
-    
     const { data } = req.body;
     if (!data) {
       return res.status(400).json({ error: 'Invalid data format' });
     }
     
-    console.log(`📥 Gemini import started for user ${session.user_id}`);
+    console.log(`📥 Gemini import started`);
     
-    const jobId = await createImportJob(session.user_id, 'gemini');
     const conversations = parseGeminiExport(data);
     
-    let imported = 0;
-    let skipped = 0;
-    
-    for (const conv of conversations) {
-      const result = await importConversation(session.user_id, 'gemini', conv);
-      if (result.success) {
-        imported++;
-      } else if (result.reason === 'duplicate') {
-        skipped++;
+    // If user is authenticated, also save to database
+    const sessionId = req.cookies?.yonoo_session;
+    if (sessionId) {
+      try {
+        const session = await validateSession(sessionId);
+        if (session) {
+          const jobId = await createImportJob(session.user_id, 'gemini');
+          let imported = 0;
+          let skipped = 0;
+          
+          for (const conv of conversations) {
+            const result = await importConversation(session.user_id, 'gemini', conv);
+            if (result.success) {
+              imported++;
+            } else if (result.reason === 'duplicate') {
+              skipped++;
+            }
+          }
+          
+          await updateImportJob(jobId, {
+            status: 'completed',
+            totalConversations: conversations.length,
+            importedConversations: imported,
+            skippedDuplicates: skipped
+          });
+          
+          console.log(`✅ Gemini import saved to account: ${imported} imported, ${skipped} skipped`);
+        }
+      } catch (dbError) {
+        console.log('⚠️ Not saving to database, returning for localStorage:', dbError.message);
       }
     }
     
-    await updateImportJob(jobId, {
-      status: 'completed',
-      totalConversations: conversations.length,
-      importedConversations: imported,
-      skippedDuplicates: skipped
-    });
-    
-    console.log(`✅ Gemini import complete: ${imported} imported, ${skipped} skipped`);
+    console.log(`✅ Gemini import parsed: ${conversations.length} conversations`);
     
     res.json({
       success: true,
-      imported,
-      skipped,
+      conversations,
       total: conversations.length
     });
   } catch (error) {
@@ -1764,21 +1770,11 @@ app.post('/api/import/chatgpt/zip', async (req, res) => {
   }
   
   try {
-    const sessionId = req.cookies?.yonoo_session;
-    if (!sessionId) {
-      return res.status(401).json({ error: 'Not authenticated' });
-    }
-    
-    const session = await validateSession(sessionId);
-    if (!session) {
-      return res.status(401).json({ error: 'Invalid session' });
-    }
-    
     if (!req.file) {
       return res.status(400).json({ error: 'No file uploaded' });
     }
     
-    console.log(`📦 ChatGPT ZIP import started for user ${session.user_id}`);
+    console.log(`📦 ChatGPT ZIP import started`);
     
     // Extract conversations.json from ZIP with size protection
     const zip = new AdmZip(req.file.buffer);
@@ -1788,34 +1784,46 @@ app.post('/api/import/chatgpt/zip', async (req, res) => {
       return res.status(400).json({ error: 'Could not find conversations.json in the ZIP file' });
     }
     
-    const jobId = await createImportJob(session.user_id, 'chatgpt');
     const conversations = parseChatGPTExport(conversationsJson);
     
-    let imported = 0;
-    let skipped = 0;
-    
-    for (const conv of conversations) {
-      const result = await importConversation(session.user_id, 'chatgpt', conv);
-      if (result.success) {
-        imported++;
-      } else if (result.reason === 'duplicate') {
-        skipped++;
+    // If user is authenticated, also save to database
+    const sessionId = req.cookies?.yonoo_session;
+    if (sessionId) {
+      try {
+        const session = await validateSession(sessionId);
+        if (session) {
+          const jobId = await createImportJob(session.user_id, 'chatgpt');
+          let imported = 0;
+          let skipped = 0;
+          
+          for (const conv of conversations) {
+            const result = await importConversation(session.user_id, 'chatgpt', conv);
+            if (result.success) {
+              imported++;
+            } else if (result.reason === 'duplicate') {
+              skipped++;
+            }
+          }
+          
+          await updateImportJob(jobId, {
+            status: 'completed',
+            totalConversations: conversations.length,
+            importedConversations: imported,
+            skippedDuplicates: skipped
+          });
+          
+          console.log(`✅ ChatGPT ZIP saved to account: ${imported} imported, ${skipped} skipped`);
+        }
+      } catch (dbError) {
+        console.log('⚠️ Not saving to database, returning for localStorage:', dbError.message);
       }
     }
     
-    await updateImportJob(jobId, {
-      status: 'completed',
-      totalConversations: conversations.length,
-      importedConversations: imported,
-      skippedDuplicates: skipped
-    });
-    
-    console.log(`✅ ChatGPT ZIP import complete: ${imported} imported, ${skipped} skipped`);
+    console.log(`✅ ChatGPT ZIP import parsed: ${conversations.length} conversations`);
     
     res.json({
       success: true,
-      imported,
-      skipped,
+      conversations,
       total: conversations.length
     });
   } catch (error) {
