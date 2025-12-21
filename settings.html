@@ -706,7 +706,7 @@
     <div id="not-logged-in-view" class="not-logged-in">
       <div class="section-title" style="margin-bottom: 16px;">Import Your Chats</div>
       <ul class="menu-list" style="margin-bottom: 32px;">
-        <li class="menu-item" onclick="showImportModal()">
+        <li class="menu-item" onclick="console.log('Import clicked'); document.getElementById('import-modal').style.display='flex'; goToStep1();" style="cursor: pointer; background: rgba(155,255,94,0.1); border-radius: 12px; margin-bottom: 8px; padding: 16px;">
           <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="17 8 12 3 7 8"/>
