@@ -50,6 +50,3 @@ outputType = "webview"
 
 [userenv.development]
 TEST_ADMIN_EMAILS = "casper@yonoo.ai,korina@yonoo.ai"
-
-[userenv.production]
-NODE_ENV = "production"
