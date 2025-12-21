@@ -1473,7 +1473,7 @@ app.post('/api/family/remove-member', async (req, res) => {
 
 app.get('/api/import/stats', async (req, res) => {
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -1493,7 +1493,7 @@ app.get('/api/import/stats', async (req, res) => {
 
 app.get('/api/import/conversations', async (req, res) => {
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -1519,7 +1519,7 @@ app.get('/api/import/conversations', async (req, res) => {
 
 app.get('/api/import/conversation/:id', async (req, res) => {
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -1543,7 +1543,7 @@ app.get('/api/import/conversation/:id', async (req, res) => {
 
 app.post('/api/import/chatgpt', async (req, res) => {
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -1598,7 +1598,7 @@ app.post('/api/import/chatgpt', async (req, res) => {
 
 app.post('/api/import/claude', async (req, res) => {
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -1653,7 +1653,7 @@ app.post('/api/import/claude', async (req, res) => {
 
 app.post('/api/import/gemini', async (req, res) => {
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -1759,7 +1759,7 @@ app.post('/api/import/chatgpt/zip', async (req, res) => {
   }
   
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -1832,7 +1832,7 @@ app.post('/api/import/chatgpt/file', async (req, res) => {
   }
   
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       console.log('❌ No session cookie');
       return res.status(401).json({ error: 'Not authenticated' });
@@ -1919,7 +1919,7 @@ app.post('/api/import/claude/zip', async (req, res) => {
   }
   
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -1988,7 +1988,7 @@ app.post('/api/import/gemini/zip', async (req, res) => {
   }
   
   try {
-    const sessionId = req.cookies?.session_id;
+    const sessionId = req.cookies?.yonoo_session;
     if (!sessionId) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
