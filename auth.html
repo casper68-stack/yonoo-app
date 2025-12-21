@@ -415,10 +415,11 @@
     // Check if already logged in
     async function checkAuth() {
       try {
-        const res = await fetch('/api/auth/me');
+        const res = await fetch('/api/auth/me', { credentials: 'include' });
         if (res.ok) {
-          // Already logged in, redirect to app
-          window.location.href = '/app.html';
+          // Already logged in, redirect to app or return to previous page
+          const returnUrl = new URLSearchParams(window.location.search).get('return') || '/app.html';
+          window.location.href = returnUrl;
         }
       } catch (e) {
         // Not logged in, stay on page
