@@ -1109,11 +1109,23 @@
         let result;
         try {
           const text = await res.text();
-          console.log('Response:', text.substring(0, 200));
+          console.log('Response status:', res.status, 'Response:', text.substring(0, 500));
+          
+          if (!text || text.trim() === '') {
+            showResult({ success: false, error: 'Server returned empty response. The file might be too large for the server.' });
+            return;
+          }
+          
+          if (text.includes('<html') || text.includes('<!DOCTYPE')) {
+            console.error('HTML response received:', text.substring(0, 1000));
+            showResult({ success: false, error: 'Server returned an error page. The file (' + sizeMB + 'MB) might exceed server limits.' });
+            return;
+          }
+          
           result = JSON.parse(text);
         } catch (parseErr) {
           console.error('Parse error:', parseErr);
-          showResult({ success: false, error: 'Server returned an unexpected response. Please try again.' });
+          showResult({ success: false, error: 'Server error while processing. Status: ' + res.status });
           return;
         }
         
