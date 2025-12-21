@@ -19,7 +19,7 @@ import AdmZip from 'adm-zip';
 // Configure multer for file uploads
 const upload = multer({ 
   storage: multer.memoryStorage(),
-  limits: { fileSize: 100 * 1024 * 1024 } // 100MB max
+  limits: { fileSize: 200 * 1024 * 1024 } // 200MB max for large exports
 });
 
 const __filename = fileURLToPath(import.meta.url);
