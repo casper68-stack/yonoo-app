@@ -1061,72 +1061,69 @@
           return;
         }
         
-        // Handle JSON files - use FormData upload (same as ZIP, bypasses body size limits)
-        const maxSize = 200 * 1024 * 1024; // 200MB for JSON
-        if (file.size > maxSize) {
-          showResult({ success: false, error: 'File too large. Maximum size is 200MB. Your file is ' + Math.round(file.size/1024/1024) + 'MB.' });
-          return;
-        }
-        
-        const formData = new FormData();
-        formData.append('file', file);
-        
+        // Handle JSON files - parse client-side and send in batches to avoid Cloudflare 100MB limit
         const sizeMB = Math.round(file.size/1024/1024);
-        console.log('Uploading JSON file:', file.name, 'Size:', sizeMB + 'MB');
-        uploadBtn.textContent = 'Uploading ' + sizeMB + 'MB...';
+        console.log('Reading JSON file:', file.name, 'Size:', sizeMB + 'MB');
+        uploadBtn.textContent = 'Reading file...';
         
-        let res;
+        // Parse JSON client-side
+        let jsonData;
         try {
-          // Use XMLHttpRequest for progress tracking on large files
-          res = await new Promise((resolve, reject) => {
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', '/api/import/' + provider + '/file');
-            xhr.withCredentials = true;
-            
-            xhr.upload.onprogress = (e) => {
-              if (e.lengthComputable) {
-                const pct = Math.round((e.loaded / e.total) * 100);
-                uploadBtn.textContent = 'Uploading... ' + pct + '%';
-              }
-            };
-            
-            xhr.onload = () => {
-              resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, text: () => Promise.resolve(xhr.responseText) });
-            };
-            xhr.onerror = () => reject(new Error('Network error'));
-            xhr.ontimeout = () => reject(new Error('Upload timed out'));
-            xhr.timeout = 300000; // 5 minute timeout for large files
-            
-            xhr.send(formData);
-          });
-          uploadBtn.textContent = 'Processing...';
-        } catch (fetchErr) {
-          console.error('Fetch error:', fetchErr);
-          showResult({ success: false, error: 'Connection error: ' + fetchErr.message + '. Try again?' });
-          return;
-        }
-        
-        let result;
-        try {
-          const text = await res.text();
-          console.log('Response status:', res.status, 'Text:', text.substring(0, 500));
-          
-          if (!text || text.trim() === '') {
-            showResult({ success: false, error: 'Server returned empty response. The file may be too large.' });
-            return;
-          }
-          
-          result = JSON.parse(text);
+          const text = await file.text();
+          uploadBtn.textContent = 'Parsing JSON...';
+          jsonData = JSON.parse(text);
         } catch (parseErr) {
-          console.error('Parse error:', parseErr);
-          // Show the actual response for debugging
-          const rawText = await res.text().catch(() => 'Could not read response');
-          console.log('Raw response that failed to parse:', rawText.substring(0, 500));
-          showResult({ success: false, error: 'Server error. Status: ' + res.status + '. Check browser console for details.' });
+          showResult({ success: false, error: 'Could not read file. Make sure it\'s a valid JSON file.' });
           return;
         }
         
-        showResult(result);
+        if (!Array.isArray(jsonData)) {
+          showResult({ success: false, error: 'Invalid format. Expected an array of conversations.' });
+          return;
+        }
+        
+        console.log('Parsed', jsonData.length, 'conversations, sending in batches...');
+        
+        // Send in batches of 20 conversations to stay well under size limits
+        const batchSize = 20;
+        let totalImported = 0;
+        let totalSkipped = 0;
+        
+        for (let i = 0; i < jsonData.length; i += batchSize) {
+          const batch = jsonData.slice(i, i + batchSize);
+          const progress = Math.round((i / jsonData.length) * 100);
+          uploadBtn.textContent = 'Importing... ' + progress + '% (' + i + '/' + jsonData.length + ')';
+          
+          try {
+            const res = await fetch('/api/import/' + provider, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data: batch }),
+              credentials: 'include'
+            });
+            
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              console.error('Batch error at', i, ':', errData);
+              // Continue with next batch instead of failing completely
+              continue;
+            }
+            
+            const result = await res.json();
+            totalImported += result.imported || 0;
+            totalSkipped += result.skipped || 0;
+          } catch (batchErr) {
+            console.error('Batch error at', i, ':', batchErr);
+            // Continue with next batch
+          }
+        }
+        
+        showResult({
+          success: true,
+          imported: totalImported,
+          skipped: totalSkipped,
+          total: jsonData.length
+        });
         
       } catch (err) {
         console.error('Import error:', err);
