@@ -1100,21 +1100,28 @@
         
         for (let i = 0; i < jsonData.length; i += batchSize) {
           const batch = jsonData.slice(i, i + batchSize);
-          const progress = Math.round((i / jsonData.length) * 100);
-          uploadBtn.textContent = 'Importing... ' + progress + '% (' + i + '/' + jsonData.length + ')';
+          const processed = Math.min(i + batchSize, jsonData.length);
+          const progress = Math.round((processed / jsonData.length) * 100);
+          uploadBtn.textContent = 'Importing... ' + progress + '% (' + processed + '/' + jsonData.length + ')';
           
           try {
+            // Add timeout to prevent hanging
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 30000);
+            
             const res = await fetch('/api/import/' + provider, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ data: batch }),
-              credentials: 'include'
+              credentials: 'include',
+              signal: controller.signal
             });
+            
+            clearTimeout(timeoutId);
             
             if (!res.ok) {
               const errData = await res.json().catch(() => ({}));
               console.error('Batch error at', i, ':', errData);
-              // Continue with next batch instead of failing completely
               continue;
             }
             
@@ -1123,7 +1130,11 @@
               allConversations = allConversations.concat(result.conversations);
             }
           } catch (batchErr) {
-            console.error('Batch error at', i, ':', batchErr);
+            if (batchErr.name === 'AbortError') {
+              console.error('Batch timeout at', i);
+            } else {
+              console.error('Batch error at', i, ':', batchErr);
+            }
             // Continue with next batch
           }
         }
