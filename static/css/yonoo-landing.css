@@ -690,9 +690,106 @@ body {
 }
 
 /* ========================================
-   MOBILE HERO - Compact for single screen
+   RESPONSIVE HERO - All screen sizes
    ======================================== */
+
+/* Large Tablets & Small Desktops (769px - 1024px) */
+@media (max-width: 1024px) {
+    .logo-hero {
+        font-size: 80px;
+    }
+    
+    .letter-dot::after {
+        width: 17px;
+        height: 17px;
+    }
+    
+    .hero-cta {
+        margin-bottom: 50px;
+    }
+}
+
+/* Tablets - iPad, etc (481px - 768px) */
+@media (max-width: 768px) {
+    .header-container {
+        padding: 12px 20px;
+    }
+    
+    .header-actions {
+        gap: 12px;
+    }
+    
+    .nav-link {
+        font-size: 12px;
+    }
+    
+    .hero-section {
+        padding-top: 80px;
+    }
+    
+    .hero-content {
+        padding: 20px;
+    }
+    
+    .logo-hero {
+        font-size: 64px;
+        margin-bottom: 12px;
+    }
+    
+    .letter-dot::after {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .payoff {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    
+    .hero-subtitle {
+        font-size: 15px;
+        margin-bottom: 28px;
+    }
+    
+    .hero-cta {
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+    
+    .start-free-btn {
+        padding: 16px 36px;
+        font-size: 16px;
+    }
+    
+    .cta-note {
+        font-size: 12px;
+    }
+    
+    .ai-team-badge {
+        padding: 20px;
+        margin: 0 20px 30px;
+    }
+    
+    .ai-names {
+        font-size: 14px;
+    }
+}
+
+/* Mobile Phones (max 480px) */
 @media (max-width: 480px) {
+    .header-container {
+        padding: 10px 16px;
+    }
+    
+    .header-actions {
+        gap: 8px;
+    }
+    
+    .sign-in-btn {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+    
     .hero-section {
         padding-top: 70px;
         min-height: auto;
@@ -741,7 +838,7 @@ body {
     
     .ai-team-badge {
         padding: 16px;
-        margin-bottom: 20px;
+        margin: 0 16px 20px;
     }
     
     .badge-label {
