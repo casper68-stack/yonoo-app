@@ -144,13 +144,19 @@ body {
     font-weight: 700;
     color: var(--text-primary);
     letter-spacing: -0.5px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
 }
 
 /* Header logo dots inside outlined O's */
 .header-dot {
     position: relative;
     display: inline-block;
-    color: transparent;
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
+    vertical-align: middle;
 }
 
 /* Outlined circle (the O shape) */
