@@ -149,54 +149,35 @@ body {
     align-items: center;
 }
 
-/* Header logo dots inside outlined O's - sized to match lowercase "o" at 20px font */
-.header-dot {
+/* Header logo "o" letters with glowing dots inside */
+.header-o {
     position: relative;
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    margin-left: 0.5px;
-    vertical-align: middle;
-    top: 1px;
+    display: inline;
 }
 
-/* Outlined circle (the O shape) - matches letter "o" size */
-.header-dot::before {
+/* Glowing dot centered inside the "o" letter */
+.header-o::after {
     content: "";
     position: absolute;
     left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    border: 1.8px solid var(--text-primary);
-    background: transparent;
-}
-
-/* Glowing dot in the center */
-.header-dot::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
+    top: 58%;
     transform: translate(-50%, -50%);
     width: 4px;
     height: 4px;
     border-radius: 50%;
     background: var(--neon-lime);
     box-shadow: 
-        0 0 5px var(--accent-glow),
-        0 0 10px rgba(155, 255, 94, 0.3);
+        0 0 6px var(--accent-glow),
+        0 0 10px rgba(155, 255, 94, 0.5);
 }
 
 /* Header dot blinking animation - right eye */
-.header-dot:nth-of-type(2)::after {
+.header-o:nth-of-type(2)::after {
     animation: header-right-eye 15s ease-in-out infinite;
 }
 
 /* Header dot blinking animation - left eye with solo wink */
-.header-dot:nth-of-type(1)::after {
+.header-o:nth-of-type(1)::after {
     animation: header-left-eye 15s ease-in-out infinite;
 }
 
