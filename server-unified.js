@@ -1570,7 +1570,7 @@ function getOrCreateImportSession(req, res) {
 // Auto-detect provider and import
 app.post('/api/import/auto', async (req, res) => {
   try {
-    const { data } = req.body;
+    const { data, forceReimport } = req.body;
     if (!data) {
       return res.status(400).json({ error: 'No data provided' });
     }
@@ -1622,7 +1622,7 @@ app.post('/api/import/auto', async (req, res) => {
       let skipped = 0;
       
       for (const conv of conversations) {
-        const result = await importConversation(userId, detectedProvider, conv, importSessionId);
+        const result = await importConversation(userId, detectedProvider, conv, importSessionId, forceReimport);
         if (result.success) imported++;
         else if (result.reason === 'duplicate') skipped++;
       }
@@ -1653,12 +1653,12 @@ app.post('/api/import/auto', async (req, res) => {
 
 app.post('/api/import/chatgpt', async (req, res) => {
   try {
-    const { data } = req.body;
+    const { data, forceReimport } = req.body;
     if (!data || !Array.isArray(data)) {
       return res.status(400).json({ error: 'Invalid data format. Expected an array of conversations.' });
     }
     
-    console.log(`📥 ChatGPT import started - ${data.length} conversations`);
+    console.log(`📥 ChatGPT import started - ${data.length} conversations${forceReimport ? ' (force reimport)' : ''}`);
     
     const conversations = parseChatGPTExport(data);
     
@@ -1680,7 +1680,7 @@ app.post('/api/import/chatgpt', async (req, res) => {
       let skipped = 0;
       
       for (const conv of conversations) {
-        const result = await importConversation(userId, 'chatgpt', conv, importSessionId);
+        const result = await importConversation(userId, 'chatgpt', conv, importSessionId, forceReimport);
         if (result.success) {
           imported++;
         } else if (result.reason === 'duplicate') {
@@ -1715,12 +1715,12 @@ app.post('/api/import/chatgpt', async (req, res) => {
 
 app.post('/api/import/claude', async (req, res) => {
   try {
-    const { data } = req.body;
+    const { data, forceReimport } = req.body;
     if (!data) {
       return res.status(400).json({ error: 'Invalid data format' });
     }
     
-    console.log(`📥 Claude import started`);
+    console.log(`📥 Claude import started${forceReimport ? ' (force reimport)' : ''}`);
     
     const conversations = parseClaudeExport(data);
     
@@ -1742,7 +1742,7 @@ app.post('/api/import/claude', async (req, res) => {
       let skipped = 0;
       
       for (const conv of conversations) {
-        const result = await importConversation(userId, 'claude', conv, importSessionId);
+        const result = await importConversation(userId, 'claude', conv, importSessionId, forceReimport);
         if (result.success) {
           imported++;
         } else if (result.reason === 'duplicate') {
@@ -1777,12 +1777,12 @@ app.post('/api/import/claude', async (req, res) => {
 
 app.post('/api/import/gemini', async (req, res) => {
   try {
-    const { data } = req.body;
+    const { data, forceReimport } = req.body;
     if (!data) {
       return res.status(400).json({ error: 'Invalid data format' });
     }
     
-    console.log(`📥 Gemini import started`);
+    console.log(`📥 Gemini import started${forceReimport ? ' (force reimport)' : ''}`);
     
     const conversations = parseGeminiExport(data);
     
@@ -1804,7 +1804,7 @@ app.post('/api/import/gemini', async (req, res) => {
       let skipped = 0;
       
       for (const conv of conversations) {
-        const result = await importConversation(userId, 'gemini', conv, importSessionId);
+        const result = await importConversation(userId, 'gemini', conv, importSessionId, forceReimport);
         if (result.success) {
           imported++;
         } else if (result.reason === 'duplicate') {

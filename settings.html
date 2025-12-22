@@ -1060,6 +1060,7 @@
     async function uploadImport() {
       const provider = document.getElementById('selected-provider').value;
       const fileInput = document.getElementById('import-file');
+      const forceReimport = document.getElementById('force-reimport')?.checked || false;
       
       if (!provider) {
         alert('Please select a platform first');
@@ -1074,7 +1075,7 @@
       const file = fileInput.files[0];
       const uploadBtn = document.getElementById('upload-btn');
       uploadBtn.disabled = true;
-      uploadBtn.textContent = 'Importing...';
+      uploadBtn.textContent = forceReimport ? 'Re-importing...' : 'Importing...';
       
       try {
         let jsonData;
@@ -1169,7 +1170,7 @@
             const res = await fetch('/api/import/' + provider, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ data: batch }),
+              body: JSON.stringify({ data: batch, forceReimport }),
               credentials: 'include',
               signal: controller.signal
             });
@@ -1408,6 +1409,12 @@
               <span class="material-icons">close</span>
             </button>
           </div>
+          
+          <label class="reimport-option" style="display: flex; align-items: center; gap: 10px; margin: 16px 0; padding: 12px; background: rgba(155, 255, 94, 0.1); border-radius: 8px; cursor: pointer;">
+            <input type="checkbox" id="force-reimport" style="width: 18px; height: 18px; accent-color: var(--neon-lime);">
+            <span style="color: var(--text-primary); font-size: 14px;">Replace existing imports (re-import everything)</span>
+          </label>
+          
           <button id="upload-btn" class="btn-primary full-width" onclick="uploadImport()">
             Import My Chats
           </button>

@@ -31,7 +31,7 @@ export async function updateImportJob(jobId, updates) {
   );
 }
 
-export async function importConversation(userId, sourceProvider, conversation, sessionId = null) {
+export async function importConversation(userId, sourceProvider, conversation, sessionId = null, forceReimport = false) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -59,8 +59,15 @@ export async function importConversation(userId, sourceProvider, conversation, s
     }
     
     if (existingResult.rows.length > 0) {
-      await client.query('ROLLBACK');
-      return { success: false, reason: 'duplicate' };
+      if (forceReimport) {
+        // Delete existing conversation and its messages to allow reimport
+        const existingId = existingResult.rows[0].id;
+        await client.query('DELETE FROM imported_messages WHERE conversation_id = $1', [existingId]);
+        await client.query('DELETE FROM imported_conversations WHERE id = $1', [existingId]);
+      } else {
+        await client.query('ROLLBACK');
+        return { success: false, reason: 'duplicate' };
+      }
     }
     
     const convResult = await client.query(
