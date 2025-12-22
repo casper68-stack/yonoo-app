@@ -31,7 +31,7 @@ export async function updateImportJob(jobId, updates) {
   );
 }
 
-export async function importConversation(userId, sourceProvider, conversation) {
+export async function importConversation(userId, sourceProvider, conversation, sessionId = null) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -43,6 +43,12 @@ export async function importConversation(userId, sourceProvider, conversation) {
         `SELECT id FROM imported_conversations 
          WHERE user_id = $1 AND source_provider = $2 AND external_id = $3`,
         [userId, sourceProvider, conversation.externalId]
+      );
+    } else if (sessionId) {
+      existingResult = await client.query(
+        `SELECT id FROM imported_conversations 
+         WHERE session_id = $1 AND source_provider = $2 AND external_id = $3`,
+        [sessionId, sourceProvider, conversation.externalId]
       );
     } else {
       existingResult = await client.query(
@@ -59,8 +65,8 @@ export async function importConversation(userId, sourceProvider, conversation) {
     
     const convResult = await client.query(
       `INSERT INTO imported_conversations 
-        (user_id, source_provider, external_id, title, created_at, message_count, metadata)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
+        (user_id, source_provider, external_id, title, created_at, message_count, metadata, session_id)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
        RETURNING id`,
       [
         userId,
@@ -69,7 +75,8 @@ export async function importConversation(userId, sourceProvider, conversation) {
         conversation.title,
         conversation.createdAt,
         conversation.messages.length,
-        JSON.stringify(conversation.metadata || {})
+        JSON.stringify(conversation.metadata || {}),
+        sessionId
       ]
     );
     
@@ -102,7 +109,7 @@ export async function importConversation(userId, sourceProvider, conversation) {
 }
 
 export async function getImportedConversations(userId, options = {}) {
-  const { limit = 50, offset = 0, provider = null, includeUnassociated = false } = options;
+  const { limit = 50, offset = 0, provider = null, sessionId = null } = options;
   
   let query = `
     SELECT id, source_provider, external_id, title, created_at, imported_at, message_count
@@ -111,15 +118,21 @@ export async function getImportedConversations(userId, options = {}) {
   
   const params = [];
   
-  if (userId && includeUnassociated) {
-    query += `(user_id = $1 OR user_id IS NULL)`;
-    params.push(userId);
-  } else if (userId) {
-    query += `user_id = $1`;
-    params.push(userId);
-  } else if (includeUnassociated) {
-    query += `user_id IS NULL`;
+  if (userId) {
+    // Logged-in user: show their conversations + ones from their session
+    if (sessionId) {
+      query += `(user_id = $1 OR session_id = $2)`;
+      params.push(userId, sessionId);
+    } else {
+      query += `user_id = $1`;
+      params.push(userId);
+    }
+  } else if (sessionId) {
+    // Not logged in but has session: show only their session's imports
+    query += `session_id = $1`;
+    params.push(sessionId);
   } else {
+    // No user and no session: return nothing (security)
     return [];
   }
   
@@ -135,18 +148,21 @@ export async function getImportedConversations(userId, options = {}) {
   return result.rows;
 }
 
-export async function getImportedConversation(userId, conversationId, includeUnassociated = false) {
+export async function getImportedConversation(userId, conversationId, sessionId = null) {
   let query = `SELECT * FROM imported_conversations WHERE id = $1`;
   const params = [conversationId];
   
-  if (userId && includeUnassociated) {
-    query += ` AND (user_id = $2 OR user_id IS NULL)`;
-    params.push(userId);
-  } else if (userId) {
-    query += ` AND user_id = $2`;
-    params.push(userId);
-  } else if (includeUnassociated) {
-    query += ` AND user_id IS NULL`;
+  if (userId) {
+    if (sessionId) {
+      query += ` AND (user_id = $2 OR session_id = $3)`;
+      params.push(userId, sessionId);
+    } else {
+      query += ` AND user_id = $2`;
+      params.push(userId);
+    }
+  } else if (sessionId) {
+    query += ` AND session_id = $2`;
+    params.push(sessionId);
   } else {
     return null;
   }
