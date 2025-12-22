@@ -126,21 +126,23 @@ export async function getImportedConversations(userId, options = {}) {
   const params = [];
   
   if (userId) {
-    // Logged-in user: show their conversations + ones from their session + legacy (no session)
+    // Logged-in user: show ONLY their conversations + ones from their session
+    // SECURITY: Do NOT show legacy/orphan conversations
     if (sessionId) {
-      query += `(user_id = $1 OR session_id = $2 OR (user_id IS NULL AND session_id IS NULL))`;
+      query += `(user_id = $1 OR session_id = $2)`;
       params.push(userId, sessionId);
     } else {
-      query += `(user_id = $1 OR (user_id IS NULL AND session_id IS NULL))`;
+      query += `user_id = $1`;
       params.push(userId);
     }
   } else if (sessionId) {
-    // Not logged in but has session: show their session's imports + legacy imports
-    query += `(session_id = $1 OR (user_id IS NULL AND session_id IS NULL))`;
+    // Not logged in but has session: show ONLY their session's imports
+    // SECURITY: Do NOT show legacy/orphan conversations  
+    query += `session_id = $1`;
     params.push(sessionId);
   } else {
-    // No user and no session: show legacy imports only (backward compatibility)
-    query += `(user_id IS NULL AND session_id IS NULL)`;
+    // No user and no session: show NOTHING (security - no access without auth)
+    query += `1 = 0`;
   }
   
   if (provider) {
@@ -160,19 +162,21 @@ export async function getImportedConversation(userId, conversationId, sessionId 
   const params = [conversationId];
   
   if (userId) {
+    // SECURITY: Only show conversations owned by this user or their session
     if (sessionId) {
-      query += ` AND (user_id = $2 OR session_id = $3 OR (user_id IS NULL AND session_id IS NULL))`;
+      query += ` AND (user_id = $2 OR session_id = $3)`;
       params.push(userId, sessionId);
     } else {
-      query += ` AND (user_id = $2 OR (user_id IS NULL AND session_id IS NULL))`;
+      query += ` AND user_id = $2`;
       params.push(userId);
     }
   } else if (sessionId) {
-    query += ` AND (session_id = $2 OR (user_id IS NULL AND session_id IS NULL))`;
+    // SECURITY: Only show conversations owned by this session
+    query += ` AND session_id = $2`;
     params.push(sessionId);
   } else {
-    // Allow legacy imports (no user, no session)
-    query += ` AND (user_id IS NULL AND session_id IS NULL)`;
+    // SECURITY: No access without authentication
+    query += ` AND 1 = 0`;
   }
   
   const convResult = await pool.query(query, params);
