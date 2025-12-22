@@ -11,7 +11,7 @@ import { routeAI, getLimitsForTier, PROVIDER_STATUS, COMPOSER_MODE_CONFIG } from
 import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup } from './db/family-helpers.js';
 import { registerUser, loginUser, createSession, validateSession, destroySession, generatePasswordResetToken, resetPassword, getUserById, cleanupExpiredSessions } from './db/auth-helpers.js';
 import { sendSubscriptionConfirmation, sendWelcomeEmail } from './db/email-helpers.js';
-import { createImportJob, updateImportJob, importConversation, getImportedConversations, getImportedConversation, getImportStats, parseChatGPTExport, parseClaudeExport, parseGeminiExport } from './db/import-helpers.js';
+import { createImportJob, updateImportJob, importConversation, getImportedConversations, getImportedConversation, getImportStats, parseChatGPTExport, parseClaudeExport, parseGeminiExport, detectAIProvider } from './db/import-helpers.js';
 import cookieParser from 'cookie-parser';
 import multer from 'multer';
 import AdmZip from 'adm-zip';
@@ -1508,14 +1508,14 @@ app.get('/api/import/conversations', async (req, res) => {
       }
     }
     
-    const { limit = 50, offset = 0, provider } = req.query;
+    const { limit = 50, offset = 0, provider, includeUnassociated } = req.query;
     
     // Get conversations for user OR unassociated (NULL user_id) conversations
     const conversations = await getImportedConversations(userId, {
       limit: parseInt(limit),
       offset: parseInt(offset),
       provider: provider || null,
-      includeUnassociated: true
+      includeUnassociated: includeUnassociated === 'true' || !userId
     });
     
     res.json(conversations);
@@ -1547,6 +1547,85 @@ app.get('/api/import/conversation/:id', async (req, res) => {
   } catch (error) {
     console.error('Get imported conversation error:', error);
     res.status(500).json({ error: 'Failed to get conversation' });
+  }
+});
+
+// Auto-detect provider and import
+app.post('/api/import/auto', async (req, res) => {
+  try {
+    const { data } = req.body;
+    if (!data) {
+      return res.status(400).json({ error: 'No data provided' });
+    }
+    
+    const detectedProvider = detectAIProvider(data);
+    console.log(`🔍 Auto-detected provider: ${detectedProvider || 'unknown'}`);
+    
+    if (!detectedProvider) {
+      return res.status(400).json({ 
+        error: 'Could not detect AI provider. Please select manually.',
+        detected: null
+      });
+    }
+    
+    // Parse with appropriate parser
+    let conversations = [];
+    switch (detectedProvider) {
+      case 'chatgpt':
+        conversations = parseChatGPTExport(data);
+        break;
+      case 'claude':
+        conversations = parseClaudeExport(data);
+        break;
+      case 'gemini':
+        conversations = parseGeminiExport(data);
+        break;
+      default:
+        return res.status(400).json({ 
+          error: `Detected ${detectedProvider} but no parser available yet`,
+          detected: detectedProvider
+        });
+    }
+    
+    // Save to database if authenticated
+    const sessionId = req.cookies?.yonoo_session;
+    if (sessionId) {
+      try {
+        const session = await validateSession(sessionId);
+        if (session) {
+          const jobId = await createImportJob(session.user_id, detectedProvider);
+          let imported = 0;
+          let skipped = 0;
+          
+          for (const conv of conversations) {
+            const result = await importConversation(session.user_id, detectedProvider, conv);
+            if (result.success) imported++;
+            else if (result.reason === 'duplicate') skipped++;
+          }
+          
+          await updateImportJob(jobId, {
+            status: 'completed',
+            totalConversations: conversations.length,
+            importedConversations: imported,
+            skippedDuplicates: skipped
+          });
+          
+          console.log(`✅ Auto import (${detectedProvider}) saved: ${imported} imported, ${skipped} skipped`);
+        }
+      } catch (dbError) {
+        console.log('⚠️ Not saving to database:', dbError.message);
+      }
+    }
+    
+    res.json({
+      success: true,
+      detected: detectedProvider,
+      conversations,
+      total: conversations.length
+    });
+  } catch (error) {
+    console.error('Auto import error:', error);
+    res.status(500).json({ error: 'Import failed: ' + error.message });
   }
 });
 

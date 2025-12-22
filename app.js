@@ -1445,73 +1445,144 @@ function escapeRegExp(string) {
 }
 
 let importedConversationsCache = null;
+let importedOffset = 0;
+let importedHasMore = true;
+const IMPORT_PAGE_SIZE = 100;
 
-async function loadImportedConversations() {
+async function loadImportedConversations(loadMore = false) {
     try {
-        let imported = [];
+        if (loadMore && !importedHasMore) return;
         
-        // Try API first (for logged-in users)
+        // Reset state on fresh load
+        if (!loadMore) {
+            importedHasMore = true;
+            importedOffset = 0;
+        }
+        
+        let imported = [];
+        const offset = loadMore ? importedOffset : 0;
+        
+        // Try API first - include unassociated for non-logged-in users
         try {
-            const res = await fetch('/api/import/conversations?limit=50');
+            const res = await fetch(`/api/import/conversations?limit=${IMPORT_PAGE_SIZE}&offset=${offset}&includeUnassociated=true`);
             if (res.ok) {
                 imported = await res.json();
+                if (imported.length < IMPORT_PAGE_SIZE) {
+                    importedHasMore = false;
+                }
             }
         } catch (e) {
             console.log('API not available, checking localStorage');
         }
         
         // Also check localStorage (for non-logged-in users or as backup)
-        try {
-            const localImported = JSON.parse(localStorage.getItem('yonoo_imported_chats') || '[]');
-            if (localImported.length > 0) {
-                // Merge, avoiding duplicates by title
-                const existingTitles = new Set(imported.map(c => c.title));
-                const newFromLocal = localImported.filter(c => !existingTitles.has(c.title));
-                imported = [...imported, ...newFromLocal];
+        if (!loadMore) {
+            try {
+                const localImported = JSON.parse(localStorage.getItem('yonoo_imported_chats') || '[]');
+                if (localImported.length > 0) {
+                    const existingTitles = new Set(imported.map(c => c.title));
+                    const newFromLocal = localImported.filter(c => !existingTitles.has(c.title));
+                    imported = [...imported, ...newFromLocal];
+                }
+            } catch (e) {
+                console.log('Could not load from localStorage');
             }
-        } catch (e) {
-            console.log('Could not load from localStorage');
         }
         
-        if (!imported || imported.length === 0) return;
+        if (!imported || imported.length === 0) {
+            if (!loadMore) importedHasMore = false;
+            return;
+        }
         
-        importedConversationsCache = imported;
+        if (loadMore) {
+            // Deduplicate when loading more
+            const existingIds = new Set((importedConversationsCache || []).map(c => c.id));
+            const newConversations = imported.filter(c => !existingIds.has(c.id));
+            importedConversationsCache = [...(importedConversationsCache || []), ...newConversations];
+            importedOffset += imported.length;
+        } else {
+            importedConversationsCache = imported;
+            importedOffset = imported.length;
+        }
         
-        const existingSection = chatList.querySelector('.imported-section');
-        if (existingSection) existingSection.remove();
+        renderImportedConversations();
+    } catch (e) {
+        console.log('Could not load imported conversations');
+    }
+}
+
+function renderImportedConversations() {
+    const imported = importedConversationsCache || [];
+    if (imported.length === 0) return;
+    
+    const existingSection = chatList.querySelector('.imported-section');
+    if (existingSection) existingSection.remove();
+    
+    const section = document.createElement('div');
+    section.className = 'imported-section';
+    
+    // Group by provider
+    const byProvider = {};
+    imported.forEach(conv => {
+        const provider = conv.source_provider || 'unknown';
+        if (!byProvider[provider]) byProvider[provider] = [];
+        byProvider[provider].push(conv);
+    });
+    
+    // Provider icons and colors
+    const providerInfo = {
+        chatgpt: { icon: 'smart_toy', color: '#10a37f', name: 'ChatGPT' },
+        claude: { icon: 'psychology', color: '#cc785c', name: 'Claude' },
+        gemini: { icon: 'auto_awesome', color: '#4285f4', name: 'Gemini' },
+        perplexity: { icon: 'search', color: '#20b2aa', name: 'Perplexity' },
+        deepseek: { icon: 'analytics', color: '#7c3aed', name: 'DeepSeek' },
+        grok: { icon: 'rocket_launch', color: '#1da1f2', name: 'Grok' },
+        llama: { icon: 'memory', color: '#ff6b35', name: 'Llama' },
+        unknown: { icon: 'chat', color: '#888', name: 'Other' }
+    };
+    
+    // Create collapsible sections per provider
+    Object.keys(byProvider).forEach(provider => {
+        const convs = byProvider[provider];
+        const info = providerInfo[provider] || providerInfo.unknown;
         
-        const section = document.createElement('div');
-        section.className = 'imported-section';
+        const providerSection = document.createElement('div');
+        providerSection.className = 'provider-section';
         
-        const header = document.createElement('div');
-        header.className = 'imported-header';
-        header.innerHTML = `
-            <span class="material-icons" style="font-size: 14px; margin-right: 6px;">cloud_download</span>
-            Imported (${imported.length})
+        const providerHeader = document.createElement('div');
+        providerHeader.className = 'provider-header';
+        providerHeader.innerHTML = `
+            <span class="material-icons expand-icon" style="font-size: 16px;">expand_more</span>
+            <span class="material-icons" style="font-size: 16px; color: ${info.color}; margin-right: 6px;">${info.icon}</span>
+            <span style="flex: 1;">${info.name}</span>
+            <span class="provider-count">${convs.length}</span>
         `;
-        section.appendChild(header);
+        providerHeader.style.cssText = 'display: flex; align-items: center; padding: 8px 12px; cursor: pointer; color: var(--text-muted); font-size: 13px; border-radius: 6px; margin: 4px 0;';
+        providerHeader.addEventListener('mouseenter', () => providerHeader.style.background = 'var(--bg-elevated)');
+        providerHeader.addEventListener('mouseleave', () => providerHeader.style.background = 'transparent');
         
-        imported.forEach(conv => {
+        const convList = document.createElement('div');
+        convList.className = 'provider-conv-list';
+        convList.style.display = 'block';
+        
+        providerHeader.addEventListener('click', () => {
+            const isCollapsed = convList.style.display === 'none';
+            convList.style.display = isCollapsed ? 'block' : 'none';
+            providerHeader.querySelector('.expand-icon').textContent = isCollapsed ? 'expand_more' : 'chevron_right';
+        });
+        
+        convs.forEach(conv => {
             const chatItem = document.createElement('div');
             chatItem.className = 'chat-item imported-chat';
             chatItem.dataset.importedId = conv.id;
+            chatItem.style.paddingLeft = '28px';
             
             const contentDiv = document.createElement('div');
             contentDiv.className = 'chat-item-content';
             
             const titleDiv = document.createElement('div');
             titleDiv.className = 'chat-item-title';
-            
-            const providerBadge = document.createElement('span');
-            providerBadge.className = `provider-badge provider-${conv.source_provider}`;
-            providerBadge.textContent = conv.source_provider.charAt(0).toUpperCase() + conv.source_provider.slice(1);
-            
-            const titleText = document.createElement('span');
-            titleText.textContent = conv.title || 'Untitled';
-            titleText.style.marginLeft = '6px';
-            
-            titleDiv.appendChild(providerBadge);
-            titleDiv.appendChild(titleText);
+            titleDiv.textContent = conv.title || 'Untitled';
             
             const previewDiv = document.createElement('div');
             previewDiv.className = 'chat-item-preview';
@@ -1526,13 +1597,28 @@ async function loadImportedConversations() {
                 loadImportedConversation(conv.id);
             });
             
-            section.appendChild(chatItem);
+            convList.appendChild(chatItem);
         });
         
-        chatList.appendChild(section);
-    } catch (e) {
-        console.log('Could not load imported conversations');
+        providerSection.appendChild(providerHeader);
+        providerSection.appendChild(convList);
+        section.appendChild(providerSection);
+    });
+    
+    // Add "Load More" button if there might be more
+    if (importedHasMore) {
+        const loadMoreBtn = document.createElement('button');
+        loadMoreBtn.className = 'load-more-btn';
+        loadMoreBtn.innerHTML = '<span class="material-icons" style="font-size: 16px; margin-right: 6px;">add</span>Load More';
+        loadMoreBtn.style.cssText = 'display: flex; align-items: center; justify-content: center; width: 100%; padding: 10px; margin-top: 8px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; color: var(--text-muted); cursor: pointer; font-size: 13px;';
+        loadMoreBtn.addEventListener('click', () => {
+            loadMoreBtn.textContent = 'Loading...';
+            loadImportedConversations(true);
+        });
+        section.appendChild(loadMoreBtn);
     }
+    
+    chatList.appendChild(section);
 }
 
 async function loadImportedConversation(convId) {

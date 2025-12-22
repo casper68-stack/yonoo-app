@@ -36,11 +36,21 @@ export async function importConversation(userId, sourceProvider, conversation) {
   try {
     await client.query('BEGIN');
     
-    const existingResult = await client.query(
-      `SELECT id FROM imported_conversations 
-       WHERE user_id = $1 AND source_provider = $2 AND external_id = $3`,
-      [userId, sourceProvider, conversation.externalId]
-    );
+    // Check for duplicates - handle NULL user_id properly
+    let existingResult;
+    if (userId) {
+      existingResult = await client.query(
+        `SELECT id FROM imported_conversations 
+         WHERE user_id = $1 AND source_provider = $2 AND external_id = $3`,
+        [userId, sourceProvider, conversation.externalId]
+      );
+    } else {
+      existingResult = await client.query(
+        `SELECT id FROM imported_conversations 
+         WHERE user_id IS NULL AND source_provider = $1 AND external_id = $2`,
+        [sourceProvider, conversation.externalId]
+      );
+    }
     
     if (existingResult.rows.length > 0) {
       await client.query('ROLLBACK');
@@ -190,6 +200,52 @@ function extractContentFromParts(parts) {
     }
     return String(part);
   }).join('\n');
+}
+
+// Auto-detect AI provider from JSON structure
+export function detectAIProvider(jsonData) {
+  if (!jsonData) return null;
+  
+  // Check if it's an array (ChatGPT exports an array of conversations)
+  if (Array.isArray(jsonData)) {
+    const sample = jsonData[0];
+    if (!sample) return null;
+    
+    // ChatGPT: Has 'mapping' with message nodes and 'create_time'
+    if (sample.mapping && typeof sample.mapping === 'object' && sample.create_time !== undefined) {
+      return 'chatgpt';
+    }
+    
+    // Claude: Array with 'uuid' and 'chat_messages' or different structure
+    if (sample.uuid && (sample.chat_messages || sample.name !== undefined)) {
+      return 'claude';
+    }
+    
+    // Perplexity: Has 'query_str' or specific Perplexity fields
+    if (sample.query_str || sample.search_focus) {
+      return 'perplexity';
+    }
+    
+    // DeepSeek: Has specific DeepSeek fields
+    if (sample.model && sample.model.includes && sample.model.includes('deepseek')) {
+      return 'deepseek';
+    }
+  }
+  
+  // Check for object format (Gemini, Claude)
+  if (typeof jsonData === 'object' && !Array.isArray(jsonData)) {
+    // Gemini: Google Takeout format has specific structure
+    if (jsonData.conversations || jsonData.Gemini) {
+      return 'gemini';
+    }
+    
+    // Claude: Sometimes exports as object with conversations array
+    if (jsonData.chat_messages || jsonData.account) {
+      return 'claude';
+    }
+  }
+  
+  return null; // Unknown format
 }
 
 export function parseChatGPTExport(jsonData) {
