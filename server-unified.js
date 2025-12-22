@@ -1499,25 +1499,23 @@ app.get('/api/import/stats', async (req, res) => {
 
 app.get('/api/import/conversations', async (req, res) => {
   try {
+    // SECURITY: Require login to view chat history
     const authSessionId = req.cookies?.yonoo_session;
-    const importSessionId = req.cookies?.yonoo_import_session;
-    let userId = null;
+    if (!authSessionId) {
+      return res.status(401).json({ error: 'Login required to view chat history' });
+    }
     
-    if (authSessionId) {
-      const session = await validateSession(authSessionId);
-      if (session) {
-        userId = session.user_id;
-      }
+    const session = await validateSession(authSessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session - please login again' });
     }
     
     const { limit = 50, offset = 0, provider } = req.query;
     
-    // Get conversations for user OR their import session (secure: each browser only sees their own)
-    const conversations = await getImportedConversations(userId, {
+    const conversations = await getImportedConversations(session.user_id, {
       limit: parseInt(limit),
       offset: parseInt(offset),
-      provider: provider || null,
-      sessionId: importSessionId
+      provider: provider || null
     });
     
     res.json(conversations);
@@ -1529,19 +1527,18 @@ app.get('/api/import/conversations', async (req, res) => {
 
 app.get('/api/import/conversation/:id', async (req, res) => {
   try {
+    // SECURITY: Require login to view chat history
     const authSessionId = req.cookies?.yonoo_session;
-    const importSessionId = req.cookies?.yonoo_import_session;
-    let userId = null;
-    
-    if (authSessionId) {
-      const session = await validateSession(authSessionId);
-      if (session) {
-        userId = session.user_id;
-      }
+    if (!authSessionId) {
+      return res.status(401).json({ error: 'Login required to view chat history' });
     }
     
-    // Secure: only fetch if user owns it OR their import session owns it
-    const conversation = await getImportedConversation(userId, parseInt(req.params.id), importSessionId);
+    const session = await validateSession(authSessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session - please login again' });
+    }
+    
+    const conversation = await getImportedConversation(session.user_id, parseInt(req.params.id));
     if (!conversation) {
       return res.status(404).json({ error: 'Conversation not found' });
     }

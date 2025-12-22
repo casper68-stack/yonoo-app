@@ -116,34 +116,19 @@ export async function importConversation(userId, sourceProvider, conversation, s
 }
 
 export async function getImportedConversations(userId, options = {}) {
-  const { limit = 50, offset = 0, provider = null, sessionId = null } = options;
+  const { limit = 50, offset = 0, provider = null } = options;
+  
+  // SECURITY: Require login - no anonymous access to chat history
+  if (!userId) {
+    return [];
+  }
   
   let query = `
     SELECT id, source_provider, external_id, title, created_at, imported_at, message_count
     FROM imported_conversations
-    WHERE `;
+    WHERE user_id = $1`;
   
-  const params = [];
-  
-  if (userId) {
-    // Logged-in user: show ONLY their conversations + ones from their session
-    // SECURITY: Do NOT show legacy/orphan conversations
-    if (sessionId) {
-      query += `(user_id = $1 OR session_id = $2)`;
-      params.push(userId, sessionId);
-    } else {
-      query += `user_id = $1`;
-      params.push(userId);
-    }
-  } else if (sessionId) {
-    // Not logged in but has session: show ONLY their session's imports
-    // SECURITY: Do NOT show legacy/orphan conversations  
-    query += `session_id = $1`;
-    params.push(sessionId);
-  } else {
-    // No user and no session: show NOTHING (security - no access without auth)
-    query += `1 = 0`;
-  }
+  const params = [userId];
   
   if (provider) {
     query += ` AND source_provider = $${params.length + 1}`;
@@ -157,27 +142,14 @@ export async function getImportedConversations(userId, options = {}) {
   return result.rows;
 }
 
-export async function getImportedConversation(userId, conversationId, sessionId = null) {
-  let query = `SELECT * FROM imported_conversations WHERE id = $1`;
-  const params = [conversationId];
-  
-  if (userId) {
-    // SECURITY: Only show conversations owned by this user or their session
-    if (sessionId) {
-      query += ` AND (user_id = $2 OR session_id = $3)`;
-      params.push(userId, sessionId);
-    } else {
-      query += ` AND user_id = $2`;
-      params.push(userId);
-    }
-  } else if (sessionId) {
-    // SECURITY: Only show conversations owned by this session
-    query += ` AND session_id = $2`;
-    params.push(sessionId);
-  } else {
-    // SECURITY: No access without authentication
-    query += ` AND 1 = 0`;
+export async function getImportedConversation(userId, conversationId) {
+  // SECURITY: Require login - no anonymous access to chat history
+  if (!userId) {
+    return null;
   }
+  
+  const query = `SELECT * FROM imported_conversations WHERE id = $1 AND user_id = $2`;
+  const params = [conversationId, userId];
   
   const convResult = await pool.query(query, params);
   
