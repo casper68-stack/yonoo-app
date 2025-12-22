@@ -146,25 +146,41 @@ body {
     letter-spacing: -0.5px;
 }
 
-/* Header logo dots inside the O's */
+/* Header logo dots inside outlined O's */
 .header-dot {
     position: relative;
     display: inline-block;
+    color: transparent;
 }
 
+/* Outlined circle (the O shape) */
+.header-dot::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--text-primary);
+    background: transparent;
+}
+
+/* Glowing dot in the center */
 .header-dot::after {
     content: "";
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
     background: var(--neon-lime);
     box-shadow: 
-        0 0 8px var(--accent-glow),
-        0 0 16px rgba(155, 255, 94, 0.3);
+        0 0 6px var(--accent-glow),
+        0 0 12px rgba(155, 255, 94, 0.3);
 }
 
 /* Header dot blinking animation - right eye */
