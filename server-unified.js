@@ -1499,20 +1499,23 @@ app.get('/api/import/stats', async (req, res) => {
 app.get('/api/import/conversations', async (req, res) => {
   try {
     const sessionId = req.cookies?.yonoo_session;
-    if (!sessionId) {
-      return res.status(401).json({ error: 'Not authenticated' });
-    }
+    let userId = null;
     
-    const session = await validateSession(sessionId);
-    if (!session) {
-      return res.status(401).json({ error: 'Invalid session' });
+    if (sessionId) {
+      const session = await validateSession(sessionId);
+      if (session) {
+        userId = session.user_id;
+      }
     }
     
     const { limit = 50, offset = 0, provider } = req.query;
-    const conversations = await getImportedConversations(session.user_id, {
+    
+    // Get conversations for user OR unassociated (NULL user_id) conversations
+    const conversations = await getImportedConversations(userId, {
       limit: parseInt(limit),
       offset: parseInt(offset),
-      provider: provider || null
+      provider: provider || null,
+      includeUnassociated: true
     });
     
     res.json(conversations);
@@ -1525,16 +1528,17 @@ app.get('/api/import/conversations', async (req, res) => {
 app.get('/api/import/conversation/:id', async (req, res) => {
   try {
     const sessionId = req.cookies?.yonoo_session;
-    if (!sessionId) {
-      return res.status(401).json({ error: 'Not authenticated' });
+    let userId = null;
+    
+    if (sessionId) {
+      const session = await validateSession(sessionId);
+      if (session) {
+        userId = session.user_id;
+      }
     }
     
-    const session = await validateSession(sessionId);
-    if (!session) {
-      return res.status(401).json({ error: 'Invalid session' });
-    }
-    
-    const conversation = await getImportedConversation(session.user_id, parseInt(req.params.id));
+    // Allow fetching unassociated (NULL user_id) conversations
+    const conversation = await getImportedConversation(userId, parseInt(req.params.id), true);
     if (!conversation) {
       return res.status(404).json({ error: 'Conversation not found' });
     }

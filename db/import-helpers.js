@@ -92,17 +92,29 @@ export async function importConversation(userId, sourceProvider, conversation) {
 }
 
 export async function getImportedConversations(userId, options = {}) {
-  const { limit = 50, offset = 0, provider = null } = options;
+  const { limit = 50, offset = 0, provider = null, includeUnassociated = false } = options;
   
   let query = `
     SELECT id, source_provider, external_id, title, created_at, imported_at, message_count
     FROM imported_conversations
-    WHERE user_id = $1
-  `;
-  const params = [userId];
+    WHERE `;
+  
+  const params = [];
+  
+  if (userId && includeUnassociated) {
+    query += `(user_id = $1 OR user_id IS NULL)`;
+    params.push(userId);
+  } else if (userId) {
+    query += `user_id = $1`;
+    params.push(userId);
+  } else if (includeUnassociated) {
+    query += `user_id IS NULL`;
+  } else {
+    return [];
+  }
   
   if (provider) {
-    query += ` AND source_provider = $2`;
+    query += ` AND source_provider = $${params.length + 1}`;
     params.push(provider);
   }
   
@@ -113,11 +125,23 @@ export async function getImportedConversations(userId, options = {}) {
   return result.rows;
 }
 
-export async function getImportedConversation(userId, conversationId) {
-  const convResult = await pool.query(
-    `SELECT * FROM imported_conversations WHERE id = $1 AND user_id = $2`,
-    [conversationId, userId]
-  );
+export async function getImportedConversation(userId, conversationId, includeUnassociated = false) {
+  let query = `SELECT * FROM imported_conversations WHERE id = $1`;
+  const params = [conversationId];
+  
+  if (userId && includeUnassociated) {
+    query += ` AND (user_id = $2 OR user_id IS NULL)`;
+    params.push(userId);
+  } else if (userId) {
+    query += ` AND user_id = $2`;
+    params.push(userId);
+  } else if (includeUnassociated) {
+    query += ` AND user_id IS NULL`;
+  } else {
+    return null;
+  }
+  
+  const convResult = await pool.query(query, params);
   
   if (convResult.rows.length === 0) return null;
   
