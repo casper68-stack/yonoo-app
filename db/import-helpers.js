@@ -119,21 +119,21 @@ export async function getImportedConversations(userId, options = {}) {
   const params = [];
   
   if (userId) {
-    // Logged-in user: show their conversations + ones from their session
+    // Logged-in user: show their conversations + ones from their session + legacy (no session)
     if (sessionId) {
-      query += `(user_id = $1 OR session_id = $2)`;
+      query += `(user_id = $1 OR session_id = $2 OR (user_id IS NULL AND session_id IS NULL))`;
       params.push(userId, sessionId);
     } else {
-      query += `user_id = $1`;
+      query += `(user_id = $1 OR (user_id IS NULL AND session_id IS NULL))`;
       params.push(userId);
     }
   } else if (sessionId) {
-    // Not logged in but has session: show only their session's imports
-    query += `session_id = $1`;
+    // Not logged in but has session: show their session's imports + legacy imports
+    query += `(session_id = $1 OR (user_id IS NULL AND session_id IS NULL))`;
     params.push(sessionId);
   } else {
-    // No user and no session: return nothing (security)
-    return [];
+    // No user and no session: show legacy imports only (backward compatibility)
+    query += `(user_id IS NULL AND session_id IS NULL)`;
   }
   
   if (provider) {
@@ -154,17 +154,18 @@ export async function getImportedConversation(userId, conversationId, sessionId 
   
   if (userId) {
     if (sessionId) {
-      query += ` AND (user_id = $2 OR session_id = $3)`;
+      query += ` AND (user_id = $2 OR session_id = $3 OR (user_id IS NULL AND session_id IS NULL))`;
       params.push(userId, sessionId);
     } else {
-      query += ` AND user_id = $2`;
+      query += ` AND (user_id = $2 OR (user_id IS NULL AND session_id IS NULL))`;
       params.push(userId);
     }
   } else if (sessionId) {
-    query += ` AND session_id = $2`;
+    query += ` AND (session_id = $2 OR (user_id IS NULL AND session_id IS NULL))`;
     params.push(sessionId);
   } else {
-    return null;
+    // Allow legacy imports (no user, no session)
+    query += ` AND (user_id IS NULL AND session_id IS NULL)`;
   }
   
   const convResult = await pool.query(query, params);
