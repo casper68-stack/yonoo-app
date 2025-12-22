@@ -1139,6 +1139,25 @@
           }
         }
         
+        // Also save to localStorage as backup (for non-logged-in users)
+        if (allConversations.length > 0) {
+          try {
+            const existing = JSON.parse(localStorage.getItem('yonoo_imported_chats') || '[]');
+            const provider = document.getElementById('selected-provider').value;
+            const newChats = allConversations.map((conv, idx) => ({
+              ...conv,
+              id: 'local_' + Date.now() + '_' + idx,
+              source_provider: provider,
+              imported_at: new Date().toISOString()
+            }));
+            const merged = [...existing, ...newChats];
+            localStorage.setItem('yonoo_imported_chats', JSON.stringify(merged));
+            console.log('Saved', newChats.length, 'conversations to localStorage');
+          } catch (e) {
+            console.error('Could not save to localStorage:', e);
+          }
+        }
+        
         showResult({
           success: true,
           imported: allConversations.length,

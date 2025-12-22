@@ -1448,10 +1448,31 @@ let importedConversationsCache = null;
 
 async function loadImportedConversations() {
     try {
-        const res = await fetch('/api/import/conversations?limit=20');
-        if (!res.ok) return;
+        let imported = [];
         
-        const imported = await res.json();
+        // Try API first (for logged-in users)
+        try {
+            const res = await fetch('/api/import/conversations?limit=50');
+            if (res.ok) {
+                imported = await res.json();
+            }
+        } catch (e) {
+            console.log('API not available, checking localStorage');
+        }
+        
+        // Also check localStorage (for non-logged-in users or as backup)
+        try {
+            const localImported = JSON.parse(localStorage.getItem('yonoo_imported_chats') || '[]');
+            if (localImported.length > 0) {
+                // Merge, avoiding duplicates by title
+                const existingTitles = new Set(imported.map(c => c.title));
+                const newFromLocal = localImported.filter(c => !existingTitles.has(c.title));
+                imported = [...imported, ...newFromLocal];
+            }
+        } catch (e) {
+            console.log('Could not load from localStorage');
+        }
+        
         if (!imported || imported.length === 0) return;
         
         importedConversationsCache = imported;
@@ -1494,7 +1515,8 @@ async function loadImportedConversations() {
             
             const previewDiv = document.createElement('div');
             previewDiv.className = 'chat-item-preview';
-            previewDiv.textContent = conv.message_count + ' messages';
+            const msgCount = conv.message_count || (conv.mapping ? Object.keys(conv.mapping).length : 0);
+            previewDiv.textContent = msgCount + ' messages';
             
             contentDiv.appendChild(titleDiv);
             contentDiv.appendChild(previewDiv);
@@ -1515,29 +1537,70 @@ async function loadImportedConversations() {
 
 async function loadImportedConversation(convId) {
     try {
-        const res = await fetch(`/api/import/conversation/${convId}`);
-        if (!res.ok) return;
+        let conv = null;
         
-        const conv = await res.json();
+        // Check if this is a local (localStorage) conversation
+        if (String(convId).startsWith('local_')) {
+            // Find in cache or localStorage
+            if (importedConversationsCache) {
+                conv = importedConversationsCache.find(c => c.id === convId);
+            }
+            if (!conv) {
+                const localChats = JSON.parse(localStorage.getItem('yonoo_imported_chats') || '[]');
+                conv = localChats.find(c => c.id === convId);
+            }
+        } else {
+            // Try API for database conversations
+            try {
+                const res = await fetch(`/api/import/conversation/${convId}`);
+                if (res.ok) {
+                    conv = await res.json();
+                }
+            } catch (e) {
+                console.log('API not available');
+            }
+        }
+        
+        if (!conv) {
+            console.error('Conversation not found:', convId);
+            return;
+        }
         
         currentChatId = 'imported_' + convId;
-        conversationHistory = conv.messages.map(msg => ({
-            id: 'imp_' + msg.id,
+        
+        // Handle both API format (conv.messages) and localStorage format (conv.mapping or direct messages)
+        let messages = [];
+        if (conv.messages && Array.isArray(conv.messages)) {
+            messages = conv.messages;
+        } else if (conv.mapping) {
+            // ChatGPT format stored in localStorage
+            messages = Object.values(conv.mapping)
+                .filter(m => m.message && m.message.content?.parts)
+                .map(m => ({
+                    role: m.message.author?.role === 'assistant' ? 'assistant' : 'user',
+                    content: m.message.content.parts.join('\n')
+                }))
+                .filter(m => m.content);
+        }
+        
+        conversationHistory = messages.map((msg, idx) => ({
+            id: 'imp_' + idx,
             role: msg.role,
             content: msg.content,
-            model: msg.model || conv.source_provider,
+            model: msg.model || conv.source_provider || 'imported',
             isImported: true
         }));
         
         clearChatContainer();
         
+        const provider = conv.source_provider || 'imported';
         const importBanner = document.createElement('div');
         importBanner.className = 'import-banner';
         importBanner.innerHTML = `
             <span class="material-icons">cloud_download</span>
-            <span>Imported from ${conv.source_provider.charAt(0).toUpperCase() + conv.source_provider.slice(1)}</span>
+            <span>Imported from ${provider.charAt(0).toUpperCase() + provider.slice(1)}</span>
             <span style="color: var(--text-muted); margin-left: auto; font-size: 12px;">
-                ${new Date(conv.created_at).toLocaleDateString()}
+                ${conv.created_at ? new Date(conv.created_at).toLocaleDateString() : conv.imported_at ? new Date(conv.imported_at).toLocaleDateString() : 'Unknown date'}
             </span>
         `;
         chatContainer.appendChild(importBanner);
