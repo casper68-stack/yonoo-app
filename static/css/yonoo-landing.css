@@ -690,6 +690,77 @@ body {
 }
 
 /* ========================================
+   MOBILE HERO - Compact for single screen
+   ======================================== */
+@media (max-width: 480px) {
+    .hero-section {
+        padding-top: 70px;
+        min-height: auto;
+    }
+    
+    .hero-content {
+        padding: 10px 16px;
+    }
+    
+    .logo-hero {
+        font-size: 48px;
+        margin-bottom: 8px;
+        letter-spacing: -1px;
+    }
+    
+    .letter-dot::after {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .payoff {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+    
+    .hero-subtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+        line-height: 1.4;
+    }
+    
+    .hero-cta {
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+    
+    .start-free-btn {
+        padding: 14px 28px;
+        font-size: 14px;
+        border-radius: 30px;
+    }
+    
+    .cta-note {
+        font-size: 11px;
+    }
+    
+    .ai-team-badge {
+        padding: 16px;
+        margin-bottom: 20px;
+    }
+    
+    .badge-label {
+        font-size: 9px;
+        margin-bottom: 8px;
+    }
+    
+    .ai-names {
+        font-size: 12px;
+        gap: 4px;
+    }
+    
+    .badge-tagline {
+        font-size: 11px;
+        margin-top: 8px;
+    }
+}
+
+/* ========================================
    GUERILLA MANIFESTO (legacy - can remove)
    ======================================== */
 
