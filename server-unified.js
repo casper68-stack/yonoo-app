@@ -190,7 +190,8 @@ app.post(
             [process.env.STRIPE_PRICE_ONE]: 'one',
             [process.env.STRIPE_PRICE_FAMILY]: 'family',
             [process.env.STRIPE_PRICE_STUDENT]: 'student',
-            [process.env.STRIPE_PRICE_PRO]: 'pro'
+            [process.env.STRIPE_PRICE_PRO]: 'pro',
+            [process.env.STRIPE_PRICE_BUSINESS]: 'business'
           };
 
           const tier = tierMap[priceId] || 'free';
@@ -2703,7 +2704,8 @@ app.post('/api/create-checkout-session', async (req, res) => {
       process.env.STRIPE_PRICE_ONE,
       process.env.STRIPE_PRICE_FAMILY,
       process.env.STRIPE_PRICE_STUDENT,
-      process.env.STRIPE_PRICE_PRO
+      process.env.STRIPE_PRICE_PRO,
+      process.env.STRIPE_PRICE_BUSINESS
     ].filter(Boolean);
     
     console.log('💰 Valid price IDs:', validPriceIds);
@@ -2749,6 +2751,7 @@ app.post('/api/create-checkout-session', async (req, res) => {
     else if (priceId === process.env.STRIPE_PRICE_FAMILY) tierName = 'Family';
     else if (priceId === process.env.STRIPE_PRICE_STUDENT) tierName = 'Student';
     else if (priceId === process.env.STRIPE_PRICE_PRO) tierName = 'Pro';
+    else if (priceId === process.env.STRIPE_PRICE_BUSINESS) tierName = 'Business';
 
     // 7. Create Stripe checkout session
     console.log('🎫 Creating Stripe checkout session...');
@@ -2825,7 +2828,8 @@ app.get('/api/get-prices', (req, res) => {
     student: process.env.STRIPE_PRICE_STUDENT,
     one: process.env.STRIPE_PRICE_ONE,
     pro: process.env.STRIPE_PRICE_PRO,
-    family: process.env.STRIPE_PRICE_FAMILY
+    family: process.env.STRIPE_PRICE_FAMILY,
+    business: process.env.STRIPE_PRICE_BUSINESS
   };
   
   // Validate all prices exist
@@ -2862,7 +2866,8 @@ app.get('/api/validate-prices', async (req, res) => {
     student: process.env.STRIPE_PRICE_STUDENT,
     one: process.env.STRIPE_PRICE_ONE,
     pro: process.env.STRIPE_PRICE_PRO,
-    family: process.env.STRIPE_PRICE_FAMILY
+    family: process.env.STRIPE_PRICE_FAMILY,
+    business: process.env.STRIPE_PRICE_BUSINESS
   };
   
   const results = {};

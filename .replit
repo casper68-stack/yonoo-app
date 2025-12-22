@@ -50,3 +50,6 @@ outputType = "webview"
 
 [userenv.development]
 TEST_ADMIN_EMAILS = "casper@yonoo.ai,korina@yonoo.ai"
+
+[userenv.shared]
+STRIPE_PRICE_BUSINESS = "price_1ShBGbHbmGzCRfj4NmUeFGxA"
