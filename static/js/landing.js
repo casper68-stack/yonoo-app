@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeEventListeners();
     updateMessageCountIndicator();
     initCookieConsent();
+    initThemeToggle();
     
     // Handle browser back/forward buttons
     window.addEventListener('popstate', handlePopState);
@@ -1209,6 +1210,20 @@ async function transferHistory() {
     } catch (error) {
         console.error('History transfer error:', error);
     }
+}
+
+function initThemeToggle() {
+    const toggle = document.getElementById('themeToggle');
+    if (!toggle) return;
+    
+    toggle.addEventListener('click', () => {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('yonoo-theme', newTheme);
+    });
 }
 
 function initCookieConsent() {
