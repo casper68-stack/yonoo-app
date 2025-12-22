@@ -146,6 +146,67 @@ body {
     letter-spacing: -0.5px;
 }
 
+/* Header logo dots inside the O's */
+.header-dot {
+    position: relative;
+    display: inline-block;
+}
+
+.header-dot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--neon-lime);
+    box-shadow: 
+        0 0 8px var(--accent-glow),
+        0 0 16px rgba(155, 255, 94, 0.3);
+}
+
+/* Header dot blinking animation - right eye */
+.header-dot:nth-of-type(2)::after {
+    animation: header-right-eye 15s ease-in-out infinite;
+}
+
+/* Header dot blinking animation - left eye with solo wink */
+.header-dot:nth-of-type(1)::after {
+    animation: header-left-eye 15s ease-in-out infinite;
+}
+
+@keyframes header-right-eye {
+    0%, 8%, 10%, 14%, 16%, 38%, 40%, 100% { 
+        transform: translate(-50%, -50%) scaleY(1);
+        opacity: 1;
+    }
+    9%, 15% { 
+        transform: translate(-50%, -50%) scaleY(0.1);
+        opacity: 0.3;
+    }
+    39% { 
+        transform: translate(-50%, -50%) scaleY(0.05);
+        opacity: 0.2;
+    }
+}
+
+@keyframes header-left-eye {
+    0%, 8%, 10%, 14%, 16%, 38%, 40%, 62%, 64%, 100% { 
+        transform: translate(-50%, -50%) scaleY(1);
+        opacity: 1;
+    }
+    9%, 15% { 
+        transform: translate(-50%, -50%) scaleY(0.1);
+        opacity: 0.3;
+    }
+    39%, 63% { 
+        transform: translate(-50%, -50%) scaleY(0.05);
+        opacity: 0.2;
+    }
+}
+
 .logo-eyes {
     display: flex;
     gap: 3px;
