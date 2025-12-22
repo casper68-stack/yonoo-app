@@ -398,6 +398,7 @@ body {
     border-radius: 8px;
     position: relative;
     animation: pulse-glow 3s infinite;
+    white-space: nowrap;
 }
 
 .manifesto-btn:hover {
