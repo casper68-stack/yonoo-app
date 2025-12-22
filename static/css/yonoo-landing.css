@@ -153,10 +153,11 @@ body {
 .header-dot {
     position: relative;
     display: inline-block;
-    width: 14px;
-    height: 14px;
-    margin-left: 2px;
-    vertical-align: middle;
+    width: 12px;
+    height: 12px;
+    margin-left: 1px;
+    vertical-align: baseline;
+    top: -2px;
 }
 
 /* Outlined circle (the O shape) */
@@ -166,10 +167,10 @@ body {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    border: 2px solid var(--text-primary);
+    border: 1.5px solid var(--text-primary);
     background: transparent;
 }
 
@@ -180,13 +181,13 @@ body {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
     border-radius: 50%;
     background: var(--neon-lime);
     box-shadow: 
-        0 0 6px var(--accent-glow),
-        0 0 12px rgba(155, 255, 94, 0.3);
+        0 0 5px var(--accent-glow),
+        0 0 10px rgba(155, 255, 94, 0.3);
 }
 
 /* Header dot blinking animation - right eye */
