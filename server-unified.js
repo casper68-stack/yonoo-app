@@ -15,6 +15,8 @@ import { createImportJob, updateImportJob, importConversation, getImportedConver
 import cookieParser from 'cookie-parser';
 import multer from 'multer';
 import AdmZip from 'adm-zip';
+import { authenticator } from 'otplib';
+import QRCode from 'qrcode';
 
 // Configure multer for file uploads
 const upload = multer({ 
@@ -458,13 +460,52 @@ app.post('/api/auth/register', authRateLimit, async (req, res) => {
 // Login endpoint
 app.post('/api/auth/login', authRateLimit, async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, totpCode } = req.body;
     
     if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
     
     const user = await loginUser(email, password);
+    
+    // Check if 2FA is enabled for this user
+    if (user.totp_enabled) {
+      if (!totpCode) {
+        // User needs to provide 2FA code
+        return res.json({
+          success: false,
+          requires2FA: true,
+          message: 'Please enter your 2FA code'
+        });
+      }
+      
+      // Verify TOTP code
+      const isValidCode = authenticator.verify({ 
+        token: totpCode, 
+        secret: user.totp_secret 
+      });
+      
+      // Also check backup codes if TOTP fails
+      let usedBackupCode = false;
+      if (!isValidCode && user.backup_codes && user.backup_codes.length > 0) {
+        const backupIndex = user.backup_codes.indexOf(totpCode);
+        if (backupIndex !== -1) {
+          usedBackupCode = true;
+          // Remove used backup code
+          const newBackupCodes = [...user.backup_codes];
+          newBackupCodes.splice(backupIndex, 1);
+          await pool.query(
+            'UPDATE users SET backup_codes = $1 WHERE id = $2',
+            [newBackupCodes, user.id]
+          );
+        }
+      }
+      
+      if (!isValidCode && !usedBackupCode) {
+        return res.status(401).json({ error: 'Invalid 2FA code' });
+      }
+    }
+    
     const session = await createSession(
       user.id,
       req.get('User-Agent'),
@@ -569,6 +610,295 @@ app.post('/api/auth/reset-password', async (req, res) => {
   } catch (error) {
     console.error('Password reset error:', error.message);
     res.status(400).json({ error: error.message });
+  }
+});
+
+// ==================== 2FA ENDPOINTS ====================
+
+// Get 2FA status for logged-in user
+app.get('/api/auth/2fa/status', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const result = await pool.query(
+      'SELECT totp_enabled, backup_codes FROM users WHERE id = $1',
+      [session.user_id]
+    );
+    
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const user = result.rows[0];
+    res.json({
+      enabled: user.totp_enabled || false,
+      backupCodesRemaining: user.backup_codes ? user.backup_codes.length : 0
+    });
+  } catch (error) {
+    console.error('2FA status error:', error);
+    res.status(500).json({ error: 'Failed to get 2FA status' });
+  }
+});
+
+// Generate 2FA setup (secret + QR code)
+app.post('/api/auth/2fa/setup', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    // Get user email
+    const userResult = await pool.query(
+      'SELECT email, totp_enabled FROM users WHERE id = $1',
+      [session.user_id]
+    );
+    
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const user = userResult.rows[0];
+    
+    if (user.totp_enabled) {
+      return res.status(400).json({ error: '2FA is already enabled' });
+    }
+    
+    // Generate new secret
+    const secret = authenticator.generateSecret();
+    
+    // Store secret (not yet enabled)
+    await pool.query(
+      'UPDATE users SET totp_secret = $1 WHERE id = $2',
+      [secret, session.user_id]
+    );
+    
+    // Generate QR code
+    const otpauth = authenticator.keyuri(user.email, 'Yonoo', secret);
+    const qrCodeDataUrl = await QRCode.toDataURL(otpauth);
+    
+    res.json({
+      secret,
+      qrCode: qrCodeDataUrl,
+      manualEntry: secret
+    });
+  } catch (error) {
+    console.error('2FA setup error:', error);
+    res.status(500).json({ error: 'Failed to setup 2FA' });
+  }
+});
+
+// Verify and enable 2FA
+app.post('/api/auth/2fa/enable', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { code } = req.body;
+    if (!code) {
+      return res.status(400).json({ error: 'Verification code is required' });
+    }
+    
+    // Get user's pending secret
+    const userResult = await pool.query(
+      'SELECT totp_secret, totp_enabled FROM users WHERE id = $1',
+      [session.user_id]
+    );
+    
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const user = userResult.rows[0];
+    
+    if (user.totp_enabled) {
+      return res.status(400).json({ error: '2FA is already enabled' });
+    }
+    
+    if (!user.totp_secret) {
+      return res.status(400).json({ error: 'Please setup 2FA first' });
+    }
+    
+    // Verify the code
+    const isValid = authenticator.verify({ 
+      token: code, 
+      secret: user.totp_secret 
+    });
+    
+    if (!isValid) {
+      return res.status(400).json({ error: 'Invalid verification code' });
+    }
+    
+    // Generate backup codes (10 codes, 8 chars each)
+    const backupCodes = [];
+    for (let i = 0; i < 10; i++) {
+      backupCodes.push(crypto.randomBytes(4).toString('hex').toUpperCase());
+    }
+    
+    // Enable 2FA and save backup codes
+    await pool.query(
+      'UPDATE users SET totp_enabled = true, backup_codes = $1 WHERE id = $2',
+      [backupCodes, session.user_id]
+    );
+    
+    res.json({
+      success: true,
+      message: '2FA enabled successfully',
+      backupCodes
+    });
+  } catch (error) {
+    console.error('2FA enable error:', error);
+    res.status(500).json({ error: 'Failed to enable 2FA' });
+  }
+});
+
+// Disable 2FA
+app.post('/api/auth/2fa/disable', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { password, code } = req.body;
+    if (!password) {
+      return res.status(400).json({ error: 'Password is required to disable 2FA' });
+    }
+    
+    // Verify password
+    const userResult = await pool.query(
+      'SELECT email, password_hash, totp_secret, totp_enabled FROM users WHERE id = $1',
+      [session.user_id]
+    );
+    
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const user = userResult.rows[0];
+    
+    // Import bcrypt for password verification
+    const bcrypt = await import('bcrypt');
+    const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+    
+    if (!isPasswordValid) {
+      return res.status(401).json({ error: 'Invalid password' });
+    }
+    
+    // Optionally verify current 2FA code for extra security
+    if (user.totp_enabled && code) {
+      const isCodeValid = authenticator.verify({
+        token: code,
+        secret: user.totp_secret
+      });
+      
+      if (!isCodeValid) {
+        return res.status(401).json({ error: 'Invalid 2FA code' });
+      }
+    }
+    
+    // Disable 2FA
+    await pool.query(
+      'UPDATE users SET totp_enabled = false, totp_secret = NULL, backup_codes = NULL WHERE id = $1',
+      [session.user_id]
+    );
+    
+    res.json({
+      success: true,
+      message: '2FA has been disabled'
+    });
+  } catch (error) {
+    console.error('2FA disable error:', error);
+    res.status(500).json({ error: 'Failed to disable 2FA' });
+  }
+});
+
+// Regenerate backup codes
+app.post('/api/auth/2fa/backup-codes', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { code } = req.body;
+    if (!code) {
+      return res.status(400).json({ error: '2FA code is required' });
+    }
+    
+    // Verify current 2FA code
+    const userResult = await pool.query(
+      'SELECT totp_secret, totp_enabled FROM users WHERE id = $1',
+      [session.user_id]
+    );
+    
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const user = userResult.rows[0];
+    
+    if (!user.totp_enabled) {
+      return res.status(400).json({ error: '2FA is not enabled' });
+    }
+    
+    const isValid = authenticator.verify({
+      token: code,
+      secret: user.totp_secret
+    });
+    
+    if (!isValid) {
+      return res.status(401).json({ error: 'Invalid 2FA code' });
+    }
+    
+    // Generate new backup codes
+    const backupCodes = [];
+    for (let i = 0; i < 10; i++) {
+      backupCodes.push(crypto.randomBytes(4).toString('hex').toUpperCase());
+    }
+    
+    await pool.query(
+      'UPDATE users SET backup_codes = $1 WHERE id = $2',
+      [backupCodes, session.user_id]
+    );
+    
+    res.json({
+      success: true,
+      backupCodes
+    });
+  } catch (error) {
+    console.error('Backup codes error:', error);
+    res.status(500).json({ error: 'Failed to regenerate backup codes' });
   }
 });
 
