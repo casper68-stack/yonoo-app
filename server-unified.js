@@ -2826,14 +2826,16 @@ app.post('/api/create-checkout-session', async (req, res) => {
 app.get('/api/get-prices', (req, res) => {
   const prices = {
     student: process.env.STRIPE_PRICE_STUDENT,
-    one: process.env.STRIPE_PRICE_ONE,
     pro: process.env.STRIPE_PRICE_PRO,
-    family: process.env.STRIPE_PRICE_FAMILY,
-    business: process.env.STRIPE_PRICE_BUSINESS
+    business: process.env.STRIPE_PRICE_BUSINESS,
+    // Legacy tiers (for existing subscribers)
+    one: process.env.STRIPE_PRICE_ONE,
+    family: process.env.STRIPE_PRICE_FAMILY
   };
   
-  // Validate all prices exist
-  const missing = Object.entries(prices).filter(([k,v]) => !v).map(([k]) => k);
+  // Only require active tiers
+  const requiredTiers = ['student', 'pro', 'business'];
+  const missing = requiredTiers.filter(tier => !prices[tier]);
   if (missing.length > 0) {
     return res.status(500).json({ 
       error: 'Price configuration incomplete', 
@@ -2841,6 +2843,7 @@ app.get('/api/get-prices', (req, res) => {
     });
   }
   
+  // Return all prices (including legacy for existing subscribers)
   res.json(prices);
 });
 
