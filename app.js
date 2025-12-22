@@ -1530,7 +1530,6 @@ async function loadImportedConversations(loadMore = false) {
 
 function renderImportedConversations() {
     const imported = importedConversationsCache || [];
-    if (imported.length === 0) return;
     
     const existingSection = chatList.querySelector('.imported-section');
     if (existingSection) existingSection.remove();
@@ -1546,21 +1545,32 @@ function renderImportedConversations() {
         byProvider[provider].push(conv);
     });
     
-    // Provider icons and colors
+    // Provider icons and colors - All 7 AIs
     const providerInfo = {
-        chatgpt: { icon: 'smart_toy', color: '#10a37f', name: 'ChatGPT' },
-        claude: { icon: 'psychology', color: '#cc785c', name: 'Claude' },
-        gemini: { icon: 'auto_awesome', color: '#4285f4', name: 'Gemini' },
-        perplexity: { icon: 'search', color: '#20b2aa', name: 'Perplexity' },
-        deepseek: { icon: 'analytics', color: '#7c3aed', name: 'DeepSeek' },
-        grok: { icon: 'rocket_launch', color: '#1da1f2', name: 'Grok' },
-        llama: { icon: 'memory', color: '#ff6b35', name: 'Llama' },
-        unknown: { icon: 'chat', color: '#888', name: 'Other' }
+        chatgpt: { icon: 'smart_toy', color: '#10a37f', name: 'ChatGPT', order: 1 },
+        claude: { icon: 'psychology', color: '#cc785c', name: 'Claude', order: 2 },
+        gemini: { icon: 'auto_awesome', color: '#4285f4', name: 'Gemini', order: 3 },
+        deepseek: { icon: 'analytics', color: '#7c3aed', name: 'DeepSeek', order: 4 },
+        perplexity: { icon: 'search', color: '#20b2aa', name: 'Perplexity', order: 5 },
+        grok: { icon: 'rocket_launch', color: '#1da1f2', name: 'Grok', order: 6 },
+        llama: { icon: 'memory', color: '#ff6b35', name: 'Llama', order: 7 },
+        unknown: { icon: 'chat', color: '#888', name: 'Other', order: 99 }
     };
     
-    // Create collapsible sections per provider
-    Object.keys(byProvider).forEach(provider => {
-        const convs = byProvider[provider];
+    // Get all 7 main providers (not unknown) sorted by order, always showing all 7
+    const mainProviders = ['chatgpt', 'claude', 'gemini', 'deepseek', 'perplexity', 'grok', 'llama'];
+    
+    // Add any unknown/legacy providers that have conversations
+    const allProviders = [...mainProviders];
+    Object.keys(byProvider).forEach(p => {
+        if (!allProviders.includes(p)) {
+            allProviders.push(p);
+        }
+    });
+    
+    // Create collapsible sections for ALL providers (even empty ones)
+    allProviders.forEach(provider => {
+        const convs = byProvider[provider] || [];
         const info = providerInfo[provider] || providerInfo.unknown;
         
         const providerSection = document.createElement('div');
@@ -1568,21 +1578,39 @@ function renderImportedConversations() {
         
         const providerHeader = document.createElement('div');
         providerHeader.className = 'provider-header';
+        const hasConvs = convs.length > 0;
         providerHeader.innerHTML = `
-            <span class="material-icons expand-icon" style="font-size: 16px;">expand_more</span>
+            <span class="material-icons expand-icon" style="font-size: 16px;">${hasConvs ? 'expand_more' : 'chevron_right'}</span>
             <span class="material-icons" style="font-size: 16px; color: ${info.color}; margin-right: 6px;">${info.icon}</span>
             <span style="flex: 1;">${info.name}</span>
-            <span class="provider-count">${convs.length}</span>
+            ${hasConvs ? `<span class="provider-count">${convs.length}</span>` : `<span class="provider-import-link" data-provider="${provider}" style="color: var(--neon-mint); font-size: 11px; opacity: 0.8;">Import</span>`}
         `;
-        providerHeader.style.cssText = 'display: flex; align-items: center; padding: 8px 12px; cursor: pointer; color: var(--text-muted); font-size: 13px; border-radius: 6px; margin: 4px 0;';
-        providerHeader.addEventListener('mouseenter', () => providerHeader.style.background = 'var(--bg-elevated)');
+        providerHeader.style.cssText = 'display: flex; align-items: center; padding: 8px 12px; cursor: pointer; color: var(--text-secondary); font-size: 13px; border-radius: 6px; margin: 4px 0; transition: background 0.2s;';
+        providerHeader.addEventListener('mouseenter', () => providerHeader.style.background = 'var(--border-subtle)');
         providerHeader.addEventListener('mouseleave', () => providerHeader.style.background = 'transparent');
         
         const convList = document.createElement('div');
         convList.className = 'provider-conv-list';
-        convList.style.display = 'block';
+        convList.style.display = hasConvs ? 'block' : 'none';
         
-        providerHeader.addEventListener('click', () => {
+        // Click on Import link goes to settings with that provider selected
+        const importLink = providerHeader.querySelector('.provider-import-link');
+        if (importLink) {
+            importLink.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.location.href = `/settings?import=${provider}`;
+            });
+        }
+        
+        providerHeader.addEventListener('click', (e) => {
+            // If clicking on import link, don't toggle
+            if (e.target.classList.contains('provider-import-link')) return;
+            
+            if (!hasConvs) {
+                // No conversations - go to import
+                window.location.href = `/settings?import=${provider}`;
+                return;
+            }
             const isCollapsed = convList.style.display === 'none';
             convList.style.display = isCollapsed ? 'block' : 'none';
             providerHeader.querySelector('.expand-icon').textContent = isCollapsed ? 'expand_more' : 'chevron_right';

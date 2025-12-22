@@ -6,6 +6,7 @@
   <title>Settings | Yonoo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <style>
     :root {
       --bg: #0A0A1A;
@@ -682,7 +683,7 @@
           </svg>
           <div class="menu-content">
             <div class="menu-label">Import Chat History</div>
-            <div class="menu-value">From ChatGPT, Claude, Gemini</div>
+            <div class="menu-value">From ChatGPT, Claude, Gemini + more</div>
           </div>
           <span class="menu-arrow">›</span>
         </li>
@@ -714,7 +715,7 @@
           </svg>
           <div class="menu-content">
             <div class="menu-label">Import Chat History</div>
-            <div class="menu-value">From ChatGPT, Claude, Gemini</div>
+            <div class="menu-value">From ChatGPT, Claude, Gemini + more</div>
           </div>
           <span class="menu-arrow">›</span>
         </li>
@@ -917,8 +918,64 @@
           { icon: '5', text: 'Download the file and upload it here' }
         ],
         note: 'Google sends an email when your export is ready'
+      },
+      deepseek: {
+        name: 'DeepSeek',
+        exportUrl: 'https://chat.deepseek.com',
+        instructions: [
+          { icon: '1', text: 'Open DeepSeek chat (button below)' },
+          { icon: '2', text: 'Click your profile → Settings' },
+          { icon: '3', text: 'Look for "Export Data" option' },
+          { icon: '4', text: 'Download your chat history file' },
+          { icon: '5', text: 'Upload the file here' }
+        ],
+        note: 'DeepSeek export may not be available in all regions'
+      },
+      perplexity: {
+        name: 'Perplexity',
+        exportUrl: 'https://www.perplexity.ai/settings/account',
+        instructions: [
+          { icon: '1', text: 'Open Perplexity settings (button below)' },
+          { icon: '2', text: 'Scroll to "Your Data" section' },
+          { icon: '3', text: 'Click "Export" to download your searches' },
+          { icon: '4', text: 'Upload the downloaded file here' }
+        ],
+        note: 'Perplexity exports your search history and threads'
+      },
+      grok: {
+        name: 'Grok',
+        exportUrl: 'https://x.com/i/grok',
+        instructions: [
+          { icon: '1', text: 'Open Grok on X (button below)' },
+          { icon: '2', text: 'Currently Grok does not offer direct export' },
+          { icon: '3', text: 'You can copy conversations manually' },
+          { icon: '4', text: 'Save as JSON and upload here' }
+        ],
+        note: 'Grok export feature coming soon - manual copy for now'
+      },
+      llama: {
+        name: 'Llama',
+        exportUrl: 'https://www.meta.ai',
+        instructions: [
+          { icon: '1', text: 'Open Meta AI (button below)' },
+          { icon: '2', text: 'Look for export option in settings' },
+          { icon: '3', text: 'Download your conversation history' },
+          { icon: '4', text: 'Upload the file here' }
+        ],
+        note: 'Meta AI/Llama export availability varies by platform'
       }
     };
+    
+    // Handle URL parameters for direct import with specific provider
+    const urlParams = new URLSearchParams(window.location.search);
+    const importProvider = urlParams.get('import');
+    if (importProvider && providerConfig[importProvider]) {
+      // Auto-open import modal with the specified provider
+      setTimeout(() => {
+        showImportModal();
+        goToStep2(importProvider);
+      }, 200);
+    }
     
     function goToStep1() {
       document.getElementById('import-step-1').style.display = 'block';
@@ -1247,6 +1304,42 @@
               </svg>
             </div>
             <span>Gemini</span>
+          </div>
+          <div class="provider-card" data-provider="deepseek" onclick="goToStep2('deepseek')">
+            <div class="provider-logo" style="color: #7c3aed;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <span>DeepSeek</span>
+          </div>
+          <div class="provider-card" data-provider="perplexity" onclick="goToStep2('perplexity')">
+            <div class="provider-logo" style="color: #20b2aa;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </div>
+            <span>Perplexity</span>
+          </div>
+          <div class="provider-card" data-provider="grok" onclick="goToStep2('grok')">
+            <div class="provider-logo" style="color: #1da1f2;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.51 0 10-4.48 10-10S17.51 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+              </svg>
+            </div>
+            <span>Grok</span>
+          </div>
+          <div class="provider-card" data-provider="llama" onclick="goToStep2('llama')">
+            <div class="provider-logo" style="color: #ff6b35;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <path d="M9 9h6v6H9z"/>
+              </svg>
+            </div>
+            <span>Llama</span>
           </div>
         </div>
       </div>
