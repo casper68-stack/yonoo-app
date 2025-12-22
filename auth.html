@@ -358,6 +358,12 @@
           <input type="password" class="form-input" id="passwordInput" placeholder="At least 8 characters" required minlength="8">
         </div>
         
+        <div class="form-group" id="totpGroup" style="display: none;">
+          <label class="form-label">Two-Factor Code</label>
+          <input type="text" class="form-input" id="totpInput" placeholder="6-digit code or backup code" style="text-align: center; letter-spacing: 2px; font-size: 18px;">
+          <p style="font-size: 12px; color: #A8A8C0; margin-top: 8px;">Enter the code from your authenticator app or a backup code</p>
+        </div>
+        
         <button type="submit" class="submit-btn" id="submitBtn">Sign In</button>
         
         <a href="#" class="forgot-password" id="forgotLink">Forgot your password?</a>
@@ -411,6 +417,9 @@
     const forgotLink = document.getElementById('forgotLink');
     
     let currentTab = 'login';
+    let pending2FA = false;
+    const totpGroup = document.getElementById('totpGroup');
+    const totpInput = document.getElementById('totpInput');
     
     // Check if already logged in
     async function checkAuth() {
@@ -457,16 +466,22 @@
       const email = document.getElementById('emailInput').value;
       const password = document.getElementById('passwordInput').value;
       const name = document.getElementById('nameInput').value;
+      const totp = totpInput.value.trim();
       
       errorMessage.classList.remove('show');
       successMessage.classList.remove('show');
       submitBtn.disabled = true;
-      submitBtn.textContent = currentTab === 'login' ? 'Signing in...' : 'Creating account...';
+      
+      if (pending2FA) {
+        submitBtn.textContent = 'Verifying...';
+      } else {
+        submitBtn.textContent = currentTab === 'login' ? 'Signing in...' : 'Creating account...';
+      }
       
       try {
         const endpoint = currentTab === 'login' ? '/api/auth/login' : '/api/auth/register';
         const body = currentTab === 'login' 
-          ? { email, password }
+          ? { email, password, totp: pending2FA ? totp : undefined }
           : { email, password, name: name || undefined };
         
         const res = await fetch(endpoint, {
@@ -479,6 +494,22 @@
         const data = await res.json();
         
         if (!res.ok) {
+          // Check if 2FA is required
+          if (data.requires2FA) {
+            pending2FA = true;
+            totpGroup.style.display = 'block';
+            totpInput.focus();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Verify';
+            authTitle.textContent = 'Two-Factor Authentication';
+            authSubtitle.textContent = 'Enter your verification code';
+            // Hide password field and other inputs when in 2FA mode
+            document.getElementById('passwordInput').parentElement.style.display = 'none';
+            document.getElementById('emailInput').parentElement.style.display = 'none';
+            document.querySelector('.tabs').style.display = 'none';
+            forgotLink.style.display = 'none';
+            return;
+          }
           throw new Error(data.error || 'Authentication failed');
         }
         
@@ -492,7 +523,11 @@
         errorMessage.textContent = error.message;
         errorMessage.classList.add('show');
         submitBtn.disabled = false;
-        submitBtn.textContent = currentTab === 'login' ? 'Sign In' : 'Create Account';
+        if (pending2FA) {
+          submitBtn.textContent = 'Verify';
+        } else {
+          submitBtn.textContent = currentTab === 'login' ? 'Sign In' : 'Create Account';
+        }
       }
     });
     
