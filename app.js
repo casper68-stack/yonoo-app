@@ -593,6 +593,58 @@ document.addEventListener('click', (e) => {
     }
 });
 
+// Mobile bottom sheet for mode selection
+const moreModesBtn = document.getElementById('moreModesBtn');
+const modesBottomSheet = document.getElementById('modesBottomSheet');
+const modesSheetBackdrop = document.getElementById('modesSheetBackdrop');
+const modesSheetClose = document.getElementById('modesSheetClose');
+const modesSheetItems = document.querySelectorAll('.modes-sheet-item');
+
+function openModesSheet() {
+    if (modesBottomSheet && modesSheetBackdrop) {
+        modesBottomSheet.classList.add('open');
+        modesSheetBackdrop.classList.add('open');
+    }
+}
+
+function closeModesSheet() {
+    if (modesBottomSheet && modesSheetBackdrop) {
+        modesBottomSheet.classList.remove('open');
+        modesSheetBackdrop.classList.remove('open');
+    }
+}
+
+if (moreModesBtn) {
+    moreModesBtn.addEventListener('click', openModesSheet);
+}
+
+if (modesSheetClose) {
+    modesSheetClose.addEventListener('click', closeModesSheet);
+}
+
+if (modesSheetBackdrop) {
+    modesSheetBackdrop.addEventListener('click', closeModesSheet);
+}
+
+// Handle mode selection from bottom sheet
+modesSheetItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const task = item.dataset.task;
+        
+        // Find and click the corresponding input task button to trigger the full handler
+        const matchingInputBtn = document.querySelector(`.input-task-btn[data-task="${task}"]`);
+        if (matchingInputBtn) {
+            matchingInputBtn.click();
+        }
+        
+        // Update bottom sheet items
+        modesSheetItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        
+        closeModesSheet();
+    });
+});
+
 backBtn.addEventListener('click', () => {
     // Navigate back to home page
     window.location.href = '/';

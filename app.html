@@ -1197,12 +1197,166 @@
             .hamburger-toggle .material-icons {
                 font-size: 24px;
             }
+            
+            /* Mobile centered logo in header */
+            .mobile-header-logo {
+                display: flex !important;
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 20px;
+                font-weight: 700;
+                color: var(--text-primary);
+                align-items: center;
+                gap: 4px;
+            }
+            .mobile-header-logo .logo-eyes-small {
+                display: flex;
+                gap: 2px;
+            }
+            .mobile-header-logo .eye-small {
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: var(--neon-mint, #9BFF5E);
+                box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);
+            }
+            
+            /* Hide footer on mobile */
+            .app-footer {
+                display: none !important;
+            }
+            
+            /* Sidebar toggle on left */
+            .sidebar-toggle {
+                order: -1;
+            }
+            
+            /* Clean header layout */
+            .top-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: relative;
+            }
+            
+            /* Mobile mode strip: show 5 + More button */
+            .input-task-tiles {
+                padding: 8px 12px 16px;
+            }
+            .input-task-tiles .input-task-btn:nth-child(n+6) {
+                display: none !important;
+            }
+            .more-modes-btn {
+                display: flex !important;
+                flex-shrink: 0;
+                padding: 8px 16px;
+                border-radius: 20px;
+                border: 1px solid var(--border-subtle);
+                background: transparent;
+                color: var(--text-secondary);
+                font-size: 13px;
+                cursor: pointer;
+                align-items: center;
+                gap: 4px;
+            }
+            .more-modes-btn:hover {
+                background: rgba(255,255,255,0.05);
+            }
+            .more-modes-btn .material-icons {
+                font-size: 16px;
+            }
+            
+            /* Bottom sheet for all modes */
+            .modes-bottom-sheet {
+                display: none;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: var(--bg-secondary);
+                border-top-left-radius: 20px;
+                border-top-right-radius: 20px;
+                padding: 16px 16px 32px;
+                z-index: 1000;
+                transform: translateY(100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+            }
+            .modes-bottom-sheet.open {
+                display: block;
+                transform: translateY(0);
+            }
+            .modes-sheet-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+            .modes-sheet-title {
+                font-weight: 600;
+                font-size: 16px;
+            }
+            .modes-sheet-close {
+                background: none;
+                border: none;
+                color: var(--text-secondary);
+                cursor: pointer;
+                padding: 4px;
+            }
+            .modes-sheet-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+            .modes-sheet-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px 8px;
+                background: var(--bg-tertiary);
+                border-radius: 12px;
+                border: 1px solid var(--border-subtle);
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .modes-sheet-item:hover,
+            .modes-sheet-item.active {
+                border-color: var(--neon-mint);
+                background: rgba(155, 255, 94, 0.1);
+            }
+            .modes-sheet-item .material-icons {
+                font-size: 24px;
+                color: var(--neon-cyan);
+            }
+            .modes-sheet-item span:last-child {
+                font-size: 12px;
+                color: var(--text-primary);
+            }
+            .modes-sheet-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+            }
+            .modes-sheet-backdrop.open {
+                display: block;
+            }
         }
         
         /* Hide mobile elements on desktop */
         @media (min-width: 601px) {
             .mobile-menu-dropdown,
-            .hamburger-toggle {
+            .hamburger-toggle,
+            .mobile-header-logo,
+            .more-modes-btn,
+            .modes-bottom-sheet,
+            .modes-sheet-backdrop {
                 display: none !important;
             }
         }
@@ -2035,6 +2189,15 @@
                 <button class="sidebar-toggle" id="sidebarToggle">
                     <span class="material-icons">menu</span>
                 </button>
+                
+                <!-- Mobile centered logo -->
+                <a href="/" class="mobile-header-logo" style="text-decoration: none; color: inherit;">
+                    Yonoo
+                    <div class="logo-eyes-small">
+                        <span class="eye-small"></span>
+                        <span class="eye-small"></span>
+                    </div>
+                </a>
 
                 <div class="task-tiles">
                     <button class="task-btn active" data-task="default">
@@ -2402,8 +2565,63 @@
                         <span class="material-icons">child_care</span>
                         Kids
                     </button>
+                    <!-- More button for mobile -->
+                    <button class="more-modes-btn" id="moreModesBtn">
+                        <span class="material-icons">more_horiz</span>
+                        More
+                    </button>
                 </div>
             </div>
+            
+            <!-- Mobile bottom sheet for all modes -->
+            <div class="modes-sheet-backdrop" id="modesSheetBackdrop"></div>
+            <div class="modes-bottom-sheet" id="modesBottomSheet">
+                <div class="modes-sheet-header">
+                    <span class="modes-sheet-title">Choose a mode</span>
+                    <button class="modes-sheet-close" id="modesSheetClose">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                <div class="modes-sheet-grid">
+                    <button class="modes-sheet-item" data-task="default">
+                        <span class="material-icons">chat</span>
+                        <span>General</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="write">
+                        <span class="material-icons">edit</span>
+                        <span>Write</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="learn">
+                        <span class="material-icons">menu_book</span>
+                        <span>Learn</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="ask">
+                        <span class="material-icons">search</span>
+                        <span>Ask</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="create">
+                        <span class="material-icons">auto_awesome</span>
+                        <span>Create</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="translate">
+                        <span class="material-icons">translate</span>
+                        <span>Translate</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="plan">
+                        <span class="material-icons">calendar_today</span>
+                        <span>Plan</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="fix">
+                        <span class="material-icons">build</span>
+                        <span>Fix</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="kids">
+                        <span class="material-icons">child_care</span>
+                        <span>Kids</span>
+                    </button>
+                </div>
+            </div>
+            
             <!-- Permanent Footer -->
             <footer class="app-footer">
                 <div class="footer-content">
