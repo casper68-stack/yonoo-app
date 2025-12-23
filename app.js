@@ -525,6 +525,53 @@ if (themeToggle) {
     });
 }
 
+// Mobile hamburger menu functionality
+const hamburgerToggle = document.getElementById('hamburgerToggle');
+const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
+const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+const mobileThemeIcon = document.getElementById('mobileThemeIcon');
+const mobileThemeText = document.getElementById('mobileThemeText');
+
+if (hamburgerToggle && mobileMenuDropdown) {
+    hamburgerToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mobileMenuDropdown.classList.toggle('open');
+    });
+    
+    // Update mobile theme toggle text based on current theme
+    function updateMobileThemeButton() {
+        const currentTheme = localStorage.getItem('yonoo-theme') || 'dark';
+        if (mobileThemeIcon && mobileThemeText) {
+            if (currentTheme === 'dark') {
+                mobileThemeIcon.textContent = 'light_mode';
+                mobileThemeText.textContent = 'Light Mode';
+            } else {
+                mobileThemeIcon.textContent = 'dark_mode';
+                mobileThemeText.textContent = 'Dark Mode';
+            }
+        }
+    }
+    updateMobileThemeButton();
+    
+    // Mobile theme toggle button
+    if (mobileThemeToggle) {
+        mobileThemeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            if (newTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            
+            localStorage.setItem('yonoo-theme', newTheme);
+            updateMobileThemeButton();
+            mobileMenuDropdown.classList.remove('open');
+        });
+    }
+}
+
 // Close sidebar when clicking outside on mobile
 document.addEventListener('click', (e) => {
     if (window.innerWidth <= 768) {
@@ -533,6 +580,15 @@ document.addEventListener('click', (e) => {
         
         if (!isSidebarClick && !isToggleClick && !sidebar.classList.contains('collapsed')) {
             sidebar.classList.add('collapsed');
+        }
+    }
+    
+    // Close mobile menu dropdown when clicking outside
+    if (mobileMenuDropdown && mobileMenuDropdown.classList.contains('open')) {
+        const isMenuClick = mobileMenuDropdown.contains(e.target);
+        const isHamburgerClick = hamburgerToggle && hamburgerToggle.contains(e.target);
+        if (!isMenuClick && !isHamburgerClick) {
+            mobileMenuDropdown.classList.remove('open');
         }
     }
 });

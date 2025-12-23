@@ -1109,11 +1109,101 @@
             .welcome-cta {
                 display: none;
             }
+            /* Hide nav links on mobile - they go in hamburger dropdown */
             .nav-links {
-                display: none;
+                display: none !important;
             }
             .top-bar {
                 justify-content: space-between;
+                padding: 8px 12px;
+            }
+            /* Hide theme toggle on mobile - goes in hamburger */
+            .theme-toggle {
+                display: none;
+            }
+            /* Ultra-minimal mobile header */
+            .top-bar .task-tiles {
+                display: none !important;
+            }
+            /* Mobile hamburger dropdown */
+            .mobile-menu-dropdown {
+                display: block;
+                position: absolute;
+                top: 100%;
+                right: 12px;
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-subtle);
+                border-radius: 12px;
+                padding: 8px 0;
+                min-width: 200px;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+                z-index: 200;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.2s ease;
+            }
+            .mobile-menu-dropdown.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            .mobile-menu-dropdown a,
+            .mobile-menu-dropdown button {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 20px;
+                color: var(--text-primary);
+                text-decoration: none;
+                font-size: 14px;
+                background: none;
+                border: none;
+                width: 100%;
+                text-align: left;
+                cursor: pointer;
+                transition: background 0.2s ease;
+            }
+            .mobile-menu-dropdown a:hover,
+            .mobile-menu-dropdown button:hover {
+                background: rgba(155, 255, 94, 0.1);
+            }
+            .mobile-menu-dropdown .material-icons {
+                font-size: 20px;
+                color: var(--neon-cyan);
+            }
+            .mobile-menu-divider {
+                height: 1px;
+                background: var(--border-subtle);
+                margin: 8px 0;
+            }
+            /* Hamburger button styling */
+            .hamburger-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background: transparent;
+                border: none;
+                color: var(--text-primary);
+                cursor: pointer;
+                border-radius: 8px;
+                transition: background 0.2s ease;
+            }
+            .hamburger-toggle:hover {
+                background: rgba(255,255,255,0.08);
+            }
+            .hamburger-toggle .material-icons {
+                font-size: 24px;
+            }
+        }
+        
+        /* Hide mobile elements on desktop */
+        @media (min-width: 601px) {
+            .mobile-menu-dropdown,
+            .hamburger-toggle {
+                display: none !important;
             }
         }
 
@@ -1813,38 +1903,42 @@
         }
 
         @media (max-width: 600px) {
+            /* Horizontal scrollable task tiles - like Instagram stories */
             .input-task-tiles {
                 width: 100%;
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
-                padding: 0;
+                padding: 0 8px;
             }
             .input-task-tiles .task-tiles {
+                display: flex;
                 flex-wrap: nowrap;
                 overflow-x: auto;
-                justify-content: center;
-                gap: 6px;
-                padding: 6px 0;
+                justify-content: flex-start;
+                gap: 8px;
+                padding: 8px 0;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
             }
             .input-task-tiles .task-tiles::-webkit-scrollbar {
                 display: none;
             }
-            .input-task-tiles .task-btn:nth-child(n+5) {
-                display: none;
+            /* Show ALL 9 task tiles in scrollable row */
+            .input-task-tiles .task-btn {
+                display: flex !important;
+                flex-shrink: 0;
             }
 
             .task-tiles {
-                gap: 6px;
+                gap: 8px;
             }
 
             .task-btn {
-                padding: 6px 12px;
+                padding: 8px 14px;
                 flex-shrink: 0;
                 white-space: nowrap;
-                border-radius: 16px;
-                font-size: 12px;
+                border-radius: 20px;
+                font-size: 13px;
             }
 
             .task-icon {
@@ -1852,15 +1946,16 @@
             }
 
             .task-name {
-                font-size: 11px;
+                font-size: 12px;
             }
 
             .top-bar {
-                padding: 10px 16px;
+                padding: 8px 12px;
+                position: relative;
             }
             
             .input-area {
-                padding: 10px 16px 12px;
+                padding: 10px 12px 12px;
             }
             
             .input-wrapper {
@@ -1875,6 +1970,16 @@
             .send-btn {
                 padding: 10px 16px;
                 font-size: 13px;
+            }
+            
+            /* Hide login button on mobile - it's in hamburger */
+            .login-btn {
+                display: none;
+            }
+            
+            /* Position user avatar on mobile */
+            .user-menu {
+                margin-right: 8px;
             }
         }
     </style>
@@ -2081,6 +2186,39 @@
                             </button>
                         </div>
                     </div>
+                </div>
+                
+                <!-- Mobile Hamburger Menu -->
+                <button class="hamburger-toggle" id="hamburgerToggle">
+                    <span class="material-icons">menu</span>
+                </button>
+                <div class="mobile-menu-dropdown" id="mobileMenuDropdown">
+                    <a href="/static/manifest.html">
+                        <span class="material-icons">auto_stories</span>
+                        Manifesto
+                    </a>
+                    <a href="/static/trust.html">
+                        <span class="material-icons">verified_user</span>
+                        Trust & Safety
+                    </a>
+                    <a href="/pricing.html">
+                        <span class="material-icons">payments</span>
+                        Pricing
+                    </a>
+                    <div class="mobile-menu-divider"></div>
+                    <button id="mobileThemeToggle">
+                        <span class="material-icons" id="mobileThemeIcon">light_mode</span>
+                        <span id="mobileThemeText">Light Mode</span>
+                    </button>
+                    <div class="mobile-menu-divider"></div>
+                    <a href="/auth" id="mobileSignIn">
+                        <span class="material-icons">login</span>
+                        Sign In
+                    </a>
+                    <a href="/settings" id="mobileSettings" style="display: none;">
+                        <span class="material-icons">settings</span>
+                        Settings
+                    </a>
                 </div>
             </div>
 
