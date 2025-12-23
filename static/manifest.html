@@ -15,6 +15,13 @@
       gtag('config', 'G-XXXXXXXXXX');
     </script>
     
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+    
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="/static/images/yonoo-favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
@@ -32,6 +39,51 @@
             color: #F5F8FF;
             line-height: 1.6;
         }
+
+        [data-theme="light"] body {
+          background: #F5F5F7;
+          color: #1A1A2E;
+        }
+        [data-theme="light"] .container {
+          background: #F5F5F7;
+        }
+        [data-theme="light"] .manifesto-quote,
+        [data-theme="light"] .ai-voice-card {
+          background: #FFFFFF;
+          border-color: rgba(0,0,0,0.1);
+        }
+        [data-theme="light"] .ai-voice-card h3,
+        [data-theme="light"] .logo {
+          color: #1A1A2E;
+        }
+
+        .theme-toggle {
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: #1A1830;
+          border: 1px solid rgba(255,255,255,0.1);
+          color: #F5F8FF;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 100;
+        }
+        [data-theme="light"] .theme-toggle {
+          background: #FFFFFF;
+          border: 1px solid rgba(0,0,0,0.1);
+          color: #1A1A2E;
+        }
+        .theme-toggle:hover { border-color: #9BFF5E; }
+        .theme-toggle svg { width: 20px; height: 20px; }
+        .theme-toggle .icon-light { display: none; }
+        .theme-toggle .icon-dark { display: block; }
+        [data-theme="light"] .theme-toggle .icon-light { display: block; }
+        [data-theme="light"] .theme-toggle .icon-dark { display: none; }
 
         .container {
             max-width: 1200px;
@@ -249,6 +301,10 @@
     </style>
 </head>
 <body>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
     <div class="container">
         <div class="header">
             <a href="/" class="logo" style="text-decoration: none; color: inherit;">
@@ -421,5 +477,14 @@
             <p style="margin-top: 10px; color: #9BFF5E;">You Only Need One AI.</p>
         </div>
     </div>
+    <script>
+      document.getElementById('themeToggle').addEventListener('click', function() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('yonoo-theme', newTheme);
+      });
+    </script>
 </body>
 </html>

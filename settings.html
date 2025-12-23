@@ -7,6 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('yonoo-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
   <style>
     :root {
       --bg: #0A0A1A;
@@ -21,6 +27,41 @@
       --text-muted: #A8A8C0;
       --border: rgba(255,255,255,0.1);
     }
+    
+    [data-theme="light"] {
+      --bg: #F5F5F7;
+      --bg-alt: #EAEAEC;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #FFFFFF;
+      --text: #1A1A2E;
+      --text-muted: #6B6B80;
+      --border: rgba(0,0,0,0.1);
+    }
+    
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover {
+      border-color: var(--neon-lime);
+    }
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+    .theme-toggle .icon-light { display: none; }
+    .theme-toggle .icon-dark { display: block; }
+    [data-theme="light"] .theme-toggle .icon-light { display: block; }
+    [data-theme="light"] .theme-toggle .icon-dark { display: none; }
     
     * { margin: 0; padding: 0; box-sizing: border-box; }
     
@@ -554,7 +595,13 @@
     <div class="settings-header">
       <span></span>
       <span class="settings-title">Settings</span>
-      <button class="close-btn" onclick="window.location.href='/app'">&times;</button>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+          <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="close-btn" onclick="window.location.href='/app'">&times;</button>
+      </div>
     </div>
     
     <div id="logged-in-view" style="display: none;">
@@ -2291,5 +2338,14 @@
       }
     }
   </style>
+  <script>
+    document.getElementById('themeToggle').addEventListener('click', function() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme') || 'dark';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('yonoo-theme', newTheme);
+    });
+  </script>
 </body>
 </html>
