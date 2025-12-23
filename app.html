@@ -146,20 +146,21 @@
         }
 
         .new-chat-btn {
-            background: var(--neon-mint, #9BFF5E);
-            color: var(--deep-space-black, #050507);
-            border: none;
+            background: transparent;
+            color: var(--neon-cyan, #30F6FF);
+            border: 1px solid var(--neon-cyan, #30F6FF);
             padding: 12px 20px;
             border-radius: 12px;
             font-weight: 600;
             cursor: pointer;
             width: calc(100% - 40px);
             margin: 0 20px 20px;
-            transition: opacity 0.2s;
+            transition: all 0.2s ease;
         }
 
         .new-chat-btn:hover {
-            opacity: 0.9;
+            background: rgba(48, 246, 255, 0.1);
+            box-shadow: 0 0 12px rgba(48, 246, 255, 0.3);
         }
 
         .import-chats-btn {
@@ -190,9 +191,9 @@
         }
 
         .my-files-btn {
-            background: linear-gradient(135deg, rgba(155, 255, 94, 0.1) 0%, rgba(48, 246, 255, 0.1) 100%);
-            color: var(--neon-lime, #9BFF5E);
-            border: 1px solid var(--neon-lime, #9BFF5E);
+            background: transparent;
+            color: var(--neon-cyan, #30F6FF);
+            border: 1px solid var(--neon-cyan, #30F6FF);
             padding: 10px 16px;
             border-radius: 10px;
             font-weight: 600;
@@ -208,8 +209,8 @@
             position: relative;
         }
         .my-files-btn:hover {
-            background: rgba(155, 255, 94, 0.15);
-            box-shadow: 0 0 16px rgba(155, 255, 94, 0.3);
+            background: rgba(48, 246, 255, 0.1);
+            box-shadow: 0 0 12px rgba(48, 246, 255, 0.3);
         }
         .my-files-btn .material-icons { font-size: 16px; }
         .files-badge {
