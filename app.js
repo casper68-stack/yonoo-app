@@ -2311,6 +2311,269 @@ function clearTaskHighlight() {
     });
 }
 
+// ==================== MY FILES MANAGEMENT ====================
+let userFiles = [];
+
+window.openFilesModal = function() {
+    const modal = document.getElementById('filesModal');
+    if (modal) {
+        modal.classList.add('active');
+        loadFilesData();
+    }
+};
+
+window.closeFilesModal = function() {
+    const modal = document.getElementById('filesModal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+};
+
+async function loadFilesData() {
+    try {
+        const [usageRes, filesRes] = await Promise.all([
+            fetch('/api/storage/usage', { credentials: 'include' }),
+            fetch('/api/storage/files', { credentials: 'include' })
+        ]);
+        
+        if (usageRes.ok) {
+            const usage = await usageRes.json();
+            const usageFill = document.getElementById('storageUsageFill');
+            const usageText = document.getElementById('storageUsageText');
+            if (usageFill) usageFill.style.width = `${Math.min(100, usage.percentUsed)}%`;
+            if (usageText) usageText.textContent = `${usage.usage.formatted} of ${usage.limit.formatted} used (${usage.percentUsed}%)`;
+        }
+        
+        if (filesRes.ok) {
+            const data = await filesRes.json();
+            userFiles = data.files || [];
+            renderFilesList();
+            updateFilesBadge();
+        }
+    } catch (err) {
+        console.error('Failed to load files:', err);
+    }
+}
+
+function renderFilesList() {
+    const listEl = document.getElementById('filesList');
+    const emptyEl = document.getElementById('filesEmpty');
+    if (!listEl) return;
+    
+    if (userFiles.length === 0) {
+        listEl.innerHTML = '';
+        if (emptyEl) listEl.appendChild(emptyEl);
+        emptyEl.style.display = 'block';
+        return;
+    }
+    
+    if (emptyEl) emptyEl.style.display = 'none';
+    
+    listEl.innerHTML = userFiles.map(file => {
+        const icon = getFileIcon(file.mime_type);
+        const date = new Date(file.created_at).toLocaleDateString();
+        return `
+            <div class="file-item" data-file-id="${file.id}">
+                <div class="file-icon">
+                    <span class="material-icons">${icon}</span>
+                </div>
+                <div class="file-info">
+                    <div class="file-name">${escapeHtml(file.filename)}</div>
+                    <div class="file-meta">${file.sizeFormatted} • ${date}</div>
+                </div>
+                <div class="file-actions">
+                    <button class="file-action-btn" onclick="downloadFile(${file.id})" title="Download">
+                        <span class="material-icons">download</span>
+                    </button>
+                    <button class="file-action-btn" onclick="attachFileToChat(${file.id})" title="Use in chat">
+                        <span class="material-icons">chat</span>
+                    </button>
+                    <button class="file-action-btn delete" onclick="deleteFile(${file.id})" title="Delete">
+                        <span class="material-icons">delete</span>
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function getFileIcon(mimeType) {
+    if (!mimeType) return 'insert_drive_file';
+    if (mimeType.startsWith('image/')) return 'image';
+    if (mimeType.startsWith('video/')) return 'movie';
+    if (mimeType.startsWith('audio/')) return 'audio_file';
+    if (mimeType.includes('pdf')) return 'picture_as_pdf';
+    if (mimeType.includes('word') || mimeType.includes('document')) return 'description';
+    if (mimeType.includes('sheet') || mimeType.includes('excel')) return 'table_chart';
+    if (mimeType.includes('presentation') || mimeType.includes('powerpoint')) return 'slideshow';
+    if (mimeType.includes('text')) return 'article';
+    if (mimeType.includes('zip') || mimeType.includes('archive')) return 'folder_zip';
+    return 'insert_drive_file';
+}
+
+function updateFilesBadge() {
+    const badge = document.getElementById('filesBadge');
+    if (badge) {
+        if (userFiles.length > 0) {
+            badge.textContent = userFiles.length;
+            badge.style.display = 'inline';
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+window.downloadFile = async function(fileId) {
+    try {
+        const res = await fetch(`/api/storage/file/${fileId}`, { credentials: 'include' });
+        if (res.ok) {
+            const data = await res.json();
+            window.open(data.downloadURL, '_blank');
+        }
+    } catch (err) {
+        console.error('Download failed:', err);
+    }
+};
+
+window.attachFileToChat = function(fileId) {
+    const file = userFiles.find(f => f.id === fileId);
+    if (file) {
+        closeFilesModal();
+        const input = document.getElementById('messageInput');
+        if (input) {
+            input.value = `[Attached: ${file.filename}] `;
+            input.focus();
+        }
+    }
+};
+
+window.deleteFile = async function(fileId) {
+    if (!confirm('Delete this file? This cannot be undone.')) return;
+    
+    try {
+        const res = await fetch(`/api/storage/file/${fileId}`, {
+            method: 'DELETE',
+            credentials: 'include'
+        });
+        if (res.ok) {
+            userFiles = userFiles.filter(f => f.id !== fileId);
+            renderFilesList();
+            updateFilesBadge();
+            loadFilesData();
+        }
+    } catch (err) {
+        console.error('Delete failed:', err);
+    }
+};
+
+async function uploadFile(file) {
+    try {
+        const urlRes = await fetch('/api/storage/request-url', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+                name: file.name,
+                size: file.size,
+                contentType: file.type
+            })
+        });
+        
+        if (!urlRes.ok) {
+            const err = await urlRes.json();
+            alert(err.message || 'Upload failed');
+            return;
+        }
+        
+        const { uploadURL, objectPath } = await urlRes.json();
+        
+        await fetch(uploadURL, {
+            method: 'PUT',
+            body: file,
+            headers: { 'Content-Type': file.type || 'application/octet-stream' }
+        });
+        
+        await fetch('/api/storage/complete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+                objectPath,
+                filename: file.name,
+                mimeType: file.type,
+                sizeBytes: file.size
+            })
+        });
+        
+        loadFilesData();
+    } catch (err) {
+        console.error('Upload error:', err);
+        alert('Upload failed. Please try again.');
+    }
+}
+
+function setupFilesUI() {
+    const myFilesBtn = document.getElementById('myFilesBtn');
+    if (myFilesBtn) {
+        myFilesBtn.addEventListener('click', () => {
+            if (!currentUser) {
+                window.location.href = '/auth?redirect=' + encodeURIComponent(window.location.pathname);
+                return;
+            }
+            openFilesModal();
+        });
+    }
+    
+    const uploadArea = document.getElementById('filesUploadArea');
+    const fileInput = document.getElementById('fileUploadInput');
+    
+    if (uploadArea && fileInput) {
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            files.forEach(uploadFile);
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach(uploadFile);
+            e.target.value = '';
+        });
+    }
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeFilesModal();
+    });
+    
+    if (currentUser) {
+        fetch('/api/storage/files', { credentials: 'include' })
+            .then(res => res.json())
+            .then(data => {
+                userFiles = data.files || [];
+                updateFilesBadge();
+            })
+            .catch(() => {});
+    }
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
     updateLanguage();
     setupLanguageSwitcher();
@@ -2318,6 +2581,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     await checkAuthState();
     setupUserDropdown();
     createAskAIPopup();
+    setupFilesUI();
     
     // Check for pending message from landing page (saved before auth redirect)
     const pendingMessage = localStorage.getItem('yonoo_pending_message');
