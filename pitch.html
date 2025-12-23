@@ -22,6 +22,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('yonoo-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -43,6 +49,70 @@
       --text-muted: #6B6B85;
       --border: rgba(255,255,255,0.1);
     }
+    /* Light Theme */
+    [data-theme="light"] {
+      --bg: #F8F9FA;
+      --bg-alt: #FFFFFF;
+      --bg-dark: #EAEEF2;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F0F4F8;
+      --text: #1A1A2E;
+      --text-light: #1A1A2E;
+      --text-muted: #6B7280;
+      --border: rgba(0,0,0,0.1);
+      --accent: #059669;
+      --accent-glow: rgba(5, 150, 105, 0.3);
+    }
+    [data-theme="light"] .slide-dark {
+      background: var(--bg-dark);
+      color: var(--text);
+    }
+    [data-theme="light"] .slide-light {
+      background: var(--bg-alt);
+    }
+    [data-theme="light"] .nav-arrow {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    [data-theme="light"] .nav-dot {
+      background: rgba(0,0,0,0.2);
+    }
+    [data-theme="light"] .quote {
+      border-left-color: var(--accent);
+    }
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 100px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      color: var(--text);
+    }
+    .theme-toggle:hover svg {
+      color: var(--bg);
+    }
+    .theme-toggle .icon-light { display: none; }
+    .theme-toggle .icon-dark { display: block; }
+    [data-theme="light"] .theme-toggle .icon-light { display: block; }
+    [data-theme="light"] .theme-toggle .icon-dark { display: none; }
     html, body {
       height: 100%;
       overflow: hidden;
@@ -303,6 +373,23 @@
 </head>
 <body>
   <a href="/" class="back-link">← Yonoo</a>
+  
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+    <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
   
   <div class="pitch-container" id="pitchContainer">
     
@@ -607,6 +694,15 @@
     setTimeout(() => {
       document.querySelector('.swipe-hint').style.opacity = '0';
     }, 4000);
+    
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('yonoo-theme', newTheme);
+    });
   </script>
 </body>
 </html>
