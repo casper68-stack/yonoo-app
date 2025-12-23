@@ -568,6 +568,31 @@ app.get('/api/auth/me', async (req, res) => {
   });
 });
 
+// Update user profile
+app.put('/api/auth/profile', async (req, res) => {
+  if (!req.user) {
+    return res.status(401).json({ error: 'Not authenticated' });
+  }
+  
+  try {
+    const { name } = req.body;
+    
+    if (!name || name.trim().length === 0) {
+      return res.status(400).json({ error: 'Name is required' });
+    }
+    
+    await pool.query(
+      'UPDATE users SET name = $1 WHERE id = $2',
+      [name.trim(), req.user.id]
+    );
+    
+    res.json({ success: true, name: name.trim() });
+  } catch (error) {
+    console.error('Profile update error:', error);
+    res.status(500).json({ error: 'Failed to update profile' });
+  }
+});
+
 // Request password reset
 app.post('/api/auth/forgot-password', async (req, res) => {
   try {
@@ -632,7 +657,7 @@ app.get('/api/auth/2fa/status', async (req, res) => {
     
     const result = await pool.query(
       'SELECT totp_enabled, backup_codes FROM users WHERE id = $1',
-      [session.user_id]
+      [session.id]
     );
     
     if (result.rows.length === 0) {
@@ -666,7 +691,7 @@ app.post('/api/auth/2fa/setup', async (req, res) => {
     // Get user email
     const userResult = await pool.query(
       'SELECT email, totp_enabled FROM users WHERE id = $1',
-      [session.user_id]
+      [session.id]
     );
     
     if (userResult.rows.length === 0) {
@@ -685,7 +710,7 @@ app.post('/api/auth/2fa/setup', async (req, res) => {
     // Store secret (not yet enabled)
     await pool.query(
       'UPDATE users SET totp_secret = $1 WHERE id = $2',
-      [secret, session.user_id]
+      [secret, session.id]
     );
     
     // Generate QR code
@@ -724,7 +749,7 @@ app.post('/api/auth/2fa/enable', async (req, res) => {
     // Get user's pending secret
     const userResult = await pool.query(
       'SELECT totp_secret, totp_enabled FROM users WHERE id = $1',
-      [session.user_id]
+      [session.id]
     );
     
     if (userResult.rows.length === 0) {
@@ -760,7 +785,7 @@ app.post('/api/auth/2fa/enable', async (req, res) => {
     // Enable 2FA and save backup codes
     await pool.query(
       'UPDATE users SET totp_enabled = true, backup_codes = $1 WHERE id = $2',
-      [backupCodes, session.user_id]
+      [backupCodes, session.id]
     );
     
     res.json({
@@ -795,7 +820,7 @@ app.post('/api/auth/2fa/disable', async (req, res) => {
     // Verify password
     const userResult = await pool.query(
       'SELECT email, password_hash, totp_secret, totp_enabled FROM users WHERE id = $1',
-      [session.user_id]
+      [session.id]
     );
     
     if (userResult.rows.length === 0) {
@@ -827,7 +852,7 @@ app.post('/api/auth/2fa/disable', async (req, res) => {
     // Disable 2FA
     await pool.query(
       'UPDATE users SET totp_enabled = false, totp_secret = NULL, backup_codes = NULL WHERE id = $1',
-      [session.user_id]
+      [session.id]
     );
     
     res.json({
@@ -861,7 +886,7 @@ app.post('/api/auth/2fa/backup-codes', async (req, res) => {
     // Verify current 2FA code
     const userResult = await pool.query(
       'SELECT totp_secret, totp_enabled FROM users WHERE id = $1',
-      [session.user_id]
+      [session.id]
     );
     
     if (userResult.rows.length === 0) {
@@ -891,7 +916,7 @@ app.post('/api/auth/2fa/backup-codes', async (req, res) => {
     
     await pool.query(
       'UPDATE users SET backup_codes = $1 WHERE id = $2',
-      [backupCodes, session.user_id]
+      [backupCodes, session.id]
     );
     
     res.json({
@@ -1821,7 +1846,7 @@ app.get('/api/import/stats', async (req, res) => {
       return res.status(401).json({ error: 'Invalid session' });
     }
     
-    const stats = await getImportStats(session.user_id);
+    const stats = await getImportStats(session.id);
     res.json(stats);
   } catch (error) {
     console.error('Get import stats error:', error);
@@ -1847,7 +1872,7 @@ app.get('/api/import/conversations', async (req, res) => {
     // Pass import session ID to auto-claim session-based imports
     const importSessionId = req.cookies?.yonoo_import_session;
     
-    const conversations = await getImportedConversations(session.user_id, {
+    const conversations = await getImportedConversations(session.id, {
       limit: parseInt(limit),
       offset: parseInt(offset),
       provider: provider || null,
@@ -1874,7 +1899,7 @@ app.get('/api/import/conversation/:id', async (req, res) => {
       return res.status(401).json({ error: 'Invalid session - please login again' });
     }
     
-    const conversation = await getImportedConversation(session.user_id, parseInt(req.params.id));
+    const conversation = await getImportedConversation(session.id, parseInt(req.params.id));
     if (!conversation) {
       return res.status(404).json({ error: 'Conversation not found' });
     }
@@ -1946,7 +1971,7 @@ app.post('/api/import/auto', async (req, res) => {
     const authSessionId = req.cookies?.yonoo_session;
     if (authSessionId) {
       const session = await validateSession(authSessionId);
-      if (session) userId = session.user_id;
+      if (session) userId = session.id;
     }
     
     // Save to database with user ID or session ID
@@ -2004,7 +2029,7 @@ app.post('/api/import/chatgpt', async (req, res) => {
     const authSessionId = req.cookies?.yonoo_session;
     if (authSessionId) {
       const session = await validateSession(authSessionId);
-      if (session) userId = session.user_id;
+      if (session) userId = session.id;
     }
     
     // Save to database with user ID or session ID
@@ -2066,7 +2091,7 @@ app.post('/api/import/claude', async (req, res) => {
     const authSessionId = req.cookies?.yonoo_session;
     if (authSessionId) {
       const session = await validateSession(authSessionId);
-      if (session) userId = session.user_id;
+      if (session) userId = session.id;
     }
     
     // Save to database with user ID or session ID
@@ -2128,7 +2153,7 @@ app.post('/api/import/gemini', async (req, res) => {
     const authSessionId = req.cookies?.yonoo_session;
     if (authSessionId) {
       const session = await validateSession(authSessionId);
-      if (session) userId = session.user_id;
+      if (session) userId = session.id;
     }
     
     // Save to database with user ID or session ID
@@ -2246,12 +2271,12 @@ app.post('/api/import/chatgpt/zip', async (req, res) => {
       try {
         const session = await validateSession(sessionId);
         if (session) {
-          const jobId = await createImportJob(session.user_id, 'chatgpt');
+          const jobId = await createImportJob(session.id, 'chatgpt');
           let imported = 0;
           let skipped = 0;
           
           for (const conv of conversations) {
-            const result = await importConversation(session.user_id, 'chatgpt', conv);
+            const result = await importConversation(session.id, 'chatgpt', conv);
             if (result.success) {
               imported++;
             } else if (result.reason === 'duplicate') {
@@ -2317,7 +2342,7 @@ app.post('/api/import/chatgpt/file', async (req, res) => {
     }
     
     const sizeMB = Math.round(req.file.size / 1024 / 1024);
-    console.log(`📄 ChatGPT JSON file import started for user ${session.user_id}, size: ${sizeMB}MB`);
+    console.log(`📄 ChatGPT JSON file import started for user ${session.id}, size: ${sizeMB}MB`);
     
     // Parse JSON directly from file buffer
     let conversationsJson;
@@ -2330,7 +2355,7 @@ app.post('/api/import/chatgpt/file', async (req, res) => {
       return res.status(400).json({ error: 'Invalid JSON file. Make sure you uploaded conversations.json' });
     }
     
-    const jobId = await createImportJob(session.user_id, 'chatgpt');
+    const jobId = await createImportJob(session.id, 'chatgpt');
     console.log('📄 Created import job:', jobId);
     
     const conversations = parseChatGPTExport(conversationsJson);
@@ -2344,7 +2369,7 @@ app.post('/api/import/chatgpt/file', async (req, res) => {
     for (let i = 0; i < conversations.length; i += batchSize) {
       const batch = conversations.slice(i, i + batchSize);
       for (const conv of batch) {
-        const result = await importConversation(session.user_id, 'chatgpt', conv);
+        const result = await importConversation(session.id, 'chatgpt', conv);
         if (result.success) {
           imported++;
         } else if (result.reason === 'duplicate') {
@@ -2400,7 +2425,7 @@ app.post('/api/import/claude/zip', async (req, res) => {
       return res.status(400).json({ error: 'No file uploaded' });
     }
     
-    console.log(`📦 Claude ZIP import started for user ${session.user_id}`);
+    console.log(`📦 Claude ZIP import started for user ${session.id}`);
     
     // Extract JSON from ZIP with size protection
     const zip = new AdmZip(req.file.buffer);
@@ -2410,14 +2435,14 @@ app.post('/api/import/claude/zip', async (req, res) => {
       return res.status(400).json({ error: 'Could not find JSON file in the ZIP' });
     }
     
-    const jobId = await createImportJob(session.user_id, 'claude');
+    const jobId = await createImportJob(session.id, 'claude');
     const conversations = parseClaudeExport(jsonData);
     
     let imported = 0;
     let skipped = 0;
     
     for (const conv of conversations) {
-      const result = await importConversation(session.user_id, 'claude', conv);
+      const result = await importConversation(session.id, 'claude', conv);
       if (result.success) {
         imported++;
       } else if (result.reason === 'duplicate') {
@@ -2469,7 +2494,7 @@ app.post('/api/import/gemini/zip', async (req, res) => {
       return res.status(400).json({ error: 'No file uploaded' });
     }
     
-    console.log(`📦 Gemini ZIP import started for user ${session.user_id}`);
+    console.log(`📦 Gemini ZIP import started for user ${session.id}`);
     
     // Extract JSON from ZIP (Google Takeout format) with size protection
     const zip = new AdmZip(req.file.buffer);
@@ -2484,14 +2509,14 @@ app.post('/api/import/gemini/zip', async (req, res) => {
       return res.status(400).json({ error: 'Could not find Gemini data in the ZIP' });
     }
     
-    const jobId = await createImportJob(session.user_id, 'gemini');
+    const jobId = await createImportJob(session.id, 'gemini');
     const conversations = parseGeminiExport(jsonData);
     
     let imported = 0;
     let skipped = 0;
     
     for (const conv of conversations) {
-      const result = await importConversation(session.user_id, 'gemini', conv);
+      const result = await importConversation(session.id, 'gemini', conv);
       if (result.success) {
         imported++;
       } else if (result.reason === 'duplicate') {
