@@ -810,14 +810,22 @@
     
     async function checkAuth() {
       try {
+        console.log('[Settings] Checking auth...');
         const res = await fetch('/api/auth/me', { credentials: 'include' });
+        console.log('[Settings] Auth response status:', res.status);
         if (res.ok) {
-          const user = await res.json();
+          const data = await res.json();
+          const user = data.user;
+          console.log('[Settings] User authenticated:', user.email);
           showLoggedInView(user);
+          load2FAStatus();
+          loadImportStats();
         } else {
+          console.log('[Settings] Auth failed, showing not logged in view');
           showNotLoggedInView();
         }
       } catch (err) {
+        console.error('[Settings] Auth error:', err);
         showNotLoggedInView();
       }
     }
