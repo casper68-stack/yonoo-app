@@ -1899,7 +1899,7 @@ function clearChatContainer() {
                 <span class="limit-badge">All 7 AIs included</span>
             </div>
             
-            <p class="welcome-cta">Just ask anything. Yonoo picks the best AI for you.</p>
+            <p class="welcome-cta">Just ask anything. Yonoo picks the best version.</p>
         </div>
     `;
     
