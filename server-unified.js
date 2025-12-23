@@ -12,6 +12,7 @@ import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamily
 import { registerUser, loginUser, createSession, validateSession, destroySession, generatePasswordResetToken, resetPassword, getUserById, cleanupExpiredSessions } from './db/auth-helpers.js';
 import { sendSubscriptionConfirmation, sendWelcomeEmail } from './db/email-helpers.js';
 import { createImportJob, updateImportJob, importConversation, getImportedConversations, getImportedConversation, getImportStats, parseChatGPTExport, parseClaudeExport, parseGeminiExport, detectAIProvider } from './db/import-helpers.js';
+import { initStorageSchema, getUploadURL, getDownloadURL, saveFileRecord, getUserFiles, getFileById, deleteFileRecord, getUserStorageUsage, checkStorageQuota, attachFileToConversation, getConversationFiles, formatFileSize, TIER_STORAGE_LIMITS } from './db/storage-helpers.js';
 import cookieParser from 'cookie-parser';
 import multer from 'multer';
 import AdmZip from 'adm-zip';
@@ -2543,6 +2544,255 @@ app.post('/api/import/gemini/zip', async (req, res) => {
     console.error('Gemini ZIP import error:', error);
     res.status(500).json({ error: 'Import failed: ' + error.message });
   }
+});
+
+// ============================================
+// CLOUD STORAGE API ENDPOINTS
+// ============================================
+
+app.get('/api/storage/usage', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const user = await getUserById(session.id);
+    const tier = user?.tier || 'free';
+    const { totalBytes, fileCount } = await getUserStorageUsage(dbPool, session.id);
+    const limit = TIER_STORAGE_LIMITS[tier] || TIER_STORAGE_LIMITS.free;
+    
+    res.json({
+      usage: {
+        bytes: totalBytes,
+        formatted: formatFileSize(totalBytes),
+        fileCount
+      },
+      limit: {
+        bytes: limit,
+        formatted: formatFileSize(limit)
+      },
+      percentUsed: Math.round((totalBytes / limit) * 100),
+      remaining: {
+        bytes: Math.max(0, limit - totalBytes),
+        formatted: formatFileSize(Math.max(0, limit - totalBytes))
+      },
+      tier
+    });
+  } catch (error) {
+    console.error('Storage usage error:', error);
+    res.status(500).json({ error: 'Failed to get storage usage' });
+  }
+});
+
+app.post('/api/storage/request-url', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { name, size, contentType } = req.body;
+    
+    if (!name || !size) {
+      return res.status(400).json({ error: 'Missing required fields: name, size' });
+    }
+    
+    const user = await getUserById(session.id);
+    const tier = user?.tier || 'free';
+    
+    const quotaCheck = await checkStorageQuota(dbPool, session.id, tier, size);
+    if (!quotaCheck.allowed) {
+      return res.status(403).json({ 
+        error: 'storage_limit_exceeded',
+        message: `Storage limit exceeded. You have ${formatFileSize(quotaCheck.remaining)} remaining.`,
+        usage: quotaCheck
+      });
+    }
+    
+    const { uploadURL, objectPath, objectId } = await getUploadURL(
+      session.id, 
+      name, 
+      contentType || 'application/octet-stream', 
+      size
+    );
+    
+    res.json({
+      uploadURL,
+      objectPath,
+      objectId,
+      metadata: { name, size, contentType }
+    });
+  } catch (error) {
+    console.error('Storage request-url error:', error);
+    res.status(500).json({ error: 'Failed to generate upload URL' });
+  }
+});
+
+app.post('/api/storage/complete', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const { objectPath, filename, mimeType, sizeBytes, visibility } = req.body;
+    
+    if (!objectPath || !filename || !sizeBytes) {
+      return res.status(400).json({ error: 'Missing required fields' });
+    }
+    
+    let familyId = null;
+    try {
+      const familyResult = await dbPool.query(
+        'SELECT family_id FROM family_members WHERE user_id = $1',
+        [session.id]
+      );
+      if (familyResult.rows.length > 0) {
+        familyId = familyResult.rows[0].family_id;
+      }
+    } catch (e) {}
+    
+    const fileRecord = await saveFileRecord(
+      dbPool, 
+      session.id, 
+      familyId,
+      objectPath, 
+      filename, 
+      mimeType || 'application/octet-stream', 
+      sizeBytes,
+      visibility || 'private'
+    );
+    
+    console.log(`📁 File saved: ${filename} (${formatFileSize(sizeBytes)}) by user ${session.id}`);
+    
+    res.json({
+      success: true,
+      file: fileRecord
+    });
+  } catch (error) {
+    console.error('Storage complete error:', error);
+    res.status(500).json({ error: 'Failed to save file record' });
+  }
+});
+
+app.get('/api/storage/files', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    let familyId = null;
+    try {
+      const familyResult = await dbPool.query(
+        'SELECT family_id FROM family_members WHERE user_id = $1',
+        [session.id]
+      );
+      if (familyResult.rows.length > 0) {
+        familyId = familyResult.rows[0].family_id;
+      }
+    } catch (e) {}
+    
+    const files = await getUserFiles(dbPool, session.id, familyId);
+    
+    const filesWithUrls = files.map(f => ({
+      ...f,
+      sizeFormatted: formatFileSize(f.size_bytes)
+    }));
+    
+    res.json({ files: filesWithUrls });
+  } catch (error) {
+    console.error('Storage files error:', error);
+    res.status(500).json({ error: 'Failed to get files' });
+  }
+});
+
+app.get('/api/storage/file/:fileId', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const file = await getFileById(dbPool, parseInt(req.params.fileId), session.id);
+    if (!file) {
+      return res.status(404).json({ error: 'File not found' });
+    }
+    
+    const downloadURL = await getDownloadURL(file.object_path);
+    
+    res.json({
+      file: {
+        ...file,
+        sizeFormatted: formatFileSize(file.size_bytes)
+      },
+      downloadURL
+    });
+  } catch (error) {
+    console.error('Storage file error:', error);
+    res.status(500).json({ error: 'Failed to get file' });
+  }
+});
+
+app.delete('/api/storage/file/:fileId', async (req, res) => {
+  try {
+    const sessionId = req.cookies?.yonoo_session;
+    if (!sessionId) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    
+    const session = await validateSession(sessionId);
+    if (!session) {
+      return res.status(401).json({ error: 'Invalid session' });
+    }
+    
+    const success = await deleteFileRecord(dbPool, parseInt(req.params.fileId), session.id);
+    if (!success) {
+      return res.status(404).json({ error: 'File not found or not owned by you' });
+    }
+    
+    console.log(`🗑️ File deleted: ${req.params.fileId} by user ${session.id}`);
+    
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Storage delete error:', error);
+    res.status(500).json({ error: 'Failed to delete file' });
+  }
+});
+
+app.get('/api/storage/limits', (req, res) => {
+  const limits = Object.entries(TIER_STORAGE_LIMITS).map(([tier, bytes]) => ({
+    tier,
+    bytes,
+    formatted: formatFileSize(bytes)
+  }));
+  res.json({ limits });
 });
 
 app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
