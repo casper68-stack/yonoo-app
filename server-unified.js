@@ -1842,10 +1842,14 @@ app.get('/api/import/conversations', async (req, res) => {
     
     const { limit = 50, offset = 0, provider } = req.query;
     
+    // Pass import session ID to auto-claim session-based imports
+    const importSessionId = req.cookies?.yonoo_import_session;
+    
     const conversations = await getImportedConversations(session.user_id, {
       limit: parseInt(limit),
       offset: parseInt(offset),
-      provider: provider || null
+      provider: provider || null,
+      sessionId: importSessionId
     });
     
     res.json(conversations);

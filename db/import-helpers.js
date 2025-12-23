@@ -115,12 +115,32 @@ export async function importConversation(userId, sourceProvider, conversation, s
   }
 }
 
+export async function claimSessionImports(userId, sessionId) {
+  if (!userId || !sessionId) return { claimed: 0 };
+  
+  const result = await pool.query(
+    `UPDATE imported_conversations 
+     SET user_id = $1, session_id = NULL 
+     WHERE session_id = $2 AND user_id IS NULL
+     RETURNING id`,
+    [userId, sessionId]
+  );
+  
+  console.log(`📦 Claimed ${result.rowCount} session-based imports for user ${userId}`);
+  return { claimed: result.rowCount };
+}
+
 export async function getImportedConversations(userId, options = {}) {
-  const { limit = 50, offset = 0, provider = null } = options;
+  const { limit = 50, offset = 0, provider = null, sessionId = null } = options;
   
   // SECURITY: Require login - no anonymous access to chat history
   if (!userId) {
     return [];
+  }
+  
+  // Auto-claim any session-based imports when user fetches their conversations
+  if (sessionId) {
+    await claimSessionImports(userId, sessionId);
   }
   
   let query = `
