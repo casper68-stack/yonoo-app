@@ -2340,8 +2340,13 @@ async function loadFilesData() {
             const usage = await usageRes.json();
             const usageFill = document.getElementById('storageUsageFill');
             const usageText = document.getElementById('storageUsageText');
-            if (usageFill) usageFill.style.width = `${Math.min(100, usage.percentUsed)}%`;
-            if (usageText) usageText.textContent = `${usage.usage.formatted} of ${usage.limit.formatted} used (${usage.percentUsed}%)`;
+            if (usage.isUnlimited) {
+                if (usageFill) usageFill.style.width = '0%';
+                if (usageText) usageText.textContent = `${usage.usage.formatted} used (Unlimited storage)`;
+            } else {
+                if (usageFill) usageFill.style.width = `${Math.min(100, usage.percentUsed)}%`;
+                if (usageText) usageText.textContent = `${usage.usage.formatted} of ${usage.limit.formatted} used (${usage.percentUsed}%)`;
+            }
         }
         
         if (filesRes.ok) {

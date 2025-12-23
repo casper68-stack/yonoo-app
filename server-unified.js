@@ -2566,6 +2566,7 @@ app.get('/api/storage/usage', async (req, res) => {
     const tier = user?.tier || 'free';
     const { totalBytes, fileCount } = await getUserStorageUsage(dbPool, session.id);
     const limit = TIER_STORAGE_LIMITS[tier] || TIER_STORAGE_LIMITS.free;
+    const isUnlimited = !isFinite(limit);
     
     res.json({
       usage: {
@@ -2574,15 +2575,16 @@ app.get('/api/storage/usage', async (req, res) => {
         fileCount
       },
       limit: {
-        bytes: limit,
-        formatted: formatFileSize(limit)
+        bytes: isUnlimited ? null : limit,
+        formatted: isUnlimited ? 'Unlimited' : formatFileSize(limit)
       },
-      percentUsed: Math.round((totalBytes / limit) * 100),
+      percentUsed: isUnlimited ? 0 : Math.round((totalBytes / limit) * 100),
       remaining: {
-        bytes: Math.max(0, limit - totalBytes),
-        formatted: formatFileSize(Math.max(0, limit - totalBytes))
+        bytes: isUnlimited ? null : Math.max(0, limit - totalBytes),
+        formatted: isUnlimited ? 'Unlimited' : formatFileSize(Math.max(0, limit - totalBytes))
       },
-      tier
+      tier,
+      isUnlimited
     });
   } catch (error) {
     console.error('Storage usage error:', error);

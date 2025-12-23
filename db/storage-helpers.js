@@ -28,7 +28,7 @@ const TIER_STORAGE_LIMITS = {
   pro: 10 * 1024 * 1024 * 1024,
   family: 20 * 1024 * 1024 * 1024,
   business: 50 * 1024 * 1024 * 1024,
-  enterprise: 1000 * 1024 * 1024 * 1024
+  enterprise: Infinity
 };
 
 function getPrivateObjectDir() {
@@ -251,12 +251,15 @@ export async function checkStorageQuota(pool, userId, tier, additionalBytes) {
   const limit = TIER_STORAGE_LIMITS[tier] || TIER_STORAGE_LIMITS.free;
   const newTotal = totalBytes + additionalBytes;
   
+  const isUnlimited = !isFinite(limit);
+  
   return {
-    allowed: newTotal <= limit,
+    allowed: isUnlimited || newTotal <= limit,
     currentUsage: totalBytes,
-    limit,
-    remaining: Math.max(0, limit - totalBytes),
-    percentUsed: Math.round((totalBytes / limit) * 100)
+    limit: isUnlimited ? null : limit,
+    remaining: isUnlimited ? null : Math.max(0, limit - totalBytes),
+    percentUsed: isUnlimited ? 0 : Math.round((totalBytes / limit) * 100),
+    isUnlimited
   };
 }
 
