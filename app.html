@@ -1241,12 +1241,25 @@
                 position: relative;
             }
             
-            /* Mobile mode strip: show 5 + More button */
+            /* Mobile mode strip: horizontal scroll, show 5 + More */
             .input-task-tiles {
                 padding: 8px 12px 16px;
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                gap: 8px;
             }
-            .input-task-tiles .input-task-btn:nth-child(n+6) {
+            .input-task-tiles::-webkit-scrollbar {
+                display: none;
+            }
+            /* Hide buttons 6-9 (translate, plan, fix, kids) */
+            .input-task-tiles .input-task-btn:nth-child(n+6):not(.more-modes-btn) {
                 display: none !important;
+            }
+            /* But always show More button */
+            .input-task-tiles .more-modes-btn {
+                display: flex !important;
             }
             .more-modes-btn {
                 display: flex !important;
@@ -2521,7 +2534,7 @@
                     <textarea 
                         class="message-input" 
                         id="messageInput" 
-                        placeholder="Ask. And Yonoo It"
+                        placeholder="Just Ask, and Yonoo it..."
                         rows="1"
                     ></textarea>
                     <button class="send-btn" id="sendBtn">Send</button>
