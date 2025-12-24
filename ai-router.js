@@ -80,18 +80,19 @@ console.log(`   xAI Grok 3: ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
 console.log(`   Perplexity Sonar Pro: ${PROVIDER_STATUS.perplexity ? '✅' : '❌'}`);
 console.log(`   Meta Llama 3.3 70B: ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
 
-// DEMOCRATIZED ACCESS: Everyone gets all 7 AIs, just limited by daily usage
+// DEMOCRATIZED ACCESS: Everyone gets all 7 AIs, just limited by weekly usage
 // This is the Spotify/Netflix model - same quality, pay for more access
+// Free: 50 chats/week, 10 images/week, 3 videos/week
 export const TIER_LIMITS = {
-  free: { messagesPerDay: 20, imagesPerWeek: 3 },
-  student: { messagesPerDay: 100, imagesPerWeek: 10 },
-  one: { messagesPerDay: -1, imagesPerWeek: 25 },
-  family: { messagesPerDay: -1, imagesPerWeek: 50 },
-  pro: { messagesPerDay: -1, imagesPerWeek: 100 }
+  free: { messagesPerDay: 50, imagesPerWeek: 10, videosPerWeek: 3 },
+  student: { messagesPerDay: 100, imagesPerWeek: 20, videosPerWeek: 10 },
+  one: { messagesPerDay: -1, imagesPerWeek: 50, videosPerWeek: 20 },
+  family: { messagesPerDay: -1, imagesPerWeek: 100, videosPerWeek: 50 },
+  pro: { messagesPerDay: -1, imagesPerWeek: -1, videosPerWeek: -1 }
 };
 
 console.log('🌐 DEMOCRATIZED ACCESS: All tiers get GPT-5.2, Claude 4.5, Perplexity, DeepSeek V3.2, Gemini 2.5, Grok 3, Llama 3.3');
-console.log('   Free: 20 chats/day, Student: 100/day, Paid: Unlimited');
+console.log('   Free: 50 chats/week, 10 images, 3 videos | Student: 100/week | Paid: Unlimited');
 
 export function getLimitsForTier(tier) {
   return TIER_LIMITS[tier] || TIER_LIMITS.free;

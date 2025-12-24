@@ -217,11 +217,11 @@ function updateWelcomeLimits(tier) {
     
     // Tier limits: one, family, pro have unlimited chats
     const tierLimits = {
-        'free': { chats: '50 chats/week', images: '10 images/week' },
-        'student': { chats: '100 chats/week', images: '20 images/week' },
-        'one': { chats: 'Unlimited chats', images: '50 images/week' },
-        'family': { chats: 'Unlimited chats', images: '100 images/week' },
-        'pro': { chats: 'Unlimited chats', images: '200 images/week' }
+        'free': { chats: '50 chats/week', images: '10 images/week', videos: '3 videos/week' },
+        'student': { chats: '100 chats/week', images: '20 images/week', videos: '10 videos/week' },
+        'one': { chats: 'Unlimited chats', images: '50 images/week', videos: '20 videos/week' },
+        'family': { chats: 'Unlimited chats', images: '100 images/week', videos: '50 videos/week' },
+        'pro': { chats: 'Unlimited', images: 'Unlimited', videos: 'Unlimited' }
     };
     
     const limits = tierLimits[tier] || tierLimits.free;
