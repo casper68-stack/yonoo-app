@@ -388,6 +388,41 @@
 </head>
 <body>
 
+  <header style="position: fixed; top: 0; left: 0; right: 0; padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; z-index: 100; background: linear-gradient(180deg, var(--bg) 0%, transparent 100%);">
+    <a href="/" style="text-decoration: none;">
+      <span class="logo-text" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--text);">Yon<span class="header-o">o</span><span class="header-o">o</span></span>
+    </a>
+  </header>
+  
+  <style>
+    .logo-text { display: inline-flex; align-items: center; }
+    .header-o { position: relative; display: inline; }
+    .header-o::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      transform: translate(-50%, -50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--neon-lime);
+      box-shadow: 0 0 6px var(--neon-lime), 0 0 10px rgba(155, 255, 94, 0.4);
+    }
+    .header-o:nth-of-type(2)::after { animation: header-right-eye 15s ease-in-out infinite; }
+    .header-o:nth-of-type(1)::after { animation: header-left-eye 15s ease-in-out infinite; }
+    @keyframes header-right-eye {
+      0%, 8%, 10%, 14%, 16%, 38%, 40%, 100% { transform: translate(-50%, -50%) scaleY(1); opacity: 1; }
+      9%, 15% { transform: translate(-50%, -50%) scaleY(0.1); opacity: 0.3; }
+      39% { transform: translate(-50%, -50%) scaleY(0.05); opacity: 0.2; }
+    }
+    @keyframes header-left-eye {
+      0%, 8%, 10%, 14%, 16%, 38%, 40%, 64%, 66%, 100% { transform: translate(-50%, -50%) scaleY(1); opacity: 1; }
+      9%, 15%, 39% { transform: translate(-50%, -50%) scaleY(0.1); opacity: 0.3; }
+      65% { transform: translate(-50%, -50%) scaleY(0.05); opacity: 0.2; }
+    }
+  </style>
+
   <section class="hero">
     <div class="hero-content">
       <span class="badge">Co-Founder Opportunity</span>
