@@ -78,12 +78,18 @@
             --shadow-glow: rgba(22, 163, 74, 0.25);
         }
         
-        body {
+        html, body {
             margin: 0;
             padding: 0;
+            height: 100%;
+            overflow: hidden;
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        
+        body {
             display: flex;
             height: 100vh;
-            overflow: hidden;
             background: var(--bg-primary);
             color: var(--text-primary);
             transition: background 0.3s ease, color 0.3s ease;
@@ -1365,18 +1371,18 @@
                 font-size: 24px;
             }
             
-            /* Mobile centered logo in header */
+            /* Mobile logo in header - positioned left after hamburger */
             .mobile-header-logo {
                 display: flex !important;
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
+                position: static;
+                transform: none;
                 font-family: 'Space Grotesk', sans-serif;
                 font-size: 20px;
                 font-weight: 700;
                 color: var(--text-primary);
                 align-items: center;
                 gap: 4px;
+                margin-left: 8px;
             }
             .mobile-header-logo .logo-text {
                 display: inline-flex;
@@ -1401,8 +1407,26 @@
             .top-bar {
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
+                justify-content: flex-start;
                 position: relative;
+                padding: 8px 12px;
+                gap: 0;
+                overflow: hidden;
+            }
+            
+            /* Hide task tiles in header on mobile */
+            .top-bar .task-tiles {
+                display: none !important;
+            }
+            
+            /* Hide nav links on mobile */
+            .top-bar .nav-links {
+                display: none !important;
+            }
+            
+            /* Push user menu to right */
+            .top-bar .user-menu {
+                margin-left: auto;
             }
             
             /* Mobile mode strip: horizontal scroll, show 5 + More */
