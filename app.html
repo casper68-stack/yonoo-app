@@ -72,9 +72,10 @@
             --text-muted: #9CA3AF;
             --border-subtle: rgba(0,0,0,0.08);
             --border-message: rgba(0,0,0,0.06);
-            --neon-mint: #22C55E;
+            --neon-mint: #16A34A;
+            --neon-lime: #16A34A;
             --neon-cyan: #0EA5E9;
-            --shadow-glow: rgba(34, 197, 94, 0.2);
+            --shadow-glow: rgba(22, 163, 74, 0.25);
         }
         
         body {
@@ -3104,6 +3105,264 @@
             </div>
         </div>
     </div>
+
+    <!-- Onboarding Tutorial Modal -->
+    <div class="onboarding-modal" id="onboardingModal">
+        <div class="onboarding-content">
+            <button class="onboarding-close" onclick="closeOnboarding()">&times;</button>
+            <div class="onboarding-slides">
+                <div class="onboarding-slide active" data-slide="1">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: var(--neon-mint);">waving_hand</span>
+                    </div>
+                    <h2>Welcome to Yonoo!</h2>
+                    <p>Your gateway to 7 frontier AIs in one place. Let us show you around!</p>
+                </div>
+                <div class="onboarding-slide" data-slide="2">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: var(--neon-mint);">add_circle</span>
+                    </div>
+                    <h2>The + Button is Magic</h2>
+                    <p>Click the <strong>+</strong> button next to the input to access special modes:</p>
+                    <div class="onboarding-features">
+                        <span><span class="material-icons">image</span> Create images with DALL-E</span>
+                        <span><span class="material-icons">science</span> Deep research with sources</span>
+                        <span><span class="material-icons">attach_file</span> Upload files & images</span>
+                        <span><span class="material-icons">travel_explore</span> Real-time web search</span>
+                    </div>
+                </div>
+                <div class="onboarding-slide" data-slide="3">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: var(--neon-cyan);">history</span>
+                    </div>
+                    <h2>Your Chats Live Here</h2>
+                    <p>The <strong>left sidebar</strong> shows all your conversations. Click any chat to continue where you left off!</p>
+                    <div class="onboarding-features">
+                        <span><span class="material-icons">add</span> New Chat button starts fresh</span>
+                        <span><span class="material-icons">search</span> Search to find old chats</span>
+                        <span><span class="material-icons">cloud_download</span> Import from ChatGPT, Claude</span>
+                    </div>
+                </div>
+                <div class="onboarding-slide" data-slide="4">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: #A45CFF;">smart_toy</span>
+                    </div>
+                    <h2>Pick Your Task</h2>
+                    <p>Use the <strong>task buttons</strong> at the top to help Yonoo pick the best AI for you:</p>
+                    <div class="onboarding-features">
+                        <span><span class="material-icons">chat</span> General - everyday questions</span>
+                        <span><span class="material-icons">edit</span> Write - emails, essays, content</span>
+                        <span><span class="material-icons">auto_stories</span> Learn - explanations & tutorials</span>
+                        <span><span class="material-icons">child_care</span> Kids - safe mode for children</span>
+                    </div>
+                </div>
+                <div class="onboarding-slide" data-slide="5">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: var(--neon-mint);">rocket_launch</span>
+                    </div>
+                    <h2>You're Ready!</h2>
+                    <p>Just type anything and Yonoo will pick the best AI for you. Have fun!</p>
+                </div>
+            </div>
+            <div class="onboarding-nav">
+                <div class="onboarding-dots">
+                    <span class="dot active" data-dot="1"></span>
+                    <span class="dot" data-dot="2"></span>
+                    <span class="dot" data-dot="3"></span>
+                    <span class="dot" data-dot="4"></span>
+                    <span class="dot" data-dot="5"></span>
+                </div>
+                <div class="onboarding-buttons">
+                    <button class="onboarding-btn secondary" id="onboardingPrev" onclick="prevSlide()" style="display: none;">Back</button>
+                    <button class="onboarding-btn primary" id="onboardingNext" onclick="nextSlide()">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .onboarding-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 20000;
+            justify-content: center;
+            align-items: center;
+        }
+        .onboarding-modal.active { display: flex; }
+        .onboarding-content {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-subtle);
+        }
+        .onboarding-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 28px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .onboarding-close:hover {
+            background: var(--border-subtle);
+            color: var(--text-primary);
+        }
+        .onboarding-slide {
+            display: none;
+            text-align: center;
+        }
+        .onboarding-slide.active { display: block; }
+        .onboarding-icon { margin-bottom: 20px; }
+        .onboarding-slide h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        .onboarding-slide p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .onboarding-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+            margin-top: 16px;
+        }
+        .onboarding-features span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            padding: 8px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+        }
+        .onboarding-features .material-icons {
+            font-size: 20px;
+            color: var(--neon-mint);
+        }
+        .onboarding-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .onboarding-dots {
+            display: flex;
+            gap: 8px;
+        }
+        .onboarding-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-subtle);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .onboarding-dots .dot.active {
+            background: var(--neon-mint);
+            box-shadow: 0 0 8px var(--neon-mint);
+        }
+        .onboarding-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .onboarding-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .onboarding-btn.primary {
+            background: var(--neon-mint);
+            border: none;
+            color: #000;
+        }
+        .onboarding-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px var(--shadow-glow);
+        }
+        .onboarding-btn.secondary {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+        .onboarding-btn.secondary:hover {
+            border-color: var(--text-secondary);
+        }
+    </style>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 5;
+        
+        function showOnboarding() {
+            document.getElementById('onboardingModal').classList.add('active');
+        }
+        
+        function closeOnboarding() {
+            document.getElementById('onboardingModal').classList.remove('active');
+            localStorage.setItem('yonoo_onboarding_seen', 'true');
+        }
+        
+        function goToSlide(n) {
+            currentSlide = n;
+            document.querySelectorAll('.onboarding-slide').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.onboarding-dots .dot').forEach(d => d.classList.remove('active'));
+            document.querySelector(`.onboarding-slide[data-slide="${n}"]`).classList.add('active');
+            document.querySelector(`.onboarding-dots .dot[data-dot="${n}"]`).classList.add('active');
+            
+            document.getElementById('onboardingPrev').style.display = n === 1 ? 'none' : 'block';
+            document.getElementById('onboardingNext').textContent = n === totalSlides ? "Let's Go!" : 'Next';
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                goToSlide(currentSlide + 1);
+            } else {
+                closeOnboarding();
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 1) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+        
+        document.querySelectorAll('.onboarding-dots .dot').forEach(dot => {
+            dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.dot)));
+        });
+        
+        if (!localStorage.getItem('yonoo_onboarding_seen')) {
+            setTimeout(showOnboarding, 500);
+        }
+    </script>
 
     <script type="module" src="/app.js"></script>
 </body>

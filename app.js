@@ -2394,15 +2394,18 @@ function createAskAIPopup() {
         }, 10);
     });
     
-    // Click to send to AI
+    // Click to put text in input (don't send automatically)
     popup.addEventListener('click', () => {
         if (selectedText) {
             // Set the task
             setActiveTask(selectedTask);
             
-            // Put text in input and send
-            messageInput.value = selectedText;
-            sendMessage();
+            // Put text in input WITHOUT sending - let user add to it
+            messageInput.value = `"${selectedText}" - `;
+            messageInput.focus();
+            
+            // Move cursor to end
+            messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
             
             // Hide popup
             popup.style.display = 'none';
