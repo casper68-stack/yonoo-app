@@ -1724,8 +1724,8 @@ app.get('/api/video/stream/:videoId', async (req, res) => {
   try {
     console.log(`🎬 Streaming video: ${videoId}`);
     
-    // Get the video content from OpenAI
-    const videoResponse = await openai.videos.downloadContent(videoId);
+    // Get the video content from OpenAI (method is "download" not "downloadContent")
+    const videoResponse = await openai.videos.download(videoId);
     
     // Set appropriate headers for video streaming
     res.setHeader('Content-Type', 'video/mp4');
