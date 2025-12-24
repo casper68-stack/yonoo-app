@@ -1724,29 +1724,16 @@ app.get('/api/video/stream/:videoId', async (req, res) => {
   try {
     console.log(`🎬 Streaming video: ${videoId}`);
     
-    // Get the video content from OpenAI (method is "download" not "downloadContent")
-    const videoResponse = await openai.videos.download(videoId);
+    // Get the video content from OpenAI using downloadContent()
+    const videoResponse = await openai.videos.downloadContent(videoId);
     
     // Set appropriate headers for video streaming
     res.setHeader('Content-Type', 'video/mp4');
     res.setHeader('Cache-Control', 'public, max-age=3600');
     
-    // Check if the response is a readable stream
-    if (videoResponse && typeof videoResponse.pipe === 'function') {
-      // Pipe the stream directly to the response
-      videoResponse.pipe(res);
-    } else if (videoResponse && videoResponse.body && typeof videoResponse.body.pipe === 'function') {
-      // Response wrapper with body stream
-      videoResponse.body.pipe(res);
-    } else if (videoResponse instanceof ArrayBuffer || Buffer.isBuffer(videoResponse)) {
-      // Raw bytes
-      res.send(Buffer.from(videoResponse));
-    } else {
-      // Try to read as blob/arraybuffer
-      const blob = await videoResponse.blob();
-      const arrayBuffer = await blob.arrayBuffer();
-      res.send(Buffer.from(arrayBuffer));
-    }
+    // The response has an arrayBuffer() method
+    const buffer = await videoResponse.arrayBuffer();
+    res.send(Buffer.from(buffer));
   } catch (error) {
     console.error('🎬 Video stream error:', error.message);
     res.status(500).json({ 
