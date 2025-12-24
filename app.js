@@ -2400,8 +2400,18 @@ function createAskAIPopup() {
             // Set the task
             setActiveTask(selectedTask);
             
-            // Put text in input WITHOUT sending - let user add to it
-            messageInput.value = `"${selectedText}" - `;
+            // Append quoted text to existing input (don't overwrite)
+            const existingText = messageInput.value.trim();
+            const quotedText = `"${selectedText}"`;
+            
+            if (existingText) {
+                // Append to existing text
+                messageInput.value = existingText + ' ' + quotedText + ' ';
+            } else {
+                // Empty input - start fresh with quote
+                messageInput.value = quotedText + ' - ';
+            }
+            
             messageInput.focus();
             
             // Move cursor to end
