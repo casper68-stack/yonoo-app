@@ -1350,7 +1350,7 @@
                 background: var(--border-subtle);
                 margin: 8px 0;
             }
-            /* Hamburger button styling */
+            /* Hamburger button styling - position on LEFT */
             .hamburger-toggle {
                 display: flex;
                 align-items: center;
@@ -1363,6 +1363,7 @@
                 cursor: pointer;
                 border-radius: 8px;
                 transition: background 0.2s ease;
+                order: -2;
             }
             .hamburger-toggle:hover {
                 background: rgba(255,255,255,0.08);
@@ -1383,6 +1384,8 @@
                 align-items: center;
                 gap: 4px;
                 margin-left: 8px;
+                order: -1;
+                flex: 1;
             }
             .mobile-header-logo .logo-text {
                 display: inline-flex;
@@ -1395,6 +1398,26 @@
             
             /* Hide footer on mobile */
             .app-footer {
+                display: none !important;
+            }
+            
+            /* Hide sidebar toggle on mobile - use hamburger-toggle instead */
+            .sidebar-toggle {
+                display: none !important;
+            }
+            
+            /* Hide QR share button on mobile */
+            .qr-share-btn {
+                display: none !important;
+            }
+            
+            /* Hide AI strip on mobile */
+            .header-ai-strip {
+                display: none !important;
+            }
+            
+            /* Hide login button on mobile - it's in hamburger */
+            .login-btn {
                 display: none !important;
             }
             
