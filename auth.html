@@ -95,19 +95,16 @@
     }
     
     .logo-eyes {
-      display: inline-flex;
-      gap: 6px;
-      margin-left: 2px;
-      vertical-align: baseline;
+      display: flex;
+      gap: 4px;
     }
     
     .eye {
-      width: 14px;
-      height: 14px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--neon-lime);
-      box-shadow: 0 0 12px var(--neon-lime);
-      animation: blink 3s infinite;
+      box-shadow: 0 0 10px var(--neon-lime);
     }
     
     @keyframes blink {
@@ -347,7 +344,11 @@
   <div class="auth-container">
     <div class="auth-form-section">
       <div class="logo">
-        Yon<span class="logo-eyes"><span class="eye"></span><span class="eye"></span></span>
+        Yonoo
+        <span class="logo-eyes">
+          <span class="eye"></span>
+          <span class="eye"></span>
+        </span>
       </div>
       
       <h1 class="auth-title" id="authTitle">Welcome back</h1>
