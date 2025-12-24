@@ -95,13 +95,15 @@
     }
     
     .logo-eyes {
-      display: flex;
-      gap: 4px;
+      display: inline-flex;
+      gap: 6px;
+      margin-left: 2px;
+      vertical-align: baseline;
     }
     
     .eye {
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: var(--neon-lime);
       box-shadow: 0 0 12px var(--neon-lime);
@@ -345,11 +347,7 @@
   <div class="auth-container">
     <div class="auth-form-section">
       <div class="logo">
-        Yonoo
-        <span class="logo-eyes">
-          <span class="eye"></span>
-          <span class="eye"></span>
-        </span>
+        Yon<span class="logo-eyes"><span class="eye"></span><span class="eye"></span></span>
       </div>
       
       <h1 class="auth-title" id="authTitle">Welcome back</h1>
