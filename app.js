@@ -2190,20 +2190,21 @@ function displayUpgradePrompt() {
     const upgradeMsg = document.createElement('div');
     upgradeMsg.className = 'upgrade-prompt';
     upgradeMsg.style.cssText = `
-        background: linear-gradient(135deg, #86efac 0%, #4ade80 100%);
-        color: #166534;
+        background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+        color: #0c4a6e;
         padding: 16px 24px;
         border-radius: 12px;
         margin: 16px 0;
         text-align: center;
         font-weight: 500;
+        border: 1px solid #7dd3fc;
     `;
     upgradeMsg.innerHTML = `
         <p style="margin: 0 0 12px 0; display: flex; align-items: center; justify-content: center; gap: 8px;">
-            <span class="material-icons" style="font-size: 20px;">auto_awesome</span>
+            <span class="material-icons" style="font-size: 20px;">bolt</span>
             Want unlimited messages and better AI models?
         </p>
-        <button onclick="showUpgradeModal()" style="background: #166534; color: #dcfce7; padding: 10px 24px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 15px;">Upgrade Now</button>
+        <button onclick="showUpgradeModal()" style="background: #0284c7; color: #ffffff; padding: 10px 24px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 15px;">Upgrade Now</button>
     `;
     chatContainer.appendChild(upgradeMsg);
     chatContainer.scrollTop = chatContainer.scrollHeight;
