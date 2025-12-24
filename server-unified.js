@@ -2985,7 +2985,7 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
             model: 'sora-2',
             prompt: message,
             seconds: '8',
-            size: '1280x720'
+            size: '720x1280'
           });
           
           console.log(`🎬 Sora job created: ${videoJob.id}, status: ${videoJob.status}`);

@@ -2209,6 +2209,26 @@
                 max-width: 100%;
                 transition: opacity 0.2s ease, transform 0.2s ease;
             }
+            
+            .chat-messages {
+                padding: 12px !important;
+                overflow-x: hidden !important;
+            }
+            
+            .message {
+                max-width: 100% !important;
+                margin-right: 12px !important;
+            }
+            
+            .message.user {
+                padding-right: 0 !important;
+                margin-right: 0 !important;
+            }
+            
+            .message.user .message-content {
+                max-width: calc(100vw - 50px) !important;
+                word-break: break-word !important;
+            }
 
             .task-btn {
                 padding: 6px 10px;
