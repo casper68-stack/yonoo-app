@@ -2114,7 +2114,7 @@ function clearChatContainer() {
             <div class="ai-models-grid">
                 <div class="ai-model-card">
                     <span class="ai-badge gpt">GPT-5.2</span>
-                    <span class="ai-specialty">General intelligence & reasoning</span>
+                    <span class="ai-specialty">Text, images & video</span>
                 </div>
                 <div class="ai-model-card">
                     <span class="ai-badge claude">Claude 4.5</span>
