@@ -335,7 +335,7 @@
     </style>
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('yonoo-theme') || 'dark';
+            const savedTheme = localStorage.getItem('yonoo-theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
@@ -773,10 +773,10 @@
             
             // Update theme button label
             function updateMobileThemeBtn() {
-                const theme = localStorage.getItem('yonoo-theme') || 'dark';
+                const theme = localStorage.getItem('yonoo-theme') || 'light';
                 const label = mobileThemeBtn?.querySelector('.theme-label');
                 if (label) {
-                    label.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+                    label.textContent = theme === 'light' ? 'Dark Mode' : 'Light Mode';
                 }
             }
             updateMobileThemeBtn();

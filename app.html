@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <script>
-        // Apply saved theme immediately to prevent flash
+        // Apply saved theme immediately to prevent flash - light is default
         (function() {
-            const savedTheme = localStorage.getItem('yonoo-theme') || 'dark';
-            if (savedTheme === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-            }
+            const savedTheme = localStorage.getItem('yonoo-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -587,6 +585,114 @@
         
         [data-theme="light"] .theme-toggle .icon-light { display: block; }
         [data-theme="light"] .theme-toggle .icon-dark { display: none; }
+        
+        /* QR Share Button */
+        .qr-share-btn {
+            background: transparent;
+            border: 1px solid var(--neon-cyan, #30F6FF);
+            color: var(--neon-cyan, #30F6FF);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .qr-share-btn:hover {
+            background: rgba(48, 246, 255, 0.1);
+            box-shadow: 0 0 12px rgba(48, 246, 255, 0.3);
+        }
+        
+        .qr-share-btn .material-icons {
+            font-size: 20px;
+        }
+        
+        /* QR Modal */
+        .qr-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qr-modal.active {
+            display: flex;
+        }
+        
+        .qr-modal-content {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            position: relative;
+            max-width: 320px;
+            width: 90%;
+        }
+        
+        .qr-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .qr-modal-close:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .qr-modal h3 {
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .qr-modal-qr {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        
+        .qr-modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .qr-modal-actions button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        
+        .qr-modal-actions button:hover {
+            background: rgba(155, 255, 94, 0.1);
+            border-color: var(--neon-mint);
+        }
 
         .sidebar-toggle {
             background: transparent;
@@ -1015,9 +1121,21 @@
         
         .ai-models-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
             margin-bottom: 24px;
+        }
+        
+        @media (max-width: 900px) {
+            .ai-models-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .ai-models-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
         
         .ai-model-card {
@@ -2305,6 +2423,11 @@
                     <a href="/pricing.html" class="nav-link">Pricing</a>
                 </div>
                 
+                <!-- QR Share Button -->
+                <button class="qr-share-btn" id="shareQrBtn" title="Share Yonoo">
+                    <span class="material-icons">qr_code_2</span>
+                </button>
+                
                 <!-- Compact AI Models Strip (visible during active chat) -->
                 <div class="header-ai-strip" id="headerAiStrip">
                     <span class="header-ai-chip gpt">GPT-5.2</span>
@@ -2915,6 +3038,28 @@
                     <p>No files yet</p>
                     <p style="font-size: 13px;">Upload files to use them across all your AI conversations</p>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="qr-modal" id="qrModal" onclick="if(event.target===this)document.getElementById('qrModal').classList.remove('active')">
+        <div class="qr-modal-content">
+            <button class="qr-modal-close" onclick="document.getElementById('qrModal').classList.remove('active')">&times;</button>
+            <h3>Share Yonoo</h3>
+            <div class="qr-modal-qr" id="qrCodeContainer">
+                <!-- QR code will be generated here -->
+            </div>
+            <p style="margin-bottom: 16px; color: var(--text-secondary); font-size: 14px;">Scan to visit yonoo.ai</p>
+            <div class="qr-modal-actions">
+                <button onclick="navigator.clipboard.writeText('https://yonoo.ai');this.innerHTML='<span class=\'material-icons\'>check</span>Copied!'">
+                    <span class="material-icons">content_copy</span>
+                    Copy Link
+                </button>
+                <button onclick="navigator.share && navigator.share({title:'Yonoo AI',text:'7 frontier AIs, 1 smart router',url:'https://yonoo.ai'})">
+                    <span class="material-icons">share</span>
+                    Share
+                </button>
             </div>
         </div>
     </div>

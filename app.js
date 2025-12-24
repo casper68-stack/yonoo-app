@@ -525,6 +525,26 @@ if (themeToggle) {
     });
 }
 
+// QR Share button functionality
+const shareQrBtn = document.getElementById('shareQrBtn');
+const qrModal = document.getElementById('qrModal');
+const qrCodeContainer = document.getElementById('qrCodeContainer');
+
+if (shareQrBtn && qrModal) {
+    shareQrBtn.addEventListener('click', () => {
+        // Generate simple SVG QR code for yonoo.ai
+        if (!qrCodeContainer.querySelector('img')) {
+            const qrImg = document.createElement('img');
+            qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://yonoo.ai';
+            qrImg.alt = 'Yonoo QR Code';
+            qrImg.style.width = '180px';
+            qrImg.style.height = '180px';
+            qrCodeContainer.appendChild(qrImg);
+        }
+        qrModal.classList.add('active');
+    });
+}
+
 // Mobile hamburger menu functionality
 const hamburgerToggle = document.getElementById('hamburgerToggle');
 const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
@@ -538,16 +558,16 @@ if (hamburgerToggle && mobileMenuDropdown) {
         mobileMenuDropdown.classList.toggle('open');
     });
     
-    // Update mobile theme toggle text based on current theme
+    // Update mobile theme toggle text based on current theme (light is default)
     function updateMobileThemeButton() {
-        const currentTheme = localStorage.getItem('yonoo-theme') || 'dark';
+        const currentTheme = localStorage.getItem('yonoo-theme') || 'light';
         if (mobileThemeIcon && mobileThemeText) {
-            if (currentTheme === 'dark') {
-                mobileThemeIcon.textContent = 'light_mode';
-                mobileThemeText.textContent = 'Light Mode';
-            } else {
+            if (currentTheme === 'light') {
                 mobileThemeIcon.textContent = 'dark_mode';
                 mobileThemeText.textContent = 'Dark Mode';
+            } else {
+                mobileThemeIcon.textContent = 'light_mode';
+                mobileThemeText.textContent = 'Light Mode';
             }
         }
     }
