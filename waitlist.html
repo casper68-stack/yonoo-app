@@ -1,7 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Early Access - Join Yonoo's First Users</title>
     
@@ -34,6 +40,21 @@
             --yonoo-cyan: #30F6FF;
             --yonoo-violet: #A45CFF;
             --yonoo-pink: #FF4DED;
+        }
+        
+        [data-theme="light"] {
+            --yonoo-deep-black: #F5F7FA;
+            --yonoo-midnight: #E8ECF0;
+            --yonoo-card: #FFFFFF;
+            --yonoo-elevated: #F0F2F5;
+            --yonoo-white: #111827;
+            --yonoo-mist: #4B5563;
+            --yonoo-mint: #16A34A;
+            --yonoo-lime: #16A34A;
+            --yonoo-sky: #0EA5E9;
+            --yonoo-cyan: #0EA5E9;
+            --yonoo-violet: #8B5CF6;
+            --yonoo-pink: #EC4899;
         }
 
         * {

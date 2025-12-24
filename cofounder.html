@@ -1,7 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('yonoo-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Co-Founder Opportunity - Yonoo</title>
   <meta name="description" content="Join Yonoo as Co-Founder. Build the future of AI accessibility together.">
@@ -31,6 +37,24 @@
       --text-muted: #6B6B85;
       --border: rgba(255,255,255,0.1);
     }
+    
+    [data-theme="light"] {
+      --bg: #F5F7FA;
+      --bg-alt: #E8ECF0;
+      --bg-dark: #D8DFE6;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F0F2F5;
+      --neon-lime: #16A34A;
+      --neon-cyan: #0EA5E9;
+      --neon-violet: #8B5CF6;
+      --neon-pink: #EC4899;
+      --accent: #16A34A;
+      --accent-glow: rgba(22, 163, 74, 0.3);
+      --text: #111827;
+      --text-muted: #4B5563;
+      --border: rgba(0,0,0,0.08);
+    }
+    
     html {
       scroll-behavior: smooth;
     }
