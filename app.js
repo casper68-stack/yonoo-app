@@ -468,6 +468,7 @@ const COMPOSER_MODES = {
     default: { label: 'Default', icon: 'chat', description: 'Auto-routes to best AI' },
     upload: { label: 'Add photos & files', icon: 'attach_file', description: 'Upload images, PDFs, documents' },
     image: { label: 'Create image', icon: 'image', description: 'Generate images with DALL-E' },
+    video: { label: 'Create video', icon: 'videocam', description: 'Generate videos with Sora' },
     deep_research: { label: 'Deep research', icon: 'science', description: 'In-depth analysis with sources' },
     shopping: { label: 'Shopping research', icon: 'shopping_cart', description: 'Find and compare products' },
     agent: { label: 'Agent mode', icon: 'smart_toy', description: 'Multi-step task planning' },
