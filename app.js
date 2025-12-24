@@ -311,6 +311,8 @@ const MODEL_LABELS = {
   "openai-gpt-5.2": "GPT-5.2 · OpenAI",
   "openai-gpt-5.2-pro": "GPT-5.2 Pro · OpenAI",
   "openai-gpt-5.2-instant": "GPT-5.2 Instant · OpenAI",
+  "openai-dalle-3": "DALL-E 3 · OpenAI",
+  "openai-sora": "Sora · OpenAI",
   "anthropic-claude-4.5-sonnet": "Claude 4.5 Sonnet · Anthropic",
   "google-gemini-2.5-flash": "Gemini 2.5 Flash · Google",
   "xai-grok-3": "Grok 3 · xAI",
@@ -1020,8 +1022,29 @@ async function sendMessage() {
         console.log('🔍 DEBUG: Response type:', data.type, 'Model:', data.model, 'ModelId:', data.modelId, 'Mode:', data.modeUsed || data.mode);
         const assistantMsgId = generateMessageId();
         
+        // Handle video responses
+        if (data.type === 'video' && (data.videoUrl || data.videoId)) {
+            const videoContent = `[Video: ${data.promptUsed || 'Generated Video'}]`;
+            conversationHistory.push({ 
+                role: 'assistant', 
+                content: videoContent, 
+                model: data.model, 
+                modelId: 'openai-sora',
+                type: 'video',
+                videoUrl: data.videoUrl,
+                videoId: data.videoId,
+                modeUsed: data.mode,
+                id: assistantMsgId 
+            });
+            addVideoMessage(data.videoUrl, data.videoId, data.model, data.promptUsed, data.duration, assistantMsgId);
+            
+            // Track video usage (counts as image usage)
+            if (!isLoggedIn()) {
+                VisitorTracker.trackImage();
+            }
+        }
         // Handle image responses
-        if (data.type === 'image' && data.imageUrl) {
+        else if (data.type === 'image' && data.imageUrl) {
             const imageContent = `![Generated Image](${data.imageUrl})`;
             conversationHistory.push({ 
                 role: 'assistant', 
@@ -1251,6 +1274,99 @@ function addImageMessage(imageUrl, modelName, promptUsed, modeUsed, messageId) {
     chatContainer.scrollTop = chatContainer.scrollHeight;
     
     // Update has-chat state whenever an image is added
+    updateHasChatClass();
+}
+
+function addVideoMessage(videoUrl, videoId, modelName, promptUsed, duration, messageId) {
+    const msgId = messageId || generateMessageId();
+    
+    if (document.querySelector(`[data-message-id="${msgId}"]`)) {
+        return;
+    }
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'message assistant';
+    messageDiv.setAttribute('data-message-id', msgId);
+    
+    const wrapperDiv = document.createElement('div');
+    wrapperDiv.className = 'message-wrapper';
+    
+    // Video container
+    const videoContainer = document.createElement('div');
+    videoContainer.className = 'video-message-container';
+    videoContainer.style.cssText = 'max-width: 640px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(48, 246, 255, 0.3); background: #0A0A1A;';
+    
+    if (videoUrl) {
+        const video = document.createElement('video');
+        video.src = videoUrl;
+        video.controls = true;
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.style.cssText = 'width: 100%; height: auto; display: block;';
+        video.setAttribute('playsinline', '');
+        videoContainer.appendChild(video);
+    } else {
+        // Video not yet available - show placeholder
+        const placeholder = document.createElement('div');
+        placeholder.style.cssText = 'padding: 40px; text-align: center; color: var(--text-secondary);';
+        placeholder.innerHTML = `
+            <span class="material-icons" style="font-size: 48px; color: var(--neon-cyan);">movie</span>
+            <p style="margin-top: 12px;">Video generated! ID: ${videoId}</p>
+            <p style="font-size: 12px; opacity: 0.7;">Duration: ${duration || 8} seconds</p>
+        `;
+        videoContainer.appendChild(placeholder);
+    }
+    
+    wrapperDiv.appendChild(videoContainer);
+    
+    // Video actions
+    const videoActions = document.createElement('div');
+    videoActions.style.cssText = 'display: flex; gap: 8px; margin-top: 8px;';
+    
+    if (videoUrl) {
+        const downloadBtn = document.createElement('a');
+        downloadBtn.href = videoUrl;
+        downloadBtn.target = '_blank';
+        downloadBtn.rel = 'noopener noreferrer';
+        downloadBtn.className = 'attribution-badge model-badge';
+        downloadBtn.style.cssText = 'text-decoration: none; cursor: pointer;';
+        downloadBtn.innerHTML = '<span class="material-icons" style="font-size: 12px;">download</span> Download';
+        videoActions.appendChild(downloadBtn);
+        
+        const openBtn = document.createElement('a');
+        openBtn.href = videoUrl;
+        openBtn.target = '_blank';
+        openBtn.rel = 'noopener noreferrer';
+        openBtn.className = 'attribution-badge mode-badge';
+        openBtn.style.cssText = 'text-decoration: none; cursor: pointer;';
+        openBtn.innerHTML = '<span class="material-icons" style="font-size: 12px;">open_in_new</span> Open';
+        videoActions.appendChild(openBtn);
+    }
+    
+    wrapperDiv.appendChild(videoActions);
+    
+    // Attribution
+    const attributionDiv = document.createElement('div');
+    attributionDiv.className = 'message-attribution';
+    
+    const modelBadge = document.createElement('span');
+    modelBadge.className = 'attribution-badge model-badge';
+    modelBadge.innerHTML = '<span class="material-icons" style="font-size: 12px;">videocam</span>Sora';
+    attributionDiv.appendChild(modelBadge);
+    
+    const modeBadge = document.createElement('span');
+    modeBadge.className = 'attribution-badge mode-badge';
+    modeBadge.innerHTML = '<span class="material-icons" style="font-size: 12px;">movie</span>Create Video';
+    attributionDiv.appendChild(modeBadge);
+    
+    wrapperDiv.appendChild(attributionDiv);
+    messageDiv.appendChild(wrapperDiv);
+    chatContainer.appendChild(messageDiv);
+    
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    
+    // Update has-chat state whenever a video is added
     updateHasChatClass();
 }
 
@@ -1955,8 +2071,13 @@ function loadChatById(chatId) {
     clearChatContainer();
     
     conversationHistory.forEach(msg => {
+        // Check if this is a video message
+        if (msg.type === 'video' && (msg.videoUrl || msg.videoId)) {
+            const modelLabel = msg.model || (msg.modelId && MODEL_LABELS[msg.modelId]) || 'Sora';
+            addVideoMessage(msg.videoUrl, msg.videoId, modelLabel, msg.content, msg.duration, msg.id);
+        }
         // Check if this is an image message
-        if (msg.type === 'image' && msg.imageUrl) {
+        else if (msg.type === 'image' && msg.imageUrl) {
             // Use stored model label, or modelId to look up label, or fallback to 'DALL-E 3'
             const modelLabel = msg.model || (msg.modelId && MODEL_LABELS[msg.modelId]) || 'DALL-E 3';
             addImageMessage(msg.imageUrl, modelLabel, msg.content, msg.modeUsed, msg.id);

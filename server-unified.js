@@ -65,6 +65,62 @@ function getOpenAIClient() {
   return openaiClient;
 }
 
+/**
+ * Smart Video Intent Detection using GPT-4o-mini
+ * Returns true if the message is requesting video generation
+ */
+async function detectVideoIntent(message, conversationHistory = []) {
+  const openai = getOpenAIClient();
+  
+  console.log(`🎬 Video intent check: "${message.substring(0, 50)}..."`);
+  
+  try {
+    const response = await openai.chat.completions.create({
+      model: 'gpt-4o-mini',
+      messages: [
+        {
+          role: 'system',
+          content: `You are an intent classifier. Determine if the user wants to GENERATE/CREATE a VIDEO.
+
+Return "YES" if:
+- They explicitly want to CREATE, GENERATE, or MAKE a video/clip/animation/movie
+- Keywords like "video of", "animate", "create a video", "make a video", "generate video"
+- They want to see motion/movement of a scene
+- They mention video-specific terms like "4 seconds", "8 seconds", "clip"
+
+Return "NO" if they:
+- Want an IMAGE/picture/photo (not video)
+- Ask questions about videos
+- Want to edit existing video
+- Discuss video concepts without requesting generation
+
+Examples:
+"create a video of a cat playing" → YES
+"generate a 8 second video of waves" → YES
+"animate a sunset scene" → YES
+"make me a video clip of dancing robots" → YES
+"draw me a picture of a cat" → NO (image, not video)
+"create an image of a sunset" → NO (image, not video)
+"what is a video codec" → NO
+"how to edit videos" → NO
+
+Reply with only YES or NO.`
+        },
+        { role: 'user', content: message }
+      ],
+      max_tokens: 3,
+      temperature: 0
+    });
+    
+    const answer = response.choices[0]?.message?.content?.trim().toUpperCase();
+    console.log(`🎬 Video intent result: ${answer}`);
+    return answer === 'YES';
+  } catch (error) {
+    console.error('Video intent detection failed:', error.message);
+    return false;
+  }
+}
+
 async function detectImageIntent(message, conversationHistory = []) {
   const openai = getOpenAIClient();
   
@@ -1656,6 +1712,50 @@ app.get('/api/diagnostics', async (req, res) => {
   }
 });
 
+// Video streaming proxy endpoint for Sora videos
+// This endpoint proxies the video content from OpenAI so the frontend can play it
+app.get('/api/video/stream/:videoId', async (req, res) => {
+  const { videoId } = req.params;
+  
+  if (!videoId) {
+    return res.status(400).json({ error: 'Video ID required' });
+  }
+  
+  try {
+    console.log(`🎬 Streaming video: ${videoId}`);
+    
+    // Get the video content from OpenAI
+    const videoResponse = await openai.videos.downloadContent(videoId);
+    
+    // Set appropriate headers for video streaming
+    res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    
+    // Check if the response is a readable stream
+    if (videoResponse && typeof videoResponse.pipe === 'function') {
+      // Pipe the stream directly to the response
+      videoResponse.pipe(res);
+    } else if (videoResponse && videoResponse.body && typeof videoResponse.body.pipe === 'function') {
+      // Response wrapper with body stream
+      videoResponse.body.pipe(res);
+    } else if (videoResponse instanceof ArrayBuffer || Buffer.isBuffer(videoResponse)) {
+      // Raw bytes
+      res.send(Buffer.from(videoResponse));
+    } else {
+      // Try to read as blob/arraybuffer
+      const blob = await videoResponse.blob();
+      const arrayBuffer = await blob.arrayBuffer();
+      res.send(Buffer.from(arrayBuffer));
+    }
+  } catch (error) {
+    console.error('🎬 Video stream error:', error.message);
+    res.status(500).json({ 
+      error: 'Failed to stream video',
+      message: error.message 
+    });
+  }
+});
+
 // Ping test endpoint for individual providers
 app.post('/api/diagnostics/ping', async (req, res) => {
   const { provider } = req.body;
@@ -2876,11 +2976,95 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
       }
     }
     
-    // 3. Handle explicit image mode OR auto-detected image intent
+    // 3a. Handle explicit video mode OR auto-detected video intent (Sora)
+    const isExplicitVideoMode = composerMode === 'video';
+    const isAutoVideoIntent = composerMode === 'default' && await detectVideoIntent(message, conversationHistory);
+    
+    if (isExplicitVideoMode || isAutoVideoIntent) {
+      console.log(isExplicitVideoMode ? '🎬 Explicit video mode selected' : '🎬 Video intent detected by LLM classifier');
+      const limits = getLimitsForTier(tier);
+      // Use image quota for videos too (or create separate video quota later)
+      const usage = user.id ? await getOrCreateUsage(user.id) : { images_generated: 0 };
+      
+      // Videos use 3x image quota (they're more expensive)
+      const videoCredits = 3;
+      if (usage.images_generated + videoCredits <= (limits.imagesPerWeek || 3)) {
+        try {
+          // Create Sora video job
+          console.log('🎬 Creating Sora video job...');
+          const videoJob = await openai.videos.create({
+            model: 'sora-2',
+            prompt: message,
+            seconds: '8',
+            size: '1280x720'
+          });
+          
+          console.log(`🎬 Sora job created: ${videoJob.id}, status: ${videoJob.status}`);
+          
+          // Poll for completion (max 3 minutes)
+          let videoResult = videoJob;
+          let attempts = 0;
+          const maxAttempts = 36; // 36 * 5 seconds = 180 seconds = 3 minutes
+          
+          while (videoResult.status !== 'completed' && videoResult.status !== 'failed' && attempts < maxAttempts) {
+            await new Promise(resolve => setTimeout(resolve, 5000)); // Wait 5 seconds
+            videoResult = await openai.videos.retrieve(videoJob.id);
+            attempts++;
+            console.log(`🎬 Sora job ${videoJob.id}: ${videoResult.status} (${videoResult.progress || 0}%) - attempt ${attempts}`);
+          }
+          
+          if (videoResult.status === 'completed') {
+            console.log('🎬 Sora job completed:', JSON.stringify(videoResult, null, 2));
+            
+            // Create a proxy URL that serves the video through our server
+            // This avoids exposing the OpenAI API directly to the frontend
+            const videoProxyUrl = `/api/video/stream/${videoJob.id}`;
+            
+            if (user.id) {
+              await incrementUsage(user.id, { messages: 0, tokens: 0, images: videoCredits });
+            }
+            const updatedUsage = user.id ? await getOrCreateUsage(user.id) : { images_generated: videoCredits };
+            const imagesRemaining = Math.max(0, (limits.imagesPerWeek || 3) - updatedUsage.images_generated);
+            
+            console.log(`✅ Video generated successfully for ${user.email || 'anonymous'}, proxy URL: ${videoProxyUrl}`);
+            
+            return res.json({
+              type: 'video',
+              provider: 'openai',
+              model: 'Sora',
+              mode: isExplicitVideoMode ? 'video' : 'auto_detected',
+              videoId: videoJob.id,
+              videoUrl: videoProxyUrl,
+              promptUsed: message,
+              duration: videoResult.seconds,
+              size: videoResult.size,
+              tier: tier,
+              imagesRemaining: imagesRemaining,
+              messagesRemaining: user.id ? await getMessagesRemaining(user.id, tier) : null
+            });
+          } else {
+            throw new Error(`Video generation failed: ${videoResult.error?.message || 'Unknown error'}`);
+          }
+        } catch (videoError) {
+          console.error('Video generation failed:', videoError.message);
+          // Fall through to text response
+        }
+      } else {
+        return res.status(403).json({
+          type: 'error',
+          error: 'video_limit_reached',
+          message: `Videos use 3 image credits. You don't have enough remaining. Upgrade for more!`,
+          tier: tier,
+          imagesRemaining: Math.max(0, (limits.imagesPerWeek || 3) - usage.images_generated)
+        });
+      }
+    }
+    
+    // 3b. Handle explicit image mode OR auto-detected image intent
     // Image requests bypass message quota and only use image quota
     const isExplicitImageMode = composerMode === 'image';
     // Auto-detect image intent for ALL users (logged in or anonymous) when no explicit mode is set
-    const isAutoImageIntent = composerMode === 'default' && await detectImageIntent(message, conversationHistory);
+    const isAutoImageIntent = composerMode === 'default' && !isAutoVideoIntent && await detectImageIntent(message, conversationHistory);
     
     if (isExplicitImageMode || isAutoImageIntent) {
       console.log(isExplicitImageMode ? '🎨 Explicit image mode selected' : '🎨 Image intent detected by LLM classifier');
