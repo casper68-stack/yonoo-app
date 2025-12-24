@@ -57,3 +57,32 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 - `STRIPE_SECRET_KEY`
 - `STRIPE_WEBHOOK_SECRET`
 - `DATABASE_URL`
+
+## Tomorrow's Tasks (December 25, 2024)
+
+### 1. CI Page
+- Continue building the CI (Corporate Identity) page
+
+### 2. Investor Pitch - FOMO Strategy
+- **The Ask:** 1 million EUR (not 100k)
+- **Structure:** 5x 100k tranches OR 2x 250k tranches
+- **No equity % mentioned** - keeps it open/intriguing
+- **Psychological angle:** Make it feel oversubscribed, create scarcity
+- **Goal:** Investors should feel they might miss out
+
+### 3. Student Gamification - Viral Growth Strategy
+- Create a "Yonoo game" or viral mechanic for university students
+- Think Facebook's university launch strategy - exclusive, FOMO-driven
+- **Goal:** Make Yonoo "the talk of the town" on campuses
+- Grapevine effect - students talking to students
+- Could include: challenges, referral competitions, exclusive features for students
+
+### 4. Mobile UI Feedback
+- Get feedback from Korina on the new ChatGPT-style mobile layout:
+  - LEFT hamburger → slide-out sidebar (New Chat, tasks, history, files)
+  - RIGHT hamburger → settings dropdown (Pricing, Manifesto, QR, Theme)
+
+### Strategic Notes
+- Create FOMO on all sides: investors, users, sponsors
+- Multi-channel approach: platform attracts users AND sponsors
+- Made in Germany positioning
