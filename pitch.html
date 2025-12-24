@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script>
     (function() {
-      const savedTheme = localStorage.getItem('yonoo-theme') || 'light';
+      const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
       document.documentElement.setAttribute('data-theme', savedTheme);
     })();
   </script>
@@ -815,7 +815,7 @@
       const currentTheme = document.documentElement.getAttribute('data-theme');
       const newTheme = currentTheme === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('yonoo-theme', newTheme);
+      localStorage.setItem('yonoo-theme-v2', newTheme);
     });
   </script>
 </body>

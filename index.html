@@ -335,7 +335,7 @@
     </style>
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('yonoo-theme') || 'light';
+            const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
@@ -773,7 +773,7 @@
             
             // Update theme button label
             function updateMobileThemeBtn() {
-                const theme = localStorage.getItem('yonoo-theme') || 'light';
+                const theme = localStorage.getItem('yonoo-theme-v2') || 'light';
                 const label = mobileThemeBtn?.querySelector('.theme-label');
                 if (label) {
                     label.textContent = theme === 'light' ? 'Dark Mode' : 'Light Mode';
@@ -787,7 +787,7 @@
                     const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
                     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
                     document.documentElement.setAttribute('data-theme', newTheme);
-                    localStorage.setItem('yonoo-theme', newTheme);
+                    localStorage.setItem('yonoo-theme-v2', newTheme);
                     updateMobileThemeBtn();
                     mobileDropdown.classList.remove('open');
                 });

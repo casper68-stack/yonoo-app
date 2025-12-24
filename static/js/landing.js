@@ -1222,7 +1222,7 @@ function initThemeToggle() {
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         
         html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('yonoo-theme', newTheme);
+        localStorage.setItem('yonoo-theme-v2', newTheme);
     });
 }
 

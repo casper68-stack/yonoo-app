@@ -521,7 +521,7 @@ if (themeToggle) {
             document.documentElement.removeAttribute('data-theme');
         }
         
-        localStorage.setItem('yonoo-theme', newTheme);
+        localStorage.setItem('yonoo-theme-v2', newTheme);
     });
 }
 
@@ -560,7 +560,7 @@ if (hamburgerToggle && mobileMenuDropdown) {
     
     // Update mobile theme toggle text based on current theme (light is default)
     function updateMobileThemeButton() {
-        const currentTheme = localStorage.getItem('yonoo-theme') || 'light';
+        const currentTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
         if (mobileThemeIcon && mobileThemeText) {
             if (currentTheme === 'light') {
                 mobileThemeIcon.textContent = 'dark_mode';
@@ -585,7 +585,7 @@ if (hamburgerToggle && mobileMenuDropdown) {
                 document.documentElement.removeAttribute('data-theme');
             }
             
-            localStorage.setItem('yonoo-theme', newTheme);
+            localStorage.setItem('yonoo-theme-v2', newTheme);
             updateMobileThemeButton();
             mobileMenuDropdown.classList.remove('open');
         });

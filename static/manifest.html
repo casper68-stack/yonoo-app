@@ -17,7 +17,7 @@
     
     <script>
       (function() {
-        const savedTheme = localStorage.getItem('yonoo-theme') || 'light';
+        const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
       })();
     </script>
@@ -483,7 +483,7 @@
         const currentTheme = html.getAttribute('data-theme') || 'dark';
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('yonoo-theme', newTheme);
+        localStorage.setItem('yonoo-theme-v2', newTheme);
       });
     </script>
 </body>
