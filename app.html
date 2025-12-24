@@ -1261,23 +1261,14 @@
         }
         
         @media (max-width: 600px) {
-            html, body {
-                overflow-x: hidden !important;
-                width: 100vw !important;
-                max-width: 100vw !important;
-            }
-            .app-container,
-            .main-area,
-            .chat-container,
             .chat-messages {
-                overflow-x: hidden !important;
-                max-width: 100vw !important;
+                padding: 12px !important;
             }
             .message {
-                max-width: calc(100vw - 24px) !important;
+                max-width: 100% !important;
             }
             .message-wrapper {
-                max-width: 85% !important;
+                max-width: 80% !important;
                 word-wrap: break-word;
                 overflow-wrap: break-word;
             }
@@ -1286,8 +1277,12 @@
                 word-wrap: break-word;
                 overflow-wrap: break-word;
             }
-            .message.user .message-content {
-                max-width: 100% !important;
+            .message.user {
+                margin-right: 0 !important;
+                padding-right: 0 !important;
+            }
+            .message.user .message-wrapper {
+                max-width: 80% !important;
             }
             .welcome-message {
                 padding: 60px 24px 24px;
@@ -2212,12 +2207,10 @@
             
             .chat-messages {
                 padding: 12px !important;
-                overflow-x: hidden !important;
             }
             
             .message {
                 max-width: 100% !important;
-                margin-right: 12px !important;
             }
             
             .message.user {
@@ -2225,9 +2218,12 @@
                 margin-right: 0 !important;
             }
             
-            .message.user .message-content {
-                max-width: calc(100vw - 50px) !important;
-                word-break: break-word !important;
+            .message-wrapper {
+                max-width: 80% !important;
+            }
+            
+            .message.user .message-wrapper {
+                max-width: 80% !important;
             }
 
             .task-btn {
