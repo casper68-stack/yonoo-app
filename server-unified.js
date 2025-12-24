@@ -2879,7 +2879,8 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
     // 3. Handle explicit image mode OR auto-detected image intent
     // Image requests bypass message quota and only use image quota
     const isExplicitImageMode = composerMode === 'image';
-    const isAutoImageIntent = composerMode === 'default' && user.id && await detectImageIntent(message, conversationHistory);
+    // Auto-detect image intent for ALL users (logged in or anonymous) when no explicit mode is set
+    const isAutoImageIntent = composerMode === 'default' && await detectImageIntent(message, conversationHistory);
     
     if (isExplicitImageMode || isAutoImageIntent) {
       console.log(isExplicitImageMode ? '🎨 Explicit image mode selected' : '🎨 Image intent detected by LLM classifier');
