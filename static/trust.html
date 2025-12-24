@@ -1,7 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trust & Safety - Yonoo AI</title>
     
@@ -28,6 +34,20 @@
             --yonoo-mist: #6B6B85;
             --yonoo-dark-grey: #1A1830;
             --pure-white: #F5F8FF;
+        }
+        
+        [data-theme="light"] {
+            --yonoo-black: #F5F7FA;
+            --yonoo-midnight: #E8ECF0;
+            --yonoo-card: #FFFFFF;
+            --yonoo-elevated: #F0F2F5;
+            --yonoo-mint: #16A34A;
+            --yonoo-lime: #16A34A;
+            --yonoo-cyan: #0EA5E9;
+            --yonoo-violet: #8B5CF6;
+            --yonoo-mist: #4B5563;
+            --yonoo-dark-grey: #E5E7EB;
+            --pure-white: #111827;
         }
 
         * {
