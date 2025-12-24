@@ -2975,7 +2975,9 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
       
       // Videos use 3x image quota (they're more expensive)
       const videoCredits = 3;
-      if (usage.images_generated + videoCredits <= (limits.imagesPerWeek || 3)) {
+      // Test admins and pro tier get unlimited - skip the check
+      const hasUnlimitedCredits = isTestAdmin || tier === 'pro' || (limits.imagesPerWeek === -1);
+      if (hasUnlimitedCredits || usage.images_generated + videoCredits <= (limits.imagesPerWeek || 3)) {
         try {
           // Create Sora video job
           console.log('🎬 Creating Sora video job...');
