@@ -1341,17 +1341,24 @@
                 display: flex !important;
                 align-items: center;
                 justify-content: center;
-                width: 40px;
-                height: 40px;
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+                min-height: 44px;
                 background: transparent;
                 border: none;
                 color: var(--text-primary);
                 cursor: pointer;
                 border-radius: 8px;
                 flex-shrink: 0;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+                z-index: 10;
+                position: relative;
             }
             .mobile-sidebar-toggle .material-icons {
                 font-size: 24px;
+                pointer-events: none;
             }
             
             /* Logo - after left hamburger */
@@ -1377,17 +1384,24 @@
                 display: flex !important;
                 align-items: center;
                 justify-content: center;
-                width: 40px;
-                height: 40px;
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+                min-height: 44px;
                 background: transparent;
                 border: none;
                 color: var(--text-primary);
                 cursor: pointer;
                 border-radius: 8px;
                 flex-shrink: 0;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+                z-index: 10;
+                position: relative;
             }
             .hamburger-toggle .material-icons {
                 font-size: 24px;
+                pointer-events: none;
             }
             
             /* Settings dropdown (right side) */
@@ -3548,7 +3562,14 @@
             const sidebar = document.getElementById('sidebar');
             const sidebarOverlay = document.getElementById('sidebarOverlay');
             
+            console.log('Mobile elements found:', {
+                mobileSidebarToggle: !!mobileSidebarToggle,
+                sidebar: !!sidebar,
+                sidebarOverlay: !!sidebarOverlay
+            });
+            
             function openSidebar() {
+                console.log('Opening sidebar');
                 sidebar.classList.add('open');
                 sidebarOverlay.classList.add('open');
                 document.body.classList.add('sidebar-open');
@@ -3556,6 +3577,7 @@
             
             function closeSidebar() {
                 if (sidebar && sidebar.classList.contains('open')) {
+                    console.log('Closing sidebar');
                     sidebar.classList.remove('open');
                     sidebarOverlay.classList.remove('open');
                     document.body.classList.remove('sidebar-open');
@@ -3563,35 +3585,50 @@
             }
             
             if (mobileSidebarToggle && sidebar && sidebarOverlay) {
-                mobileSidebarToggle.addEventListener('click', (e) => {
+                // Use both click and touchend for iOS compatibility
+                const handleSidebarToggle = (e) => {
+                    e.preventDefault();
                     e.stopPropagation();
+                    console.log('LEFT hamburger tapped');
                     if (sidebar.classList.contains('open')) {
                         closeSidebar();
                     } else {
                         openSidebar();
-                        // Close settings dropdown if open
                         const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
                         if (mobileMenuDropdown) mobileMenuDropdown.classList.remove('open');
                     }
-                });
+                };
+                mobileSidebarToggle.addEventListener('click', handleSidebarToggle);
+                mobileSidebarToggle.addEventListener('touchend', handleSidebarToggle);
                 
                 // Close sidebar when clicking overlay
                 sidebarOverlay.addEventListener('click', closeSidebar);
+                sidebarOverlay.addEventListener('touchend', closeSidebar);
+            } else {
+                console.error('Mobile sidebar elements not found!');
             }
             
             // === SETTINGS DROPDOWN TOGGLE (RIGHT hamburger) ===
             const hamburgerToggle = document.getElementById('hamburgerToggle');
             const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
             
+            console.log('Settings menu elements found:', {
+                hamburgerToggle: !!hamburgerToggle,
+                mobileMenuDropdown: !!mobileMenuDropdown
+            });
+            
             if (hamburgerToggle && mobileMenuDropdown) {
-                hamburgerToggle.addEventListener('click', (e) => {
+                const handleSettingsToggle = (e) => {
+                    e.preventDefault();
                     e.stopPropagation();
+                    console.log('RIGHT hamburger tapped');
                     mobileMenuDropdown.classList.toggle('open');
-                    // Close sidebar if open
                     if (sidebar && sidebar.classList.contains('open')) {
                         closeSidebar();
                     }
-                });
+                };
+                hamburgerToggle.addEventListener('click', handleSettingsToggle);
+                hamburgerToggle.addEventListener('touchend', handleSettingsToggle);
                 
                 // Close menu when clicking outside
                 document.addEventListener('click', (e) => {
@@ -3599,6 +3636,8 @@
                         mobileMenuDropdown.classList.remove('open');
                     }
                 });
+            } else {
+                console.error('Settings menu elements not found!');
             }
         });
     </script>
