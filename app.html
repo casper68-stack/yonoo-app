@@ -82,9 +82,6 @@
             margin: 0;
             padding: 0;
             height: 100%;
-            overflow: hidden;
-            overflow-x: hidden;
-            max-width: 100vw;
         }
         
         *, *::before, *::after {
@@ -3513,6 +3510,24 @@
             
             if (!localStorage.getItem('yonoo_onboarding_seen')) {
                 setTimeout(showOnboarding, 500);
+            }
+            
+            // Mobile hamburger menu toggle
+            const hamburgerToggle = document.getElementById('hamburgerToggle');
+            const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
+            
+            if (hamburgerToggle && mobileMenuDropdown) {
+                hamburgerToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mobileMenuDropdown.classList.toggle('open');
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!hamburgerToggle.contains(e.target) && !mobileMenuDropdown.contains(e.target)) {
+                        mobileMenuDropdown.classList.remove('open');
+                    }
+                });
             }
         });
     </script>
