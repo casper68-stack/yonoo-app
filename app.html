@@ -1258,81 +1258,89 @@
         }
         
         @media (max-width: 600px) {
-            .chat-messages {
-                padding: 12px !important;
+            /* === MOBILE LAYOUT RESET === */
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
             }
-            .message {
-                max-width: 100% !important;
-            }
-            .message-wrapper {
-                max-width: 80% !important;
-                word-wrap: break-word;
-                overflow-wrap: break-word;
-            }
-            .message-content {
-                max-width: 100% !important;
-                word-wrap: break-word;
-                overflow-wrap: break-word;
-            }
-            .message.user {
-                margin-right: 0 !important;
-                padding-right: 0 !important;
-            }
-            .message.user .message-wrapper {
-                max-width: 80% !important;
-            }
-            .welcome-message {
-                padding: 60px 24px 24px;
-                display: flex;
+            
+            .app-container {
                 flex-direction: column;
+                overflow: hidden;
+            }
+            
+            /* === MOBILE HEADER === */
+            .top-bar {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                padding: 8px 12px !important;
+                gap: 8px !important;
+                position: relative !important;
+                width: 100% !important;
+                flex-wrap: nowrap !important;
+            }
+            
+            /* Hide everything except hamburger, logo, and user menu on mobile header */
+            .top-bar .back-btn,
+            .top-bar .sidebar-toggle,
+            .top-bar .task-tiles,
+            .top-bar .nav-links,
+            .top-bar .qr-share-btn,
+            .top-bar .header-ai-strip,
+            .top-bar .theme-toggle,
+            .top-bar .login-btn {
+                display: none !important;
+            }
+            
+            /* Hamburger button - FIRST element */
+            .hamburger-toggle {
+                display: flex !important;
                 align-items: center;
                 justify-content: center;
-                min-height: 40vh;
+                width: 40px;
+                height: 40px;
+                background: transparent;
+                border: none;
+                color: var(--text-primary);
+                cursor: pointer;
+                border-radius: 8px;
+                flex-shrink: 0;
             }
-            .welcome-message h2 {
+            .hamburger-toggle .material-icons {
                 font-size: 24px;
-                margin-bottom: 8px;
             }
-            .welcome-subtitle {
-                font-size: 14px;
-                margin-bottom: 0;
+            
+            /* Logo - SECOND element */
+            .mobile-header-logo {
+                display: flex !important;
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 20px;
+                font-weight: 700;
+                color: var(--text-primary);
+                align-items: center;
+                flex: 1;
+                margin-left: 4px;
             }
-            .ai-models-grid {
-                display: none;
+            
+            /* User menu - push to RIGHT */
+            .top-bar .user-controls {
+                margin-left: auto !important;
+                flex-shrink: 0;
             }
-            .welcome-limits {
-                display: none;
-            }
-            .welcome-cta {
-                display: none;
-            }
-            /* Hide nav links on mobile - they go in hamburger dropdown */
-            .nav-links {
-                display: none !important;
-            }
-            .top-bar {
-                justify-content: space-between;
-                padding: 8px 12px;
-            }
-            /* Hide theme toggle on mobile - goes in hamburger */
-            .theme-toggle {
-                display: none;
-            }
-            /* Ultra-minimal mobile header */
-            .top-bar .task-tiles {
-                display: none !important;
-            }
-            /* Mobile hamburger dropdown */
+            
+            /* Mobile dropdown menu */
             .mobile-menu-dropdown {
                 display: block;
                 position: absolute;
                 top: 100%;
+                left: 12px;
                 right: 12px;
                 background: var(--bg-secondary);
                 border: 1px solid var(--border-subtle);
                 border-radius: 12px;
                 padding: 8px 0;
-                min-width: 200px;
                 box-shadow: 0 8px 32px rgba(0,0,0,0.4);
                 z-index: 200;
                 opacity: 0;
@@ -1359,11 +1367,6 @@
                 width: 100%;
                 text-align: left;
                 cursor: pointer;
-                transition: background 0.2s ease;
-            }
-            .mobile-menu-dropdown a:hover,
-            .mobile-menu-dropdown button:hover {
-                background: rgba(155, 255, 94, 0.1);
             }
             .mobile-menu-dropdown .material-icons {
                 font-size: 20px;
@@ -1374,59 +1377,54 @@
                 background: var(--border-subtle);
                 margin: 8px 0;
             }
-            /* Hamburger button styling - position on LEFT */
-            .hamburger-toggle {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 40px;
-                height: 40px;
-                background: transparent;
-                border: none;
-                color: var(--text-primary);
-                cursor: pointer;
-                border-radius: 8px;
-                transition: background 0.2s ease;
-                order: -2;
-            }
-            .hamburger-toggle:hover {
-                background: rgba(255,255,255,0.08);
-            }
-            .hamburger-toggle .material-icons {
-                font-size: 24px;
+            
+            /* === MOBILE CHAT AREA === */
+            .chat-messages {
+                padding: 12px !important;
+                overflow-x: hidden !important;
+                width: 100% !important;
             }
             
-            /* Mobile logo in header - positioned left after hamburger */
-            .mobile-header-logo {
-                display: flex !important;
-                position: static;
-                transform: none;
-                font-family: 'Space Grotesk', sans-serif;
-                font-size: 20px;
-                font-weight: 700;
-                color: var(--text-primary);
-                align-items: center;
-                gap: 4px;
-                margin-left: 8px;
-                order: -1;
-                flex: 1;
-            }
-            .mobile-header-logo .logo-text {
-                display: inline-flex;
-                align-items: center;
-            }
-            .mobile-header-logo .header-o::after {
-                width: 3px;
-                height: 3px;
+            .message {
+                max-width: 100% !important;
+                width: 100% !important;
             }
             
-            /* Hide footer on mobile */
+            .message-wrapper {
+                max-width: 85% !important;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+            
+            .message.user .message-wrapper {
+                max-width: 85% !important;
+            }
+            
+            .message-content {
+                max-width: 100% !important;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+            
+            /* === WELCOME SCREEN MOBILE === */
+            .welcome-message {
+                padding: 40px 16px 16px;
+                min-height: 30vh;
+            }
+            .welcome-message h2 {
+                font-size: 22px;
+            }
+            .welcome-subtitle {
+                font-size: 13px;
+            }
+            .ai-models-grid,
+            .welcome-limits,
+            .welcome-cta {
+                display: none;
+            }
+            
+            /* === HIDE FOOTER ON MOBILE === */
             .app-footer {
-                display: none !important;
-            }
-            
-            /* Hide sidebar toggle on mobile - use hamburger-toggle instead */
-            .sidebar-toggle {
                 display: none !important;
             }
             
@@ -1438,42 +1436,6 @@
             /* Hide AI strip on mobile */
             .header-ai-strip {
                 display: none !important;
-            }
-            
-            /* Hide login button on mobile - it's in hamburger */
-            .login-btn {
-                display: none !important;
-            }
-            
-            /* Sidebar toggle on left */
-            .sidebar-toggle {
-                order: -1;
-            }
-            
-            /* Clean header layout */
-            .top-bar {
-                display: flex;
-                align-items: center;
-                justify-content: flex-start;
-                position: relative;
-                padding: 8px 12px;
-                gap: 0;
-                overflow: hidden;
-            }
-            
-            /* Hide task tiles in header on mobile */
-            .top-bar .task-tiles {
-                display: none !important;
-            }
-            
-            /* Hide nav links on mobile */
-            .top-bar .nav-links {
-                display: none !important;
-            }
-            
-            /* Push user menu to right */
-            .top-bar .user-menu {
-                margin-left: auto;
             }
             
             /* Mobile mode strip: horizontal scroll, show 5 + More */
