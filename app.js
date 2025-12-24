@@ -2109,7 +2109,7 @@ function clearChatContainer() {
     chatContainer.innerHTML = `
         <div class="welcome-message">
             <h2>Welcome to Yonoo</h2>
-            <p class="welcome-subtitle">You Only Need One. 7 frontier AIs, 1 smart router.</p>
+            <p class="welcome-subtitle">7 frontier AIs. Text, Images & Video. Zero switching.</p>
             
             <div class="ai-models-grid">
                 <div class="ai-model-card">
@@ -2148,7 +2148,7 @@ function clearChatContainer() {
                 <span class="limit-badge">All 7 AIs included</span>
             </div>
             
-            <p class="welcome-cta">Just ask anything. Yonoo picks the best version.</p>
+            <p class="welcome-cta">Just Ask, and Yonoo it.</p>
         </div>
     `;
     

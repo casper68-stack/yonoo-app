@@ -29,7 +29,7 @@ export const translations = {
         // Chat Interface
         welcomeMessageTitle: "Welcome to Yonoo!",
         welcomeMessageText: "Select a task type above and experience AI-powered assistance",
-        inputPlaceholder: "Type your message here...",
+        inputPlaceholder: "Just Ask, and Yonoo it.",
         sendButton: "Send",
         
         // Upgrade Prompts
