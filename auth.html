@@ -94,17 +94,31 @@
       gap: 8px;
     }
     
-    .logo-eyes {
-      display: flex;
-      gap: 4px;
+    .logo-text {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      display: inline-flex;
+      align-items: center;
     }
     
-    .eye {
-      width: 8px;
-      height: 8px;
+    .header-o {
+      position: relative;
+      display: inline;
+    }
+    
+    .header-o::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      transform: translate(-50%, -50%);
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--neon-lime);
-      box-shadow: 0 0 10px var(--neon-lime);
+      box-shadow: 0 0 8px var(--neon-lime), 0 0 12px rgba(22, 163, 74, 0.5);
     }
     
     @keyframes blink {
@@ -344,11 +358,7 @@
   <div class="auth-container">
     <div class="auth-form-section">
       <div class="logo">
-        Yonoo
-        <span class="logo-eyes">
-          <span class="eye"></span>
-          <span class="eye"></span>
-        </span>
+        <span class="logo-text">Yon<span class="header-o">o</span><span class="header-o">o</span></span>
       </div>
       
       <h1 class="auth-title" id="authTitle">Welcome back</h1>
