@@ -3555,9 +3555,11 @@
             }
             
             function closeSidebar() {
-                sidebar.classList.remove('open');
-                sidebarOverlay.classList.remove('open');
-                document.body.classList.remove('sidebar-open');
+                if (sidebar && sidebar.classList.contains('open')) {
+                    sidebar.classList.remove('open');
+                    sidebarOverlay.classList.remove('open');
+                    document.body.classList.remove('sidebar-open');
+                }
             }
             
             if (mobileSidebarToggle && sidebar && sidebarOverlay) {
@@ -3586,7 +3588,9 @@
                     e.stopPropagation();
                     mobileMenuDropdown.classList.toggle('open');
                     // Close sidebar if open
-                    closeSidebar();
+                    if (sidebar && sidebar.classList.contains('open')) {
+                        closeSidebar();
+                    }
                 });
                 
                 // Close menu when clicking outside
