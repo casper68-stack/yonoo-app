@@ -1015,8 +1015,19 @@ async function sendMessage() {
             return;
         }
         
+        // Handle video/image limit reached or generation failed
+        if (data.type === 'error' && data.message) {
+            loadingDiv.remove();
+            conversationHistory.pop();
+            addMessage('assistant', data.message);
+            if (data.error === 'video_limit_reached' || data.error === 'image_limit_reached') {
+                displayUpgradePrompt();
+            }
+            return;
+        }
+        
         if (!response.ok) {
-            throw new Error('Failed to get response from Yonoo');
+            throw new Error(data.message || 'Failed to get response from Yonoo');
         }
         
         loadingDiv.remove();

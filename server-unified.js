@@ -3033,8 +3033,17 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
             throw new Error(`Video generation failed: ${videoResult.error?.message || 'Unknown error'}`);
           }
         } catch (videoError) {
-          console.error('Video generation failed:', videoError.message);
-          // Fall through to text response
+          console.error('Video generation failed:', videoError.message, videoError.stack);
+          // Return proper error response for explicit video mode
+          if (isExplicitVideoMode) {
+            return res.status(500).json({
+              type: 'error',
+              error: 'video_generation_failed',
+              message: `Video generation failed: ${videoError.message}. Please try again or use a different prompt.`,
+              tier: tier
+            });
+          }
+          // For auto-detected video, fall through to text response
         }
       } else {
         return res.status(403).json({
