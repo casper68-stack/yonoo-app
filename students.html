@@ -876,6 +876,59 @@
             }
         }
 
+        // Realtime WebSocket connection for live counter updates
+        function connectWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws/students`;
+            
+            try {
+                const ws = new WebSocket(wsUrl);
+                
+                ws.onopen = () => {
+                    console.log('Realtime connection established');
+                };
+                
+                ws.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (data.type === 'new_signup') {
+                            // Increment counter
+                            signupCount++;
+                            document.getElementById('liveCounter').textContent = signupCount.toLocaleString();
+                            
+                            // Show realtime notification
+                            const fomoText = document.getElementById('fomoText');
+                            fomoText.style.opacity = 0;
+                            setTimeout(() => {
+                                fomoText.textContent = `${data.name} from ${data.university} just joined!`;
+                                fomoText.style.opacity = 1;
+                            }, 200);
+                            
+                            // Add popup notification
+                            showNotification(`${data.name} from ${data.university} just joined!`);
+                        }
+                    } catch (e) {
+                        console.error('WebSocket message error:', e);
+                    }
+                };
+                
+                ws.onclose = () => {
+                    console.log('Realtime connection closed, reconnecting in 5s...');
+                    setTimeout(connectWebSocket, 5000);
+                };
+                
+                ws.onerror = (err) => {
+                    console.error('WebSocket error:', err);
+                };
+            } catch (e) {
+                console.error('Failed to connect WebSocket:', e);
+                setTimeout(connectWebSocket, 5000);
+            }
+        }
+        
+        // Start WebSocket connection
+        connectWebSocket();
+
         function updateLeaderboard(leaderboard) {
             const list = document.getElementById('leaderboardList');
             if (leaderboard.length === 0) {

@@ -4,7 +4,9 @@ import OpenAI from "openai";
 import Anthropic from "@anthropic-ai/sdk";
 import Stripe from "stripe";
 import path from "path";
+import http from "http";
 import { fileURLToPath } from "url";
+import { WebSocketServer } from "ws";
 import { initializeDatabase, createPool } from "./db/init.js";
 import { getOrCreateUser, updateUserTier, getOrCreateUsage, incrementUsage, verifyUserToken } from './db/subscription-helpers.js';
 import { routeAI, getLimitsForTier, PROVIDER_STATUS, COMPOSER_MODE_CONFIG } from './ai-router.js';
@@ -18,6 +20,18 @@ import multer from 'multer';
 import AdmZip from 'adm-zip';
 import { authenticator } from 'otplib';
 import QRCode from 'qrcode';
+
+// WebSocket clients for realtime updates
+const studentWsClients = new Set();
+
+function broadcastStudentUpdate(data) {
+  const message = JSON.stringify(data);
+  studentWsClients.forEach(client => {
+    if (client.readyState === 1) { // WebSocket.OPEN
+      client.send(message);
+    }
+  });
+}
 
 // Configure multer for file uploads
 const upload = multer({ 
@@ -552,7 +566,7 @@ app.post('/api/auth/login', authRateLimit, async (req, res) => {
           // Remove used backup code
           const newBackupCodes = [...user.backup_codes];
           newBackupCodes.splice(backupIndex, 1);
-          await pool.query(
+          await dbPool.query(
             'UPDATE users SET backup_codes = $1 WHERE id = $2',
             [newBackupCodes, user.id]
           );
@@ -638,7 +652,7 @@ app.put('/api/auth/profile', async (req, res) => {
       return res.status(400).json({ error: 'Name is required' });
     }
     
-    await pool.query(
+    await dbPool.query(
       'UPDATE users SET name = $1 WHERE id = $2',
       [name.trim(), req.user.id]
     );
@@ -712,7 +726,7 @@ app.get('/api/auth/2fa/status', async (req, res) => {
       return res.status(401).json({ error: 'Invalid session' });
     }
     
-    const result = await pool.query(
+    const result = await dbPool.query(
       'SELECT totp_enabled, backup_codes FROM users WHERE id = $1',
       [session.id]
     );
@@ -746,7 +760,7 @@ app.post('/api/auth/2fa/setup', async (req, res) => {
     }
     
     // Get user email
-    const userResult = await pool.query(
+    const userResult = await dbPool.query(
       'SELECT email, totp_enabled FROM users WHERE id = $1',
       [session.id]
     );
@@ -765,7 +779,7 @@ app.post('/api/auth/2fa/setup', async (req, res) => {
     const secret = authenticator.generateSecret();
     
     // Store secret (not yet enabled)
-    await pool.query(
+    await dbPool.query(
       'UPDATE users SET totp_secret = $1 WHERE id = $2',
       [secret, session.id]
     );
@@ -804,7 +818,7 @@ app.post('/api/auth/2fa/enable', async (req, res) => {
     }
     
     // Get user's pending secret
-    const userResult = await pool.query(
+    const userResult = await dbPool.query(
       'SELECT totp_secret, totp_enabled FROM users WHERE id = $1',
       [session.id]
     );
@@ -840,7 +854,7 @@ app.post('/api/auth/2fa/enable', async (req, res) => {
     }
     
     // Enable 2FA and save backup codes
-    await pool.query(
+    await dbPool.query(
       'UPDATE users SET totp_enabled = true, backup_codes = $1 WHERE id = $2',
       [backupCodes, session.id]
     );
@@ -875,7 +889,7 @@ app.post('/api/auth/2fa/disable', async (req, res) => {
     }
     
     // Verify password
-    const userResult = await pool.query(
+    const userResult = await dbPool.query(
       'SELECT email, password_hash, totp_secret, totp_enabled FROM users WHERE id = $1',
       [session.id]
     );
@@ -907,7 +921,7 @@ app.post('/api/auth/2fa/disable', async (req, res) => {
     }
     
     // Disable 2FA
-    await pool.query(
+    await dbPool.query(
       'UPDATE users SET totp_enabled = false, totp_secret = NULL, backup_codes = NULL WHERE id = $1',
       [session.id]
     );
@@ -941,7 +955,7 @@ app.post('/api/auth/2fa/backup-codes', async (req, res) => {
     }
     
     // Verify current 2FA code
-    const userResult = await pool.query(
+    const userResult = await dbPool.query(
       'SELECT totp_secret, totp_enabled FROM users WHERE id = $1',
       [session.id]
     );
@@ -971,7 +985,7 @@ app.post('/api/auth/2fa/backup-codes', async (req, res) => {
       backupCodes.push(crypto.randomBytes(4).toString('hex').toUpperCase());
     }
     
-    await pool.query(
+    await dbPool.query(
       'UPDATE users SET backup_codes = $1 WHERE id = $2',
       [backupCodes, session.id]
     );
@@ -3761,7 +3775,7 @@ app.post('/api/students/signup', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Name, email, and university are required' });
     }
     
-    const existingCheck = await pool.query(
+    const existingCheck = await dbPool.query(
       'SELECT id FROM waitlist_signups WHERE email = $1',
       [email]
     );
@@ -3772,7 +3786,7 @@ app.post('/api/students/signup', async (req, res) => {
       return res.json({ success: true, message: 'Already signed up', referralCode: existingCode });
     }
     
-    const insertResult = await pool.query(
+    const insertResult = await dbPool.query(
       `INSERT INTO waitlist_signups (email, name, university, referred_by, referral_source, status, created_at) 
        VALUES ($1, $2, $3, $4, 'student_program', 'active', NOW()) RETURNING id`,
       [email, name, university, referredBy || null]
@@ -3782,7 +3796,7 @@ app.post('/api/students/signup', async (req, res) => {
     const generatedCode = generateStudentReferralCode(name, newId);
     
     if (referredBy) {
-      await pool.query(
+      await dbPool.query(
         `INSERT INTO referrals (referrer_email, referred_email, referral_code, university, status, created_at)
          VALUES (
            (SELECT email FROM waitlist_signups WHERE id = (
@@ -3796,6 +3810,13 @@ app.post('/api/students/signup', async (req, res) => {
         [referredBy.split('-')[0], referredBy.split('-')[0], email, referredBy, university]
       ).catch(() => {});
     }
+    
+    // Broadcast realtime update to all connected clients
+    broadcastStudentUpdate({
+      type: 'new_signup',
+      name: name.split(' ')[0],
+      university: university
+    });
     
     res.json({ success: true, referralCode: generatedCode });
   } catch (err) {
@@ -3812,11 +3833,11 @@ function generateStudentReferralCode(name, id) {
 
 app.get('/api/students/stats', async (req, res) => {
   try {
-    const totalResult = await pool.query(
+    const totalResult = await dbPool.query(
       `SELECT COUNT(*) as count FROM waitlist_signups WHERE referral_source = 'student_program' OR university IS NOT NULL`
     );
     
-    const leaderboardResult = await pool.query(
+    const leaderboardResult = await dbPool.query(
       `SELECT university, COUNT(*) as count 
        FROM waitlist_signups 
        WHERE university IS NOT NULL AND university != '' 
@@ -3825,7 +3846,7 @@ app.get('/api/students/stats', async (req, res) => {
        LIMIT 10`
     );
     
-    const recentResult = await pool.query(
+    const recentResult = await dbPool.query(
       `SELECT name, university, created_at 
        FROM waitlist_signups 
        WHERE university IS NOT NULL 
@@ -3940,10 +3961,32 @@ async function startServer() {
   try {
     await initializeDatabase();
     
-    app.listen(PORT, '0.0.0.0', () => {
+    // Create HTTP server for WebSocket support
+    const server = http.createServer(app);
+    
+    // Setup WebSocket server for realtime student counter
+    const wss = new WebSocketServer({ server, path: '/ws/students' });
+    
+    wss.on('connection', (ws) => {
+      studentWsClients.add(ws);
+      console.log('Student WS client connected. Total:', studentWsClients.size);
+      
+      ws.on('close', () => {
+        studentWsClients.delete(ws);
+        console.log('Student WS client disconnected. Total:', studentWsClients.size);
+      });
+      
+      ws.on('error', (err) => {
+        console.error('WebSocket error:', err);
+        studentWsClients.delete(ws);
+      });
+    });
+    
+    server.listen(PORT, '0.0.0.0', () => {
       console.log(`Yonoo app running on http://0.0.0.0:${PORT}`);
       console.log(`Waitlist page available at http://0.0.0.0:${PORT}/waitlist`);
       console.log(`Admin dashboard available at http://0.0.0.0:${PORT}/admin`);
+      console.log(`WebSocket available at ws://0.0.0.0:${PORT}/ws/students`);
     });
   } catch (err) {
     console.error('Failed to start server:', err);
