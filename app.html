@@ -1291,31 +1291,44 @@
             /* === MOBILE SIDEBAR (ChatGPT style slide-out) === */
             .sidebar {
                 position: fixed !important;
-                left: 0;
-                top: 0;
-                bottom: 0;
-                width: 280px;
-                transform: translateX(-100%);
-                z-index: 100;
-                transition: transform 0.3s ease;
+                left: 0 !important;
+                top: 0 !important;
+                bottom: 0 !important;
+                width: 280px !important;
+                max-width: 85vw !important;
+                height: 100vh !important;
+                transform: translateX(-100%) !important;
+                z-index: 200 !important; /* Above overlay (99) */
+                transition: transform 0.3s ease !important;
+                background: var(--bg-secondary) !important;
             }
             .sidebar.open {
                 transform: translateX(0) !important;
             }
             
-            /* Overlay shows when sidebar is open */
+            /* Overlay shows when sidebar is open - must cover EVERYTHING except sidebar */
             .sidebar-overlay.open {
                 display: block !important;
-                background: rgba(0, 0, 0, 0.4) !important;
-                backdrop-filter: none !important; /* Removed blur to fix "vague" screen */
+                background: rgba(0, 0, 0, 0.5) !important;
                 z-index: 99 !important;
                 position: fixed !important;
-                inset: 0 !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
             }
             
             /* Disable body scroll when sidebar open */
             body.sidebar-open {
                 overflow: hidden !important;
+            }
+            
+            /* Main content must be BELOW overlay when sidebar is open */
+            body.sidebar-open .main-content {
+                position: relative;
+                z-index: 1;
             }
             
             /* === MOBILE HEADER === */
