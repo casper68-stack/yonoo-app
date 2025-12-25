@@ -600,9 +600,16 @@ document.addEventListener('click', (e) => {
     if (window.innerWidth <= 768) {
         const isSidebarClick = sidebar.contains(e.target);
         const isToggleClick = sidebarToggle.contains(e.target);
+        const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
+        const isMobileToggleClick = mobileSidebarToggle && mobileSidebarToggle.contains(e.target);
         
-        if (!isSidebarClick && !isToggleClick && !sidebar.classList.contains('collapsed')) {
+        // Don't close if clicking the mobile toggle or sidebar itself
+        if (!isSidebarClick && !isToggleClick && !isMobileToggleClick && !sidebar.classList.contains('collapsed')) {
             sidebar.classList.add('collapsed');
+            // Also close mobile sidebar
+            sidebar.classList.remove('open');
+            document.getElementById('sidebarOverlay')?.classList.remove('open');
+            document.body.classList.remove('sidebar-open');
         }
     }
     
