@@ -634,10 +634,11 @@
                     <div class="form-group">
                         <label>University / School</label>
                         <div style="position: relative;">
-                            <input type="text" id="universitySearch" placeholder="Start typing your university..." autocomplete="off">
+                            <input type="text" id="universitySearch" placeholder="Type your university name..." autocomplete="off">
                             <div id="universityDropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--yonoo-card); border: 1px solid var(--yonoo-mist); border-radius: 8px; max-height: 200px; overflow-y: auto; z-index: 100;"></div>
                         </div>
-                        <input type="hidden" id="university" required>
+                        <input type="hidden" id="university">
+                        <small style="color: var(--yonoo-mist); font-size: 11px; margin-top: 4px; display: block;">Type any school name - suggestions appear as you type</small>
                     </div>
                     
                     <div class="form-group">
