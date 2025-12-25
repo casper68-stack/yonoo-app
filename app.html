@@ -1339,9 +1339,12 @@
                 justify-content: flex-start !important;
                 padding: 8px 12px !important;
                 gap: 8px !important;
-                position: relative !important;
+                position: sticky !important;
+                top: 0 !important;
                 width: 100% !important;
                 flex-wrap: nowrap !important;
+                z-index: 50 !important;
+                background: var(--bg-primary) !important;
             }
             
             /* Hide desktop elements on mobile header */
@@ -2366,10 +2369,7 @@
                 pointer-events: none;
             }
 
-            /* Ensure sidebar stays closed when in chat mode */
-            body.mobile-chat-active .sidebar {
-                transform: translateX(-100%) !important;
-            }
+            /* NOTE: Removed forced sidebar close - allow sidebar to open via hamburger even in chat mode */
 
             /* Ensure sidebar closes smoothly on homescreen */
             body:not(.mobile-chat-active) .sidebar.collapsed {
