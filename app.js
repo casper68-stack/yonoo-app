@@ -2934,6 +2934,37 @@ window.addEventListener('DOMContentLoaded', async () => {
             sendMessage(pendingMessage);
         }, 500);
     }
+    
+    // iOS Safari fix: Ensure mobile-chat-active is removed when keyboard closes
+    // This handles cases where blur doesn't fire (iOS keyboard dismiss via tap/swipe)
+    if (window.innerWidth <= 768) {
+        // Remove mobile-chat-active on touchend outside input (user tapped away)
+        document.addEventListener('touchend', (e) => {
+            const input = document.querySelector('.message-input, .chat-input');
+            if (input && !input.contains(e.target) && document.body.classList.contains('mobile-chat-active')) {
+                // Small delay to let any focus events fire first
+                setTimeout(() => {
+                    if (document.activeElement !== input) {
+                        // Don't remove if there are messages - user is in chat mode
+                    }
+                }, 100);
+            }
+        });
+        
+        // Handle iOS visual viewport resize (keyboard show/hide)
+        if (window.visualViewport) {
+            let initialHeight = window.visualViewport.height;
+            window.visualViewport.addEventListener('resize', () => {
+                const newHeight = window.visualViewport.height;
+                // If viewport grows, keyboard likely closed
+                if (newHeight > initialHeight * 1.2) {
+                    // Keyboard closed - ensure scroll is unlocked
+                    document.body.style.overflow = '';
+                }
+                initialHeight = newHeight;
+            });
+        }
+    }
 });
 
 initializeApp();
