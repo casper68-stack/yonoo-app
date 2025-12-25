@@ -584,55 +584,49 @@
                             <input type="text" id="name" placeholder="John Doe" required>
                         </div>
                         <div class="form-group">
-                            <label>University Email</label>
-                            <input type="email" id="email" placeholder="you@university.edu" required>
+                            <label>Email Address</label>
+                            <input type="email" id="email" placeholder="your.email@example.com" required>
+                            <small style="color: var(--yonoo-mist); font-size: 11px; margin-top: 4px; display: block;">Any email works! We may verify student status randomly.</small>
                         </div>
                     </div>
                     
                     <div class="form-group">
-                        <label>University / College</label>
-                        <select id="university" required>
-                            <option value="">Select your university...</option>
-                            <optgroup label="Germany">
-                                <option value="TU Munich">TU Munich</option>
-                                <option value="LMU Munich">LMU Munich</option>
-                                <option value="RWTH Aachen">RWTH Aachen</option>
-                                <option value="TU Berlin">TU Berlin</option>
-                                <option value="Heidelberg University">Heidelberg University</option>
-                                <option value="HU Berlin">HU Berlin</option>
-                                <option value="FU Berlin">FU Berlin</option>
-                                <option value="University of Frankfurt">University of Frankfurt</option>
-                                <option value="University of Hamburg">University of Hamburg</option>
-                                <option value="University of Cologne">University of Cologne</option>
-                            </optgroup>
-                            <optgroup label="Netherlands">
-                                <option value="TU Delft">TU Delft</option>
-                                <option value="University of Amsterdam">University of Amsterdam</option>
-                                <option value="Erasmus University Rotterdam">Erasmus University Rotterdam</option>
-                                <option value="Utrecht University">Utrecht University</option>
-                                <option value="Leiden University">Leiden University</option>
-                            </optgroup>
-                            <optgroup label="UK">
-                                <option value="Oxford University">Oxford University</option>
-                                <option value="Cambridge University">Cambridge University</option>
-                                <option value="Imperial College London">Imperial College London</option>
-                                <option value="UCL">UCL</option>
-                                <option value="LSE">LSE</option>
-                            </optgroup>
-                            <optgroup label="USA">
-                                <option value="MIT">MIT</option>
-                                <option value="Stanford">Stanford</option>
-                                <option value="Harvard">Harvard</option>
-                                <option value="Berkeley">UC Berkeley</option>
-                                <option value="Yale">Yale</option>
-                            </optgroup>
-                            <option value="other">Other (type below)</option>
+                        <label>Country</label>
+                        <select id="country" required>
+                            <option value="">Select your country...</option>
+                            <option value="Germany">Germany</option>
+                            <option value="Netherlands">Netherlands</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="United States">United States</option>
+                            <option value="France">France</option>
+                            <option value="Switzerland">Switzerland</option>
+                            <option value="Austria">Austria</option>
+                            <option value="Belgium">Belgium</option>
+                            <option value="Spain">Spain</option>
+                            <option value="Italy">Italy</option>
+                            <option value="Sweden">Sweden</option>
+                            <option value="Denmark">Denmark</option>
+                            <option value="Norway">Norway</option>
+                            <option value="Poland">Poland</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Japan">Japan</option>
+                            <option value="South Korea">South Korea</option>
+                            <option value="China">China</option>
+                            <option value="India">India</option>
+                            <option value="Brazil">Brazil</option>
+                            <option value="Mexico">Mexico</option>
+                            <option value="other">Other country...</option>
                         </select>
                     </div>
                     
-                    <div class="form-group" id="otherUniGroup" style="display: none;">
-                        <label>Your University Name</label>
-                        <input type="text" id="otherUniversity" placeholder="Enter your university name">
+                    <div class="form-group">
+                        <label>University / School</label>
+                        <div style="position: relative;">
+                            <input type="text" id="universitySearch" placeholder="Start typing your university..." autocomplete="off">
+                            <div id="universityDropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--yonoo-card); border: 1px solid var(--yonoo-mist); border-radius: 8px; max-height: 200px; overflow-y: auto; z-index: 100;"></div>
+                        </div>
+                        <input type="hidden" id="university" required>
                     </div>
                     
                     <div class="form-group">
@@ -712,6 +706,36 @@
             </div>
         </div>
 
+        <!-- Tiered Rewards Section -->
+        <div class="tier-rewards" style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
+            <h3 style="text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin-bottom: 24px; color: var(--yonoo-white);">
+                🎯 Invite Friends, Unlock Pro
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                <div style="background: var(--yonoo-card); border: 2px solid rgba(155, 255, 94, 0.2); border-radius: 16px; padding: 24px; text-align: center;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">🌱</div>
+                    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--yonoo-mint);">5</div>
+                    <div style="color: var(--yonoo-mist); font-size: 14px; margin-bottom: 8px;">Active Friends</div>
+                    <div style="background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">1 Month Pro</div>
+                </div>
+                <div style="background: var(--yonoo-card); border: 2px solid rgba(155, 255, 94, 0.4); border-radius: 16px; padding: 24px; text-align: center; transform: scale(1.05);">
+                    <div style="font-size: 32px; margin-bottom: 8px;">⭐</div>
+                    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--yonoo-mint);">10</div>
+                    <div style="color: var(--yonoo-mist); font-size: 14px; margin-bottom: 8px;">Active Friends</div>
+                    <div style="background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">6 Months Pro</div>
+                </div>
+                <div style="background: var(--yonoo-card); border: 2px solid var(--yonoo-gold); border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);">
+                    <div style="font-size: 32px; margin-bottom: 8px;">👑</div>
+                    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--yonoo-gold);">20</div>
+                    <div style="color: var(--yonoo-mist); font-size: 14px; margin-bottom: 8px;">Active Friends</div>
+                    <div style="color: var(--yonoo-gold); font-weight: 700;">1 Year Pro Free!</div>
+                </div>
+            </div>
+            <p style="text-align: center; color: var(--yonoo-mist); font-size: 13px; margin-top: 16px;">
+                *Active = friend uses Yonoo for 10+ chats within 45 days
+            </p>
+        </div>
+
         <div class="leaderboard">
             <h3>
                 <span class="material-icons">emoji_events</span>
@@ -737,15 +761,93 @@
     <script>
         let signupCount = 0;
         let userReferralCode = '';
+        let universityCache = {};
+        let searchTimeout = null;
         const referralFromUrl = new URLSearchParams(window.location.search).get('ref');
         
         if (referralFromUrl) {
             document.getElementById('referralCode').value = referralFromUrl;
         }
 
-        document.getElementById('university').addEventListener('change', function() {
-            const otherGroup = document.getElementById('otherUniGroup');
-            otherGroup.style.display = this.value === 'other' ? 'block' : 'none';
+        // University Search with Global API
+        const countrySelect = document.getElementById('country');
+        const universitySearch = document.getElementById('universitySearch');
+        const universityDropdown = document.getElementById('universityDropdown');
+        const universityHidden = document.getElementById('university');
+        
+        async function searchUniversities(query, country) {
+            if (!query || query.length < 2) {
+                universityDropdown.style.display = 'none';
+                return;
+            }
+            
+            const cacheKey = `${country}-${query}`;
+            if (universityCache[cacheKey]) {
+                showDropdown(universityCache[cacheKey]);
+                return;
+            }
+            
+            try {
+                let url = `https://universities.hipolabs.com/search?name=${encodeURIComponent(query)}`;
+                if (country && country !== 'other') {
+                    url += `&country=${encodeURIComponent(country)}`;
+                }
+                
+                const res = await fetch(url);
+                const data = await res.json();
+                universityCache[cacheKey] = data.slice(0, 15);
+                showDropdown(universityCache[cacheKey]);
+            } catch (e) {
+                console.error('University search failed:', e);
+                universityDropdown.innerHTML = '<div style="padding: 12px; color: var(--yonoo-mist);">Type your university name</div>';
+                universityDropdown.style.display = 'block';
+            }
+        }
+        
+        function showDropdown(universities) {
+            if (universities.length === 0) {
+                universityDropdown.innerHTML = '<div style="padding: 12px; color: var(--yonoo-mist);">No results - type custom name</div>';
+            } else {
+                universityDropdown.innerHTML = universities.map(u => `
+                    <div style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.1); transition: background 0.2s;" 
+                         onmouseover="this.style.background='var(--yonoo-elevated)'" 
+                         onmouseout="this.style.background='transparent'"
+                         onclick="selectUniversity('${u.name.replace(/'/g, "\\'")}')">
+                        <div style="font-weight: 500; color: var(--yonoo-white);">${u.name}</div>
+                        <div style="font-size: 12px; color: var(--yonoo-mist);">${u.country}</div>
+                    </div>
+                `).join('');
+            }
+            universityDropdown.style.display = 'block';
+        }
+        
+        function selectUniversity(name) {
+            universitySearch.value = name;
+            universityHidden.value = name;
+            universityDropdown.style.display = 'none';
+        }
+        
+        universitySearch.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const country = countrySelect.value;
+                searchUniversities(this.value, country);
+            }, 300);
+            
+            // Also set hidden value for custom entries
+            universityHidden.value = this.value;
+        });
+        
+        universitySearch.addEventListener('blur', function() {
+            setTimeout(() => universityDropdown.style.display = 'none', 200);
+        });
+        
+        countrySelect.addEventListener('change', function() {
+            universitySearch.value = '';
+            universityHidden.value = '';
+            if (this.value) {
+                universitySearch.focus();
+            }
         });
 
         async function loadStats() {
@@ -831,11 +933,15 @@
             
             const name = document.getElementById('name').value;
             const email = document.getElementById('email').value;
-            let university = document.getElementById('university').value;
+            const country = document.getElementById('country').value;
+            let university = document.getElementById('university').value || document.getElementById('universitySearch').value;
             const referredBy = document.getElementById('referralCode').value;
             
-            if (university === 'other') {
-                university = document.getElementById('otherUniversity').value;
+            if (!university) {
+                alert('Please enter your university or school name');
+                btn.textContent = originalText;
+                btn.disabled = false;
+                return;
             }
             
             userReferralCode = generateReferralCode(name);

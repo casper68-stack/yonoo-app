@@ -229,6 +229,117 @@
             border-top: 1px solid var(--border-subtle);
         }
         
+        /* Campus Wave Button - Student Ambassador */
+        .campus-wave-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            margin-top: 24px;
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 2px solid #16A34A;
+            border-radius: 50px;
+            color: #16A34A;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .campus-wave-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(22, 163, 74, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .campus-wave-btn:hover {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.25) 0%, rgba(16, 185, 129, 0.2) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.3);
+        }
+        .campus-icon {
+            font-size: 24px;
+            filter: drop-shadow(0 0 8px rgba(22, 163, 74, 0.5));
+        }
+        .campus-text {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .campus-counter {
+            background: #16A34A;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            animation: pulse-counter 2s infinite;
+        }
+        @keyframes pulse-counter {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* FOMO Toast Notification */
+        .fomo-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: linear-gradient(135deg, #1A1830 0%, #0F0E1F 100%);
+            border: 1px solid rgba(22, 163, 74, 0.4);
+            border-radius: 12px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(22, 163, 74, 0.2);
+            z-index: 9999;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .fomo-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .fomo-toast-icon {
+            font-size: 24px;
+        }
+        .fomo-toast-content {
+            color: #fff;
+        }
+        .fomo-toast-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #16A34A;
+        }
+        .fomo-toast-subtitle {
+            font-size: 12px;
+            color: #A8A8C0;
+            margin-top: 2px;
+        }
+        [data-theme="light"] .fomo-toast {
+            background: #fff;
+            border-color: rgba(22, 163, 74, 0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        [data-theme="light"] .fomo-toast-content {
+            color: #1d1d1f;
+        }
+        [data-theme="light"] .fomo-toast-subtitle {
+            color: #6e6e73;
+        }
+        [data-theme="light"] .campus-wave-btn {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+        }
+        
         /* Mobile Hamburger Menu - Ultra Minimal Header */
         @media (max-width: 600px) {
             /* Hide all nav links, theme toggle, share button on mobile */
@@ -450,6 +561,13 @@
                     <a href="/auth" class="start-free-btn">Just ask. And Yonoo it. For free.</a>
                     <p class="cta-note">50 chats/week • 10 images • 3 videos (Sora) • All 7 AIs</p>
                 </div>
+
+                <!-- Student Campus Wave Button -->
+                <a href="/students" class="campus-wave-btn">
+                    <span class="campus-icon">🎓</span>
+                    <span class="campus-text">Join the Campus Wave</span>
+                    <span class="campus-counter" id="campusCounter">1,247 students</span>
+                </a>
 
                 <section class="ai-team-badge">
                     <div class="badge-container">
@@ -798,5 +916,82 @@
     </script>
 
     <script src="/static/js/landing.js?v=8"></script>
+    
+    <!-- FOMO Toast Notification -->
+    <div class="fomo-toast" id="fomoToast">
+        <span class="fomo-toast-icon">🎓</span>
+        <div class="fomo-toast-content">
+            <div class="fomo-toast-title" id="fomoTitle">Someone just joined!</div>
+            <div class="fomo-toast-subtitle" id="fomoSubtitle">From University of Amsterdam</div>
+        </div>
+    </div>
+    
+    <script>
+        // FOMO Toast & Campus Counter System
+        const fomoUniversities = [
+            'TU Munich', 'RWTH Aachen', 'TU Berlin', 'LMU Munich',
+            'University of Amsterdam', 'TU Delft', 'Leiden University',
+            'Oxford University', 'Cambridge University', 'Imperial College',
+            'MIT', 'Stanford', 'Harvard', 'Yale', 'Princeton',
+            'ETH Zurich', 'EPFL', 'Sorbonne', 'Sciences Po',
+            'Humboldt University', 'FU Berlin', 'University of Cologne'
+        ];
+        
+        const fomoNames = [
+            'Emma', 'Liam', 'Sophie', 'Max', 'Lisa', 'Tom', 'Anna', 'Felix',
+            'Maria', 'Lucas', 'Julia', 'Noah', 'Mia', 'Leon', 'Sarah', 'Ben'
+        ];
+        
+        let campusCount = 1247;
+        
+        function showFomoToast() {
+            const toast = document.getElementById('fomoToast');
+            const title = document.getElementById('fomoTitle');
+            const subtitle = document.getElementById('fomoSubtitle');
+            
+            const name = fomoNames[Math.floor(Math.random() * fomoNames.length)];
+            const uni = fomoUniversities[Math.floor(Math.random() * fomoUniversities.length)];
+            
+            title.textContent = `${name} just joined!`;
+            subtitle.textContent = `From ${uni}`;
+            
+            toast.classList.add('show');
+            
+            // Increment counter
+            campusCount++;
+            const counter = document.getElementById('campusCounter');
+            if (counter) {
+                counter.textContent = campusCount.toLocaleString() + ' students';
+                counter.style.transform = 'scale(1.2)';
+                setTimeout(() => counter.style.transform = 'scale(1)', 200);
+            }
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Fetch real stats and update counter
+        async function updateCampusStats() {
+            try {
+                const res = await fetch('/api/students/stats');
+                const data = await res.json();
+                if (data.totalStudents) {
+                    campusCount = data.totalStudents;
+                    const counter = document.getElementById('campusCounter');
+                    if (counter) counter.textContent = campusCount.toLocaleString() + ' students';
+                }
+            } catch (e) {}
+        }
+        
+        // Initialize
+        updateCampusStats();
+        
+        // Show toast every 15-30 seconds
+        setTimeout(() => {
+            showFomoToast();
+            setInterval(showFomoToast, Math.random() * 15000 + 15000);
+        }, 5000);
+    </script>
 </body>
 </html>
