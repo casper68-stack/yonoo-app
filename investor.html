@@ -432,6 +432,37 @@
       </div>
     </div>
     
+    <h2 class="section-title" style="margin-top: 32px;">Student Program (Viral Growth)</h2>
+    <div class="metrics-grid">
+      <div class="metric-card highlight" style="border-color: var(--neon-violet);">
+        <div class="metric-label">Student Ambassadors</div>
+        <div class="metric-value violet" id="studentAmbassadors">-</div>
+        <div class="metric-subtext">Active student signups</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Universities Reached</div>
+        <div class="metric-value cyan" id="universitiesReached">-</div>
+        <div class="metric-subtext">Campuses with users</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Referral Rate</div>
+        <div class="metric-value lime" id="referralRate">-</div>
+        <div class="metric-subtext">Avg referrals per student</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Viral Coefficient</div>
+        <div class="metric-value pink" id="viralCoefficient">-</div>
+        <div class="metric-subtext">&gt;1 = exponential growth</div>
+      </div>
+    </div>
+    
+    <h2 class="section-title" style="margin-top: 32px;">University Leaderboard</h2>
+    <div class="recent-signups" id="universityLeaderboard" style="margin-bottom: 32px;">
+      <div class="signup-row">
+        <span class="signup-email">Loading...</span>
+      </div>
+    </div>
+    
     <div class="two-col">
       <div>
         <h2 class="section-title">Users by Tier</h2>
@@ -512,6 +543,23 @@
         document.getElementById('newUsersToday').textContent = formatNumber(data.growth.newUsersToday);
         document.getElementById('visitorsToday').textContent = formatNumber(data.growth.visitorsToday);
         document.getElementById('weeklyGrowth').textContent = '+' + data.growth.weeklyGrowthPercent + '%';
+        
+        if (data.studentProgram) {
+          document.getElementById('studentAmbassadors').textContent = formatNumber(data.studentProgram.ambassadors);
+          document.getElementById('universitiesReached').textContent = data.studentProgram.universities;
+          document.getElementById('referralRate').textContent = data.studentProgram.referralRate.toFixed(1);
+          document.getElementById('viralCoefficient').textContent = data.studentProgram.viralCoefficient.toFixed(2);
+          
+          const leaderboardHtml = data.studentProgram.leaderboard.map((u, i) => `
+            <div class="signup-row">
+              <span style="font-weight: 600; color: ${i === 0 ? 'var(--neon-lime)' : i === 1 ? 'var(--neon-cyan)' : i === 2 ? 'var(--neon-violet)' : 'var(--text)'};">#${i + 1}</span>
+              <span class="signup-email" style="flex: 1;">${u.university}</span>
+              <span class="signup-tier one">${u.count} students</span>
+            </div>
+          `).join('') || '<div class="signup-row"><span class="signup-email">No universities yet</span></div>';
+          
+          document.getElementById('universityLeaderboard').innerHTML = leaderboardHtml;
+        }
         
         document.getElementById('tierFree').textContent = data.tiers.free || 0;
         document.getElementById('tierStudent').textContent = data.tiers.student || 0;

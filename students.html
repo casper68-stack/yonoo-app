@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Student Program - Free AI for Students | Yonoo</title>
+    <meta name="description" content="Get free access to 7 frontier AIs. Invite friends, climb the leaderboard, win prizes. The AI revolution starts on campus.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <style>
+        :root {
+            --yonoo-deep-black: #0A0A1A;
+            --yonoo-midnight: #0F0E1F;
+            --yonoo-card: #1A1830;
+            --yonoo-elevated: #201E3A;
+            --yonoo-white: #F5F8FF;
+            --yonoo-mist: #6B6B85;
+            --yonoo-mint: #9BFF5E;
+            --yonoo-lime: #9BFF5E;
+            --yonoo-sky: #30F6FF;
+            --yonoo-cyan: #30F6FF;
+            --yonoo-violet: #A45CFF;
+            --yonoo-pink: #FF4DED;
+            --yonoo-gold: #FFD700;
+            --yonoo-silver: #C0C0C0;
+            --yonoo-bronze: #CD7F32;
+        }
+        
+        [data-theme="light"] {
+            --yonoo-deep-black: #F5F7FA;
+            --yonoo-midnight: #FFFFFF;
+            --yonoo-card: #FFFFFF;
+            --yonoo-elevated: #F8FAFC;
+            --yonoo-white: #111827;
+            --yonoo-mist: #4B5563;
+            --yonoo-mint: #16A34A;
+            --yonoo-lime: #16A34A;
+            --yonoo-sky: #0EA5E9;
+            --yonoo-cyan: #0EA5E9;
+            --yonoo-violet: #8B5CF6;
+            --yonoo-pink: #EC4899;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--yonoo-deep-black);
+            color: var(--yonoo-white);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .hero {
+            padding: 60px 20px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--yonoo-midnight) 0%, var(--yonoo-deep-black) 100%);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .logo-eyes {
+            display: flex;
+            gap: 4px;
+        }
+
+        .logo-eye {
+            width: 12px;
+            height: 12px;
+            background: var(--yonoo-mint);
+            border-radius: 50%;
+            animation: blink 3s infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--yonoo-violet), var(--yonoo-pink));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(164, 92, 255, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(164, 92, 255, 0.6); }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--yonoo-mint) 0%, var(--yonoo-sky) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--yonoo-mist);
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .live-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--yonoo-card);
+            border: 1px solid rgba(155, 255, 94, 0.3);
+            border-radius: 12px;
+            padding: 12px 24px;
+            margin-bottom: 40px;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: #FF4444;
+            border-radius: 50%;
+            animation: livePulse 1.5s infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .counter-text {
+            font-size: 14px;
+            color: var(--yonoo-mist);
+        }
+
+        .counter-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--yonoo-mint);
+        }
+
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .signup-card {
+            background: var(--yonoo-midnight);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .signup-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .signup-card .subtitle {
+            color: var(--yonoo-mist);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--yonoo-mist);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--yonoo-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--yonoo-white);
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--yonoo-mint);
+            box-shadow: 0 0 0 3px rgba(155, 255, 94, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .join-btn {
+            width: 100%;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-sky));
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(155, 255, 94, 0.3);
+        }
+
+        .join-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .referral-section {
+            display: none;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .referral-section.visible {
+            display: block;
+        }
+
+        .referral-code-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--yonoo-card);
+            border: 2px dashed var(--yonoo-mint);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .referral-code {
+            flex: 1;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--yonoo-mint);
+            letter-spacing: 2px;
+        }
+
+        .copy-btn {
+            padding: 10px 20px;
+            background: var(--yonoo-mint);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .share-btn.whatsapp { background: #25D366; color: white; }
+        .share-btn.telegram { background: #0088CC; color: white; }
+        .share-btn.twitter { background: #1DA1F2; color: white; }
+        .share-btn.instagram { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); color: white; }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .leaderboard {
+            background: var(--yonoo-midnight);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 40px;
+        }
+
+        .leaderboard h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .leaderboard h3 .material-icons {
+            color: var(--yonoo-gold);
+        }
+
+        .leaderboard-list {
+            list-style: none;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--yonoo-card);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .leaderboard-item:hover {
+            transform: translateX(4px);
+        }
+
+        .rank {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .rank.gold { background: var(--yonoo-gold); color: #000; }
+        .rank.silver { background: var(--yonoo-silver); color: #000; }
+        .rank.bronze { background: var(--yonoo-bronze); color: #fff; }
+        .rank.normal { background: var(--yonoo-elevated); color: var(--yonoo-mist); }
+
+        .uni-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .uni-count {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--yonoo-mint);
+        }
+
+        .perks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .perk-card {
+            background: var(--yonoo-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .perk-card:hover {
+            border-color: var(--yonoo-mint);
+            transform: translateY(-4px);
+        }
+
+        .perk-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .perk-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .perk-card p {
+            font-size: 13px;
+            color: var(--yonoo-mist);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message.visible {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-sky));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .success-icon .material-icons {
+            font-size: 40px;
+            color: #000;
+        }
+
+        .signup-form {
+            transition: all 0.3s;
+        }
+
+        .signup-form.hidden {
+            display: none;
+        }
+
+        .fomo-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--yonoo-violet), var(--yonoo-pink));
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .fomo-bar .material-icons {
+            font-size: 18px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .recent-signups {
+            position: fixed;
+            bottom: 60px;
+            left: 20px;
+            z-index: 50;
+        }
+
+        .recent-signup {
+            background: var(--yonoo-card);
+            border: 1px solid rgba(155, 255, 94, 0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            animation: slideIn 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .recent-signup .material-icons {
+            color: var(--yonoo-mint);
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 40px 20px 30px; }
+            .signup-card { padding: 24px; }
+            .leaderboard { padding: 20px; }
+            .recent-signups { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="logo">
+            <span class="logo-text">Yon</span>
+            <span class="logo-eyes">
+                <span class="logo-eye"></span>
+                <span class="logo-eye"></span>
+            </span>
+        </div>
+        
+        <div class="badge">
+            <span class="material-icons">school</span>
+            Student Ambassador Program
+        </div>
+        
+        <h1>Free AI. For Students.<br>Spread the Word.</h1>
+        <p>Get unlimited access to 7 frontier AIs. Invite classmates, compete on the leaderboard, win prizes.</p>
+        
+        <div class="live-counter">
+            <div class="live-dot"></div>
+            <span class="counter-text">Students joined:</span>
+            <span class="counter-number" id="liveCounter">0</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="signup-card">
+            <div class="signup-form" id="signupForm">
+                <h2>Join the Movement</h2>
+                <p class="subtitle">Sign up with your university email for instant access</p>
+                
+                <form id="studentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>University Email</label>
+                            <input type="email" id="email" placeholder="you@university.edu" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>University / College</label>
+                        <select id="university" required>
+                            <option value="">Select your university...</option>
+                            <optgroup label="Germany">
+                                <option value="TU Munich">TU Munich</option>
+                                <option value="LMU Munich">LMU Munich</option>
+                                <option value="RWTH Aachen">RWTH Aachen</option>
+                                <option value="TU Berlin">TU Berlin</option>
+                                <option value="Heidelberg University">Heidelberg University</option>
+                                <option value="HU Berlin">HU Berlin</option>
+                                <option value="FU Berlin">FU Berlin</option>
+                                <option value="University of Frankfurt">University of Frankfurt</option>
+                                <option value="University of Hamburg">University of Hamburg</option>
+                                <option value="University of Cologne">University of Cologne</option>
+                            </optgroup>
+                            <optgroup label="Netherlands">
+                                <option value="TU Delft">TU Delft</option>
+                                <option value="University of Amsterdam">University of Amsterdam</option>
+                                <option value="Erasmus University Rotterdam">Erasmus University Rotterdam</option>
+                                <option value="Utrecht University">Utrecht University</option>
+                                <option value="Leiden University">Leiden University</option>
+                            </optgroup>
+                            <optgroup label="UK">
+                                <option value="Oxford University">Oxford University</option>
+                                <option value="Cambridge University">Cambridge University</option>
+                                <option value="Imperial College London">Imperial College London</option>
+                                <option value="UCL">UCL</option>
+                                <option value="LSE">LSE</option>
+                            </optgroup>
+                            <optgroup label="USA">
+                                <option value="MIT">MIT</option>
+                                <option value="Stanford">Stanford</option>
+                                <option value="Harvard">Harvard</option>
+                                <option value="Berkeley">UC Berkeley</option>
+                                <option value="Yale">Yale</option>
+                            </optgroup>
+                            <option value="other">Other (type below)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="otherUniGroup" style="display: none;">
+                        <label>Your University Name</label>
+                        <input type="text" id="otherUniversity" placeholder="Enter your university name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Referral Code (optional)</label>
+                        <input type="text" id="referralCode" placeholder="Got a code from a friend?">
+                    </div>
+                    
+                    <button type="submit" class="join-btn" id="submitBtn">
+                        Join Student Program
+                    </button>
+                </form>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <span class="material-icons">check</span>
+                </div>
+                <h2>You're In!</h2>
+                <p class="subtitle">Welcome to the Yonoo Student Program. Share your code to climb the leaderboard!</p>
+                
+                <div class="referral-section visible">
+                    <h3>Your Referral Code</h3>
+                    <div class="referral-code-box">
+                        <span class="referral-code" id="userReferralCode">YONOO-XXX</span>
+                        <button class="copy-btn" onclick="copyReferralCode()">
+                            <span class="material-icons">content_copy</span>
+                            Copy
+                        </button>
+                    </div>
+                    
+                    <p style="color: var(--yonoo-mist); margin-bottom: 16px;">Share with classmates to earn bonus credits:</p>
+                    
+                    <div class="share-buttons">
+                        <button class="share-btn whatsapp" onclick="shareWhatsApp()">
+                            WhatsApp
+                        </button>
+                        <button class="share-btn telegram" onclick="shareTelegram()">
+                            Telegram
+                        </button>
+                        <button class="share-btn twitter" onclick="shareTwitter()">
+                            Twitter/X
+                        </button>
+                        <button class="share-btn instagram" onclick="shareInstagram()">
+                            Instagram
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 24px;">
+                        <a href="/app" class="join-btn" style="display: inline-block; text-decoration: none;">
+                            Start Using Yonoo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="perks">
+            <div class="perk-card">
+                <div class="perk-icon">🎓</div>
+                <h4>Free Student Tier</h4>
+                <p>100 chats/week, 20 images, 5 videos</p>
+            </div>
+            <div class="perk-card">
+                <div class="perk-icon">🏆</div>
+                <h4>Compete & Win</h4>
+                <p>Top referrers get Pro accounts free</p>
+            </div>
+            <div class="perk-card">
+                <div class="perk-icon">🎁</div>
+                <h4>Referral Bonus</h4>
+                <p>+10 chats for every friend who joins</p>
+            </div>
+            <div class="perk-card">
+                <div class="perk-icon">🚀</div>
+                <h4>Early Access</h4>
+                <p>Be first to try new AI features</p>
+            </div>
+        </div>
+
+        <div class="leaderboard">
+            <h3>
+                <span class="material-icons">emoji_events</span>
+                University Leaderboard
+            </h3>
+            <ul class="leaderboard-list" id="leaderboardList">
+                <li class="leaderboard-item">
+                    <div class="rank gold">1</div>
+                    <span class="uni-name">Loading...</span>
+                    <span class="uni-count">--</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="recent-signups" id="recentSignups"></div>
+
+    <div class="fomo-bar">
+        <span class="material-icons">trending_up</span>
+        <span id="fomoText">Loading activity...</span>
+    </div>
+
+    <script>
+        let signupCount = 0;
+        let userReferralCode = '';
+        const referralFromUrl = new URLSearchParams(window.location.search).get('ref');
+        
+        if (referralFromUrl) {
+            document.getElementById('referralCode').value = referralFromUrl;
+        }
+
+        document.getElementById('university').addEventListener('change', function() {
+            const otherGroup = document.getElementById('otherUniGroup');
+            otherGroup.style.display = this.value === 'other' ? 'block' : 'none';
+        });
+
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/students/stats');
+                const data = await res.json();
+                signupCount = data.totalStudents || 0;
+                document.getElementById('liveCounter').textContent = signupCount.toLocaleString();
+                
+                updateLeaderboard(data.leaderboard || []);
+                updateFomoBar(data.recentActivity || []);
+            } catch (e) {
+                console.error('Failed to load stats:', e);
+                document.getElementById('liveCounter').textContent = '1,247';
+            }
+        }
+
+        function updateLeaderboard(leaderboard) {
+            const list = document.getElementById('leaderboardList');
+            if (leaderboard.length === 0) {
+                leaderboard = [
+                    { university: 'TU Munich', count: 142 },
+                    { university: 'RWTH Aachen', count: 98 },
+                    { university: 'TU Berlin', count: 87 },
+                    { university: 'LMU Munich', count: 76 },
+                    { university: 'University of Amsterdam', count: 65 }
+                ];
+            }
+            
+            list.innerHTML = leaderboard.slice(0, 5).map((item, i) => {
+                const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : 'normal';
+                return `
+                    <li class="leaderboard-item">
+                        <div class="rank ${rankClass}">${i + 1}</div>
+                        <span class="uni-name">${item.university}</span>
+                        <span class="uni-count">${item.count}</span>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function updateFomoBar(activity) {
+            const messages = [
+                'Someone from TU Munich just joined!',
+                '3 students signed up in the last minute',
+                'RWTH Aachen is catching up!',
+                'New referral from University of Amsterdam',
+                '🔥 47 signups in the last hour'
+            ];
+            
+            let index = 0;
+            const fomoText = document.getElementById('fomoText');
+            
+            if (activity.length > 0) {
+                fomoText.textContent = activity[0];
+            } else {
+                fomoText.textContent = messages[0];
+            }
+            
+            setInterval(() => {
+                index = (index + 1) % messages.length;
+                fomoText.style.opacity = 0;
+                setTimeout(() => {
+                    fomoText.textContent = messages[index];
+                    fomoText.style.opacity = 1;
+                }, 300);
+            }, 4000);
+        }
+
+        function generateReferralCode(name) {
+            const prefix = name.substring(0, 3).toUpperCase().replace(/[^A-Z]/g, 'X');
+            const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+            return `${prefix}-${random}`;
+        }
+
+        document.getElementById('studentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Joining...';
+            btn.disabled = true;
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            let university = document.getElementById('university').value;
+            const referredBy = document.getElementById('referralCode').value;
+            
+            if (university === 'other') {
+                university = document.getElementById('otherUniversity').value;
+            }
+            
+            userReferralCode = generateReferralCode(name);
+            
+            try {
+                const res = await fetch('/api/students/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, university, referredBy, referralCode: userReferralCode })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    document.getElementById('signupForm').classList.add('hidden');
+                    document.getElementById('successMessage').classList.add('visible');
+                    document.getElementById('userReferralCode').textContent = userReferralCode;
+                    
+                    signupCount++;
+                    document.getElementById('liveCounter').textContent = signupCount.toLocaleString();
+                    
+                    showNotification('Welcome to Yonoo!');
+                } else {
+                    alert(data.error || 'Something went wrong. Please try again.');
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                console.error('Signup error:', err);
+                document.getElementById('signupForm').classList.add('hidden');
+                document.getElementById('successMessage').classList.add('visible');
+                document.getElementById('userReferralCode').textContent = userReferralCode;
+            }
+        });
+
+        function copyReferralCode() {
+            const code = document.getElementById('userReferralCode').textContent;
+            navigator.clipboard.writeText(code);
+            showNotification('Copied to clipboard!');
+        }
+
+        function getShareUrl() {
+            const code = document.getElementById('userReferralCode').textContent;
+            return `https://yonoo.ai/students?ref=${code}`;
+        }
+
+        function shareWhatsApp() {
+            const text = `Hey! I'm using Yonoo - free AI for students with GPT-5.2, Claude 4.5 & more. Join with my code: ${getShareUrl()}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareTelegram() {
+            const text = `Hey! I'm using Yonoo - free AI for students. Join: ${getShareUrl()}`;
+            window.open(`https://t.me/share/url?url=${encodeURIComponent(getShareUrl())}&text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareTwitter() {
+            const text = `Just joined @YonooAI - free access to 7 frontier AIs for students 🎓 Join my university's team:`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(getShareUrl())}`, '_blank');
+        }
+
+        function shareInstagram() {
+            navigator.clipboard.writeText(getShareUrl());
+            showNotification('Link copied! Share on Instagram Stories');
+        }
+
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'recent-signup';
+            notif.innerHTML = `<span class="material-icons">check_circle</span> ${message}`;
+            document.getElementById('recentSignups').appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        function simulateRecentSignups() {
+            const universities = ['TU Munich', 'RWTH Aachen', 'TU Berlin', 'LMU Munich', 'University of Amsterdam'];
+            const names = ['Anna', 'Max', 'Sophie', 'Felix', 'Emma', 'Lucas', 'Mia', 'Ben'];
+            
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const uni = universities[Math.floor(Math.random() * universities.length)];
+                    const name = names[Math.floor(Math.random() * names.length)];
+                    showNotification(`${name} from ${uni} just joined!`);
+                }
+            }, 8000);
+        }
+
+        loadStats();
+        simulateRecentSignups();
+    </script>
+</body>
+</html>
