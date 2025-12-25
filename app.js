@@ -599,17 +599,27 @@ if (hamburgerToggle && mobileMenuDropdown) {
 document.addEventListener('click', (e) => {
     if (window.innerWidth <= 768) {
         const isSidebarClick = sidebar.contains(e.target);
-        const isToggleClick = sidebarToggle.contains(e.target);
+        const isToggleClick = sidebarToggle && sidebarToggle.contains(e.target);
         const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
         const isMobileToggleClick = mobileSidebarToggle && mobileSidebarToggle.contains(e.target);
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const isOverlayClick = sidebarOverlay && sidebarOverlay.contains(e.target);
         
-        // Don't close if clicking the mobile toggle or sidebar itself
-        if (!isSidebarClick && !isToggleClick && !isMobileToggleClick && !sidebar.classList.contains('collapsed')) {
-            sidebar.classList.add('collapsed');
-            // Also close mobile sidebar
+        // Skip if clicking toggle buttons or sidebar itself
+        if (isSidebarClick || isToggleClick || isMobileToggleClick) {
+            return;
+        }
+        
+        // Close mobile sidebar only when clicking the overlay (not anywhere)
+        if (isOverlayClick && sidebar.classList.contains('open')) {
             sidebar.classList.remove('open');
-            document.getElementById('sidebarOverlay')?.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
             document.body.classList.remove('sidebar-open');
+        }
+        
+        // Close desktop sidebar
+        if (!sidebar.classList.contains('collapsed')) {
+            sidebar.classList.add('collapsed');
         }
     }
     
