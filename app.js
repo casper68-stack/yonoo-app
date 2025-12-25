@@ -555,6 +555,29 @@ const mobileThemeToggle = document.getElementById('mobileThemeToggle');
 const mobileThemeIcon = document.getElementById('mobileThemeIcon');
 const mobileThemeText = document.getElementById('mobileThemeText');
 
+// LEFT hamburger - Mobile sidebar toggle (same pattern as right hamburger)
+const mobileSidebarToggleBtn = document.getElementById('mobileSidebarToggle');
+const sidebarOverlayEl = document.getElementById('sidebarOverlay');
+
+if (mobileSidebarToggleBtn && sidebar && sidebarOverlayEl) {
+    mobileSidebarToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        sidebar.classList.toggle('open');
+        sidebarOverlayEl.classList.toggle('open');
+        document.body.classList.toggle('sidebar-open');
+    });
+    
+    // Close sidebar when clicking overlay
+    sidebarOverlayEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidebar.classList.remove('open');
+        sidebarOverlayEl.classList.remove('open');
+        document.body.classList.remove('sidebar-open');
+    });
+}
+
+// RIGHT hamburger - Settings dropdown
 if (hamburgerToggle && mobileMenuDropdown) {
     hamburgerToggle.addEventListener('click', (e) => {
         e.stopPropagation();
