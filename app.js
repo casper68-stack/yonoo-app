@@ -560,21 +560,34 @@ const mobileSidebarToggleBtn = document.getElementById('mobileSidebarToggle');
 const sidebarOverlayEl = document.getElementById('sidebarOverlay');
 
 if (mobileSidebarToggleBtn && sidebar && sidebarOverlayEl) {
-    mobileSidebarToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
+    // Force direct touch event handling for iOS/Safari
+    const toggleSidebar = (e) => {
+        if (e) {
+            e.stopPropagation();
+            e.preventDefault();
+        }
+        console.log('Toggle Sidebar triggered');
         sidebar.classList.toggle('open');
         sidebarOverlayEl.classList.toggle('open');
         document.body.classList.toggle('sidebar-open');
-    });
+    };
+
+    mobileSidebarToggleBtn.addEventListener('click', toggleSidebar);
+    mobileSidebarToggleBtn.addEventListener('touchend', toggleSidebar);
     
     // Close sidebar when clicking overlay
-    sidebarOverlayEl.addEventListener('click', (e) => {
-        e.stopPropagation();
+    const closeSidebar = (e) => {
+        if (e) {
+            e.stopPropagation();
+            e.preventDefault();
+        }
         sidebar.classList.remove('open');
         sidebarOverlayEl.classList.remove('open');
         document.body.classList.remove('sidebar-open');
-    });
+    };
+
+    sidebarOverlayEl.addEventListener('click', closeSidebar);
+    sidebarOverlayEl.addEventListener('touchend', closeSidebar);
 }
 
 // RIGHT hamburger - Settings dropdown

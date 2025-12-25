@@ -1347,20 +1347,26 @@
                 height: 44px;
                 min-width: 44px;
                 min-height: 44px;
-                background: transparent;
-                border: none;
-                color: var(--text-primary);
+                background: transparent !important;
+                border: none !important;
+                color: var(--text-primary) !important;
                 cursor: pointer;
                 border-radius: 8px;
                 flex-shrink: 0;
                 touch-action: manipulation;
-                -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+                -webkit-tap-highlight-color: transparent !important;
                 z-index: 10;
                 position: relative;
+                box-shadow: none !important;
+                outline: none !important;
             }
             .mobile-sidebar-toggle .material-icons {
                 font-size: 24px;
                 pointer-events: none;
+                color: inherit !important;
+            }
+            .mobile-sidebar-toggle:active, .mobile-sidebar-toggle:focus {
+                background: rgba(0,0,0,0.05) !important;
             }
             
             /* Logo - after left hamburger */
