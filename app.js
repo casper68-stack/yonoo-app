@@ -564,7 +564,6 @@ if (mobileSidebarToggleBtn && sidebar && sidebarOverlayEl) {
     const toggleSidebar = (e) => {
         if (e) {
             e.stopPropagation();
-            if (e.type === 'touchend') e.preventDefault();
         }
         console.log('Toggle Sidebar triggered');
         const isOpen = sidebar.classList.toggle('open');
@@ -573,7 +572,10 @@ if (mobileSidebarToggleBtn && sidebar && sidebarOverlayEl) {
     };
 
     mobileSidebarToggleBtn.addEventListener('click', toggleSidebar);
-    mobileSidebarToggleBtn.addEventListener('touchend', toggleSidebar, { passive: false });
+    mobileSidebarToggleBtn.addEventListener('touchstart', (e) => {
+        e.stopPropagation();
+        // Just stop propagation, let click handle it or handle it here
+    }, { passive: true });
     
     // Close sidebar when clicking overlay
     const closeSidebar = (e) => {
