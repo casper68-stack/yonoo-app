@@ -342,6 +342,347 @@
     .back-link:hover {
       color: var(--neon-lime);
     }
+    
+    /* FOMO Hero Section */
+    .syndicate-hero {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+      border-radius: 20px;
+      padding: 48px;
+      margin-bottom: 32px;
+      border: 2px solid var(--neon-lime);
+      box-shadow: 0 0 40px rgba(155, 255, 94, 0.15);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .syndicate-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(155, 255, 94, 0.03) 0%, transparent 70%);
+      animation: pulse-bg 8s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-bg {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    
+    .syndicate-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--neon-lime), #6BFF3E);
+      color: #000;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    
+    .syndicate-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    
+    .syndicate-title .amount {
+      color: var(--neon-lime);
+    }
+    
+    .syndicate-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      position: relative;
+    }
+    
+    .syndicate-cta {
+      display: inline-block;
+      background: var(--neon-lime);
+      color: #000;
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      position: relative;
+    }
+    
+    .syndicate-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(155, 255, 94, 0.4);
+    }
+    
+    /* Tranche Tracker */
+    .tranche-section {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+    
+    .tranche-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .tranche-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    
+    .tranche-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--neon-lime);
+      font-weight: 600;
+    }
+    
+    .tranche-status .dot {
+      width: 10px;
+      height: 10px;
+      background: var(--neon-lime);
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    
+    .tranche-progress {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      height: 24px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    
+    .tranche-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-lime), #6BFF3E);
+      border-radius: 12px;
+      transition: width 1s ease-out;
+      position: relative;
+    }
+    
+    .tranche-progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    .tranche-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .tranche-item {
+      background: var(--bg-elevated);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    
+    .tranche-item.filled {
+      border: 2px solid var(--neon-lime);
+      background: rgba(155, 255, 94, 0.05);
+    }
+    
+    .tranche-item.current {
+      border: 2px solid var(--neon-cyan);
+      background: rgba(48, 246, 255, 0.05);
+      animation: pulse-border 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(48, 246, 255, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(48, 246, 255, 0); }
+    }
+    
+    .tranche-item-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    
+    .tranche-item-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .tranche-item.filled .tranche-item-value {
+      color: var(--neon-lime);
+    }
+    
+    .tranche-item.current .tranche-item-value {
+      color: var(--neon-cyan);
+    }
+    
+    /* Scarcity Banner */
+    .scarcity-banner {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    
+    .scarcity-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    
+    .scarcity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    
+    .scarcity-icon.urgent {
+      background: rgba(255, 77, 237, 0.2);
+    }
+    
+    .scarcity-icon.slots {
+      background: rgba(164, 92, 255, 0.2);
+    }
+    
+    .scarcity-icon.momentum {
+      background: rgba(155, 255, 94, 0.2);
+    }
+    
+    .scarcity-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    .scarcity-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    
+    .scarcity-value.pink { color: var(--neon-pink); }
+    .scarcity-value.violet { color: var(--neon-violet); }
+    .scarcity-value.lime { color: var(--neon-lime); }
+    
+    /* Milestone Timeline */
+    .milestone-section {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+    
+    .milestone-timeline {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      padding: 20px 0;
+    }
+    
+    .milestone-timeline::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--bg-elevated);
+      transform: translateY(-50%);
+    }
+    
+    .milestone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .milestone-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 3px solid var(--text-muted);
+      margin-bottom: 12px;
+    }
+    
+    .milestone.completed .milestone-dot {
+      background: var(--neon-lime);
+      border-color: var(--neon-lime);
+    }
+    
+    .milestone.current .milestone-dot {
+      background: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(48, 246, 255, 0.6); }
+      50% { box-shadow: 0 0 0 12px rgba(48, 246, 255, 0); }
+    }
+    
+    .milestone-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 100px;
+    }
+    
+    .milestone.completed .milestone-label,
+    .milestone.current .milestone-label {
+      color: var(--text);
+      font-weight: 600;
+    }
+    
+    @media (max-width: 768px) {
+      .syndicate-hero { padding: 32px 20px; }
+      .syndicate-title { font-size: 2rem; }
+      .scarcity-banner { gap: 16px; }
+      .milestone-timeline { flex-wrap: wrap; gap: 24px; }
+      .milestone-timeline::before { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -359,6 +700,107 @@
         <button class="refresh-btn" onclick="loadMetrics()">Refresh</button>
       </div>
     </header>
+    
+    <!-- FOMO Hero Section -->
+    <div class="syndicate-hero">
+      <div class="syndicate-badge">Seed Round Open</div>
+      <h1 class="syndicate-title">
+        <span class="amount">€1M</span> to Blast Yonoo Across Europe
+      </h1>
+      <p class="syndicate-subtitle">
+        Join the syndicate backing the AI platform that's taking over campuses.<br>
+        Flexible entry: €100K or €250K tranches. Limited allocation.
+      </p>
+      <a href="mailto:invest@yonoo.ai" class="syndicate-cta">Reserve Your Tranche</a>
+    </div>
+    
+    <!-- Scarcity Banner -->
+    <div class="scarcity-banner">
+      <div class="scarcity-item">
+        <div class="scarcity-icon urgent">⏰</div>
+        <div>
+          <div class="scarcity-text">Round Closing</div>
+          <div class="scarcity-value pink">Q1 2025</div>
+        </div>
+      </div>
+      <div class="scarcity-item">
+        <div class="scarcity-icon slots">🎯</div>
+        <div>
+          <div class="scarcity-text">Investor Slots</div>
+          <div class="scarcity-value violet">3 Remaining</div>
+        </div>
+      </div>
+      <div class="scarcity-item">
+        <div class="scarcity-icon momentum">🚀</div>
+        <div>
+          <div class="scarcity-text">Campus Momentum</div>
+          <div class="scarcity-value lime" id="liveStudentCount">1,247 Students</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Tranche Tracker -->
+    <div class="tranche-section">
+      <div class="tranche-header">
+        <h2 class="tranche-title">Tranche Progress</h2>
+        <div class="tranche-status">
+          <span class="dot"></span>
+          <span>€200K Committed</span>
+        </div>
+      </div>
+      <div class="tranche-progress">
+        <div class="tranche-progress-bar" style="width: 20%;"></div>
+      </div>
+      <div class="tranche-details">
+        <div class="tranche-item filled">
+          <div class="tranche-item-label">Tranche 1</div>
+          <div class="tranche-item-value">€100K ✓</div>
+        </div>
+        <div class="tranche-item filled">
+          <div class="tranche-item-label">Tranche 2</div>
+          <div class="tranche-item-value">€100K ✓</div>
+        </div>
+        <div class="tranche-item current">
+          <div class="tranche-item-label">Tranche 3</div>
+          <div class="tranche-item-value">€100K</div>
+        </div>
+        <div class="tranche-item">
+          <div class="tranche-item-label">Tranche 4</div>
+          <div class="tranche-item-value">€100K</div>
+        </div>
+        <div class="tranche-item">
+          <div class="tranche-item-label">Tranche 5</div>
+          <div class="tranche-item-value">€100K</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Milestone Timeline -->
+    <div class="milestone-section">
+      <h2 class="section-title">Campus Expansion Roadmap</h2>
+      <div class="milestone-timeline">
+        <div class="milestone completed">
+          <div class="milestone-dot"></div>
+          <div class="milestone-label">Launch MVP</div>
+        </div>
+        <div class="milestone completed">
+          <div class="milestone-dot"></div>
+          <div class="milestone-label">1,000 Students</div>
+        </div>
+        <div class="milestone current">
+          <div class="milestone-dot"></div>
+          <div class="milestone-label">10 Universities</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-dot"></div>
+          <div class="milestone-label">25 Campuses</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-dot"></div>
+          <div class="milestone-label">Pan-European</div>
+        </div>
+      </div>
+    </div>
     
     <h2 class="section-title">Overview</h2>
     <div class="metrics-grid">
