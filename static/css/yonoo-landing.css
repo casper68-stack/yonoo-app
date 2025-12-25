@@ -1281,6 +1281,25 @@ body {
     color: var(--text-primary);
 }
 
+.footer-o {
+    position: relative;
+    display: inline;
+    color: var(--neon-lime);
+}
+
+.footer-o::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--neon-lime);
+    box-shadow: 0 0 4px var(--accent-glow);
+}
+
 .footer-logo-eyes {
     display: flex;
     gap: 3px;
