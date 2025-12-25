@@ -780,68 +780,116 @@
             document.getElementById('referralCode').value = referralFromUrl;
         }
 
-        // University Search with Global API
+        // University Database (built-in for reliability)
+        const universityDatabase = {
+            'germany': [
+                'Technical University of Munich', 'Ludwig Maximilian University of Munich', 'RWTH Aachen University',
+                'Heidelberg University', 'Humboldt University of Berlin', 'Free University of Berlin',
+                'Technical University of Berlin', 'University of Freiburg', 'University of Tübingen',
+                'University of Göttingen', 'University of Bonn', 'University of Hamburg',
+                'University of Cologne', 'University of Frankfurt', 'University of Stuttgart',
+                'Karlsruhe Institute of Technology', 'University of Mannheim', 'WHU Otto Beisheim School of Management',
+                'ESMT Berlin', 'TU Dresden', 'University of Leipzig', 'University of Münster'
+            ],
+            'netherlands': [
+                'TU Delft', 'University of Amsterdam', 'Erasmus University Rotterdam',
+                'Utrecht University', 'Leiden University', 'Eindhoven University of Technology',
+                'University of Groningen', 'VU Amsterdam', 'Maastricht University',
+                'Radboud University', 'Tilburg University', 'Wageningen University',
+                'University of Twente', 'Rotterdam School of Management', 'Amsterdam Business School'
+            ],
+            'united kingdom': [
+                'University of Oxford', 'University of Cambridge', 'Imperial College London',
+                'London School of Economics', 'University College London', 'University of Edinburgh',
+                'University of Manchester', 'King\'s College London', 'University of Bristol',
+                'University of Warwick', 'University of Glasgow', 'University of Birmingham',
+                'University of Leeds', 'University of Sheffield', 'University of Nottingham',
+                'London Business School', 'University of Southampton', 'Durham University'
+            ],
+            'united states': [
+                'Harvard University', 'Stanford University', 'MIT', 'Yale University',
+                'Princeton University', 'Columbia University', 'University of Chicago',
+                'Duke University', 'Northwestern University', 'UCLA', 'UC Berkeley',
+                'University of Michigan', 'NYU', 'Cornell University', 'University of Pennsylvania',
+                'Carnegie Mellon University', 'Georgia Tech', 'University of Texas at Austin',
+                'University of Washington', 'USC', 'Boston University', 'University of Florida'
+            ],
+            'other': [
+                'ETH Zurich', 'EPFL', 'University of Toronto', 'McGill University',
+                'University of Melbourne', 'University of Sydney', 'National University of Singapore',
+                'Peking University', 'Tsinghua University', 'University of Tokyo', 'Kyoto University',
+                'Seoul National University', 'KAIST', 'Hong Kong University', 'Sorbonne University',
+                'Sciences Po', 'Bocconi University', 'IE Business School', 'INSEAD'
+            ]
+        };
+        
         const countrySelect = document.getElementById('country');
         const universitySearch = document.getElementById('universitySearch');
         const universityDropdown = document.getElementById('universityDropdown');
         const universityHidden = document.getElementById('university');
         
-        async function searchUniversities(query, country) {
-            const trimmedQuery = query.trim();
-            if (!trimmedQuery || trimmedQuery.length < 2) {
-                universityDropdown.style.display = 'none';
-                return;
+        function searchUniversities(query, country) {
+            const trimmedQuery = query.trim().toLowerCase();
+            
+            // Get universities for selected country (or all if 'other')
+            let universities = [];
+            if (country && universityDatabase[country]) {
+                universities = universityDatabase[country];
+            } else {
+                // Search all countries
+                Object.values(universityDatabase).forEach(list => {
+                    universities = universities.concat(list);
+                });
             }
             
-            const cacheKey = `${country}-${trimmedQuery.toLowerCase()}`;
-            if (universityCache[cacheKey]) {
-                showDropdown(universityCache[cacheKey]);
-                return;
+            // Filter by query
+            let matches = [];
+            if (trimmedQuery.length >= 1) {
+                matches = universities.filter(u => 
+                    u.toLowerCase().includes(trimmedQuery)
+                ).slice(0, 10);
+            } else {
+                // Show top 5 popular ones when no query
+                matches = universities.slice(0, 5);
             }
             
-            // Show loading state
-            universityDropdown.innerHTML = '<div style="padding: 12px; color: var(--yonoo-mist);">Searching universities...</div>';
-            universityDropdown.style.display = 'block';
-            
-            try {
-                let url = `https://universities.hipolabs.com/search?name=${encodeURIComponent(trimmedQuery.toLowerCase())}`;
-                if (country && country !== 'other') {
-                    url += `&country=${encodeURIComponent(country)}`;
-                }
-                
-                const res = await fetch(url, { mode: 'cors' });
-                if (!res.ok) throw new Error('API error');
-                const data = await res.json();
-                universityCache[cacheKey] = data.slice(0, 15);
-                showDropdown(universityCache[cacheKey]);
-            } catch (e) {
-                console.error('University search failed:', e);
-                // Allow manual entry on error
-                universityDropdown.innerHTML = `
-                    <div style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.1);" 
-                         onclick="selectUniversity('${trimmedQuery.replace(/'/g, "\\'")}')">
-                        <div style="font-weight: 500; color: var(--yonoo-white);">Use: "${trimmedQuery}"</div>
-                        <div style="font-size: 12px; color: var(--yonoo-mist);">Click to use this name</div>
-                    </div>
-                `;
-                universityDropdown.style.display = 'block';
-            }
+            // Always add option to use custom entry
+            showDropdown(matches, trimmedQuery, country);
         }
         
-        function showDropdown(universities) {
-            if (universities.length === 0) {
-                universityDropdown.innerHTML = '<div style="padding: 12px; color: var(--yonoo-mist);">No results - type custom name</div>';
-            } else {
-                universityDropdown.innerHTML = universities.map(u => `
-                    <div style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.1); transition: background 0.2s;" 
-                         onmouseover="this.style.background='var(--yonoo-elevated)'" 
+        function showDropdown(matches, query, country) {
+            let html = '';
+            
+            if (matches.length > 0) {
+                html = matches.map(name => `
+                    <div style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05); transition: background 0.2s;" 
+                         onmouseover="this.style.background='rgba(155, 255, 94, 0.1)'" 
                          onmouseout="this.style.background='transparent'"
-                         onclick="selectUniversity('${u.name.replace(/'/g, "\\'")}')">
-                        <div style="font-weight: 500; color: var(--yonoo-white);">${u.name}</div>
-                        <div style="font-size: 12px; color: var(--yonoo-mist);">${u.country}</div>
+                         onclick="selectUniversity('${name.replace(/'/g, "\\'")}')">
+                        <div style="font-weight: 500; color: #1a1a2e;">${name}</div>
                     </div>
                 `).join('');
             }
+            
+            // Add custom entry option if query is typed
+            if (query && query.length >= 2) {
+                const customName = universitySearch.value.trim();
+                html += `
+                    <div style="padding: 12px; cursor: pointer; background: rgba(155, 255, 94, 0.05); border-top: 2px solid var(--yonoo-mint);" 
+                         onmouseover="this.style.background='rgba(155, 255, 94, 0.15)'" 
+                         onmouseout="this.style.background='rgba(155, 255, 94, 0.05)'"
+                         onclick="selectUniversity('${customName.replace(/'/g, "\\'")}')">
+                        <div style="font-weight: 500; color: var(--yonoo-mint);">+ Use: "${customName}"</div>
+                        <div style="font-size: 12px; color: #666;">Not in list? Click to add</div>
+                    </div>
+                `;
+            }
+            
+            if (!html) {
+                html = '<div style="padding: 12px; color: #666;">Start typing to search...</div>';
+            }
+            
+            universityDropdown.innerHTML = html;
             universityDropdown.style.display = 'block';
         }
         
@@ -860,6 +908,11 @@
             
             // Also set hidden value for custom entries
             universityHidden.value = this.value;
+        });
+        
+        universitySearch.addEventListener('focus', function() {
+            const country = countrySelect.value;
+            searchUniversities(this.value, country);
         });
         
         universitySearch.addEventListener('blur', function() {
