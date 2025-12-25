@@ -780,72 +780,105 @@
             document.getElementById('referralCode').value = referralFromUrl;
         }
 
-        // University Search - Global API (9,600+ universities worldwide)
+        // University Search - Curated top universities + custom entry
         const countrySelect = document.getElementById('country');
         const universitySearch = document.getElementById('universitySearch');
         const universityDropdown = document.getElementById('universityDropdown');
         const universityHidden = document.getElementById('university');
         
-        const countryMap = {
-            'germany': 'Germany',
-            'netherlands': 'Netherlands',
-            'united kingdom': 'United Kingdom',
-            'united states': 'United States'
+        // Top universities by country (curated for quality)
+        const topUniversities = {
+            'germany': [
+                'TUM (Technical University of Munich)', 'LMU Munich', 'RWTH Aachen', 'Heidelberg University',
+                'Humboldt University Berlin', 'FU Berlin', 'TU Berlin', 'University of Freiburg',
+                'University of Tübingen', 'University of Göttingen', 'University of Bonn', 'University of Hamburg',
+                'University of Cologne', 'Goethe University Frankfurt', 'University of Stuttgart',
+                'KIT Karlsruhe', 'University of Mannheim', 'WHU Vallendar', 'ESMT Berlin', 'TU Dresden',
+                'University of Leipzig', 'University of Münster', 'University of Erlangen-Nuremberg',
+                'University of Würzburg', 'TU Darmstadt', 'University of Konstanz', 'University of Mainz',
+                'University of Regensburg', 'University of Augsburg', 'University of Passau'
+            ],
+            'netherlands': [
+                'TU Delft', 'University of Amsterdam', 'Erasmus University Rotterdam', 'Utrecht University',
+                'Leiden University', 'TU Eindhoven', 'University of Groningen', 'VU Amsterdam',
+                'Maastricht University', 'Radboud University Nijmegen', 'Tilburg University',
+                'Wageningen University', 'University of Twente', 'RSM Rotterdam', 'Amsterdam Business School',
+                'Nyenrode Business University', 'Hanze University Groningen', 'Fontys Eindhoven'
+            ],
+            'united kingdom': [
+                'University of Oxford', 'University of Cambridge', 'Imperial College London', 'LSE London',
+                'UCL London', 'University of Edinburgh', 'University of Manchester', 'King\'s College London',
+                'University of Bristol', 'University of Warwick', 'University of Glasgow', 'University of Birmingham',
+                'University of Leeds', 'University of Sheffield', 'University of Nottingham', 'London Business School',
+                'University of Southampton', 'Durham University', 'University of Exeter', 'University of York',
+                'University of Liverpool', 'Newcastle University', 'University of Bath', 'University of Reading'
+            ],
+            'united states': [
+                'Harvard University', 'Stanford University', 'MIT', 'Yale University', 'Princeton University',
+                'Columbia University', 'University of Chicago', 'Duke University', 'Northwestern University',
+                'UCLA', 'UC Berkeley', 'University of Michigan', 'NYU', 'Cornell University', 'UPenn',
+                'Carnegie Mellon', 'Georgia Tech', 'UT Austin', 'University of Washington', 'USC',
+                'Boston University', 'University of Florida', 'University of Wisconsin', 'Ohio State University',
+                'Purdue University', 'University of Illinois', 'UC San Diego', 'UC Davis', 'Brown University'
+            ],
+            'other': [
+                'ETH Zurich', 'EPFL Lausanne', 'University of Toronto', 'McGill University', 'UBC Vancouver',
+                'University of Melbourne', 'University of Sydney', 'ANU Canberra', 'NUS Singapore',
+                'NTU Singapore', 'Peking University', 'Tsinghua University', 'Fudan University',
+                'University of Tokyo', 'Kyoto University', 'Seoul National University', 'KAIST',
+                'HKU Hong Kong', 'HKUST', 'Sorbonne University Paris', 'Sciences Po Paris',
+                'Bocconi University Milan', 'IE Madrid', 'INSEAD', 'Copenhagen Business School',
+                'Stockholm School of Economics', 'Vienna University', 'University of Zurich'
+            ]
         };
         
-        async function searchUniversities(query, country) {
-            const trimmedQuery = query.trim();
-            if (trimmedQuery.length < 2) {
-                universityDropdown.innerHTML = '<div style="padding: 12px; color: #666;">Type at least 2 characters...</div>';
-                universityDropdown.style.display = 'block';
-                return;
+        function searchUniversities(query, country) {
+            const trimmedQuery = query.trim().toLowerCase();
+            
+            // Get universities for selected country
+            let universities = [];
+            if (country && topUniversities[country]) {
+                universities = topUniversities[country];
+            } else {
+                // Combine all countries
+                Object.values(topUniversities).forEach(list => {
+                    universities = universities.concat(list);
+                });
             }
             
-            // Show loading
-            universityDropdown.innerHTML = '<div style="padding: 12px; color: #666;">Searching 9,600+ universities...</div>';
-            universityDropdown.style.display = 'block';
-            
-            try {
-                let url = `https://universities.hipolabs.com/search?name=${encodeURIComponent(trimmedQuery)}`;
-                if (country && countryMap[country]) {
-                    url += `&country=${encodeURIComponent(countryMap[country])}`;
-                }
-                
-                const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 5000);
-                
-                const res = await fetch(url, { signal: controller.signal });
-                clearTimeout(timeout);
-                
-                if (!res.ok) throw new Error('API error');
-                const data = await res.json();
-                
-                showDropdown(data.slice(0, 12), trimmedQuery);
-            } catch (e) {
-                console.error('University search:', e);
-                // Fallback - allow custom entry
-                showDropdown([], trimmedQuery);
+            // Filter by query or show top results
+            let matches;
+            if (trimmedQuery.length >= 1) {
+                matches = universities.filter(u => 
+                    u.toLowerCase().includes(trimmedQuery)
+                ).slice(0, 12);
+            } else {
+                // Show top 8 when no query
+                matches = universities.slice(0, 8);
             }
+            
+            showDropdown(matches, trimmedQuery);
         }
         
-        function showDropdown(universities, query) {
+        function showDropdown(matches, query) {
             let html = '';
             
-            if (universities.length > 0) {
-                html = universities.map(u => `
+            if (matches.length > 0) {
+                html = matches.map(name => `
                     <div style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.05); transition: background 0.2s;" 
                          onmouseover="this.style.background='rgba(155, 255, 94, 0.1)'" 
                          onmouseout="this.style.background='transparent'"
-                         onclick="selectUniversity('${u.name.replace(/'/g, "\\'")}')">
-                        <div style="font-weight: 500; color: #1a1a2e;">${u.name}</div>
-                        <div style="font-size: 12px; color: #666;">${u.country}</div>
+                         onclick="selectUniversity('${name.replace(/'/g, "\\'")}')">
+                        <div style="font-weight: 500; color: #1a1a2e;">${name}</div>
                     </div>
                 `).join('');
+            } else if (query.length >= 2) {
+                html = '<div style="padding: 12px; color: #666;">No matches - use custom entry below</div>';
             } else {
-                html = '<div style="padding: 12px; color: #666;">No results found</div>';
+                html = '<div style="padding: 12px; color: #666;">Start typing...</div>';
             }
             
-            // Always add custom entry option
+            // Always add custom entry option when typing
             if (query && query.length >= 2) {
                 const customName = universitySearch.value.trim();
                 html += `
