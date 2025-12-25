@@ -569,6 +569,12 @@ if (mobileSidebarToggleBtn && sidebar && sidebarOverlayEl) {
         const isOpen = sidebar.classList.toggle('open');
         sidebarOverlayEl.classList.toggle('open', isOpen);
         document.body.classList.toggle('sidebar-open', isOpen);
+        
+        // Ensure sidebar is visible when open
+        if (isOpen) {
+            sidebar.style.display = 'flex';
+            sidebar.style.zIndex = '1000';
+        }
     };
 
     mobileSidebarToggleBtn.addEventListener('click', toggleSidebar);

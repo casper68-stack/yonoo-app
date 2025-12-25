@@ -1307,7 +1307,7 @@
             .sidebar-overlay.open {
                 display: block !important;
                 background: rgba(0, 0, 0, 0.4) !important;
-                backdrop-filter: blur(2px) !important;
+                backdrop-filter: none !important; /* Removed blur to fix "vague" screen */
                 z-index: 99 !important;
                 position: fixed !important;
                 inset: 0 !important;
