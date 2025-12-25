@@ -81,20 +81,33 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 - Student Program metrics: ambassadors, universities, referral rate, viral coefficient
 - University leaderboard visualization
 
+## Investor FOMO Strategy (Completed December 25, 2024)
+
+### Syndicate Pitch Structure
+- **The Ask:** €1 million seed round
+- **Tranche Structure:** 5x €100K OR 2x €250K tranches (flexible entry)
+- **No equity % mentioned** - keeps it open/intriguing for negotiations
+- **Goal:** Make Yonoo "the talk of the town" on European campuses
+
+### FOMO Elements on /investor Dashboard
+- **Hero Section:** "€1M to Blast Yonoo Across Europe" with seed round badge
+- **Tranche Tracker:** Visual progress bar showing €200K committed, 5 tranche slots
+- **Scarcity Indicators:** Round closing Q1 2025, 3 investor slots remaining, live campus momentum
+- **Milestone Timeline:** Launch MVP → 1,000 Students → 10 Universities → 25 Campuses → Pan-European
+- **CTA:** "Reserve Your Tranche" linking to invest@yonoo.ai
+
+### Psychological Triggers
+- **Scarcity:** Limited slots, closing deadline
+- **Social Proof:** Live student count, university reach
+- **Momentum:** Animated progress bars, pulsing current milestone
+- **Exclusivity:** Syndicate framing, tranche-based participation
+
 ## Remaining Tasks
 
 ### 1. CI Page
 - Continue building the CI (Corporate Identity) page
 
-### 2. Investor Pitch - FOMO Strategy
-- **The Ask:** 1 million EUR (not 100k)
-- **Structure:** 5x 100k tranches OR 2x 250k tranches
-- **No equity % mentioned** - keeps it open/intriguing
-- **Goal:** Make Yonoo "the talk of the town" on campuses
-- Grapevine effect - students talking to students
-- Could include: challenges, referral competitions, exclusive features for students
-
-### 4. Mobile UI Feedback
+### 2. Mobile UI Feedback
 - Get feedback from Korina on the new ChatGPT-style mobile layout:
   - LEFT hamburger → slide-out sidebar (New Chat, tasks, history, files)
   - RIGHT hamburger → settings dropdown (Pricing, Manifesto, QR, Theme)
