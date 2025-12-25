@@ -1264,9 +1264,11 @@
             inset: 0;
             background: rgba(0, 0, 0, 0.5);
             z-index: 99;
+            pointer-events: none;
         }
         .sidebar-overlay.open {
             display: block;
+            pointer-events: auto;
         }
         
         /* Mobile sidebar toggle (hidden on desktop) */
@@ -1493,9 +1495,15 @@
                 font-size: 13px;
             }
             .ai-models-grid,
-            .welcome-limits,
-            .welcome-cta {
+            .welcome-limits {
                 display: none;
+            }
+            
+            /* Show tagline on mobile */
+            .welcome-cta {
+                display: block !important;
+                font-size: 14px;
+                margin-top: 12px;
             }
             
             /* === HIDE FOOTER ON MOBILE === */
@@ -2527,7 +2535,7 @@
         <main class="main-content">
             <div class="top-bar">
                 <!-- LEFT: Mobile sidebar toggle (ChatGPT style) -->
-                <button class="mobile-sidebar-toggle" id="mobileSidebarToggle">
+                <button class="mobile-sidebar-toggle" id="mobileSidebarToggle" onclick="console.log('LEFT clicked!'); document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('open'); document.body.classList.toggle('sidebar-open');">
                     <span class="material-icons">menu</span>
                 </button>
                 
