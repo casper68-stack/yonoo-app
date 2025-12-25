@@ -568,7 +568,7 @@
         </a>
         
         <div class="badge">
-            <span class="material-icons">school</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
             Student Ambassador Program
         </div>
         
@@ -789,7 +789,7 @@
         
         // Top universities by country (curated for quality)
         const topUniversities = {
-            'germany': [
+            'Germany': [
                 'TUM (Technical University of Munich)', 'LMU Munich', 'RWTH Aachen', 'Heidelberg University',
                 'Humboldt University Berlin', 'FU Berlin', 'TU Berlin', 'University of Freiburg',
                 'University of Tübingen', 'University of Göttingen', 'University of Bonn', 'University of Hamburg',
@@ -799,14 +799,14 @@
                 'University of Würzburg', 'TU Darmstadt', 'University of Konstanz', 'University of Mainz',
                 'University of Regensburg', 'University of Augsburg', 'University of Passau'
             ],
-            'netherlands': [
+            'Netherlands': [
                 'TU Delft', 'University of Amsterdam', 'Erasmus University Rotterdam', 'Utrecht University',
                 'Leiden University', 'TU Eindhoven', 'University of Groningen', 'VU Amsterdam',
                 'Maastricht University', 'Radboud University Nijmegen', 'Tilburg University',
                 'Wageningen University', 'University of Twente', 'RSM Rotterdam', 'Amsterdam Business School',
                 'Nyenrode Business University', 'Hanze University Groningen', 'Fontys Eindhoven'
             ],
-            'united kingdom': [
+            'United Kingdom': [
                 'University of Oxford', 'University of Cambridge', 'Imperial College London', 'LSE London',
                 'UCL London', 'University of Edinburgh', 'University of Manchester', 'King\'s College London',
                 'University of Bristol', 'University of Warwick', 'University of Glasgow', 'University of Birmingham',
@@ -814,13 +814,84 @@
                 'University of Southampton', 'Durham University', 'University of Exeter', 'University of York',
                 'University of Liverpool', 'Newcastle University', 'University of Bath', 'University of Reading'
             ],
-            'united states': [
+            'United States': [
                 'Harvard University', 'Stanford University', 'MIT', 'Yale University', 'Princeton University',
                 'Columbia University', 'University of Chicago', 'Duke University', 'Northwestern University',
                 'UCLA', 'UC Berkeley', 'University of Michigan', 'NYU', 'Cornell University', 'UPenn',
                 'Carnegie Mellon', 'Georgia Tech', 'UT Austin', 'University of Washington', 'USC',
                 'Boston University', 'University of Florida', 'University of Wisconsin', 'Ohio State University',
                 'Purdue University', 'University of Illinois', 'UC San Diego', 'UC Davis', 'Brown University'
+            ],
+            'France': [
+                'Sorbonne University', 'Sciences Po Paris', 'HEC Paris', 'ESSEC', 'INSEAD Fontainebleau',
+                'Ecole Polytechnique', 'ENS Paris', 'Paris-Saclay', 'Dauphine PSL', 'EDHEC'
+            ],
+            'Switzerland': [
+                'ETH Zurich', 'EPFL Lausanne', 'University of Zurich', 'University of Geneva',
+                'University of Basel', 'University of Bern', 'University of St. Gallen', 'IMD Lausanne'
+            ],
+            'Austria': [
+                'Vienna University', 'TU Vienna', 'University of Graz', 'University of Innsbruck',
+                'WU Vienna', 'Medical University Vienna', 'University of Salzburg'
+            ],
+            'Belgium': [
+                'KU Leuven', 'Ghent University', 'UCLouvain', 'VUB Brussels', 'University of Antwerp',
+                'Solvay Brussels School', 'Vlerick Business School'
+            ],
+            'Spain': [
+                'IE Madrid', 'IESE Barcelona', 'ESADE Barcelona', 'University of Barcelona',
+                'Complutense Madrid', 'Carlos III Madrid', 'Pompeu Fabra Barcelona'
+            ],
+            'Italy': [
+                'Bocconi University Milan', 'Politecnico di Milano', 'University of Bologna',
+                'La Sapienza Rome', 'Politecnico di Torino', 'University of Milan'
+            ],
+            'Sweden': [
+                'Stockholm School of Economics', 'KTH Stockholm', 'Uppsala University',
+                'Lund University', 'Chalmers Gothenburg', 'Stockholm University'
+            ],
+            'Denmark': [
+                'Copenhagen Business School', 'University of Copenhagen', 'Aarhus University',
+                'DTU Copenhagen', 'Aalborg University'
+            ],
+            'Norway': [
+                'Norwegian School of Economics', 'University of Oslo', 'NTNU Trondheim',
+                'University of Bergen', 'BI Norwegian Business School'
+            ],
+            'Poland': [
+                'University of Warsaw', 'Warsaw School of Economics', 'Jagiellonian University',
+                'AGH Krakow', 'Warsaw University of Technology', 'Poznan University'
+            ],
+            'Canada': [
+                'University of Toronto', 'McGill University', 'UBC Vancouver', 'University of Waterloo',
+                'Queen\'s University', 'Western University', 'University of Alberta', 'Ivey Business School'
+            ],
+            'Australia': [
+                'University of Melbourne', 'University of Sydney', 'ANU Canberra', 'UNSW Sydney',
+                'University of Queensland', 'Monash University', 'University of Western Australia'
+            ],
+            'Japan': [
+                'University of Tokyo', 'Kyoto University', 'Osaka University', 'Tohoku University',
+                'Tokyo Institute of Technology', 'Waseda University', 'Keio University'
+            ],
+            'South Korea': [
+                'Seoul National University', 'KAIST', 'Yonsei University', 'Korea University',
+                'POSTECH', 'Sungkyunkwan University', 'Hanyang University'
+            ],
+            'China': [
+                'Peking University', 'Tsinghua University', 'Fudan University', 'Shanghai Jiao Tong',
+                'Zhejiang University', 'CUHK Hong Kong', 'HKU Hong Kong', 'HKUST'
+            ],
+            'India': [
+                'IIT Bombay', 'IIT Delhi', 'IIT Madras', 'IIT Kanpur', 'IIM Ahmedabad',
+                'IIM Bangalore', 'ISB Hyderabad', 'BITS Pilani', 'Delhi University'
+            ],
+            'Brazil': [
+                'USP Sao Paulo', 'Unicamp', 'UFRJ Rio', 'FGV Sao Paulo', 'PUC Rio',
+                'Insper', 'Federal University of Minas Gerais'
+            ],
+            'Mexico': [
+                'ITAM', 'Tecnologico de Monterrey', 'UNAM', 'IPADE', 'Universidad Iberoamericana'
             ],
             'other': [
                 'ETH Zurich', 'EPFL Lausanne', 'University of Toronto', 'McGill University', 'UBC Vancouver',
