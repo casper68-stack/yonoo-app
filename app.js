@@ -564,22 +564,22 @@ if (mobileSidebarToggleBtn && sidebar && sidebarOverlayEl) {
     const toggleSidebar = (e) => {
         if (e) {
             e.stopPropagation();
-            e.preventDefault();
+            if (e.type === 'touchend') e.preventDefault();
         }
         console.log('Toggle Sidebar triggered');
-        sidebar.classList.toggle('open');
-        sidebarOverlayEl.classList.toggle('open');
-        document.body.classList.toggle('sidebar-open');
+        const isOpen = sidebar.classList.toggle('open');
+        sidebarOverlayEl.classList.toggle('open', isOpen);
+        document.body.classList.toggle('sidebar-open', isOpen);
     };
 
     mobileSidebarToggleBtn.addEventListener('click', toggleSidebar);
-    mobileSidebarToggleBtn.addEventListener('touchend', toggleSidebar);
+    mobileSidebarToggleBtn.addEventListener('touchend', toggleSidebar, { passive: false });
     
     // Close sidebar when clicking overlay
     const closeSidebar = (e) => {
         if (e) {
             e.stopPropagation();
-            e.preventDefault();
+            if (e.type === 'touchend') e.preventDefault();
         }
         sidebar.classList.remove('open');
         sidebarOverlayEl.classList.remove('open');

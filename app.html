@@ -1305,12 +1305,17 @@
             
             /* Overlay shows when sidebar is open */
             .sidebar-overlay.open {
-                display: block;
+                display: block !important;
+                background: rgba(0, 0, 0, 0.4) !important;
+                backdrop-filter: blur(2px) !important;
+                z-index: 99 !important;
             }
             
             /* Disable body scroll when sidebar open */
             body.sidebar-open {
-                overflow: hidden;
+                overflow: hidden !important;
+                position: fixed !important;
+                width: 100% !important;
             }
             
             /* === MOBILE HEADER === */
