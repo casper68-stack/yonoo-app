@@ -566,15 +566,14 @@ if (mobileSidebarToggleBtn && sidebar && sidebarOverlayEl) {
             e.stopPropagation();
         }
         console.log('Toggle Sidebar triggered');
+        
+        // CRITICAL: Remove desktop 'collapsed' class before toggling 'open'
+        // This prevents CSS specificity conflicts
+        sidebar.classList.remove('collapsed');
+        
         const isOpen = sidebar.classList.toggle('open');
         sidebarOverlayEl.classList.toggle('open', isOpen);
         document.body.classList.toggle('sidebar-open', isOpen);
-        
-        // Ensure sidebar is visible when open
-        if (isOpen) {
-            sidebar.style.display = 'flex';
-            sidebar.style.zIndex = '1000';
-        }
     };
 
     mobileSidebarToggleBtn.addEventListener('click', toggleSidebar);
