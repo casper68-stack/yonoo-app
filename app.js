@@ -646,7 +646,10 @@ document.addEventListener('click', (e) => {
     if (mobileMenuDropdown && mobileMenuDropdown.classList.contains('open')) {
         const isMenuClick = mobileMenuDropdown.contains(e.target);
         const isHamburgerClick = hamburgerToggle && hamburgerToggle.contains(e.target);
-        if (!isMenuClick && !isHamburgerClick) {
+        const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
+        const isMobileToggleClick = mobileSidebarToggle && mobileSidebarToggle.contains(e.target);
+        
+        if (!isMenuClick && !isHamburgerClick && !isMobileToggleClick) {
             mobileMenuDropdown.classList.remove('open');
         }
     }
