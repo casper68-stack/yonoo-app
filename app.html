@@ -1149,6 +1149,7 @@
         .chat-area {
             flex: 1;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             padding: 24px;
         }
 
@@ -2337,6 +2338,8 @@
             .chat-area {
                 padding: 16px;
                 transition: opacity 0.2s ease;
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch !important;
             }
 
             .input-area {
