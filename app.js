@@ -639,11 +639,7 @@ document.addEventListener('click', (e) => {
             sidebarOverlay.classList.remove('open');
             document.body.classList.remove('sidebar-open');
         }
-        
-        // Close desktop sidebar
-        if (!sidebar.classList.contains('collapsed')) {
-            sidebar.classList.add('collapsed');
-        }
+        // Note: Don't add collapsed class on mobile - it conflicts with open class
     }
     
     // Close mobile menu dropdown when clicking outside
