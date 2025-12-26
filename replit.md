@@ -58,16 +58,26 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 - `STRIPE_WEBHOOK_SECRET`
 - `DATABASE_URL`
 
-## Student Ambassador Program (Completed December 25, 2024)
+## Student Ambassador Program (Updated December 26, 2024)
 
 ### Viral Growth System
 - **/students** landing page with FOMO-driven signup flow
 - Live signup counter with rotating messages
-- University selection (Germany, Netherlands, UK, USA)
+- University selection (Germany, Netherlands, UK, USA, and 15+ countries)
 - Referral code generation: NAME-HASH format (e.g., "JOH-A3F2")
 - Share buttons for WhatsApp, Telegram, Twitter, Instagram
 - University leaderboard showing top campuses
 - FOMO bar showing real-time signups
+
+### Guerrilla Marketing Challenge (NEW)
+- **"THE CHALLENGE"** section - bold, disruptive messaging to fire up students
+- **Mission cards** with point rewards:
+  - Share Your Code (+50 pts) - drop referral codes in group chats
+  - Post on Social (+100 pts) - Instagram, TikTok, X with @yonoo_ai
+  - Campus Takeover (+200 pts) - posters, stickers, QR codes on campus
+- **Viral share buttons** - one-click share to WhatsApp, Instagram, TikTok, X/Twitter, Telegram
+- **War cry** - "Let's Break the Internet. Together."
+- **Messaging tone** - Rebellious, disruptive, Gen-Z friendly ("You're not just a user. You're a rebel.")
 
 ### Database Schema
 - `referrals` table: tracks referrer_email, referred_email, status
