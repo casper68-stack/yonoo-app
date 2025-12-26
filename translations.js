@@ -54,7 +54,7 @@ export const translations = {
         // Features
         featureUnlimited: "Unlimited messages",
         featureModels: "All 7 AI models including Llama",
-        featureAllModes: "All 9 task modes",
+        featureAllModes: "All 8 task modes",
         featurePriority: "Priority support",
         featureExport: "Chat export",
         featureEdu: ".edu email required",
@@ -115,7 +115,7 @@ export const translations = {
         // Plan Features
         feature50Messages: "50 messages per day",
         featureGPTMini: "GPT-4o Mini model",
-        featureAllTasks: "All 9 task modes",
+        featureAllTasks: "All 8 task modes",
         featureChatHistory: "Chat history",
         featureNoCard: "No credit card needed",
         featureEduRequired: ".edu email required",
