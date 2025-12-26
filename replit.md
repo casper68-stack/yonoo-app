@@ -84,17 +84,18 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 ## Investor FOMO Strategy (Completed December 25, 2024)
 
 ### Syndicate Pitch Structure
-- **The Ask:** €1 million seed round
-- **Tranche Structure:** 5x €100K OR 2x €250K tranches (flexible entry)
+- **The Ask:** €250K pre-seed round (5 slots x €50K)
+- **Bootstrapped:** Built everything to this point without external funding
 - **No equity % mentioned** - keeps it open/intriguing for negotiations
 - **Goal:** Make Yonoo "the talk of the town" on European campuses
 
 ### FOMO Elements on /investor Dashboard
-- **Hero Section:** "€1M to Blast Yonoo Across Europe" with seed round badge
-- **Tranche Tracker:** Visual progress bar showing €200K committed, 5 tranche slots
+- **Hero Section:** "€250K to Launch Yonoo Across Europe" with pre-seed badge
+- **Funding Progress:** Visual progress bar with 5 slots at €50K each
 - **Scarcity Indicators:** Round closing Q1 2025, 3 investor slots remaining, live campus momentum
 - **Milestone Timeline:** Launch MVP → 1,000 Students → 10 Universities → 25 Campuses → Pan-European
-- **CTA:** "Reserve Your Tranche" linking to invest@yonoo.ai
+- **Use of Funds Section:** 30% Growth, 25% AI Infra, 20% Product, 15% Founder, 10% Ops
+- **CTA:** "Reserve Your Slot" linking to invest@yonoo.ai
 
 ### Psychological Triggers
 - **Scarcity:** Limited slots, closing deadline
