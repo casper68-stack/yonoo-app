@@ -1,0 +1,148 @@
+1) Direct answer
+
+Action now: open Replit → create a new “Influencer Page v2” task → paste the prompt below.
+This will:
+
+Add the missing sections (Why this matters, What you get, Example content hooks, FAQ)
+
+Add tracking + UTMs
+
+Add A/B copy testing (Hero/Subheadline/CTA/Scarcity)
+
+Store the A/B variant in your DB with each application
+
+Add an auto-reply email (or at least save “email_pending” if you don’t have email set up yet)
+
+No debate. Just ship.
+
+2) The full Replit instruction (paste this)
+Implement Influencer Equity Program Page v2 at /influencers for yonoo.ai.
+
+GOALS
+- Increase application conversion + make the story clearer.
+- Add A/B testing for headline/subheadline/CTA/scarcity.
+- Add tracking + attribution and store it with each application.
+- Keep existing design language and current database write (source='influencer') intact.
+
+A) PAGE CONTENT UPGRADES (UI/UX)
+1) Add a new section directly below the Slots grid:
+   Title: “Why this matters”
+   Copy (short, punchy): Explain this is not a sponsorship; it’s a founder-creator experiment proving that one founder + AI + creators can build a unicorn. Emphasize co-ownership + mission.
+
+2) Add “What you get” section (bullets):
+   - Real equity (vesting terms shown clearly)
+   - Creator influence on product roadmap (monthly call)
+   - Early access to new features + templates
+   - Featured spotlight on yonoo.ai + socials
+   - Unique referral link with attribution dashboard
+
+3) Add “Example content hooks” section with 8–12 ready-to-post ideas:
+   Examples: “Prompt battle: ChatGPT vs Claude vs Gemini”, “I tried 7 AIs for 7 tasks”, “Study workflow using Yonoo”, “How I replaced 5 AI subscriptions with 1”, “Best AI for resumes/interviews”, “Best AI for coding vs writing”, etc.
+   This should be displayed as cards for quick scanning.
+
+4) Add FAQ section (accordion):
+   - Is this paid? (No, equity-based)
+   - What exactly is required? (2 posts/wk + link + 1 story/wk; editable)
+   - What is vesting/cliff? (explain in plain language)
+   - How do I track performance? (unique link + dashboard)
+   - Can I quit? (yes, you keep vested equity; unvested is forfeited)
+   - Who owns the content? (creator owns content)
+   - Are there geographic limits? (global)
+
+B) A/B TESTING (COPY VARIANTS)
+Implement a lightweight A/B test for these elements:
+- Hero Headline
+- Subheadline
+- Primary CTA button text
+- Scarcity line under the headline
+
+Variant assignment:
+- Randomly assign visitors to variant “A” or “B” on first visit.
+- Persist assignment in localStorage AND a cookie for 30 days.
+- Include the variant in all analytics events + in the application database record.
+
+Variant A copy:
+Headline: “We’re Not Paying You. We’re Making You a Co-Owner.”
+Subheadline: “6 creators. Real equity. Help students access the best AI in one place.”
+CTA: “Apply for Equity”
+Scarcity: “Only 6 founding seats. When they’re gone, they’re gone.”
+
+Variant B copy:
+Headline: “Let’s Prove One Founder + AI Can Build a Unicorn.”
+Subheadline: “Join a small group of creators shaping how students use AI — as co-owners, not promoters.”
+CTA: “Become a Founding Creator”
+Scarcity: “6 seats only. No reopen. First movers get the upside.”
+
+C) TRACKING + ATTRIBUTION
+1) Add UTM capture:
+- On landing, read utm_source, utm_medium, utm_campaign, utm_content, utm_term
+- Persist these with the visitor session (cookie/localStorage)
+- When submitting the application form, store UTMs with the record.
+
+2) Add referral tracking:
+- Support URL param ref=CODE (simple string)
+- Store ref code with application
+- If authenticated user is an influencer, allow them to generate/view their ref code later (can be a placeholder page if needed).
+
+3) Add event tracking hooks (even if just console logs for now):
+- page_view
+- click_slot_card
+- open_application
+- submit_application_success
+- submit_application_error
+Include variant + utms in every event payload.
+
+D) DATABASE / BACKEND CHANGES
+Keep current behavior: application saves with source='influencer'.
+Extend the schema/record to include:
+- ab_variant (A|B)
+- utm_source/medium/campaign/content/term
+- ref_code
+- page_path
+- user_agent (optional)
+- created_at
+
+Add dedupe protection:
+- If same email OR same instagram handle already applied, show friendly message and do not create duplicate.
+
+E) AUTO-REPLY CONFIRMATION
+After successful application:
+- Show a success screen with next steps.
+- If email sending is configured, send an email:
+  Subject: “You’re in. Yonoo Founding Creator Application received”
+  Body: confirm receipt, explain timeline, ask them to send 1 best link to their top performing AI content.
+- If email is not configured, store a boolean email_pending=true so we can wire later.
+
+F) QA
+- Test both variants render correctly and persist.
+- Confirm DB record includes variant + UTMs.
+- Confirm dedupe works.
+- Ensure page still looks premium and responsive.
+Return a short checklist + file changes summary when done.
+
+
+That prompt is engineered so Replit can’t “sort of” do it. It forces the full scope.
+
+3) What I’d personally bet on (strong opinion)
+
+Start with Variant B as your default vibe long-term.
+
+Why:
+
+It frames this as a movement + experiment, not “please promote my startup”
+
+It’s more founder-y and more shareable as a story
+
+It attracts the kind of creators who stick around
+
+But you’re not betting. You’re testing.
+
+4) Immediate next steps (do this in order)
+
+Paste the Replit prompt above and run it.
+
+When it’s implemented, you generate 3 custom outreach messages for your first 15 targets, each with a unique ref= code.
+
+Put those 15 into a simple CRM sheet: contacted, replied, interested, call booked, signed.
+
+If you want, paste here what your Yonoo stack is (Next.js + Supabase? Prisma? Mongo?), and I’ll tailor the DB field names and endpoints so Replit doesn’t mess up the integration.

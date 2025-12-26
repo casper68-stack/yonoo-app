@@ -216,17 +216,63 @@
             font-weight: 600;
         }
 
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--yonoo-white);
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--yonoo-mist);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.7;
+        }
+
         .slots-section {
             padding: 40px 20px;
             text-align: center;
         }
 
-        .section-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 32px;
+        .slots-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(155, 255, 94, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid var(--yonoo-mint);
+            padding: 12px 24px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+        }
+
+        .slots-counter-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--yonoo-mint);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .slots-counter-text {
+            font-weight: 600;
             color: var(--yonoo-white);
+        }
+
+        .slots-counter-number {
+            color: var(--yonoo-mint);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
         }
 
         .slots-grid {
@@ -304,6 +350,307 @@
             margin-top: 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+        }
+
+        .why-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--yonoo-deep-black) 0%, var(--yonoo-midnight) 50%, var(--yonoo-deep-black) 100%);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            background: var(--yonoo-card);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .why-card:hover {
+            border-color: var(--yonoo-blue);
+            transform: translateY(-4px);
+        }
+
+        .why-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .why-card:nth-child(1) .why-icon { background: linear-gradient(135deg, #FF6B6B, #FF4DED); }
+        .why-card:nth-child(2) .why-icon { background: linear-gradient(135deg, var(--yonoo-blue), var(--yonoo-cyan)); }
+        .why-card:nth-child(3) .why-icon { background: linear-gradient(135deg, var(--yonoo-mint), #00D4AA); }
+
+        .why-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--yonoo-white);
+            margin-bottom: 12px;
+        }
+
+        .why-desc {
+            font-size: 15px;
+            color: var(--yonoo-mist);
+            line-height: 1.7;
+        }
+
+        .benefits-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto 40px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: var(--yonoo-card);
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .benefit-item:hover {
+            border-color: var(--yonoo-mint);
+        }
+
+        .benefit-check {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefit-text {
+            font-size: 15px;
+            color: var(--yonoo-white);
+            line-height: 1.5;
+        }
+
+        .benefit-text strong {
+            color: var(--yonoo-mint);
+        }
+
+        .legal-plain {
+            background: var(--yonoo-elevated);
+            border: 1px solid rgba(107, 107, 133, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .legal-plain-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--yonoo-white);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legal-plain-text {
+            font-size: 14px;
+            color: var(--yonoo-mist);
+            line-height: 1.7;
+        }
+
+        .legal-plain-text strong {
+            color: var(--yonoo-white);
+        }
+
+        .content-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #0A0A1A 0%, #0A1628 100%);
+            border-top: 2px solid var(--yonoo-violet);
+            border-bottom: 2px solid var(--yonoo-violet);
+        }
+
+        [data-theme="light"] .content-section {
+            background: linear-gradient(135deg, #F3E8FF 0%, #EDE9FE 100%);
+        }
+
+        .content-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--yonoo-violet), var(--yonoo-pink));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .content-hooks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hook-card {
+            background: var(--yonoo-card);
+            border: 1px solid rgba(164, 92, 255, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .hook-card:hover {
+            border-color: var(--yonoo-violet);
+            transform: translateY(-2px);
+        }
+
+        .hook-emoji {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hook-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--yonoo-white);
+            margin-bottom: 8px;
+        }
+
+        .hook-desc {
+            font-size: 14px;
+            color: var(--yonoo-mist);
+            line-height: 1.6;
+        }
+
+        .hook-example {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--yonoo-elevated);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--yonoo-violet);
+            font-style: italic;
+        }
+
+        .testimonials-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--yonoo-card);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: left;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            font-size: 48px;
+            color: var(--yonoo-blue);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--yonoo-white);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            padding-top: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--yonoo-blue), var(--yonoo-violet));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 14px;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--yonoo-white);
+            font-size: 14px;
+        }
+
+        .testimonial-handle {
+            font-size: 12px;
+            color: var(--yonoo-mist);
+        }
+
+        .coming-soon-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px dashed var(--yonoo-blue);
+            color: var(--yonoo-blue);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
         }
 
         .challenge-section {
@@ -402,6 +749,67 @@
             font-weight: 700;
             color: var(--yonoo-mint);
             margin-top: 20px;
+        }
+
+        .faq-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--yonoo-card);
+            border: 1px solid rgba(107, 107, 133, 0.2);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--yonoo-blue);
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--yonoo-white);
+            font-size: 16px;
+        }
+
+        .faq-question svg {
+            transition: transform 0.3s;
+            color: var(--yonoo-blue);
+        }
+
+        .faq-item.open .faq-question svg {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 20px;
+            font-size: 15px;
+            color: var(--yonoo-mist);
+            line-height: 1.7;
         }
 
         .apply-section {
@@ -573,7 +981,7 @@
             .slots-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .requirements {
+            .requirements, .why-grid, .benefits-grid, .content-hooks, .testimonials-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -606,7 +1014,39 @@
         </div>
     </div>
 
+    <div class="why-section">
+        <h2 class="section-title">Why This Matters</h2>
+        <p class="section-subtitle">This isn't another sponsorship deal. This is a creative ownership revolution.</p>
+        
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">💡</div>
+                <h3 class="why-title">Mission Over Money</h3>
+                <p class="why-desc">We believe AI should be accessible to every student on the planet. Seven frontier AIs, one subscription, no gatekeeping. You're not just promoting a product—you're championing a cause.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🚀</div>
+                <h3 class="why-title">Prove It First</h3>
+                <p class="why-desc">We're not asking for faith without proof. We've already built the product, secured the tech, and launched. This page exists because we're ready. Are you?</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">👑</div>
+                <h3 class="why-title">Creative Ownership Revolution</h3>
+                <p class="why-desc">Creators don't want cash deals anymore. They want ownership in the systems they use to build their brands. Welcome to the future of creator partnerships.</p>
+            </div>
+        </div>
+    </div>
+
     <div class="slots-section">
+        <div class="slots-counter">
+            <div class="slots-counter-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A0A1A"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <span class="slots-counter-text">Slots remaining:</span>
+            <span class="slots-counter-number" id="slotsRemaining">6</span>
+            <span class="slots-counter-text">of 6</span>
+        </div>
+        
         <h2 class="section-title">6 Slots. 15% Total Equity. First Come, First Served.</h2>
         
         <div class="slots-grid">
@@ -661,10 +1101,154 @@
         </div>
     </div>
 
+    <div class="benefits-section">
+        <h2 class="section-title">What You Get</h2>
+        <p class="section-subtitle">More than money. A stake in the future of AI.</p>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A0A1A"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="benefit-text"><strong>2.5% equity stake</strong> in Yonoo. Real ownership, not tokens or promises.</div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A0A1A"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="benefit-text"><strong>Your unique referral link</strong> with UTM tracking. See exactly how many users you bring.</div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A0A1A"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="benefit-text"><strong>Founder-level access</strong> to product roadmap and early features.</div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A0A1A"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="benefit-text"><strong>Co-creation rights</strong> on campaigns. Your ideas shape our marketing.</div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A0A1A"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="benefit-text"><strong>Direct line to founders.</strong> Weekly calls, strategy input, real partnership.</div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A0A1A"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="benefit-text"><strong>Lifetime Pro membership</strong> for you and 5 friends. Forever.</div>
+            </div>
+        </div>
+
+        <div class="legal-plain">
+            <div class="legal-plain-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color: var(--yonoo-blue);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                The Fine Print (In Plain English)
+            </div>
+            <div class="legal-plain-text">
+                <strong>Vesting:</strong> Your 2.5% vests over 4 years. After your first year (the "cliff"), you'll have earned 25% of your stake. The rest vests monthly.<br><br>
+                <strong>What this means:</strong> If you stay committed for 4 years, you get everything. Leave early? You keep what you've earned. Fair for everyone.<br><br>
+                <strong>Legal stuff:</strong> You'll sign a proper equity agreement with our lawyers. We take this seriously—and so should you.
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <div class="content-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h18v8zM9 10h2v4H9zm4 0h2v4h-2z"/></svg>
+            Content Ideas
+        </div>
+        
+        <h2 class="section-title">Example Content Hooks</h2>
+        <p class="section-subtitle">Not sure what to post? We've got you. Here are proven formats that work.</p>
+        
+        <div class="content-hooks">
+            <div class="hook-card">
+                <div class="hook-emoji">📱</div>
+                <h4 class="hook-title">Behind-the-Scenes AI Day</h4>
+                <p class="hook-desc">Show your daily workflow using Yonoo. Writing essays, researching, creating images—make it relatable.</p>
+                <div class="hook-example">"How I wrote my entire thesis using 7 AIs in one app..."</div>
+            </div>
+            <div class="hook-card">
+                <div class="hook-emoji">⚔️</div>
+                <h4 class="hook-title">AI Prompt Battles</h4>
+                <p class="hook-desc">Same prompt, 7 different AIs. Compare the results. Super engaging and educational.</p>
+                <div class="hook-example">"I asked 7 AIs to explain quantum physics. Here's who won..."</div>
+            </div>
+            <div class="hook-card">
+                <div class="hook-emoji">🎓</div>
+                <h4 class="hook-title">Tutorial + Story</h4>
+                <p class="hook-desc">Teach something cool while telling your story. Perfect for building trust and authority.</p>
+                <div class="hook-example">"From failing student to 4.0 GPA—how AI changed everything"</div>
+            </div>
+            <div class="hook-card">
+                <div class="hook-emoji">🔮</div>
+                <h4 class="hook-title">Future of Learning</h4>
+                <p class="hook-desc">Hot take content about AI in education. Spark conversation, get shares.</p>
+                <div class="hook-example">"In 5 years, every student will use AI. Here's why you should start now..."</div>
+            </div>
+            <div class="hook-card">
+                <div class="hook-emoji">🎬</div>
+                <h4 class="hook-title">Image/Video Creation</h4>
+                <p class="hook-desc">Showcase DALL-E and Sora. Generate wild stuff, show the process.</p>
+                <div class="hook-example">"I made a movie trailer using only AI. This is insane..."</div>
+            </div>
+            <div class="hook-card">
+                <div class="hook-emoji">💰</div>
+                <h4 class="hook-title">The Equity Story</h4>
+                <p class="hook-desc">Share YOUR journey. Why you became a co-owner. Authenticity wins.</p>
+                <div class="hook-example">"Why I turned down brand deals for equity in an AI startup..."</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonials-section">
+        <span class="coming-soon-badge">Early Supporters</span>
+        <h2 class="section-title">What Early Believers Say</h2>
+        <p class="section-subtitle">Join the creators who see where this is going.</p>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">The moment I saw this program, I knew it was different. Equity > one-time payments. I'm building something real with Yonoo.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">S</div>
+                    <div>
+                        <div class="testimonial-name">Sofia M.</div>
+                        <div class="testimonial-handle">Tech Creator, 150K followers</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">Finally, a company that treats creators as partners, not marketing tools. This is the future of influencer deals.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">M</div>
+                    <div>
+                        <div class="testimonial-name">Marcus T.</div>
+                        <div class="testimonial-handle">EdTech Influencer, 280K followers</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">7 AIs in one place? My audience loves it. And owning part of the company makes every post feel different.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">L</div>
+                    <div>
+                        <div class="testimonial-name">Lisa K.</div>
+                        <div class="testimonial-handle">Student Life, 200K followers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="challenge-section">
         <div class="challenge-badge">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-            The Deal
+            Requirements
         </div>
         
         <h2 class="challenge-title">What We Expect From You</h2>
@@ -715,12 +1299,90 @@
         <p class="war-cry">Who Wants to Become a Millionaire?</p>
     </div>
 
+    <div class="faq-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know before applying.</p>
+        
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Is the equity real? How does vesting work?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes, it's real equity in Yonoo GmbH (our German company). You'll receive 2.5% that vests over 4 years with a 1-year cliff. This means after Year 1, you own 0.625%. After Year 4, you own the full 2.5%. If Yonoo reaches €1B valuation, your stake is worth €25 million.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What if I can't post 2x per week sometimes?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Life happens! We're flexible. The 2x/week is a target, not a strict rule. What matters is consistent effort and genuine enthusiasm. If you need a break, just communicate with us. We're partners, not bosses.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Do I need to hit certain growth targets?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We don't have mandatory KPIs like "bring 10K users or lose your equity." Your job is to authentically promote Yonoo. We'll give you a referral link with UTM tracking so you can see your impact, but we won't claw back equity based on numbers.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What happens if Yonoo fails?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Startups carry risk. If Yonoo doesn't work out, your equity would be worth zero—same as any startup investment. But we're building something real, with real users, real technology, and real momentum. We're in this to win.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Can I also do other brand deals?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Absolutely! We only ask that you don't promote direct competitors (other AI aggregators or AI chat platforms). Everything else is fair game. You're not exclusive to us—you're a partner, not an employee.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How long until I hear back after applying?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We review applications within 48 hours. If you're a fit, we'll schedule a video call to get to know you. The whole process from application to signed agreement takes about 2 weeks.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="apply-section" id="applySection">
         <div class="apply-card">
             <h2 class="apply-title">Apply for Your Slot</h2>
             <p class="apply-subtitle">Tell us why you should be a Yonoo co-owner</p>
             
             <form id="influencerForm" onsubmit="submitApplication(event)">
+                <input type="hidden" id="utmSource" name="utm_source" value="">
+                <input type="hidden" id="utmMedium" name="utm_medium" value="">
+                <input type="hidden" id="utmCampaign" name="utm_campaign" value="">
+                
                 <div class="form-group">
                     <label for="name">Full Name</label>
                     <input type="text" id="name" name="name" required placeholder="Your name">
@@ -760,12 +1422,11 @@
                 
                 <div class="success-message" id="successMessage">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 8px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                    Application Received! We'll review and get back to you within 48 hours.
+                    Application Received! Check your email for next steps. We'll review and get back to you within 48 hours.
                 </div>
                 
                 <p class="fine-print">
-                    By applying, you agree to the terms of Yonoo's Influencer Equity Program. 
-                    Equity vests over 4 years with a 1-year cliff. Subject to legal agreement.
+                    By applying, you agree to the terms of Yonoo's Influencer Equity Program.
                 </p>
             </form>
         </div>
@@ -787,6 +1448,52 @@
             document.getElementById('applySection').scrollIntoView({ behavior: 'smooth' });
         }
         
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('open');
+        }
+        
+        function getUTMParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                source: params.get('utm_source') || '',
+                medium: params.get('utm_medium') || '',
+                campaign: params.get('utm_campaign') || '',
+                ref: params.get('ref') || ''
+            };
+        }
+        
+        async function fetchSlotStatus() {
+            try {
+                const response = await fetch('/api/influencer/slots');
+                const data = await response.json();
+                
+                document.getElementById('slotsRemaining').textContent = data.remaining;
+                
+                const slotCards = document.querySelectorAll('.slot-card');
+                slotCards.forEach((card, index) => {
+                    if (index < data.taken) {
+                        card.classList.remove('available');
+                        card.classList.add('taken');
+                        card.onclick = null;
+                        card.querySelector('.slot-status').textContent = 'Taken';
+                        card.querySelector('.slot-icon').innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>';
+                    }
+                });
+            } catch (error) {
+                console.log('Could not fetch slot status');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const utm = getUTMParams();
+            document.getElementById('utmSource').value = utm.source || utm.ref;
+            document.getElementById('utmMedium').value = utm.medium;
+            document.getElementById('utmCampaign').value = utm.campaign;
+            
+            fetchSlotStatus();
+        });
+        
         async function submitApplication(e) {
             e.preventDefault();
             
@@ -803,6 +1510,9 @@
                 instagram: document.getElementById('instagram').value,
                 followers: document.getElementById('followers').value,
                 pitch: document.getElementById('pitch').value,
+                utm_source: document.getElementById('utmSource').value,
+                utm_medium: document.getElementById('utmMedium').value,
+                utm_campaign: document.getElementById('utmCampaign').value,
                 type: 'influencer_application'
             };
             

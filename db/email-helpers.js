@@ -260,3 +260,125 @@ export async function sendWelcomeEmail(email, userName) {
     throw error;
   }
 }
+
+export async function sendInfluencerConfirmation(email, name, instagram) {
+  try {
+    const { client, fromEmail } = await getResendClient();
+    const firstName = name ? name.split(' ')[0] : 'there';
+    
+    const html = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin: 0; padding: 0; background-color: #0A0A1A; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #0A0A1A; padding: 40px 20px;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background: linear-gradient(135deg, #1A1830 0%, #0F0E1F 100%); border-radius: 20px; border: 1px solid #3B82F640; overflow: hidden;">
+          
+          <tr>
+            <td style="padding: 40px 40px 20px; text-align: center;">
+              <div style="font-size: 48px; font-weight: bold; color: #9BFF5E; letter-spacing: -2px;">Yonoo</div>
+              <div style="display: inline-block; background: linear-gradient(135deg, #3B82F6, #1D4ED8); color: white; padding: 8px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 16px;">Influencer Equity Program</div>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding: 20px 40px;">
+              <h1 style="color: #F5F8FF; font-size: 28px; margin: 0 0 20px; text-align: center;">
+                Application Received! 🚀
+              </h1>
+              <p style="color: #A8A8C0; font-size: 16px; line-height: 1.7; margin: 0;">
+                Hey ${firstName},<br><br>
+                Thanks for applying to become a Yonoo co-owner! We're excited that you want to be part of our mission to democratize AI for students worldwide.
+              </p>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding: 20px 40px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="background: #201E3A; border-radius: 12px; padding: 24px;">
+                <tr>
+                  <td>
+                    <div style="font-size: 14px; font-weight: 700; color: #3B82F6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">What Happens Next</div>
+                    <div style="color: #F5F8FF; font-size: 15px; line-height: 1.8;">
+                      <div style="margin-bottom: 12px;">
+                        <span style="color: #9BFF5E; font-weight: 700;">1.</span> Our team reviews your application (within 48 hours)
+                      </div>
+                      <div style="margin-bottom: 12px;">
+                        <span style="color: #9BFF5E; font-weight: 700;">2.</span> If you're a fit, we'll schedule a video call to meet you
+                      </div>
+                      <div style="margin-bottom: 12px;">
+                        <span style="color: #9BFF5E; font-weight: 700;">3.</span> We'll discuss content strategy and partnership details
+                      </div>
+                      <div>
+                        <span style="color: #9BFF5E; font-weight: 700;">4.</span> Sign the equity agreement and get your unique referral link
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding: 20px 40px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, rgba(155, 255, 94, 0.1), rgba(59, 130, 246, 0.1)); border: 1px solid #9BFF5E40; border-radius: 12px; padding: 20px;">
+                <tr>
+                  <td style="text-align: center;">
+                    <div style="font-size: 14px; color: #A8A8C0; margin-bottom: 8px;">Your potential stake at €1B valuation</div>
+                    <div style="font-size: 36px; font-weight: 700; background: linear-gradient(135deg, #9BFF5E, #FFD700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">€25 Million</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding: 20px 40px;">
+              <p style="color: #A8A8C0; font-size: 15px; line-height: 1.6; margin: 0;">
+                In the meantime, feel free to explore Yonoo and start thinking about content ideas. We've got some great hooks on our <a href="https://yonoo.ai/influencers" style="color: #30F6FF; text-decoration: none;">influencer page</a> to get you started.
+              </p>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding: 20px 40px 40px; text-align: center;">
+              <a href="https://yonoo.ai" style="display: inline-block; background: linear-gradient(135deg, #3B82F6, #1D4ED8); color: white; font-size: 16px; font-weight: bold; padding: 16px 48px; border-radius: 50px; text-decoration: none;">Try Yonoo Now →</a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding: 20px 40px; text-align: center; border-top: 1px solid #2A2850;">
+              <p style="color: #6B6B8C; font-size: 12px; margin: 0;">
+                Questions? Reply to this email or reach us at <a href="mailto:influencers@yonoo.ai" style="color: #3B82F6; text-decoration: none;">influencers@yonoo.ai</a>
+              </p>
+              <p style="color: #6B6B8C; font-size: 12px; margin: 12px 0 0;">© 2025 Yonoo AI. Made with passion in Germany.</p>
+            </td>
+          </tr>
+          
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+    `;
+    
+    const result = await client.emails.send({
+      from: fromEmail || 'Yonoo <noreply@yonoo.ai>',
+      to: email,
+      subject: 'Your Yonoo Equity Application is In! 🚀',
+      html
+    });
+    
+    console.log(`📧 Influencer confirmation email sent to ${email} - ID: ${result.data?.id}`);
+    return result;
+  } catch (error) {
+    console.error(`❌ Failed to send influencer confirmation email to ${email}:`, error.message);
+    throw error;
+  }
+}

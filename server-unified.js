@@ -12,7 +12,7 @@ import { getOrCreateUser, updateUserTier, getOrCreateUsage, incrementUsage, veri
 import { routeAI, getLimitsForTier, PROVIDER_STATUS, COMPOSER_MODE_CONFIG } from './ai-router.js';
 import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamilyMember, cancelFamilyGroup } from './db/family-helpers.js';
 import { registerUser, loginUser, createSession, validateSession, destroySession, generatePasswordResetToken, resetPassword, getUserById, cleanupExpiredSessions } from './db/auth-helpers.js';
-import { sendSubscriptionConfirmation, sendWelcomeEmail } from './db/email-helpers.js';
+import { sendSubscriptionConfirmation, sendWelcomeEmail, sendInfluencerConfirmation } from './db/email-helpers.js';
 import { createImportJob, updateImportJob, importConversation, getImportedConversations, getImportedConversation, getImportStats, parseChatGPTExport, parseClaudeExport, parseGeminiExport, detectAIProvider } from './db/import-helpers.js';
 import { initStorageSchema, getUploadURL, getDownloadURL, saveFileRecord, getUserFiles, getFileById, deleteFileRecord, getUserStorageUsage, checkStorageQuota, attachFileToConversation, getConversationFiles, formatFileSize, TIER_STORAGE_LIMITS } from './db/storage-helpers.js';
 import cookieParser from 'cookie-parser';
@@ -3916,15 +3916,56 @@ app.get('/influencers', (req, res) => {
   res.sendFile(path.join(__dirname, 'influencers.html'));
 });
 
+app.get('/api/influencer/slots', async (req, res) => {
+  try {
+    const result = await dbPool.query(`
+      SELECT COUNT(*) as count 
+      FROM waitlist_signups 
+      WHERE source = 'influencer' 
+      AND metadata->>'status' = 'accepted'
+    `);
+    const takenSlots = parseInt(result.rows[0].count) || 0;
+    const totalSlots = 6;
+    const remainingSlots = Math.max(0, totalSlots - takenSlots);
+    
+    res.json({ 
+      total: totalSlots, 
+      taken: takenSlots, 
+      remaining: remainingSlots 
+    });
+  } catch (error) {
+    console.error('Error fetching influencer slots:', error);
+    res.json({ total: 6, taken: 0, remaining: 6 });
+  }
+});
+
 app.post('/api/influencer/apply', async (req, res) => {
   try {
-    const { name, email, instagram, followers, pitch } = req.body;
+    const { name, email, instagram, followers, pitch, utm_source, utm_medium, utm_campaign } = req.body;
+    
+    const metadata = { 
+      instagram, 
+      followers, 
+      pitch, 
+      type: 'influencer_application',
+      utm_source: utm_source || null,
+      utm_medium: utm_medium || null,
+      utm_campaign: utm_campaign || null,
+      applied_at: new Date().toISOString()
+    };
     
     await dbPool.query(`
       INSERT INTO waitlist_signups (email, name, source, metadata, created_at)
       VALUES ($1, $2, 'influencer', $3, NOW())
       ON CONFLICT (email) DO UPDATE SET metadata = $3
-    `, [email, name, JSON.stringify({ instagram, followers, pitch, type: 'influencer_application' })]);
+    `, [email, name, JSON.stringify(metadata)]);
+    
+    try {
+      await sendInfluencerConfirmation(email, name, instagram);
+      console.log(`📧 Influencer confirmation sent to ${email}`);
+    } catch (emailError) {
+      console.error('Failed to send influencer confirmation email:', emailError.message);
+    }
     
     res.json({ success: true, message: 'Application received' });
   } catch (error) {
