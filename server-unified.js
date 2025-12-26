@@ -1551,8 +1551,115 @@ app.post('/api/session/log', async (req, res) => {
   }
 });
 
+// VISITOR TRACKING - Track page views for funnel analytics
+app.post('/api/track/pageview', async (req, res) => {
+  try {
+    const { visitorId, page, referrer } = req.body;
+    
+    // Update or insert daily analytics
+    await dbPool.query(`
+      INSERT INTO daily_analytics (date, unique_visitors, page_views)
+      VALUES (CURRENT_DATE, 1, 1)
+      ON CONFLICT (date) 
+      DO UPDATE SET 
+        page_views = daily_analytics.page_views + 1,
+        updated_at = NOW()
+    `);
+    
+    // Track unique visitor for today (using session_logs)
+    const existing = await dbPool.query(
+      `SELECT id FROM session_logs 
+       WHERE visitor_id = $1 AND DATE(session_start) = CURRENT_DATE`,
+      [visitorId]
+    );
+    
+    if (existing.rows.length === 0) {
+      // New unique visitor today
+      await dbPool.query(`
+        UPDATE daily_analytics 
+        SET unique_visitors = unique_visitors + 1 
+        WHERE date = CURRENT_DATE
+      `);
+    }
+    
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Pageview tracking error:', error);
+    res.json({ success: false });
+  }
+});
+
+// Aggregate daily analytics (call this periodically or on dashboard load)
+async function aggregateDailyAnalytics() {
+  try {
+    const today = new Date().toISOString().split('T')[0];
+    
+    // Get today's stats from various tables
+    const stats = await dbPool.query(`
+      SELECT 
+        (SELECT COUNT(DISTINCT visitor_id) FROM session_logs WHERE DATE(session_start) = CURRENT_DATE) as unique_visitors,
+        (SELECT COUNT(*) FROM users WHERE DATE(created_at) = CURRENT_DATE) as new_registrations,
+        (SELECT COUNT(*) FROM anonymous_visitors WHERE converted_to_user_id IS NOT NULL AND DATE(last_visit) = CURRENT_DATE) as conversions,
+        (SELECT COALESCE(SUM(messages_used), 0) FROM usage WHERE date = CURRENT_DATE) as total_chats,
+        (SELECT COALESCE(AVG(duration_seconds), 0) FROM session_logs WHERE DATE(session_start) = CURRENT_DATE AND duration_seconds > 0) as avg_session
+    `);
+    
+    // Get tier distribution
+    const tiers = await dbPool.query(`
+      SELECT tier, COUNT(*) as count FROM users GROUP BY tier
+    `);
+    
+    const tierCounts = { free: 0, student: 0, one: 0, family: 0, pro: 0 };
+    tiers.rows.forEach(r => {
+      if (tierCounts.hasOwnProperty(r.tier)) {
+        tierCounts[r.tier] = parseInt(r.count);
+      }
+    });
+    
+    // Upsert daily analytics
+    await dbPool.query(`
+      INSERT INTO daily_analytics (
+        date, unique_visitors, new_registrations, anonymous_to_registered,
+        tier_free, tier_student, tier_one, tier_family, tier_pro,
+        total_chats, avg_session_seconds
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+      ON CONFLICT (date) DO UPDATE SET
+        unique_visitors = EXCLUDED.unique_visitors,
+        new_registrations = EXCLUDED.new_registrations,
+        anonymous_to_registered = EXCLUDED.anonymous_to_registered,
+        tier_free = EXCLUDED.tier_free,
+        tier_student = EXCLUDED.tier_student,
+        tier_one = EXCLUDED.tier_one,
+        tier_family = EXCLUDED.tier_family,
+        tier_pro = EXCLUDED.tier_pro,
+        total_chats = EXCLUDED.total_chats,
+        avg_session_seconds = EXCLUDED.avg_session_seconds,
+        updated_at = NOW()
+    `, [
+      today,
+      parseInt(stats.rows[0].unique_visitors) || 0,
+      parseInt(stats.rows[0].new_registrations) || 0,
+      parseInt(stats.rows[0].conversions) || 0,
+      tierCounts.free,
+      tierCounts.student,
+      tierCounts.one,
+      tierCounts.family,
+      tierCounts.pro,
+      parseInt(stats.rows[0].total_chats) || 0,
+      Math.round(parseFloat(stats.rows[0].avg_session) || 0)
+    ]);
+    
+    return true;
+  } catch (error) {
+    console.error('Daily analytics aggregation error:', error);
+    return false;
+  }
+}
+
 // INVESTOR DASHBOARD - Comprehensive metrics
 app.get('/api/investor/metrics', async (req, res) => {
+  // Aggregate today's analytics first
+  await aggregateDailyAnalytics();
   try {
     const client = await dbPool.connect();
     
@@ -1675,6 +1782,52 @@ app.get('/api/investor/metrics', async (req, res) => {
         count: parseInt(r.count)
       }));
       
+      // Get funnel analytics (last 7 days)
+      const funnelResult = await client.query(`
+        SELECT 
+          date,
+          unique_visitors,
+          page_views,
+          new_registrations,
+          anonymous_to_registered,
+          tier_free,
+          tier_student,
+          tier_one,
+          tier_family,
+          tier_pro,
+          total_chats
+        FROM daily_analytics
+        WHERE date >= CURRENT_DATE - INTERVAL '7 days'
+        ORDER BY date DESC
+      `);
+      
+      const funnel = {
+        daily: funnelResult.rows,
+        totals: {
+          visitors: funnelResult.rows.reduce((sum, r) => sum + (parseInt(r.unique_visitors) || 0), 0),
+          registrations: funnelResult.rows.reduce((sum, r) => sum + (parseInt(r.new_registrations) || 0), 0),
+          conversions: funnelResult.rows.reduce((sum, r) => sum + (parseInt(r.anonymous_to_registered) || 0), 0),
+          chats: funnelResult.rows.reduce((sum, r) => sum + (parseInt(r.total_chats) || 0), 0)
+        },
+        rates: {
+          visitorToRegistration: 0,
+          registrationToActive: 0,
+          freeToPaid: 0
+        }
+      };
+      
+      // Calculate conversion rates
+      if (funnel.totals.visitors > 0) {
+        funnel.rates.visitorToRegistration = ((funnel.totals.registrations / funnel.totals.visitors) * 100).toFixed(1);
+      }
+      if (totalRegistered > 0) {
+        const paidUsers = (usersByTier.student || 0) + (usersByTier.one || 0) + (usersByTier.family || 0) + (usersByTier.pro || 0);
+        funnel.rates.freeToPaid = ((paidUsers / totalRegistered) * 100).toFixed(1);
+      }
+      if (funnel.totals.registrations > 0 && dau > 0) {
+        funnel.rates.registrationToActive = ((dau / funnel.totals.registrations) * 100).toFixed(1);
+      }
+      
       res.json({
         overview: {
           totalUsers: totalRegistered + totalAnonymous,
@@ -1701,6 +1854,7 @@ app.get('/api/investor/metrics', async (req, res) => {
           viralCoefficient: viralCoefficient,
           leaderboard: studentLeaderboard
         },
+        funnel: funnel,
         tiers: usersByTier,
         recentSignups: recentSignupsResult.rows,
         timestamp: new Date().toISOString()

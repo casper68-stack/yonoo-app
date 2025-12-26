@@ -887,6 +887,151 @@
       }
     }
     
+    /* Conversion Funnel Section */
+    .funnel-section {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+    
+    .funnel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    
+    .funnel-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .funnel-period {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    
+    .funnel-stages {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    
+    .funnel-stage {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+    
+    .funnel-bar {
+      background: linear-gradient(180deg, var(--primary) 0%, rgba(22, 163, 74, 0.3) 100%);
+      border-radius: 8px 8px 0 0;
+      margin: 0 auto 12px;
+      width: 80%;
+      min-height: 20px;
+      transition: height 0.5s ease;
+    }
+    
+    .funnel-stage:nth-child(2) .funnel-bar {
+      background: linear-gradient(180deg, var(--accent) 0%, rgba(59, 130, 246, 0.3) 100%);
+    }
+    
+    .funnel-stage:nth-child(3) .funnel-bar {
+      background: linear-gradient(180deg, #10B981 0%, rgba(16, 185, 129, 0.3) 100%);
+    }
+    
+    .funnel-stage:nth-child(4) .funnel-bar {
+      background: linear-gradient(180deg, #F59E0B 0%, rgba(245, 158, 11, 0.3) 100%);
+    }
+    
+    .funnel-stage-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    
+    .funnel-stage-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    
+    .funnel-stage-rate {
+      font-size: 0.75rem;
+      color: var(--primary);
+      margin-top: 8px;
+      padding: 4px 8px;
+      background: rgba(22, 163, 74, 0.1);
+      border-radius: 12px;
+      display: inline-block;
+    }
+    
+    .funnel-arrow {
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      margin-bottom: 50px;
+    }
+    
+    .funnel-rates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .funnel-rate-card {
+      text-align: center;
+      padding: 16px;
+      background: var(--bg-elevated);
+      border-radius: 12px;
+    }
+    
+    .funnel-rate-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .funnel-rate-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    
+    @media (max-width: 600px) {
+      .funnel-stages {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .funnel-bar {
+        height: 8px !important;
+        width: 100%;
+        border-radius: 4px;
+      }
+      .funnel-arrow {
+        transform: rotate(90deg);
+        margin: 8px auto;
+      }
+      .funnel-rates {
+        grid-template-columns: 1fr;
+      }
+    }
+    
     /* Use of Funds Section */
     .use-of-funds-section {
       background: var(--bg-card);
@@ -1340,6 +1485,61 @@
       </div>
     </div>
     
+    <!-- Conversion Funnel Section -->
+    <div class="funnel-section">
+      <div class="funnel-header">
+        <h2 class="funnel-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Conversion Funnel
+        </h2>
+        <span class="funnel-period">Last 7 days</span>
+      </div>
+      
+      <div class="funnel-stages">
+        <div class="funnel-stage">
+          <div class="funnel-bar" id="funnelBarVisitors" style="height: 120px;"></div>
+          <div class="funnel-stage-value" id="funnelVisitors">-</div>
+          <div class="funnel-stage-label">Visitors</div>
+        </div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-stage">
+          <div class="funnel-bar" id="funnelBarRegistrations" style="height: 80px;"></div>
+          <div class="funnel-stage-value" id="funnelRegistrations">-</div>
+          <div class="funnel-stage-label">Registrations</div>
+          <div class="funnel-stage-rate" id="funnelRateVisitorReg">0%</div>
+        </div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-stage">
+          <div class="funnel-bar" id="funnelBarActive" style="height: 50px;"></div>
+          <div class="funnel-stage-value" id="funnelActive">-</div>
+          <div class="funnel-stage-label">Active Users</div>
+          <div class="funnel-stage-rate" id="funnelRateRegActive">0%</div>
+        </div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-stage">
+          <div class="funnel-bar" id="funnelBarPaid" style="height: 30px;"></div>
+          <div class="funnel-stage-value" id="funnelPaid">-</div>
+          <div class="funnel-stage-label">Paid Users</div>
+          <div class="funnel-stage-rate" id="funnelRateFreePaid">0%</div>
+        </div>
+      </div>
+      
+      <div class="funnel-rates">
+        <div class="funnel-rate-card">
+          <div class="funnel-rate-value" id="rateVisitorToReg">0%</div>
+          <div class="funnel-rate-label">Visitor → Registration</div>
+        </div>
+        <div class="funnel-rate-card">
+          <div class="funnel-rate-value" id="rateRegToActive">0%</div>
+          <div class="funnel-rate-label">Registration → Active</div>
+        </div>
+        <div class="funnel-rate-card">
+          <div class="funnel-rate-value" id="rateFreeToPaid">0%</div>
+          <div class="funnel-rate-label">Free → Paid</div>
+        </div>
+      </div>
+    </div>
+    
     <h2 class="section-title">Overview</h2>
     <div class="metrics-grid">
       <div class="metric-card highlight">
@@ -1576,6 +1776,46 @@
         document.getElementById('newUsersToday').textContent = formatNumber(data.growth.newUsersToday);
         document.getElementById('visitorsToday').textContent = formatNumber(data.growth.visitorsToday);
         document.getElementById('weeklyGrowth').textContent = '+' + data.growth.weeklyGrowthPercent + '%';
+        
+        // Funnel Analytics
+        if (data.funnel) {
+          const funnel = data.funnel;
+          const visitors = funnel.totals?.visitors || 0;
+          const registrations = funnel.totals?.registrations || data.overview.registeredUsers || 0;
+          const activeUsers = dau || 0;
+          const paidUsers = (data.tiers?.student || 0) + (data.tiers?.one || 0) + (data.tiers?.family || 0) + (data.tiers?.pro || 0);
+          
+          // Update funnel values
+          document.getElementById('funnelVisitors').textContent = formatNumber(visitors);
+          document.getElementById('funnelRegistrations').textContent = formatNumber(registrations);
+          document.getElementById('funnelActive').textContent = formatNumber(activeUsers);
+          document.getElementById('funnelPaid').textContent = formatNumber(paidUsers);
+          
+          // Calculate bar heights (max 120px for visitors)
+          const maxHeight = 120;
+          const visitorHeight = visitors > 0 ? maxHeight : 20;
+          const regHeight = visitors > 0 ? Math.max(20, (registrations / visitors) * maxHeight) : (registrations > 0 ? 80 : 20);
+          const activeHeight = registrations > 0 ? Math.max(20, (activeUsers / Math.max(registrations, 1)) * regHeight) : (activeUsers > 0 ? 50 : 20);
+          const paidHeight = registrations > 0 ? Math.max(20, (paidUsers / Math.max(registrations, 1)) * regHeight) : (paidUsers > 0 ? 30 : 20);
+          
+          document.getElementById('funnelBarVisitors').style.height = visitorHeight + 'px';
+          document.getElementById('funnelBarRegistrations').style.height = regHeight + 'px';
+          document.getElementById('funnelBarActive').style.height = activeHeight + 'px';
+          document.getElementById('funnelBarPaid').style.height = paidHeight + 'px';
+          
+          // Update conversion rates
+          const visitorToRegRate = visitors > 0 ? ((registrations / visitors) * 100).toFixed(1) : '0';
+          const regToActiveRate = registrations > 0 ? ((activeUsers / registrations) * 100).toFixed(1) : '0';
+          const freeToPaidRate = registrations > 0 ? ((paidUsers / registrations) * 100).toFixed(1) : '0';
+          
+          document.getElementById('funnelRateVisitorReg').textContent = visitorToRegRate + '%';
+          document.getElementById('funnelRateRegActive').textContent = regToActiveRate + '%';
+          document.getElementById('funnelRateFreePaid').textContent = freeToPaidRate + '%';
+          
+          document.getElementById('rateVisitorToReg').textContent = visitorToRegRate + '%';
+          document.getElementById('rateRegToActive').textContent = regToActiveRate + '%';
+          document.getElementById('rateFreeToPaid').textContent = freeToPaidRate + '%';
+        }
         
         if (data.studentProgram) {
           document.getElementById('studentAmbassadors').textContent = formatNumber(data.studentProgram.ambassadors);
