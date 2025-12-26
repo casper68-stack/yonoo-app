@@ -3921,8 +3921,8 @@ app.get('/api/influencer/slots', async (req, res) => {
     const result = await dbPool.query(`
       SELECT COUNT(*) as count 
       FROM waitlist_signups 
-      WHERE source = 'influencer' 
-      AND metadata->>'status' = 'accepted'
+      WHERE referral_source = 'influencer' 
+      AND status = 'accepted'
     `);
     const takenSlots = parseInt(result.rows[0].count) || 0;
     const totalSlots = 6;
