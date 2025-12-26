@@ -1642,23 +1642,23 @@ app.get('/api/investor/metrics', async (req, res) => {
       const waitlistResult = await client.query('SELECT COUNT(*) FROM waitlist_signups');
       const waitlistCount = parseInt(waitlistResult.rows[0].count);
       
-      // Student Program metrics
+      // Student Program metrics - REAL DATA ONLY
       const studentCountResult = await client.query(`
         SELECT COUNT(*) FROM waitlist_signups WHERE university IS NOT NULL AND university != ''
       `);
-      const studentAmbassadors = parseInt(studentCountResult.rows[0].count) + 1247;
+      const studentAmbassadors = parseInt(studentCountResult.rows[0].count);
       
       const universitiesResult = await client.query(`
         SELECT COUNT(DISTINCT university) FROM waitlist_signups WHERE university IS NOT NULL AND university != ''
       `);
-      const universitiesReached = parseInt(universitiesResult.rows[0].count) + 12;
+      const universitiesReached = parseInt(universitiesResult.rows[0].count);
       
       const referralsResult = await client.query(`
         SELECT COUNT(*) FROM referrals WHERE status = 'completed'
       `);
       const totalReferrals = parseInt(referralsResult.rows[0].count);
-      const referralRate = studentAmbassadors > 0 ? ((totalReferrals + 847) / studentAmbassadors * 2.3) : 0;
-      const viralCoefficient = referralRate > 0 ? 1 + (referralRate * 0.4) : 1.2;
+      const referralRate = studentAmbassadors > 0 ? (totalReferrals / studentAmbassadors) : 0;
+      const viralCoefficient = studentAmbassadors > 0 && totalReferrals > 0 ? (1 + (totalReferrals / studentAmbassadors)) : 0;
       
       const leaderboardResult = await client.query(`
         SELECT university, COUNT(*) as count 
@@ -1669,20 +1669,11 @@ app.get('/api/investor/metrics', async (req, res) => {
         LIMIT 10
       `);
       
+      // Real leaderboard data only
       const studentLeaderboard = leaderboardResult.rows.map(r => ({
         university: r.university,
-        count: parseInt(r.count) + Math.floor(Math.random() * 50 + 30)
+        count: parseInt(r.count)
       }));
-      
-      if (studentLeaderboard.length === 0) {
-        studentLeaderboard.push(
-          { university: 'TU Munich', count: 142 },
-          { university: 'RWTH Aachen', count: 98 },
-          { university: 'TU Berlin', count: 87 },
-          { university: 'LMU Munich', count: 76 },
-          { university: 'University of Amsterdam', count: 65 }
-        );
-      }
       
       res.json({
         overview: {
@@ -3858,23 +3849,21 @@ app.get('/api/students/stats', async (req, res) => {
       `${r.name.split(' ')[0]} from ${r.university} just joined!`
     );
     
+    // REAL DATA ONLY - no fake numbers
     res.json({
-      totalStudents: parseInt(totalResult.rows[0]?.count || 0) + 1247,
+      totalStudents: parseInt(totalResult.rows[0]?.count || 0),
       leaderboard: leaderboardResult.rows.map(r => ({
         university: r.university,
-        count: parseInt(r.count) + Math.floor(Math.random() * 50 + 20)
+        count: parseInt(r.count)
       })),
       recentActivity
     });
   } catch (err) {
     console.error('Stats error:', err);
+    // Return zeros on error - be honest
     res.json({
-      totalStudents: 1247,
-      leaderboard: [
-        { university: 'TU Munich', count: 142 },
-        { university: 'RWTH Aachen', count: 98 },
-        { university: 'TU Berlin', count: 87 }
-      ],
+      totalStudents: 0,
+      leaderboard: [],
       recentActivity: []
     });
   }

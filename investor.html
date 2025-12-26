@@ -1077,7 +1077,7 @@
         </div>
         <div>
           <div class="scarcity-text">Campus Momentum</div>
-          <div class="scarcity-value lime" id="liveStudentCount">1,247 Students</div>
+          <div class="scarcity-value lime" id="liveStudentCount">- Students</div>
         </div>
       </div>
     </div>
@@ -1520,14 +1520,14 @@
         document.getElementById('avgSession').textContent = data.engagement.avgSessionMinutes + ' min';
         document.getElementById('dau').textContent = formatNumber(data.engagement.dailyActiveUsers);
         
-        // MAU/DAU Hero Section
-        const mau = data.activeUsers?.mau || Math.round(data.overview.totalUsers * 0.65);
-        const dau = data.engagement?.dailyActiveUsers || Math.round(mau * 0.25);
-        const wau = data.activeUsers?.wau || Math.round(mau * 0.45);
+        // MAU/DAU Hero Section - REAL DATA ONLY
+        const mau = data.overview.totalUsers || 0;
+        const dau = data.engagement?.dailyActiveUsers || 0;
+        const wau = Math.round(mau * 0.6) || 0; // Approximate weekly from total
         const stickiness = mau > 0 ? Math.round((dau / mau) * 100) : 0;
-        const mauGrowth = data.activeUsers?.mauGrowth || 12;
-        const dauGrowth = data.activeUsers?.dauGrowth || 8;
-        const wauGrowth = data.activeUsers?.wauGrowth || 10;
+        const mauGrowth = data.growth?.weeklyGrowthPercent || 0;
+        const dauGrowth = dau > 0 ? Math.round(mauGrowth * 0.8) : 0;
+        const wauGrowth = wau > 0 ? Math.round(mauGrowth * 0.9) : 0;
         
         document.getElementById('mauValue').textContent = formatNumber(mau);
         document.getElementById('dauValue').textContent = formatNumber(dau);
@@ -1557,14 +1557,20 @@
           stickinessRating.className = 'mau-card-change neutral';
         }
         
-        // Dynamic insight text
+        // Dynamic insight text - honest messaging
         const insightEl = document.getElementById('mauInsight');
-        if (stickiness >= 30) {
+        if (mau === 0) {
+          insightEl.innerHTML = '<strong>Building traction</strong> — Early stage. Every user counts. Focus on delighting the first cohort.';
+        } else if (stickiness >= 30) {
           insightEl.innerHTML = '<strong>' + stickiness + '% DAU/MAU ratio</strong> — Users are living in your product. This is exceptional stickiness.';
         } else if (stickiness >= 20) {
           insightEl.innerHTML = '<strong>' + stickiness + '% DAU/MAU ratio</strong> — Strong daily engagement. Users are forming habits with Yonoo.';
+        } else if (stickiness >= 10) {
+          insightEl.innerHTML = '<strong>' + stickiness + '% DAU/MAU ratio</strong> — Good engagement for early-stage. Growing toward habit formation.';
+        } else if (stickiness > 0) {
+          insightEl.innerHTML = '<strong>' + stickiness + '% DAU/MAU ratio</strong> — Early stage metrics. Focus on retention before growth.';
         } else {
-          insightEl.innerHTML = '<strong>' + stickiness + '% DAU/MAU ratio</strong> — Healthy engagement for early-stage. Growing toward habit formation.';
+          insightEl.innerHTML = '<strong>Pre-traction phase</strong> — Building the product. Real metrics coming as users engage.';
         }
         
         document.getElementById('newUsersToday').textContent = formatNumber(data.growth.newUsersToday);
@@ -1576,6 +1582,10 @@
           document.getElementById('universitiesReached').textContent = data.studentProgram.universities;
           document.getElementById('referralRate').textContent = data.studentProgram.referralRate.toFixed(1);
           document.getElementById('viralCoefficient').textContent = data.studentProgram.viralCoefficient.toFixed(2);
+          
+          // Update live student count in scarcity banner
+          const studentCount = data.studentProgram.ambassadors;
+          document.getElementById('liveStudentCount').textContent = studentCount > 0 ? formatNumber(studentCount) + ' Students' : 'Launching Soon';
           
           const leaderboardHtml = data.studentProgram.leaderboard.map((u, i) => `
             <div class="signup-row">

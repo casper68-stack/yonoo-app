@@ -1013,7 +1013,7 @@
                 updateFomoBar(data.recentActivity || []);
             } catch (e) {
                 console.error('Failed to load stats:', e);
-                document.getElementById('liveCounter').textContent = '1,247';
+                document.getElementById('liveCounter').textContent = '0';
             }
         }
 
@@ -1072,14 +1072,10 @@
 
         function updateLeaderboard(leaderboard) {
             const list = document.getElementById('leaderboardList');
+            // Show real data only - no fake entries
             if (leaderboard.length === 0) {
-                leaderboard = [
-                    { university: 'TU Munich', count: 142 },
-                    { university: 'RWTH Aachen', count: 98 },
-                    { university: 'TU Berlin', count: 87 },
-                    { university: 'LMU Munich', count: 76 },
-                    { university: 'University of Amsterdam', count: 65 }
-                ];
+                list.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--yonoo-mist);">Be the first from your university!</div>';
+                return;
             }
             
             list.innerHTML = leaderboard.slice(0, 5).map((item, i) => {
@@ -1095,37 +1091,28 @@
         }
 
         function updateFomoBar(activity) {
-            const fakeNames = ['Emma', 'Liam', 'Sophie', 'Noah', 'Mia', 'Lucas', 'Anna', 'Felix', 'Julia', 'Max', 'Laura', 'David'];
-            const fakeUnis = ['TU Munich', 'RWTH Aachen', 'TU Berlin', 'LMU Munich', 'University of Amsterdam', 'ETH Zurich', 'KU Leuven', 'TU Delft', 'Oxford', 'Cambridge'];
-            
-            let index = 0;
             const fomoText = document.getElementById('fomoText');
             
-            function getRandomJoin() {
-                const name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
-                const uni = fakeUnis[Math.floor(Math.random() * fakeUnis.length)];
-                return { name, uni, message: `${name} from ${uni} just joined!` };
-            }
-            
+            // Show only real activity - no fake notifications
             if (activity.length > 0) {
                 fomoText.textContent = activity[0];
+                
+                // Cycle through REAL activity only
+                let index = 0;
+                if (activity.length > 1) {
+                    setInterval(() => {
+                        index = (index + 1) % activity.length;
+                        fomoText.style.opacity = 0;
+                        setTimeout(() => {
+                            fomoText.textContent = activity[index];
+                            fomoText.style.opacity = 1;
+                        }, 300);
+                    }, 8000);
+                }
             } else {
-                const join = getRandomJoin();
-                fomoText.textContent = join.message;
+                // Honest message when no activity yet
+                fomoText.textContent = 'Be the first student to join from your university!';
             }
-            
-            // Cycle through fake joins and increment counter
-            setInterval(() => {
-                const join = getRandomJoin();
-                fomoText.style.opacity = 0;
-                setTimeout(() => {
-                    fomoText.textContent = join.message;
-                    fomoText.style.opacity = 1;
-                    // Increment counter for each fake join notification
-                    signupCount++;
-                    document.getElementById('liveCounter').textContent = signupCount.toLocaleString();
-                }, 300);
-            }, 15000 + Math.random() * 15000); // Random 15-30 seconds
         }
 
         function generateReferralCode(name) {
