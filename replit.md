@@ -95,6 +95,7 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 - **Scarcity Indicators:** Round closing Q1 2026, 3 investor slots remaining, live campus momentum
 - **Milestone Timeline:** Launch MVP → 1,000 Students → 10 Universities → 25 Campuses → Pan-European
 - **Use of Funds Section:** 28% Growth, 24% AI, 20% Product, 22% Founders, 6% Ops
+- **MAU/DAU Hero Section:** North Star Metrics with MAU, DAU, WAU, and Stickiness ratio (DAU/MAU)
 - **CTA:** "Reserve Your Slot" linking to invest@yonoo.ai
 
 ### Psychological Triggers

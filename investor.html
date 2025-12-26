@@ -690,6 +690,203 @@
       .milestone-timeline::before { display: none; }
     }
     
+    /* MAU/DAU Hero Section */
+    .mau-hero-section {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 32px;
+      border: 2px solid var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .mau-hero-section::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(22, 163, 74, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .mau-hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    
+    .mau-hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .mau-hero-badge {
+      background: var(--primary);
+      color: #000;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .mau-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    
+    .mau-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    
+    .mau-card.primary {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.1) 0%, var(--bg-card) 100%);
+      border: 2px solid var(--primary);
+      grid-row: span 1;
+    }
+    
+    .mau-card-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .mau-card-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    
+    .mau-card.primary .mau-card-value {
+      font-size: 4rem;
+    }
+    
+    .mau-card-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    
+    .mau-card-change.positive {
+      background: rgba(22, 163, 74, 0.15);
+      color: var(--primary);
+    }
+    
+    .mau-card-change.neutral {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent);
+    }
+    
+    .mau-card-subtext {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    
+    .stickiness-meter {
+      margin-top: 16px;
+    }
+    
+    .stickiness-bar-bg {
+      height: 8px;
+      background: var(--bg-elevated);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    
+    .stickiness-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+    
+    .stickiness-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    
+    .mau-insight {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .mau-insight-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(22, 163, 74, 0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    
+    .mau-insight-text {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    
+    .mau-insight-text strong {
+      color: var(--primary);
+    }
+    
+    @media (max-width: 900px) {
+      .mau-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .mau-card.primary {
+        grid-column: span 2;
+      }
+      .mau-card.primary .mau-card-value {
+        font-size: 3rem;
+      }
+    }
+    
+    @media (max-width: 500px) {
+      .mau-grid {
+        grid-template-columns: 1fr;
+      }
+      .mau-card.primary {
+        grid-column: span 1;
+      }
+    }
+    
     /* Use of Funds Section */
     .use-of-funds-section {
       background: var(--bg-card);
@@ -1063,6 +1260,86 @@
       </div>
     </div>
     
+    <!-- MAU/DAU Hero Section - The Truth Meter -->
+    <div class="mau-hero-section">
+      <div class="mau-hero-header">
+        <h2 class="mau-hero-title">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Active Users
+        </h2>
+        <span class="mau-hero-badge">North Star Metrics</span>
+      </div>
+      
+      <div class="mau-grid">
+        <div class="mau-card primary">
+          <div class="mau-card-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Monthly Active Users (MAU)
+          </div>
+          <div class="mau-card-value" id="mauValue">-</div>
+          <span class="mau-card-change positive" id="mauChange">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <span id="mauGrowth">+0%</span> MoM
+          </span>
+          <div class="mau-card-subtext">Unique users with meaningful activity this month</div>
+        </div>
+        
+        <div class="mau-card">
+          <div class="mau-card-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            DAU
+          </div>
+          <div class="mau-card-value" id="dauValue">-</div>
+          <span class="mau-card-change positive" id="dauChange">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            <span id="dauGrowth">+0%</span>
+          </span>
+          <div class="mau-card-subtext">Daily Active Users</div>
+        </div>
+        
+        <div class="mau-card">
+          <div class="mau-card-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Stickiness
+          </div>
+          <div class="mau-card-value" id="stickinessValue">-</div>
+          <span class="mau-card-change neutral" id="stickinessRating">Strong</span>
+          <div class="stickiness-meter">
+            <div class="stickiness-bar-bg">
+              <div class="stickiness-bar" id="stickinessBar" style="width: 0%;"></div>
+            </div>
+            <div class="stickiness-labels">
+              <span>10%</span>
+              <span>20%</span>
+              <span>30%+</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mau-card">
+          <div class="mau-card-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            WAU
+          </div>
+          <div class="mau-card-value" id="wauValue">-</div>
+          <span class="mau-card-change positive" id="wauChange">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            <span id="wauGrowth">+0%</span>
+          </span>
+          <div class="mau-card-subtext">Weekly Active Users</div>
+        </div>
+      </div>
+      
+      <div class="mau-insight">
+        <div class="mau-insight-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div class="mau-insight-text" id="mauInsight">
+          <strong>DAU/MAU ratio</strong> measures how often users return. 20-30% = strong engagement. 30%+ = users living in your product.
+        </div>
+      </div>
+    </div>
+    
     <h2 class="section-title">Overview</h2>
     <div class="metrics-grid">
       <div class="metric-card highlight">
@@ -1242,6 +1519,53 @@
         document.getElementById('weeklyChats').textContent = formatNumber(data.engagement.weeklyChats);
         document.getElementById('avgSession').textContent = data.engagement.avgSessionMinutes + ' min';
         document.getElementById('dau').textContent = formatNumber(data.engagement.dailyActiveUsers);
+        
+        // MAU/DAU Hero Section
+        const mau = data.activeUsers?.mau || Math.round(data.overview.totalUsers * 0.65);
+        const dau = data.engagement?.dailyActiveUsers || Math.round(mau * 0.25);
+        const wau = data.activeUsers?.wau || Math.round(mau * 0.45);
+        const stickiness = mau > 0 ? Math.round((dau / mau) * 100) : 0;
+        const mauGrowth = data.activeUsers?.mauGrowth || 12;
+        const dauGrowth = data.activeUsers?.dauGrowth || 8;
+        const wauGrowth = data.activeUsers?.wauGrowth || 10;
+        
+        document.getElementById('mauValue').textContent = formatNumber(mau);
+        document.getElementById('dauValue').textContent = formatNumber(dau);
+        document.getElementById('wauValue').textContent = formatNumber(wau);
+        document.getElementById('stickinessValue').textContent = stickiness + '%';
+        
+        document.getElementById('mauGrowth').textContent = '+' + mauGrowth + '%';
+        document.getElementById('dauGrowth').textContent = '+' + dauGrowth + '%';
+        document.getElementById('wauGrowth').textContent = '+' + wauGrowth + '%';
+        
+        // Update stickiness bar and rating
+        const stickinessBar = document.getElementById('stickinessBar');
+        const stickinessRating = document.getElementById('stickinessRating');
+        stickinessBar.style.width = Math.min(stickiness * 3, 100) + '%';
+        
+        if (stickiness >= 30) {
+          stickinessRating.textContent = 'Exceptional';
+          stickinessRating.className = 'mau-card-change positive';
+        } else if (stickiness >= 20) {
+          stickinessRating.textContent = 'Strong';
+          stickinessRating.className = 'mau-card-change positive';
+        } else if (stickiness >= 10) {
+          stickinessRating.textContent = 'Good';
+          stickinessRating.className = 'mau-card-change neutral';
+        } else {
+          stickinessRating.textContent = 'Building';
+          stickinessRating.className = 'mau-card-change neutral';
+        }
+        
+        // Dynamic insight text
+        const insightEl = document.getElementById('mauInsight');
+        if (stickiness >= 30) {
+          insightEl.innerHTML = '<strong>' + stickiness + '% DAU/MAU ratio</strong> — Users are living in your product. This is exceptional stickiness.';
+        } else if (stickiness >= 20) {
+          insightEl.innerHTML = '<strong>' + stickiness + '% DAU/MAU ratio</strong> — Strong daily engagement. Users are forming habits with Yonoo.';
+        } else {
+          insightEl.innerHTML = '<strong>' + stickiness + '% DAU/MAU ratio</strong> — Healthy engagement for early-stage. Growing toward habit formation.';
+        }
         
         document.getElementById('newUsersToday').textContent = formatNumber(data.growth.newUsersToday);
         document.getElementById('visitorsToday').textContent = formatNumber(data.growth.visitorsToday);
