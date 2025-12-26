@@ -216,6 +216,57 @@
             font-weight: 600;
         }
 
+        .disruptive-callout {
+            margin-top: 40px;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(48, 246, 255, 0.1));
+            border: 2px solid var(--yonoo-blue);
+            border-radius: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .disruptive-callout::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--yonoo-blue), var(--yonoo-cyan));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .callout-quote {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(20px, 4vw, 28px);
+            font-weight: 700;
+            color: var(--yonoo-white);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .callout-source {
+            font-size: 14px;
+            color: var(--yonoo-mist);
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .callout-challenge {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
         .section-title {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 28px;
@@ -1011,6 +1062,12 @@
             <div class="math-subtitle">
                 That's <em>twenty-five million euros</em>. For posting.
             </div>
+        </div>
+        
+        <div class="disruptive-callout">
+            <div class="callout-quote">"One human + AI can build a unicorn."</div>
+            <div class="callout-source">— The new reality of tech</div>
+            <div class="callout-challenge">Let's prove it. Together.</div>
         </div>
     </div>
 
