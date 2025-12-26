@@ -79,6 +79,15 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 - **War cry** - "Let's Break the Internet. Together."
 - **Messaging tone** - Rebellious, disruptive, Gen-Z friendly ("You're not just a user. You're a rebel.")
 
+### 7 AIs Global Movement (NEW)
+- **"A GLOBAL MOVEMENT"** section - tells the story of AI collaboration
+- **Core narrative:** When asked about Yonoo, all 7 AIs encouraged involving the others
+- **Key message:** "They weren't designed to compete. They were designed for mankind."
+- **AI logos:** GPT-5.2, Claude 4.5, Perplexity, Gemini, DeepSeek, Grok, Llama with animated dots
+- **Quote block:** Collective AI sentiment about the aggregator mission
+- **CTA:** "This is bigger than one company. This is a movement."
+- **Positioning:** Yonoo as "the aggregator they recommend" for democratizing AI
+
 ### Database Schema
 - `referrals` table: tracks referrer_email, referred_email, status
 - `waitlist_signups`: added university, referred_by columns

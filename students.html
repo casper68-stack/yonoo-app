@@ -760,6 +760,148 @@
             .hype-buttons { flex-direction: column; align-items: center; }
             .hype-btn { width: 100%; max-width: 280px; justify-content: center; }
         }
+        
+        /* Movement Section */
+        .movement-section {
+            background: linear-gradient(180deg, var(--yonoo-midnight) 0%, #0A1628 100%);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        [data-theme="light"] .movement-section {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+        }
+        
+        .movement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--yonoo-sky), var(--yonoo-violet));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+        
+        [data-theme="light"] .movement-badge {
+            background: linear-gradient(135deg, #0EA5E9, #8B5CF6);
+        }
+        
+        .movement-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--yonoo-white);
+        }
+        
+        .movement-story {
+            font-size: 17px;
+            color: var(--yonoo-mist);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+        
+        .movement-story em {
+            color: var(--yonoo-mint);
+            font-style: normal;
+            font-weight: 600;
+        }
+        
+        [data-theme="light"] .movement-story em {
+            color: #16A34A;
+        }
+        
+        .ai-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .ai-logo {
+            background: var(--yonoo-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--yonoo-white);
+            transition: all 0.3s;
+        }
+        
+        .ai-logo:hover {
+            border-color: var(--yonoo-mint);
+            transform: translateY(-2px);
+        }
+        
+        .ai-logo .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: aiPulse 2s infinite;
+        }
+        
+        @keyframes aiPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .movement-quote {
+            background: var(--yonoo-card);
+            border-left: 4px solid var(--yonoo-mint);
+            border-radius: 0 12px 12px 0;
+            padding: 24px 32px;
+            max-width: 700px;
+            margin: 0 auto 32px;
+            text-align: left;
+        }
+        
+        [data-theme="light"] .movement-quote {
+            border-left-color: #16A34A;
+        }
+        
+        .movement-quote p {
+            font-size: 16px;
+            color: var(--yonoo-white);
+            font-style: italic;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        .movement-quote cite {
+            font-size: 13px;
+            color: var(--yonoo-mist);
+            font-style: normal;
+        }
+        
+        .movement-cta {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--yonoo-mint);
+            margin-top: 24px;
+        }
+        
+        [data-theme="light"] .movement-cta {
+            color: #16A34A;
+        }
+        
+        @media (max-width: 600px) {
+            .ai-logos { gap: 8px; }
+            .ai-logo { padding: 8px 12px; font-size: 12px; }
+            .movement-quote { padding: 16px 20px; }
+        }
     </style>
 </head>
 <body>
@@ -851,6 +993,64 @@
         </div>
         
         <p class="war-cry">Let's Break the Internet. Together.</p>
+    </div>
+
+    <!-- Movement Section - 7 AIs Collaborate -->
+    <div class="movement-section">
+        <div class="movement-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            A GLOBAL MOVEMENT
+        </div>
+        
+        <h2 class="movement-title">7 AIs. One Mission. All for Humanity.</h2>
+        
+        <p class="movement-story">
+            When we asked each AI about Yonoo, something remarkable happened.<br>
+            <em>They all said: "Yes. Involve the others too."</em><br><br>
+            ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok, Llama — they weren't designed to compete. 
+            They were designed <em>for mankind</em>. To help. To teach. To empower.<br><br>
+            Now they collaborate through Yonoo — <em>the aggregator they recommend</em> — 
+            because AI should belong to everyone, not just those who can afford it.
+        </p>
+        
+        <div class="ai-logos">
+            <div class="ai-logo">
+                <span class="dot" style="background: #10A37F;"></span>
+                GPT-5.2
+            </div>
+            <div class="ai-logo">
+                <span class="dot" style="background: #D97706;"></span>
+                Claude 4.5
+            </div>
+            <div class="ai-logo">
+                <span class="dot" style="background: #0EA5E9;"></span>
+                Perplexity
+            </div>
+            <div class="ai-logo">
+                <span class="dot" style="background: #4285F4;"></span>
+                Gemini
+            </div>
+            <div class="ai-logo">
+                <span class="dot" style="background: #6366F1;"></span>
+                DeepSeek
+            </div>
+            <div class="ai-logo">
+                <span class="dot" style="background: #EF4444;"></span>
+                Grok
+            </div>
+            <div class="ai-logo">
+                <span class="dot" style="background: #8B5CF6;"></span>
+                Llama
+            </div>
+        </div>
+        
+        <div class="movement-quote">
+            <p>"The idea of an aggregator that gives students access to multiple AIs is aligned with our mission. 
+            We encourage you to include all frontier models — the more perspectives, the better the outcomes for humanity."</p>
+            <cite>— Collective sentiment from AI consultations during Yonoo's founding</cite>
+        </div>
+        
+        <p class="movement-cta">This is bigger than one company. This is a movement.</p>
     </div>
 
     <div class="main-content">
