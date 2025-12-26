@@ -92,9 +92,9 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 ### FOMO Elements on /investor Dashboard
 - **Hero Section:** "€250K to Launch Yonoo Across Europe" with pre-seed badge
 - **Funding Progress:** Visual progress bar with 5 slots at €50K each
-- **Scarcity Indicators:** Round closing Q1 2025, 3 investor slots remaining, live campus momentum
+- **Scarcity Indicators:** Round closing Q1 2026, 3 investor slots remaining, live campus momentum
 - **Milestone Timeline:** Launch MVP → 1,000 Students → 10 Universities → 25 Campuses → Pan-European
-- **Use of Funds Section:** 30% Growth, 25% AI Infra, 20% Product, 15% Founder, 10% Ops
+- **Use of Funds Section:** 28% Growth, 24% AI, 20% Product, 22% Founders, 6% Ops
 - **CTA:** "Reserve Your Slot" linking to invest@yonoo.ai
 
 ### Psychological Triggers
