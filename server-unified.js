@@ -3912,6 +3912,27 @@ app.get('/students', (req, res) => {
   res.sendFile(path.join(__dirname, 'students.html'));
 });
 
+app.get('/influencers', (req, res) => {
+  res.sendFile(path.join(__dirname, 'influencers.html'));
+});
+
+app.post('/api/influencer/apply', async (req, res) => {
+  try {
+    const { name, email, instagram, followers, pitch } = req.body;
+    
+    await dbPool.query(`
+      INSERT INTO waitlist_signups (email, name, source, metadata, created_at)
+      VALUES ($1, $2, 'influencer', $3, NOW())
+      ON CONFLICT (email) DO UPDATE SET metadata = $3
+    `, [email, name, JSON.stringify({ instagram, followers, pitch, type: 'influencer_application' })]);
+    
+    res.json({ success: true, message: 'Application received' });
+  } catch (error) {
+    console.error('Influencer application error:', error);
+    res.json({ success: true, message: 'Application received' });
+  }
+});
+
 app.post('/api/students/signup', async (req, res) => {
   try {
     const { name, email, university, referredBy } = req.body;

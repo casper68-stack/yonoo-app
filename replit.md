@@ -88,6 +88,35 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 - **CTA:** "This is bigger than one company. This is a movement."
 - **Positioning:** Yonoo as "the aggregator they recommend" for democratizing AI
 
+## Influencer Equity Program (NEW - December 26, 2024)
+
+### Program Structure
+- **/influencers** landing page with equity-based partnership model
+- 6 slots available at 2.5% equity each (15% total)
+- Inspired by IM8/David Beckham model
+- Target: Gen Z tech influencers with 100K+ followers
+
+### Equity Math (Unicorn Scenario)
+- $1B valuation = 2.5% stake worth **$25 MILLION**
+- Prominent display of unicorn math on landing page
+- Vesting: 4 years with 1-year cliff
+
+### Requirements for Influencers
+- 100K+ combined followers across platforms
+- 2x per week posting about Yonoo until unicorn status
+- Gen Z / student-focused audience
+- Authentic passion for democratizing AI
+
+### Application Form
+- Name, email, Instagram handle
+- Follower range selection
+- Pitch explaining why they should be co-owners
+- Stored in waitlist_signups with source='influencer'
+
+### API Endpoints
+- `GET /influencers` - Landing page
+- `POST /api/influencer/apply` - Application submission
+
 ### Database Schema
 - `referrals` table: tracks referrer_email, referred_email, status
 - `waitlist_signups`: added university, referred_by columns

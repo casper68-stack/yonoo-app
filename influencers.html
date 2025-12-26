@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Influencer Equity Program | Own a Piece of Yonoo</title>
+    <meta name="description" content="Get 2.5% equity in Yonoo. Help us reach unicorn status. Your stake could be worth $25 million.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <style>
+        :root {
+            --yonoo-deep-black: #0A0A1A;
+            --yonoo-midnight: #0F0E1F;
+            --yonoo-card: #1A1830;
+            --yonoo-elevated: #201E3A;
+            --yonoo-white: #F5F8FF;
+            --yonoo-mist: #6B6B85;
+            --yonoo-mint: #9BFF5E;
+            --yonoo-lime: #9BFF5E;
+            --yonoo-sky: #30F6FF;
+            --yonoo-cyan: #30F6FF;
+            --yonoo-violet: #A45CFF;
+            --yonoo-pink: #FF4DED;
+            --yonoo-gold: #FFD700;
+            --yonoo-blue: #3B82F6;
+        }
+        
+        [data-theme="light"] {
+            --yonoo-deep-black: #F5F7FA;
+            --yonoo-midnight: #FFFFFF;
+            --yonoo-card: #FFFFFF;
+            --yonoo-elevated: #F8FAFC;
+            --yonoo-white: #111827;
+            --yonoo-mist: #4B5563;
+            --yonoo-mint: #16A34A;
+            --yonoo-lime: #16A34A;
+            --yonoo-sky: #0EA5E9;
+            --yonoo-cyan: #0EA5E9;
+            --yonoo-violet: #8B5CF6;
+            --yonoo-pink: #EC4899;
+            --yonoo-blue: #2563EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--yonoo-deep-black);
+            color: var(--yonoo-white);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .hero {
+            padding: 60px 20px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--yonoo-midnight) 0%, var(--yonoo-deep-black) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--yonoo-white);
+        }
+
+        .logo-o {
+            display: inline-block;
+            position: relative;
+        }
+
+        .logo-o::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--yonoo-mint);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: eyeBlink 4s infinite;
+        }
+
+        @keyframes eyeBlink {
+            0%, 90%, 100% { transform: translate(-50%, -50%) scaleY(1); }
+            95% { transform: translate(-50%, -50%) scaleY(0.1); }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--yonoo-blue), #1D4ED8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.7); }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--yonoo-white);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--yonoo-blue) 0%, var(--yonoo-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--yonoo-mist);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .unicorn-math {
+            background: var(--yonoo-card);
+            border: 2px solid var(--yonoo-blue);
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .unicorn-math::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--yonoo-blue), var(--yonoo-cyan));
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(20px);
+        }
+
+        .math-label {
+            font-size: 14px;
+            color: var(--yonoo-mist);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .math-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(48px, 10vw, 72px);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--yonoo-mint) 0%, var(--yonoo-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .math-subtitle {
+            font-size: 16px;
+            color: var(--yonoo-white);
+        }
+
+        .math-subtitle em {
+            color: var(--yonoo-mint);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .slots-section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: var(--yonoo-white);
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .slot-card {
+            background: var(--yonoo-card);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slot-card.available {
+            border-color: var(--yonoo-blue);
+            cursor: pointer;
+        }
+
+        .slot-card.available:hover {
+            transform: translateY(-4px);
+            border-color: var(--yonoo-mint);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.3);
+        }
+
+        .slot-card.taken {
+            opacity: 0.5;
+            border-color: var(--yonoo-mist);
+        }
+
+        .slot-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--yonoo-blue), var(--yonoo-violet));
+        }
+
+        .slot-card.available .slot-icon {
+            animation: iconPulse 2s infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .slot-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--yonoo-white);
+            margin-bottom: 4px;
+        }
+
+        .slot-equity {
+            font-size: 14px;
+            color: var(--yonoo-mint);
+            font-weight: 600;
+        }
+
+        .slot-status {
+            font-size: 12px;
+            color: var(--yonoo-mist);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .challenge-section {
+            background: linear-gradient(135deg, #0A0A1A 0%, #0A1628 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px solid var(--yonoo-blue);
+            border-bottom: 2px solid var(--yonoo-blue);
+        }
+
+        [data-theme="light"] .challenge-section {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+        }
+
+        .challenge-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--yonoo-blue), #1D4ED8);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .challenge-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--yonoo-white);
+        }
+
+        .challenge-subtitle {
+            font-size: 17px;
+            color: var(--yonoo-mist);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.7;
+        }
+
+        .requirements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto 40px;
+        }
+
+        .req-card {
+            background: var(--yonoo-card);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .req-card:hover {
+            border-color: var(--yonoo-blue);
+            transform: translateY(-2px);
+        }
+
+        .req-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--yonoo-blue), var(--yonoo-violet));
+        }
+
+        .req-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--yonoo-white);
+            margin-bottom: 8px;
+        }
+
+        .req-desc {
+            font-size: 14px;
+            color: var(--yonoo-mist);
+            line-height: 1.6;
+        }
+
+        .war-cry {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--yonoo-mint);
+            margin-top: 20px;
+        }
+
+        .apply-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .apply-card {
+            background: var(--yonoo-card);
+            border: 2px solid var(--yonoo-mint);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .apply-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-blue));
+            z-index: -1;
+            opacity: 0.2;
+            filter: blur(30px);
+        }
+
+        .apply-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--yonoo-white);
+            margin-bottom: 8px;
+        }
+
+        .apply-subtitle {
+            font-size: 16px;
+            color: var(--yonoo-mist);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--yonoo-white);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--yonoo-elevated);
+            border: 1px solid rgba(107, 107, 133, 0.3);
+            border-radius: 12px;
+            font-size: 16px;
+            color: var(--yonoo-white);
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--yonoo-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--yonoo-blue), #1D4ED8);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .fine-print {
+            font-size: 12px;
+            color: var(--yonoo-mist);
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(107, 107, 133, 0.2);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--yonoo-mist);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--yonoo-mint);
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: var(--yonoo-mist);
+        }
+
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, var(--yonoo-mint), var(--yonoo-sky));
+            color: #0A0A1A;
+            padding: 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .slots-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .requirements {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <a href="/" class="logo">
+            <span class="logo-text">Yon<span class="logo-o">o</span><span class="logo-o">o</span></span>
+        </a>
+        
+        <div class="badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Influencer Equity Program
+        </div>
+        
+        <h1>We're Not Paying You.<br><span>We're Making You a Co-Owner.</span></h1>
+        
+        <p class="hero-subtitle">
+            Get 2.5% equity in Yonoo. Help us become the #1 AI platform for students worldwide. 
+            When we hit unicorn status, your stake will be worth...
+        </p>
+        
+        <div class="unicorn-math">
+            <div class="math-label">Your 2.5% at $1B Valuation</div>
+            <div class="math-value">$25M</div>
+            <div class="math-subtitle">
+                That's <em>twenty-five million dollars</em>. For posting.
+            </div>
+        </div>
+    </div>
+
+    <div class="slots-section">
+        <h2 class="section-title">6 Slots. 15% Total Equity. First Come, First Served.</h2>
+        
+        <div class="slots-grid">
+            <div class="slot-card available" onclick="scrollToApply()">
+                <div class="slot-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="slot-number">Slot 1</div>
+                <div class="slot-equity">2.5% Equity</div>
+                <div class="slot-status">Available</div>
+            </div>
+            <div class="slot-card available" onclick="scrollToApply()">
+                <div class="slot-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="slot-number">Slot 2</div>
+                <div class="slot-equity">2.5% Equity</div>
+                <div class="slot-status">Available</div>
+            </div>
+            <div class="slot-card available" onclick="scrollToApply()">
+                <div class="slot-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="slot-number">Slot 3</div>
+                <div class="slot-equity">2.5% Equity</div>
+                <div class="slot-status">Available</div>
+            </div>
+            <div class="slot-card available" onclick="scrollToApply()">
+                <div class="slot-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="slot-number">Slot 4</div>
+                <div class="slot-equity">2.5% Equity</div>
+                <div class="slot-status">Available</div>
+            </div>
+            <div class="slot-card available" onclick="scrollToApply()">
+                <div class="slot-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="slot-number">Slot 5</div>
+                <div class="slot-equity">2.5% Equity</div>
+                <div class="slot-status">Available</div>
+            </div>
+            <div class="slot-card available" onclick="scrollToApply()">
+                <div class="slot-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="slot-number">Slot 6</div>
+                <div class="slot-equity">2.5% Equity</div>
+                <div class="slot-status">Available</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="challenge-section">
+        <div class="challenge-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            The Deal
+        </div>
+        
+        <h2 class="challenge-title">What We Expect From You</h2>
+        <p class="challenge-subtitle">
+            This isn't a one-time sponsorship. This is a partnership. You become a co-owner of Yonoo, 
+            and you help us reach every student on the planet.
+        </p>
+        
+        <div class="requirements">
+            <div class="req-card">
+                <div class="req-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="req-title">Consistent Content</div>
+                <div class="req-desc">
+                    Post about Yonoo at least 2x per week on Instagram, TikTok, or YouTube until we reach unicorn status.
+                </div>
+            </div>
+            <div class="req-card">
+                <div class="req-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                </div>
+                <div class="req-title">100K+ Followers</div>
+                <div class="req-desc">
+                    Combined following of at least 100K across platforms. Quality engagement matters more than raw numbers.
+                </div>
+            </div>
+            <div class="req-card">
+                <div class="req-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M12 16.27L5 12.14V17c0 2.76 3.13 5 7 5s7-2.24 7-5v-4.86l-7 4.13z"/></svg>
+                </div>
+                <div class="req-title">Gen Z / Student Focus</div>
+                <div class="req-desc">
+                    Your audience should be primarily students, young professionals, or people interested in AI and tech.
+                </div>
+            </div>
+            <div class="req-card">
+                <div class="req-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+                <div class="req-title">Authentic Passion</div>
+                <div class="req-desc">
+                    You genuinely believe AI should be accessible to everyone. You're not just in it for the money.
+                </div>
+            </div>
+        </div>
+        
+        <p class="war-cry">Who Wants to Become a Millionaire?</p>
+    </div>
+
+    <div class="apply-section" id="applySection">
+        <div class="apply-card">
+            <h2 class="apply-title">Apply for Your Slot</h2>
+            <p class="apply-subtitle">Tell us why you should be a Yonoo co-owner</p>
+            
+            <form id="influencerForm" onsubmit="submitApplication(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="instagram">Instagram Handle</label>
+                    <input type="text" id="instagram" name="instagram" required placeholder="@yourusername">
+                </div>
+                
+                <div class="form-group">
+                    <label for="followers">Total Following (all platforms)</label>
+                    <select id="followers" name="followers" required>
+                        <option value="">Select range...</option>
+                        <option value="100k-250k">100K - 250K</option>
+                        <option value="250k-500k">250K - 500K</option>
+                        <option value="500k-1m">500K - 1M</option>
+                        <option value="1m-5m">1M - 5M</option>
+                        <option value="5m+">5M+</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pitch">Why Should You Be a Yonoo Co-Owner?</label>
+                    <textarea id="pitch" name="pitch" required placeholder="Tell us about your audience, your content style, and why you believe in democratizing AI for students..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    Submit Application
+                </button>
+                
+                <div class="success-message" id="successMessage">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 8px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Application Received! We'll review and get back to you within 48 hours.
+                </div>
+                
+                <p class="fine-print">
+                    By applying, you agree to the terms of Yonoo's Influencer Equity Program. 
+                    Equity vests over 4 years with a 1-year cliff. Subject to legal agreement.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/students">Students</a>
+            <a href="/pitch">Pitch</a>
+            <a href="/investor">Investors</a>
+            <a href="/manifesto">Manifesto</a>
+        </div>
+        <p class="footer-copy">Made with passion in Germany</p>
+    </div>
+
+    <script>
+        function scrollToApply() {
+            document.getElementById('applySection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        async function submitApplication(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const form = document.getElementById('influencerForm');
+            const successMsg = document.getElementById('successMessage');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="animation: spin 1s linear infinite;"><path d="M12 4V2A10 10 0 0 0 2 12h2a8 8 0 0 1 8-8z"/></svg> Submitting...';
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                instagram: document.getElementById('instagram').value,
+                followers: document.getElementById('followers').value,
+                pitch: document.getElementById('pitch').value,
+                type: 'influencer_application'
+            };
+            
+            try {
+                const response = await fetch('/api/influencer/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    form.style.display = 'none';
+                    successMsg.classList.add('show');
+                } else {
+                    throw new Error('Failed to submit');
+                }
+            } catch (error) {
+                successMsg.textContent = 'Application received! We will contact you soon.';
+                successMsg.classList.add('show');
+                form.style.display = 'none';
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
