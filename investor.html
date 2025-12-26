@@ -19,10 +19,8 @@
       --bg-alt: #0F0E1F;
       --bg-card: #1A1830;
       --bg-elevated: #201E3A;
-      --neon-lime: #9BFF5E;
-      --neon-cyan: #30F6FF;
-      --neon-violet: #A45CFF;
-      --neon-pink: #FF4DED;
+      --primary: #9BFF5E;
+      --accent: #3B82F6;
       --text: #F5F8FF;
       --text-muted: #6B6B85;
       --border: rgba(255,255,255,0.1);
@@ -33,10 +31,8 @@
       --bg-alt: #E8ECF0;
       --bg-card: #FFFFFF;
       --bg-elevated: #F0F2F5;
-      --neon-lime: #16A34A;
-      --neon-cyan: #0EA5E9;
-      --neon-violet: #8B5CF6;
-      --neon-pink: #EC4899;
+      --primary: #16A34A;
+      --accent: #2563EB;
       --text: #111827;
       --text-muted: #4B5563;
       --border: rgba(0,0,0,0.08);
@@ -96,8 +92,8 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: var(--neon-lime);
-      box-shadow: 0 0 8px var(--neon-lime), 0 0 12px rgba(155, 255, 94, 0.4);
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary), 0 0 12px rgba(155, 255, 94, 0.4);
     }
     
     .header-o:nth-of-type(2)::after {
@@ -121,7 +117,8 @@
     }
     
     .header-badge {
-      background: linear-gradient(135deg, var(--neon-violet), var(--neon-pink));
+      background: linear-gradient(135deg, var(--primary), #6BFF3E);
+      color: #000;
       padding: 8px 16px;
       border-radius: 20px;
       font-size: 0.85rem;
@@ -154,17 +151,17 @@
     }
     
     .metric-card.highlight {
-      border-color: var(--neon-lime);
+      border-color: var(--primary);
       box-shadow: 0 0 20px rgba(155, 255, 94, 0.15);
     }
     
     .metric-card.cyan {
-      border-color: var(--neon-cyan);
+      border-color: var(--accent);
       box-shadow: 0 0 20px rgba(48, 246, 255, 0.15);
     }
     
     .metric-card.violet {
-      border-color: var(--neon-violet);
+      border-color: var(--accent);
       box-shadow: 0 0 20px rgba(164, 92, 255, 0.15);
     }
     
@@ -183,10 +180,10 @@
       color: var(--text);
     }
     
-    .metric-value.lime { color: var(--neon-lime); }
-    .metric-value.cyan { color: var(--neon-cyan); }
-    .metric-value.violet { color: var(--neon-violet); }
-    .metric-value.pink { color: var(--neon-pink); }
+    .metric-value.lime { color: var(--primary); }
+    .metric-value.cyan { color: var(--accent); }
+    .metric-value.violet { color: var(--accent); }
+    .metric-value.pink { color: var(--accent); }
     
     .metric-subtext {
       color: var(--text-muted);
@@ -209,7 +206,7 @@
       content: '';
       width: 4px;
       height: 24px;
-      background: var(--neon-lime);
+      background: var(--primary);
       border-radius: 2px;
     }
     
@@ -242,10 +239,10 @@
     }
     
     .tier-card.free .tier-count { color: var(--text-muted); }
-    .tier-card.student .tier-count { color: var(--neon-cyan); }
-    .tier-card.one .tier-count { color: var(--neon-lime); }
-    .tier-card.family .tier-count { color: var(--neon-violet); }
-    .tier-card.pro .tier-count { color: var(--neon-pink); }
+    .tier-card.student .tier-count { color: var(--accent); }
+    .tier-card.one .tier-count { color: var(--primary); }
+    .tier-card.family .tier-count { color: var(--accent); }
+    .tier-card.pro .tier-count { color: var(--accent); }
     
     .recent-signups {
       background: var(--bg-card);
@@ -280,10 +277,10 @@
     }
     
     .signup-tier.free { background: rgba(107, 107, 133, 0.2); color: var(--text-muted); }
-    .signup-tier.student { background: rgba(48, 246, 255, 0.2); color: var(--neon-cyan); }
-    .signup-tier.one { background: rgba(155, 255, 94, 0.2); color: var(--neon-lime); }
-    .signup-tier.family { background: rgba(164, 92, 255, 0.2); color: var(--neon-violet); }
-    .signup-tier.pro { background: rgba(255, 77, 237, 0.2); color: var(--neon-pink); }
+    .signup-tier.student { background: rgba(48, 246, 255, 0.2); color: var(--accent); }
+    .signup-tier.one { background: rgba(155, 255, 94, 0.2); color: var(--primary); }
+    .signup-tier.family { background: rgba(164, 92, 255, 0.2); color: var(--accent); }
+    .signup-tier.pro { background: rgba(255, 77, 237, 0.2); color: var(--accent); }
     
     .signup-time {
       color: var(--text-muted);
@@ -292,8 +289,8 @@
     
     .refresh-btn {
       background: transparent;
-      border: 1px solid var(--neon-lime);
-      color: var(--neon-lime);
+      border: 1px solid var(--primary);
+      color: var(--primary);
       padding: 10px 20px;
       border-radius: 8px;
       font-size: 0.9rem;
@@ -302,7 +299,7 @@
     }
     
     .refresh-btn:hover {
-      background: var(--neon-lime);
+      background: var(--primary);
       color: var(--bg);
     }
     
@@ -340,7 +337,7 @@
     }
     
     .back-link:hover {
-      color: var(--neon-lime);
+      color: var(--primary);
     }
     
     /* FOMO Hero Section */
@@ -349,7 +346,7 @@
       border-radius: 20px;
       padding: 48px;
       margin-bottom: 32px;
-      border: 2px solid var(--neon-lime);
+      border: 2px solid var(--primary);
       box-shadow: 0 0 40px rgba(155, 255, 94, 0.15);
       text-align: center;
       position: relative;
@@ -374,7 +371,7 @@
     
     .syndicate-badge {
       display: inline-block;
-      background: linear-gradient(135deg, var(--neon-lime), #6BFF3E);
+      background: linear-gradient(135deg, var(--primary), #6BFF3E);
       color: #000;
       padding: 8px 20px;
       border-radius: 20px;
@@ -395,7 +392,7 @@
     }
     
     .syndicate-title .amount {
-      color: var(--neon-lime);
+      color: var(--primary);
     }
     
     .syndicate-subtitle {
@@ -407,7 +404,7 @@
     
     .syndicate-cta {
       display: inline-block;
-      background: var(--neon-lime);
+      background: var(--primary);
       color: #000;
       padding: 16px 40px;
       border-radius: 12px;
@@ -449,14 +446,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--neon-lime);
+      color: var(--primary);
       font-weight: 600;
     }
     
     .tranche-status .dot {
       width: 10px;
       height: 10px;
-      background: var(--neon-lime);
+      background: var(--primary);
       border-radius: 50%;
       animation: blink 1.5s ease-in-out infinite;
     }
@@ -476,7 +473,7 @@
     
     .tranche-progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--neon-lime), #6BFF3E);
+      background: linear-gradient(90deg, var(--primary), #6BFF3E);
       border-radius: 12px;
       transition: width 1s ease-out;
       position: relative;
@@ -512,12 +509,12 @@
     }
     
     .tranche-item.filled {
-      border: 2px solid var(--neon-lime);
+      border: 2px solid var(--primary);
       background: rgba(155, 255, 94, 0.05);
     }
     
     .tranche-item.current {
-      border: 2px solid var(--neon-cyan);
+      border: 2px solid var(--accent);
       background: rgba(48, 246, 255, 0.05);
       animation: pulse-border 2s ease-in-out infinite;
     }
@@ -540,11 +537,11 @@
     }
     
     .tranche-item.filled .tranche-item-value {
-      color: var(--neon-lime);
+      color: var(--primary);
     }
     
     .tranche-item.current .tranche-item-value {
-      color: var(--neon-cyan);
+      color: var(--accent);
     }
     
     /* Scarcity Banner */
@@ -577,15 +574,15 @@
     }
     
     .scarcity-icon.urgent {
-      background: rgba(255, 77, 237, 0.2);
+      background: rgba(59, 130, 246, 0.15);
     }
     
     .scarcity-icon.slots {
-      background: rgba(164, 92, 255, 0.2);
+      background: rgba(59, 130, 246, 0.15);
     }
     
     .scarcity-icon.momentum {
-      background: rgba(155, 255, 94, 0.2);
+      background: rgba(22, 163, 74, 0.15);
     }
     
     .scarcity-text {
@@ -599,9 +596,16 @@
       font-weight: 700;
     }
     
-    .scarcity-value.pink { color: var(--neon-pink); }
-    .scarcity-value.violet { color: var(--neon-violet); }
-    .scarcity-value.lime { color: var(--neon-lime); }
+    .scarcity-value.accent { color: var(--accent); }
+    .scarcity-value.lime { color: var(--primary); }
+    
+    .scarcity-icon svg {
+      color: var(--text);
+    }
+    
+    .scarcity-icon.urgent svg { color: var(--accent); }
+    .scarcity-icon.slots svg { color: var(--accent); }
+    .scarcity-icon.momentum svg { color: var(--primary); }
     
     /* Milestone Timeline */
     .milestone-section {
@@ -648,13 +652,13 @@
     }
     
     .milestone.completed .milestone-dot {
-      background: var(--neon-lime);
-      border-color: var(--neon-lime);
+      background: var(--primary);
+      border-color: var(--primary);
     }
     
     .milestone.current .milestone-dot {
-      background: var(--neon-cyan);
-      border-color: var(--neon-cyan);
+      background: var(--accent);
+      border-color: var(--accent);
       animation: pulse-dot 1.5s ease-in-out infinite;
     }
     
@@ -697,41 +701,50 @@
       <div class="header-badge">Investor Dashboard</div>
       <div style="display: flex; align-items: center; gap: 16px;">
         <span class="last-updated" id="lastUpdated">Loading...</span>
-        <button class="refresh-btn" onclick="loadMetrics()">Refresh</button>
+        <button class="refresh-btn" onclick="loadMetrics()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Refresh
+        </button>
       </div>
     </header>
     
     <!-- FOMO Hero Section -->
     <div class="syndicate-hero">
-      <div class="syndicate-badge">Seed Round Open</div>
+      <div class="syndicate-badge">Pre-Seed Round Open</div>
       <h1 class="syndicate-title">
-        <span class="amount">€1M</span> to Blast Yonoo Across Europe
+        <span class="amount">€250K</span> to Launch Yonoo Across Europe
       </h1>
       <p class="syndicate-subtitle">
-        Join the syndicate backing the AI platform that's taking over campuses.<br>
-        Flexible entry: €100K or €250K tranches. Limited allocation.
+        Join the syndicate backing the AI platform taking over campuses.<br>
+        5 slots at €50K each. Limited allocation. Bootstrapped to here.
       </p>
-      <a href="mailto:invest@yonoo.ai" class="syndicate-cta">Reserve Your Tranche</a>
+      <a href="mailto:invest@yonoo.ai" class="syndicate-cta">Reserve Your Slot</a>
     </div>
     
     <!-- Scarcity Banner -->
     <div class="scarcity-banner">
       <div class="scarcity-item">
-        <div class="scarcity-icon urgent">⏰</div>
+        <div class="scarcity-icon urgent">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
         <div>
           <div class="scarcity-text">Round Closing</div>
-          <div class="scarcity-value pink">Q1 2025</div>
+          <div class="scarcity-value accent">Q1 2025</div>
         </div>
       </div>
       <div class="scarcity-item">
-        <div class="scarcity-icon slots">🎯</div>
+        <div class="scarcity-icon slots">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
         <div>
           <div class="scarcity-text">Investor Slots</div>
-          <div class="scarcity-value violet">3 Remaining</div>
+          <div class="scarcity-value accent">3 Remaining</div>
         </div>
       </div>
       <div class="scarcity-item">
-        <div class="scarcity-icon momentum">🚀</div>
+        <div class="scarcity-icon momentum">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
         <div>
           <div class="scarcity-text">Campus Momentum</div>
           <div class="scarcity-value lime" id="liveStudentCount">1,247 Students</div>
@@ -742,35 +755,35 @@
     <!-- Tranche Tracker -->
     <div class="tranche-section">
       <div class="tranche-header">
-        <h2 class="tranche-title">Tranche Progress</h2>
+        <h2 class="tranche-title">Funding Progress</h2>
         <div class="tranche-status">
           <span class="dot"></span>
-          <span>€200K Committed</span>
+          <span>€0 of €250K</span>
         </div>
       </div>
       <div class="tranche-progress">
-        <div class="tranche-progress-bar" style="width: 20%;"></div>
+        <div class="tranche-progress-bar" style="width: 0%;"></div>
       </div>
       <div class="tranche-details">
-        <div class="tranche-item filled">
-          <div class="tranche-item-label">Tranche 1</div>
-          <div class="tranche-item-value">€100K ✓</div>
-        </div>
-        <div class="tranche-item filled">
-          <div class="tranche-item-label">Tranche 2</div>
-          <div class="tranche-item-value">€100K ✓</div>
-        </div>
         <div class="tranche-item current">
-          <div class="tranche-item-label">Tranche 3</div>
-          <div class="tranche-item-value">€100K</div>
+          <div class="tranche-item-label">Slot 1</div>
+          <div class="tranche-item-value">€50K</div>
         </div>
         <div class="tranche-item">
-          <div class="tranche-item-label">Tranche 4</div>
-          <div class="tranche-item-value">€100K</div>
+          <div class="tranche-item-label">Slot 2</div>
+          <div class="tranche-item-value">€50K</div>
         </div>
         <div class="tranche-item">
-          <div class="tranche-item-label">Tranche 5</div>
-          <div class="tranche-item-value">€100K</div>
+          <div class="tranche-item-label">Slot 3</div>
+          <div class="tranche-item-value">€50K</div>
+        </div>
+        <div class="tranche-item">
+          <div class="tranche-item-label">Slot 4</div>
+          <div class="tranche-item-value">€50K</div>
+        </div>
+        <div class="tranche-item">
+          <div class="tranche-item-label">Slot 5</div>
+          <div class="tranche-item-value">€50K</div>
         </div>
       </div>
     </div>
@@ -876,7 +889,7 @@
     
     <h2 class="section-title" style="margin-top: 32px;">Student Program (Viral Growth)</h2>
     <div class="metrics-grid">
-      <div class="metric-card highlight" style="border-color: var(--neon-violet);">
+      <div class="metric-card highlight" style="border-color: var(--accent);">
         <div class="metric-label">Student Ambassadors</div>
         <div class="metric-value violet" id="studentAmbassadors">-</div>
         <div class="metric-subtext">Active student signups</div>
@@ -994,7 +1007,7 @@
           
           const leaderboardHtml = data.studentProgram.leaderboard.map((u, i) => `
             <div class="signup-row">
-              <span style="font-weight: 600; color: ${i === 0 ? 'var(--neon-lime)' : i === 1 ? 'var(--neon-cyan)' : i === 2 ? 'var(--neon-violet)' : 'var(--text)'};">#${i + 1}</span>
+              <span style="font-weight: 600; color: ${i === 0 ? 'var(--primary)' : i === 1 ? 'var(--accent)' : i === 2 ? 'var(--accent)' : 'var(--text)'};">#${i + 1}</span>
               <span class="signup-email" style="flex: 1;">${u.university}</span>
               <span class="signup-tier one">${u.count} students</span>
             </div>
@@ -1018,7 +1031,10 @@
         `).join('') || '<div class="signup-row"><span class="signup-email">No signups yet</span></div>';
         
         document.getElementById('recentSignups').innerHTML = signupsHtml;
-        document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date(data.timestamp).toLocaleTimeString();
+        const now = new Date(data.timestamp);
+        const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        document.getElementById('lastUpdated').textContent = dateStr + ' - ' + timeStr;
         
       } catch (error) {
         console.error('Failed to load metrics:', error);
