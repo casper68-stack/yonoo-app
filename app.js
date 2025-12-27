@@ -2922,7 +2922,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     loadUserTier();
     await checkAuthState();
     setupUserDropdown();
-    createAskAIPopup();
+    // createAskAIPopup(); // Disabled: replaced by text-selection-popup with multiple actions
     setupFilesUI();
     
     // Check for pending message from landing page (saved before auth redirect)
