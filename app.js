@@ -3000,9 +3000,13 @@ function initTextSelectionPopup() {
     
     let selectedText = '';
     let hideTimeout = null;
+    let isTouchDevice = false;
     
-    // Handle text selection using mouseup (more reliable than selectionchange)
-    document.addEventListener('mouseup', (e) => {
+    // Detect touch device
+    document.addEventListener('touchstart', () => { isTouchDevice = true; }, { once: true });
+    
+    // Function to show popup
+    function showSelectionPopup(e) {
         // Don't trigger if clicking inside popup
         if (popup.contains(e.target)) return;
         
@@ -3026,30 +3030,39 @@ function initTextSelectionPopup() {
                         selectedText = text;
                         // Position popup above selection
                         const rect = range.getBoundingClientRect();
-                        popup.style.left = `${Math.max(10, rect.left + (rect.width / 2))}px`;
-                        popup.style.top = `${Math.max(10, rect.top - 60)}px`;
+                        const popupX = Math.max(80, Math.min(window.innerWidth - 80, rect.left + (rect.width / 2)));
+                        popup.style.left = `${popupX}px`;
+                        popup.style.top = `${Math.max(70, rect.top - 70)}px`;
                         popup.classList.add('visible');
                         
                         // Clear any pending hide
                         if (hideTimeout) clearTimeout(hideTimeout);
                         
-                        // Auto-hide after 8 seconds
+                        // Auto-hide after 15 seconds (longer for mobile)
                         hideTimeout = setTimeout(() => {
                             popup.classList.remove('visible');
-                        }, 8000);
+                        }, 15000);
                         return;
                     }
                 }
             }
-            
-            // Hide popup if clicking outside with no valid selection
-            if (hideTimeout) clearTimeout(hideTimeout);
-            hideTimeout = setTimeout(() => {
-                if (!popup.matches(':hover')) {
-                    popup.classList.remove('visible');
-                }
-            }, 300);
-        }, 50);
+        }, isTouchDevice ? 300 : 50);
+    }
+    
+    // Handle text selection - both mouse and touch
+    document.addEventListener('mouseup', showSelectionPopup);
+    document.addEventListener('touchend', showSelectionPopup);
+    
+    // Keep popup visible when touching it
+    popup.addEventListener('touchstart', () => {
+        if (hideTimeout) clearTimeout(hideTimeout);
+    });
+    
+    // Hide popup when clicking/tapping elsewhere (with delay for touch)
+    document.addEventListener('mousedown', (e) => {
+        if (!popup.contains(e.target) && !window.getSelection().toString().trim()) {
+            popup.classList.remove('visible');
+        }
     });
     
     // Handle popup action clicks
