@@ -44,12 +44,19 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 - **PostgreSQL:** Used for the waitlist system and family group management.
 - **Replit Object Storage:** For the Universal File Library.
 
-### Image Generation (9th AI - December 2025)
+### Image Generation (December 2025)
 Yonoo now offers **two image generation options** via the composer menu:
 - **DALL-E 3** (OpenAI): Best for artistic, creative, and stylized images
 - **Nano Banana** (Google Gemini): Best for photorealistic images, face consistency, and character continuity
 
 Users can choose their preferred image generator from the + composer menu.
+
+### 10th AI - Z.ai GLM-4.7 (December 2025)
+Added **Z.ai GLM-4.7** - a top-tier open-source coding model from Zhipu AI that leads SWE-bench benchmarks:
+- Routes automatically for coding/programming tasks
+- Uses OpenAI-compatible API at `https://api.z.ai/api/paas/v4/`
+- Requires `ZAI_API_KEY` environment variable
+- Pricing: ~$0.40/$1.50 per 1M tokens (input/output)
 
 ### NPM Packages
 - `express`: Web server framework.
