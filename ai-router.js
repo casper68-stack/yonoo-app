@@ -42,6 +42,14 @@ const llama = process.env.GROQ_API_KEY
     })
   : null;
 
+// Z.ai GLM-4.7 - Open-source coding champion from Zhipu AI
+const glm = process.env.ZAI_API_KEY
+  ? new OpenAI({ 
+      apiKey: process.env.ZAI_API_KEY,
+      baseURL: 'https://api.z.ai/api/paas/v4/'
+    })
+  : null;
+
 // Provider availability diagnostics
 export const PROVIDER_STATUS = {
   openai: !!process.env.OPENAI_API_KEY,
@@ -50,7 +58,8 @@ export const PROVIDER_STATUS = {
   deepseek: !!process.env.DEEPSEEK_API_KEY,
   grok: !!process.env.XAI_API_KEY,
   perplexity: !!process.env.PERPLEXITY_API_KEY,
-  llama: !!process.env.GROQ_API_KEY
+  llama: !!process.env.GROQ_API_KEY,
+  glm: !!process.env.ZAI_API_KEY
 };
 
 // Composer mode configuration (exported for diagnostics)
@@ -79,8 +88,9 @@ console.log(`   DeepSeek V3.2: ${PROVIDER_STATUS.deepseek ? '✅' : '❌'}`);
 console.log(`   xAI Grok 3: ${PROVIDER_STATUS.grok ? '✅' : '❌'}`);
 console.log(`   Perplexity Sonar Pro: ${PROVIDER_STATUS.perplexity ? '✅' : '❌'}`);
 console.log(`   Meta Llama 3.3 70B: ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
+console.log(`   Z.ai GLM-4.7: ${PROVIDER_STATUS.glm ? '✅' : '❌'}`);
 
-// DEMOCRATIZED ACCESS: Everyone gets all 7 AIs, just limited by weekly usage
+// DEMOCRATIZED ACCESS: Everyone gets all 10 AIs, just limited by weekly usage
 // This is the Spotify/Netflix model - same quality, pay for more access
 // Free: 50 chats/week, 10 images/week, 3 videos/week
 export const TIER_LIMITS = {
@@ -91,7 +101,7 @@ export const TIER_LIMITS = {
   pro: { messagesPerDay: -1, imagesPerWeek: -1, videosPerWeek: -1 }
 };
 
-console.log('🌐 DEMOCRATIZED ACCESS: All tiers get GPT-5.2, Claude 4.5, Perplexity, DeepSeek V3.2, Gemini 2.5, Grok 3, Llama 3.3');
+console.log('🌐 DEMOCRATIZED ACCESS: All tiers get GPT-5.2, Claude 4.5, Perplexity, DeepSeek V3.2, Gemini 2.5, Grok 3, Llama 3.3, GLM-4.7');
 console.log('   Free: 50 chats/week, 10 images, 3 videos | Student: 100/week | Paid: Unlimited');
 
 export function getLimitsForTier(tier) {
@@ -719,7 +729,12 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     reasoning = 'Creative writing detected - using Claude 4.5 for superior storytelling';
   }
   
-  // Coding tasks → Claude (best for code generation, debugging, and UI/UX)
+  // Coding tasks → GLM-4.7 (top SWE-bench scores) or Claude fallback
+  else if (analysis.intent === 'coding' && glm) {
+    selectedModel = glm;
+    modelName = 'GLM-4.7';
+    reasoning = 'Code/programming detected - using GLM-4.7 for top-tier coding performance';
+  }
   else if (analysis.intent === 'coding' && anthropic) {
     selectedModel = anthropic;
     modelName = 'Claude 4.5 Sonnet';
@@ -821,6 +836,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     if (gemini) availableModels.push({ model: gemini, name: 'Gemini 2.5 Flash', reason: 'Long context handling' });
     if (grok) availableModels.push({ model: grok, name: 'Grok 3', reason: 'Conversational and witty' });
     if (llama) availableModels.push({ model: llama, name: 'Llama 3.3 70B', reason: 'Ultra-fast open-source AI' });
+    if (glm) availableModels.push({ model: glm, name: 'GLM-4.7', reason: 'Top-tier coding performance' });
     availableModels.push({ model: openai, name: 'GPT-5.2', reason: 'Versatile general performance' });
     
     // Use a simple hash of the message to distribute queries
@@ -902,7 +918,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     'DeepSeek V3.2': 'deepseek-chat',
     'Perplexity Sonar Pro': 'sonar-pro',
     'Grok 3': 'grok-3',
-    'Llama 3.3 70B': 'llama-3.3-70b-versatile'
+    'Llama 3.3 70B': 'llama-3.3-70b-versatile',
+    'GLM-4.7': 'glm-4.7'
   };
   
   // Model ID and provider mapping
@@ -914,7 +931,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     'DeepSeek V3.2': 'deepseek-v3.2',
     'Perplexity Sonar Pro': 'perplexity-sonar-pro',
     'Grok 3': 'xai-grok-3',
-    'Llama 3.3 70B': 'meta-llama-3.3-70b'
+    'Llama 3.3 70B': 'meta-llama-3.3-70b',
+    'GLM-4.7': 'zai-glm-4.7'
   };
   
   const providerMap = {
@@ -925,7 +943,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     'DeepSeek V3.2': 'deepseek',
     'Perplexity Sonar Pro': 'perplexity',
     'Grok 3': 'xai',
-    'Llama 3.3 70B': 'meta'
+    'Llama 3.3 70B': 'meta',
+    'GLM-4.7': 'zai'
   };
   
   let completion;
