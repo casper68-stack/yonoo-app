@@ -467,7 +467,8 @@ let composerMode = 'default'; // Composer mode state
 const COMPOSER_MODES = {
     default: { label: 'Default', icon: 'chat', description: 'Auto-routes to best AI' },
     upload: { label: 'Add photos & files', icon: 'attach_file', description: 'Upload images, PDFs, documents' },
-    image: { label: 'Create image', icon: 'image', description: 'Generate images with DALL-E' },
+    dalle: { label: 'DALL-E', icon: 'palette', description: 'Artistic & creative images (OpenAI)' },
+    nanobanana: { label: 'Nano Banana', icon: 'auto_awesome', description: 'Photorealistic & face consistency (Google)' },
     video: { label: 'Create video', icon: 'videocam', description: 'Generate videos with Sora' },
     deep_research: { label: 'Deep research', icon: 'science', description: 'In-depth analysis with sources' },
     shopping: { label: 'Shopping research', icon: 'shopping_cart', description: 'Find and compare products' },

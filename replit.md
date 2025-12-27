@@ -33,16 +33,23 @@ The project utilizes ES Modules. It employs a single-endpoint API design for all
 ## External Dependencies
 
 ### Third-Party Services
-- **OpenAI API:** For GPT-5.2, GPT-5.2 Pro, GPT-5.2 Instant models, DALL-E image generation, and Sora video generation.
+- **OpenAI API:** For GPT-5.2, GPT-5.2 Pro, GPT-5.2 Instant models, DALL-E 3 image generation, and Sora video generation.
 - **Anthropic API:** For Claude 4.5 Sonnet model.
 - **Perplexity AI:** For Sonar Pro with real-time web search and citations.
 - **DeepSeek AI:** For DeepSeek V3.2.
-- **Gemini AI:** For Gemini 2.5 Flash.
+- **Google Gemini AI:** For Gemini 2.5 Flash text and **Nano Banana** (Gemini 2.0 Flash Image) for photorealistic image generation.
 - **xAI:** For Grok 3 integration.
 - **Groq:** For Llama 3.3 70B integration.
 - **Stripe:** For payment processing, subscription management, and webhooks.
 - **PostgreSQL:** Used for the waitlist system and family group management.
 - **Replit Object Storage:** For the Universal File Library.
+
+### Image Generation (9th AI - December 2025)
+Yonoo now offers **two image generation options** via the composer menu:
+- **DALL-E 3** (OpenAI): Best for artistic, creative, and stylized images
+- **Nano Banana** (Google Gemini): Best for photorealistic images, face consistency, and character continuity
+
+Users can choose their preferred image generator from the + composer menu.
 
 ### NPM Packages
 - `express`: Web server framework.

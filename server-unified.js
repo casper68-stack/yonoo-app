@@ -3,6 +3,7 @@ import bodyParser from "body-parser";
 import OpenAI from "openai";
 import Anthropic from "@anthropic-ai/sdk";
 import Stripe from "stripe";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import path from "path";
 import http from "http";
 import { fileURLToPath } from "url";
@@ -1019,6 +1020,48 @@ const openai = new OpenAI({
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
+
+// Google Generative AI for Nano Banana (Gemini 2.5 Flash Image)
+const googleAI = process.env.GOOGLE_API_KEY 
+  ? new GoogleGenerativeAI(process.env.GOOGLE_API_KEY)
+  : null;
+
+// Nano Banana image generation function
+async function generateNanoBananaImage(prompt) {
+  if (!googleAI) {
+    throw new Error('Google API key not configured');
+  }
+  
+  try {
+    // Use Gemini 2.5 Flash with image generation capability
+    const model = googleAI.getGenerativeModel({ 
+      model: "gemini-2.0-flash-exp-image-generation",
+      generationConfig: {
+        responseModalities: ["Text", "Image"]
+      }
+    });
+    
+    const result = await model.generateContent(prompt);
+    const response = result.response;
+    
+    // Extract image from response
+    for (const part of response.candidates[0].content.parts) {
+      if (part.inlineData) {
+        // Return base64 image data
+        return {
+          imageData: part.inlineData.data,
+          mimeType: part.inlineData.mimeType || 'image/png',
+          promptUsed: prompt
+        };
+      }
+    }
+    
+    throw new Error('No image generated in response');
+  } catch (error) {
+    console.error('Nano Banana generation error:', error.message);
+    throw error;
+  }
+}
 
 const dbPool = createPool();
 
@@ -3466,29 +3509,49 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
       }
     }
     
-    // 3b. Handle explicit image mode OR auto-detected image intent
+    // 3b. Handle explicit image modes (DALL-E or Nano Banana) OR auto-detected image intent
     // Image requests bypass message quota and only use image quota
-    const isExplicitImageMode = composerMode === 'image';
+    const isExplicitDalleMode = composerMode === 'dalle';
+    const isExplicitNanoBananaMode = composerMode === 'nanobanana';
+    const isExplicitImageMode = composerMode === 'image'; // Legacy support
     // Auto-detect image intent for ALL users (logged in or anonymous) when no explicit mode is set
     const isAutoImageIntent = composerMode === 'default' && !isAutoVideoIntent && await detectImageIntent(message, conversationHistory);
     
-    if (isExplicitImageMode || isAutoImageIntent) {
-      console.log(isExplicitImageMode ? '🎨 Explicit image mode selected' : '🎨 Image intent detected by LLM classifier');
+    if (isExplicitDalleMode || isExplicitNanoBananaMode || isExplicitImageMode || isAutoImageIntent) {
+      const imageProvider = isExplicitNanoBananaMode ? 'nanobanana' : 'dalle';
+      console.log(isExplicitDalleMode || isExplicitNanoBananaMode ? `🎨 Explicit ${imageProvider} mode selected` : '🎨 Image intent detected by LLM classifier');
+      
       const limits = getLimitsForTier(tier);
       const usage = user.id ? await getOrCreateUsage(user.id) : { images_generated: 0 };
       
       if (usage.images_generated < (limits.imagesPerWeek || 3)) {
         try {
-          const imageResponse = await openai.images.generate({
-            model: "dall-e-3",
-            prompt: message,
-            n: 1,
-            size: "1024x1024",
-            quality: "standard"
-          });
+          let imageUrl, revisedPrompt, provider, modelName;
           
-          const imageUrl = imageResponse.data[0]?.url;
-          const revisedPrompt = imageResponse.data[0]?.revised_prompt;
+          if (isExplicitNanoBananaMode) {
+            // Use Nano Banana (Google Gemini Image)
+            console.log('🍌 Using Nano Banana (Gemini) for photorealistic image');
+            const nbResult = await generateNanoBananaImage(message);
+            // Convert base64 to data URL
+            imageUrl = `data:${nbResult.mimeType};base64,${nbResult.imageData}`;
+            revisedPrompt = nbResult.promptUsed;
+            provider = 'google';
+            modelName = 'Nano Banana';
+          } else {
+            // Use DALL-E (OpenAI)
+            console.log('🎨 Using DALL-E 3 for artistic image');
+            const imageResponse = await openai.images.generate({
+              model: "dall-e-3",
+              prompt: message,
+              n: 1,
+              size: "1024x1024",
+              quality: "standard"
+            });
+            imageUrl = imageResponse.data[0]?.url;
+            revisedPrompt = imageResponse.data[0]?.revised_prompt;
+            provider = 'openai';
+            modelName = 'DALL-E 3';
+          }
           
           if (imageUrl) {
             if (user.id) {
@@ -3497,13 +3560,13 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
             const updatedUsage = user.id ? await getOrCreateUsage(user.id) : { images_generated: 1 };
             const imagesRemaining = Math.max(0, (limits.imagesPerWeek || 3) - updatedUsage.images_generated);
             
-            console.log(`✅ Image generated successfully for ${user.email || 'anonymous'} - ${imagesRemaining} images remaining`);
+            console.log(`✅ ${modelName} image generated successfully for ${user.email || 'anonymous'} - ${imagesRemaining} images remaining`);
             
             return res.json({
               type: 'image',
-              provider: 'openai',
-              model: 'DALL-E 3',
-              mode: isExplicitImageMode ? 'image' : 'auto_detected',
+              provider: provider,
+              model: modelName,
+              mode: isExplicitDalleMode ? 'dalle' : (isExplicitNanoBananaMode ? 'nanobanana' : (isExplicitImageMode ? 'image' : 'auto_detected')),
               imageUrl: imageUrl,
               promptUsed: revisedPrompt || message,
               tier: tier,
@@ -3512,7 +3575,16 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
             });
           }
         } catch (imageError) {
-          console.error('Image generation failed, falling back to text:', imageError.message);
+          console.error(`Image generation failed (${isExplicitNanoBananaMode ? 'Nano Banana' : 'DALL-E'}):`, imageError.message);
+          // For explicit mode, return error; for auto-detect, fall back to text
+          if (isExplicitDalleMode || isExplicitNanoBananaMode) {
+            return res.status(500).json({
+              type: 'error',
+              error: 'image_generation_failed',
+              message: `Image generation failed: ${imageError.message}. Please try again.`,
+              tier: tier
+            });
+          }
         }
       } else {
         return res.status(403).json({
