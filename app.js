@@ -474,6 +474,7 @@ const COMPOSER_MODES = {
     shopping: { label: 'Shopping research', icon: 'shopping_cart', description: 'Find and compare products' },
     agent: { label: 'Agent mode', icon: 'smart_toy', description: 'Multi-step task planning' },
     study: { label: 'Study and learn', icon: 'school', description: 'Educational explanations' },
+    quiz: { label: 'Quizzes', icon: 'quiz', description: 'Test your knowledge interactively' },
     web_search: { label: 'Web search', icon: 'travel_explore', description: 'Real-time web information' },
     canvas: { label: 'Canvas', icon: 'draw', description: 'Collaborative editing mode' }
 };

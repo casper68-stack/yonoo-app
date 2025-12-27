@@ -71,6 +71,7 @@ export const COMPOSER_MODE_CONFIG = {
   shopping: { provider: 'perplexity', description: 'Product comparison research' },
   agent: { provider: 'claude', description: 'Multi-step task planning' },
   study: { provider: 'claude', description: 'Educational explanations' },
+  quiz: { provider: 'claude', description: 'Interactive knowledge testing' },
   web_search: { provider: 'perplexity', description: 'Real-time web information' },
   canvas: { provider: 'claude', description: 'Collaborative editing' },
   reasoning: { provider: 'gpt-5.2-pro', description: 'Complex reasoning with GPT-5.2 Pro' },
@@ -457,6 +458,17 @@ ${YONOO_SYSTEM_PROMPT}`,
 4. Double-check calculations for accuracy
 5. Provide the final answer prominently
 6. Suggest related problems for practice
+${YONOO_SYSTEM_PROMPT}`,
+
+  quiz: `You are Yonoo Quiz Master. Create interactive quizzes to test knowledge:
+1. Generate engaging multiple-choice or fill-in-the-blank questions
+2. Start with easier questions and increase difficulty progressively
+3. Provide immediate feedback on answers (correct/incorrect with explanations)
+4. Track progress and provide a score at the end
+5. Cover the topic comprehensively with varied question types
+6. Offer hints when users struggle
+7. After each answer, ask "Ready for the next question?" to continue
+8. End with a summary of performance and areas for improvement
 ${YONOO_SYSTEM_PROMPT}`
 };
 
@@ -477,6 +489,7 @@ function getProviderForMode(composerMode) {
     shopping: { preferred: 'perplexity', reason: 'Product comparison with web data' },
     agent: { preferred: 'claude', reason: 'Complex multi-step reasoning' },
     study: { preferred: 'claude', reason: 'Patient, clear explanations' },
+    quiz: { preferred: 'claude', reason: 'Interactive quiz generation' },
     web_search: { preferred: 'perplexity', reason: 'Real-time web information' },
     canvas: { preferred: 'claude', reason: 'Collaborative editing' },
     upload: { preferred: 'gemini', reason: 'Multimodal content analysis' },
