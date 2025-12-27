@@ -3578,10 +3578,19 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
           console.error(`Image generation failed (${isExplicitNanoBananaMode ? 'Nano Banana' : 'DALL-E'}):`, imageError.message);
           // For explicit mode, return error; for auto-detect, fall back to text
           if (isExplicitDalleMode || isExplicitNanoBananaMode) {
+            // User-friendly error messages
+            let userMessage = `Image generation failed. Please try again.`;
+            if (imageError.message.includes('429') || imageError.message.includes('quota') || imageError.message.includes('Too Many Requests')) {
+              if (isExplicitNanoBananaMode) {
+                userMessage = `Nano Banana is temporarily busy (quota limit reached). Try again in a minute, or switch to DALL-E for artistic images!`;
+              } else {
+                userMessage = `DALL-E is temporarily busy. Please try again in a moment.`;
+              }
+            }
             return res.status(500).json({
               type: 'error',
               error: 'image_generation_failed',
-              message: `Image generation failed: ${imageError.message}. Please try again.`,
+              message: userMessage,
               tier: tier
             });
           }
