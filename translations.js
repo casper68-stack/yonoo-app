@@ -53,7 +53,7 @@ export const translations = {
         
         // Features
         featureUnlimited: "Unlimited messages",
-        featureModels: "All 7 AI models including Llama",
+        featureModels: "All 10 AI models including GLM-4.7",
         featureAllModes: "All 8 task modes",
         featurePriority: "Priority support",
         featureExport: "Chat export",
@@ -227,7 +227,7 @@ export const translations = {
         
         // Features
         featureUnlimited: "Unbegrenzte Nachrichten",
-        featureModels: "All 7 AI models including Llama",
+        featureModels: "All 10 AI models including GLM-4.7",
         featureAllModes: "Alle 9 Task-Modi",
         featurePriority: "Priority Support",
         featureExport: "Chat-Export",
@@ -401,7 +401,7 @@ export const translations = {
         
         // Features
         featureUnlimited: "Messaggi illimitati",
-        featureModels: "All 7 AI models including Llama",
+        featureModels: "All 10 AI models including GLM-4.7",
         featureAllModes: "Tutte le 9 modalità",
         featurePriority: "Supporto prioritario",
         featureExport: "Esportazione chat",

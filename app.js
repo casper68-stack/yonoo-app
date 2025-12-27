@@ -1008,7 +1008,7 @@ async function sendMessage() {
     if (!isLoggedIn()) {
         const limits = await VisitorTracker.getLimits();
         if (limits.requiresEmail) {
-            showEmailWall('You\'ve used your 50 free chats this week. Sign up to continue with unlimited access to all 7 AI models!');
+            showEmailWall('You\'ve used your 50 free chats this week. Sign up to continue with unlimited access to all 10 AI models!');
             return;
         }
     }

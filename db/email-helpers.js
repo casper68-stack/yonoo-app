@@ -122,7 +122,7 @@ function generateSubscriptionEmail(userName, tier, inviteCode = null) {
                     <div style="margin-top: 16px; color: #F5F8FF;">
                       <div style="margin-bottom: 8px;">✓ ${tierInfo.chats}</div>
                       <div style="margin-bottom: 8px;">✓ ${tierInfo.images}</div>
-                      <div style="margin-bottom: 8px;">✓ All 7 AI models</div>
+                      <div style="margin-bottom: 8px;">✓ All 10 AI models</div>
                       <div>✓ Priority support</div>
                     </div>
                   </td>
