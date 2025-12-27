@@ -14,7 +14,7 @@ import { createFamilyGroup, joinFamilyGroup, getFamilyGroupDetails, removeFamily
 import { registerUser, loginUser, createSession, validateSession, destroySession, generatePasswordResetToken, resetPassword, getUserById, cleanupExpiredSessions } from './db/auth-helpers.js';
 import { sendSubscriptionConfirmation, sendWelcomeEmail, sendInfluencerConfirmation } from './db/email-helpers.js';
 import { createImportJob, updateImportJob, importConversation, getImportedConversations, getImportedConversation, getImportStats, parseChatGPTExport, parseClaudeExport, parseGeminiExport, detectAIProvider } from './db/import-helpers.js';
-import { initStorageSchema, getUploadURL, getDownloadURL, saveFileRecord, getUserFiles, getFileById, deleteFileRecord, getUserStorageUsage, checkStorageQuota, attachFileToConversation, getConversationFiles, formatFileSize, TIER_STORAGE_LIMITS } from './db/storage-helpers.js';
+import { initStorageSchema, getUploadURL, getDownloadURL, saveFileRecord, getUserFiles, getFileById, deleteFileRecord, getUserStorageUsage, checkStorageQuota, attachFileToConversation, getConversationFiles, formatFileSize, TIER_STORAGE_LIMITS, saveVideoMapping, getVideoMapping } from './db/storage-helpers.js';
 import cookieParser from 'cookie-parser';
 import multer from 'multer';
 import AdmZip from 'adm-zip';
@@ -1920,8 +1920,174 @@ app.get('/api/diagnostics', async (req, res) => {
   }
 });
 
-// Video streaming proxy endpoint for Sora videos
-// This endpoint proxies the video content from OpenAI so the frontend can play it
+// Video storage: in-memory cache of videoId -> objectPath mapping
+// This is backed by the database (generated_videos table) for persistence across restarts
+const videoStorageMap = new Map();
+
+// Helper function to save video to Object Storage and database
+async function saveVideoToStorage(videoId, videoBuffer, prompt = null, userId = null) {
+  try {
+    const privateObjectDir = process.env.PRIVATE_OBJECT_DIR;
+    if (!privateObjectDir) {
+      console.log('🎬 PRIVATE_OBJECT_DIR not set, skipping permanent storage');
+      return null;
+    }
+    
+    const objectPath = `/objects/videos/${videoId}.mp4`;
+    const fullPath = `${privateObjectDir}/videos/${videoId}.mp4`;
+    
+    // Parse path for GCS upload
+    const pathParts = fullPath.split('/');
+    if (pathParts.length < 3) {
+      throw new Error('Invalid storage path');
+    }
+    const bucketName = pathParts[1];
+    const objectName = pathParts.slice(2).join('/');
+    
+    // Get presigned URL for upload
+    const uploadURL = await (async () => {
+      const request = {
+        bucket_name: bucketName,
+        object_name: objectName,
+        method: 'PUT',
+        expires_at: new Date(Date.now() + 900 * 1000).toISOString(),
+      };
+      const response = await fetch(
+        'http://127.0.0.1:1106/object-storage/signed-object-url',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(request),
+        }
+      );
+      if (!response.ok) {
+        throw new Error(`Failed to get upload URL: ${response.status}`);
+      }
+      const { signed_url } = await response.json();
+      return signed_url;
+    })();
+    
+    // Upload video buffer to Object Storage
+    const uploadResponse = await fetch(uploadURL, {
+      method: 'PUT',
+      body: videoBuffer,
+      headers: { 'Content-Type': 'video/mp4' }
+    });
+    
+    if (!uploadResponse.ok) {
+      throw new Error(`Upload failed: ${uploadResponse.status}`);
+    }
+    
+    console.log(`🎬 Video ${videoId} saved to Object Storage: ${objectPath}`);
+    
+    // Store mapping in memory cache
+    videoStorageMap.set(videoId, objectPath);
+    
+    // Also persist to database for cross-restart persistence
+    try {
+      await saveVideoMapping(pool, videoId, objectPath, prompt, userId, videoBuffer.length, null);
+      console.log(`🎬 Video ${videoId} mapping persisted to database`);
+    } catch (dbErr) {
+      console.error(`🎬 Failed to persist video mapping to database:`, dbErr.message);
+    }
+    
+    return objectPath;
+  } catch (error) {
+    console.error(`🎬 Failed to save video to storage:`, error.message);
+    return null;
+  }
+}
+
+// Helper function to get video from Object Storage
+async function getVideoFromStorage(videoId) {
+  try {
+    const privateObjectDir = process.env.PRIVATE_OBJECT_DIR;
+    if (!privateObjectDir) return null;
+    
+    // Check memory cache first, then database
+    let objectPath = videoStorageMap.get(videoId);
+    
+    if (!objectPath) {
+      // Check database for persisted mapping
+      const dbMapping = await getVideoMapping(pool, videoId);
+      if (dbMapping) {
+        objectPath = dbMapping.object_path;
+        // Cache it in memory for faster future lookups
+        videoStorageMap.set(videoId, objectPath);
+        console.log(`🎬 Loaded video mapping from database: ${videoId} -> ${objectPath}`);
+      }
+    }
+    
+    if (!objectPath) {
+      // Try constructing the path (in case neither cache nor DB has it)
+      const tryPath = `/objects/videos/${videoId}.mp4`;
+      const fullPath = `${privateObjectDir}/videos/${videoId}.mp4`;
+      const pathParts = fullPath.split('/');
+      const bucketName = pathParts[1];
+      const objectName = pathParts.slice(2).join('/');
+      
+      // Get download URL
+      const request = {
+        bucket_name: bucketName,
+        object_name: objectName,
+        method: 'GET',
+        expires_at: new Date(Date.now() + 3600 * 1000).toISOString(),
+      };
+      const response = await fetch(
+        'http://127.0.0.1:1106/object-storage/signed-object-url',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(request),
+        }
+      );
+      if (!response.ok) return null;
+      
+      const { signed_url } = await response.json();
+      
+      // Fetch video from storage
+      const videoResponse = await fetch(signed_url);
+      if (!videoResponse.ok) return null;
+      
+      const buffer = await videoResponse.arrayBuffer();
+      return Buffer.from(buffer);
+    }
+    
+    // Get download URL for known path
+    const fullPath = `${privateObjectDir}${objectPath.slice('/objects'.length)}`;
+    const pathParts = fullPath.split('/');
+    const bucketName = pathParts[1];
+    const objectName = pathParts.slice(2).join('/');
+    
+    const request = {
+      bucket_name: bucketName,
+      object_name: objectName,
+      method: 'GET',
+      expires_at: new Date(Date.now() + 3600 * 1000).toISOString(),
+    };
+    const response = await fetch(
+      'http://127.0.0.1:1106/object-storage/signed-object-url',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+      }
+    );
+    if (!response.ok) return null;
+    
+    const { signed_url } = await response.json();
+    const videoResponse = await fetch(signed_url);
+    if (!videoResponse.ok) return null;
+    
+    return Buffer.from(await videoResponse.arrayBuffer());
+  } catch (error) {
+    console.error(`🎬 Failed to get video from storage:`, error.message);
+    return null;
+  }
+}
+
+// Video streaming endpoint - serves from Object Storage first, OpenAI as fallback
+// Videos are permanently stored, so shared links never expire!
 app.get('/api/video/stream/:videoId', async (req, res) => {
   const { videoId } = req.params;
   
@@ -1932,21 +2098,35 @@ app.get('/api/video/stream/:videoId', async (req, res) => {
   try {
     console.log(`🎬 Streaming video: ${videoId}`);
     
-    // Get the video content from OpenAI using downloadContent()
+    // Try Object Storage first (permanent storage)
+    let buffer = await getVideoFromStorage(videoId);
+    
+    if (buffer) {
+      console.log(`🎬 Serving ${videoId} from Object Storage (permanent)`);
+      res.setHeader('Content-Type', 'video/mp4');
+      res.setHeader('Cache-Control', 'public, max-age=86400'); // 24 hour cache
+      return res.send(buffer);
+    }
+    
+    // Fallback: Try OpenAI (may fail if video expired after 1 hour)
+    console.log(`🎬 Trying OpenAI for ${videoId} (fallback)`);
     const videoResponse = await openai.videos.downloadContent(videoId);
+    const arrayBuffer = await videoResponse.arrayBuffer();
+    buffer = Buffer.from(arrayBuffer);
     
-    // Set appropriate headers for video streaming
+    // Save to permanent storage for future requests
+    saveVideoToStorage(videoId, buffer).catch(err => {
+      console.error('🎬 Background save failed:', err.message);
+    });
+    
     res.setHeader('Content-Type', 'video/mp4');
-    res.setHeader('Cache-Control', 'public, max-age=3600');
-    
-    // The response has an arrayBuffer() method
-    const buffer = await videoResponse.arrayBuffer();
-    res.send(Buffer.from(buffer));
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.send(buffer);
   } catch (error) {
     console.error('🎬 Video stream error:', error.message);
-    res.status(500).json({ 
+    res.status(404).json({ 
       error: 'Failed to stream video',
-      message: error.message 
+      message: '404 The video is no longer available. Downloads expire after 1 hours.'
     });
   }
 });
@@ -3213,8 +3393,28 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
           if (videoResult.status === 'completed') {
             console.log('🎬 Sora job completed:', JSON.stringify(videoResult, null, 2));
             
+            // IMMEDIATELY download and save video to permanent storage
+            // This prevents the 1-hour expiration issue with OpenAI
+            try {
+              console.log(`🎬 Downloading video ${videoJob.id} for permanent storage...`);
+              const videoContent = await openai.videos.downloadContent(videoJob.id);
+              const videoBuffer = Buffer.from(await videoContent.arrayBuffer());
+              console.log(`🎬 Downloaded ${videoBuffer.length} bytes, saving to Object Storage...`);
+              
+              // Save to Object Storage (non-blocking to speed up response)
+              saveVideoToStorage(videoJob.id, videoBuffer, message, user.id || null).then(path => {
+                if (path) {
+                  console.log(`🎬 Video ${videoJob.id} permanently saved! Links will never expire.`);
+                }
+              }).catch(err => {
+                console.error(`🎬 Failed to save video to permanent storage:`, err.message);
+              });
+            } catch (downloadErr) {
+              console.error(`🎬 Failed to download video for storage:`, downloadErr.message);
+            }
+            
             // Create a proxy URL that serves the video through our server
-            // This avoids exposing the OpenAI API directly to the frontend
+            // Videos are now permanently stored - links never expire!
             const videoProxyUrl = `/api/video/stream/${videoJob.id}`;
             
             if (user.id) {
@@ -3223,7 +3423,7 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
             const updatedUsage = user.id ? await getOrCreateUsage(user.id) : { images_generated: videoCredits };
             const imagesRemaining = Math.max(0, (limits.imagesPerWeek || 3) - updatedUsage.images_generated);
             
-            console.log(`✅ Video generated successfully for ${user.email || 'anonymous'}, proxy URL: ${videoProxyUrl}`);
+            console.log(`✅ Video generated successfully for ${user.email || 'anonymous'}, proxy URL: ${videoProxyUrl} (permanent)`);
             
             return res.json({
               type: 'video',

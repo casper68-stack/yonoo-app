@@ -3269,6 +3269,85 @@
             border-radius: 3px;
             font-weight: 500;
         }
+        
+        /* Text Selection Popup (ChatGPT-style) */
+        .text-selection-popup {
+            position: fixed;
+            display: flex;
+            gap: 4px;
+            background: var(--bg-secondary, #1A1830);
+            border: 1px solid rgba(155, 255, 94, 0.3);
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(155, 255, 94, 0.1);
+            z-index: 10000;
+            transform: translate(-50%, -100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.15s, visibility 0.15s;
+            pointer-events: none;
+        }
+        
+        .text-selection-popup.visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        
+        .text-selection-popup::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid var(--bg-secondary, #1A1830);
+        }
+        
+        .selection-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: var(--text-primary, #F5F8FF);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        
+        .selection-action:hover {
+            background: rgba(155, 255, 94, 0.15);
+            color: var(--neon-mint, #9BFF5E);
+        }
+        
+        .selection-action .material-icons {
+            font-size: 18px;
+            color: var(--neon-cyan, #30F6FF);
+        }
+        
+        .selection-action:hover .material-icons {
+            color: var(--neon-mint, #9BFF5E);
+        }
+        
+        /* Mobile: Stack actions vertically */
+        @media (max-width: 600px) {
+            .text-selection-popup {
+                flex-direction: column;
+                padding: 8px;
+                min-width: 160px;
+            }
+            
+            .selection-action {
+                justify-content: flex-start;
+                padding: 10px 14px;
+            }
+        }
     </style>
 
     <!-- My Files Modal -->

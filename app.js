@@ -2968,3 +2968,123 @@ window.addEventListener('DOMContentLoaded', async () => {
 });
 
 initializeApp();
+
+// ====================================
+// TEXT SELECTION POPUP (ChatGPT-style)
+// ====================================
+
+function initTextSelectionPopup() {
+    // Create the popup element
+    const popup = document.createElement('div');
+    popup.className = 'text-selection-popup';
+    popup.innerHTML = `
+        <button class="selection-action" data-action="ask" title="Ask about this">
+            <span class="material-icons">chat</span>
+            <span>Ask Yonoo</span>
+        </button>
+        <button class="selection-action" data-action="explain" title="Explain this">
+            <span class="material-icons">lightbulb</span>
+            <span>Explain</span>
+        </button>
+        <button class="selection-action" data-action="translate" title="Translate this">
+            <span class="material-icons">translate</span>
+            <span>Translate</span>
+        </button>
+        <button class="selection-action" data-action="summarize" title="Summarize this">
+            <span class="material-icons">summarize</span>
+            <span>Summarize</span>
+        </button>
+    `;
+    document.body.appendChild(popup);
+    
+    let selectedText = '';
+    
+    // Handle text selection in chat messages
+    document.addEventListener('selectionchange', () => {
+        const selection = window.getSelection();
+        const text = selection.toString().trim();
+        
+        if (text.length > 2) {
+            // Check if selection is within an assistant message
+            const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+            if (range) {
+                const container = range.commonAncestorContainer;
+                const messageEl = container.nodeType === Node.TEXT_NODE 
+                    ? container.parentElement?.closest('.message.assistant')
+                    : container.closest?.('.message.assistant');
+                    
+                if (messageEl) {
+                    selectedText = text;
+                    // Position popup near selection
+                    const rect = range.getBoundingClientRect();
+                    popup.style.left = `${rect.left + (rect.width / 2)}px`;
+                    popup.style.top = `${rect.top - 10}px`;
+                    popup.classList.add('visible');
+                    return;
+                }
+            }
+        }
+        
+        // Hide popup if no valid selection
+        setTimeout(() => {
+            if (!popup.matches(':hover')) {
+                popup.classList.remove('visible');
+            }
+        }, 200);
+    });
+    
+    // Handle popup action clicks
+    popup.addEventListener('click', (e) => {
+        const actionBtn = e.target.closest('.selection-action');
+        if (!actionBtn || !selectedText) return;
+        
+        const action = actionBtn.dataset.action;
+        const input = document.querySelector('#messageInput') || document.querySelector('.message-input');
+        
+        if (!input) return;
+        
+        let prompt = '';
+        switch(action) {
+            case 'ask':
+                prompt = `About this: "${selectedText}"\n\nMy question: `;
+                break;
+            case 'explain':
+                prompt = `Please explain this in simple terms: "${selectedText}"`;
+                break;
+            case 'translate':
+                prompt = `Translate this to English (or my language if already English): "${selectedText}"`;
+                break;
+            case 'summarize':
+                prompt = `Summarize this briefly: "${selectedText}"`;
+                break;
+        }
+        
+        input.value = prompt;
+        input.focus();
+        
+        // Auto-resize textarea if needed
+        input.style.height = 'auto';
+        input.style.height = Math.min(input.scrollHeight, 200) + 'px';
+        
+        // Clear selection and hide popup
+        window.getSelection().removeAllRanges();
+        popup.classList.remove('visible');
+        selectedText = '';
+    });
+    
+    // Hide popup when clicking outside
+    document.addEventListener('mousedown', (e) => {
+        if (!popup.contains(e.target)) {
+            setTimeout(() => {
+                popup.classList.remove('visible');
+            }, 100);
+        }
+    });
+}
+
+// Initialize text selection popup when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTextSelectionPopup);
+} else {
+    initTextSelectionPopup();
+}

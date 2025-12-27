@@ -113,6 +113,24 @@ export async function initStorageSchema(pool) {
     CREATE INDEX IF NOT EXISTS idx_conversation_files_conv ON conversation_files(conversation_id)
   `);
   
+  // Generated videos table for permanent Sora video storage
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS generated_videos (
+      id SERIAL PRIMARY KEY,
+      video_id VARCHAR(255) NOT NULL UNIQUE,
+      object_path VARCHAR(500) NOT NULL,
+      prompt TEXT,
+      user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      size_bytes BIGINT,
+      duration_seconds INTEGER,
+      created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    )
+  `);
+  
+  await pool.query(`
+    CREATE INDEX IF NOT EXISTS idx_generated_videos_video_id ON generated_videos(video_id)
+  `);
+  
   console.log('✓ Storage schema initialized');
 }
 
@@ -290,6 +308,52 @@ export function formatFileSize(bytes) {
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
   if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
   return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+}
+
+// =====================================
+// Generated Videos Storage Helpers
+// =====================================
+
+export async function saveVideoMapping(pool, videoId, objectPath, prompt = null, userId = null, sizeBytes = null, durationSeconds = null) {
+  try {
+    const result = await pool.query(
+      `INSERT INTO generated_videos (video_id, object_path, prompt, user_id, size_bytes, duration_seconds)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (video_id) DO UPDATE SET object_path = EXCLUDED.object_path
+       RETURNING *`,
+      [videoId, objectPath, prompt, userId, sizeBytes, durationSeconds]
+    );
+    return result.rows[0];
+  } catch (error) {
+    console.error('Error saving video mapping:', error.message);
+    return null;
+  }
+}
+
+export async function getVideoMapping(pool, videoId) {
+  try {
+    const result = await pool.query(
+      `SELECT * FROM generated_videos WHERE video_id = $1`,
+      [videoId]
+    );
+    return result.rows[0] || null;
+  } catch (error) {
+    console.error('Error getting video mapping:', error.message);
+    return null;
+  }
+}
+
+export async function getUserVideos(pool, userId) {
+  try {
+    const result = await pool.query(
+      `SELECT * FROM generated_videos WHERE user_id = $1 ORDER BY created_at DESC`,
+      [userId]
+    );
+    return result.rows;
+  } catch (error) {
+    console.error('Error getting user videos:', error.message);
+    return [];
+  }
 }
 
 export { TIER_STORAGE_LIMITS };
