@@ -2977,6 +2977,7 @@ function initTextSelectionPopup() {
     // Create the popup element
     const popup = document.createElement('div');
     popup.className = 'text-selection-popup';
+    popup.id = 'textSelectionPopup';
     popup.innerHTML = `
         <button class="selection-action" data-action="ask" title="Ask about this">
             <span class="material-icons">chat</span>
@@ -2998,39 +2999,57 @@ function initTextSelectionPopup() {
     document.body.appendChild(popup);
     
     let selectedText = '';
+    let hideTimeout = null;
     
-    // Handle text selection in chat messages
-    document.addEventListener('selectionchange', () => {
-        const selection = window.getSelection();
-        const text = selection.toString().trim();
+    // Handle text selection using mouseup (more reliable than selectionchange)
+    document.addEventListener('mouseup', (e) => {
+        // Don't trigger if clicking inside popup
+        if (popup.contains(e.target)) return;
         
-        if (text.length > 2) {
-            // Check if selection is within an assistant message
-            const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
-            if (range) {
-                const container = range.commonAncestorContainer;
-                const messageEl = container.nodeType === Node.TEXT_NODE 
-                    ? container.parentElement?.closest('.message.assistant')
-                    : container.closest?.('.message.assistant');
+        // Small delay to let selection complete
+        setTimeout(() => {
+            const selection = window.getSelection();
+            const text = selection.toString().trim();
+            
+            if (text.length > 3) {
+                // Check if selection is within a chat message (assistant or user)
+                const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+                if (range) {
+                    const container = range.commonAncestorContainer;
+                    const node = container.nodeType === Node.TEXT_NODE ? container.parentElement : container;
+                    // Look for message container - try multiple selectors
+                    const messageEl = node?.closest('.message') || 
+                                      node?.closest('.message-content') || 
+                                      node?.closest('.chat-message');
                     
-                if (messageEl) {
-                    selectedText = text;
-                    // Position popup near selection
-                    const rect = range.getBoundingClientRect();
-                    popup.style.left = `${rect.left + (rect.width / 2)}px`;
-                    popup.style.top = `${rect.top - 10}px`;
-                    popup.classList.add('visible');
-                    return;
+                    if (messageEl) {
+                        selectedText = text;
+                        // Position popup above selection
+                        const rect = range.getBoundingClientRect();
+                        popup.style.left = `${Math.max(10, rect.left + (rect.width / 2))}px`;
+                        popup.style.top = `${Math.max(10, rect.top - 60)}px`;
+                        popup.classList.add('visible');
+                        
+                        // Clear any pending hide
+                        if (hideTimeout) clearTimeout(hideTimeout);
+                        
+                        // Auto-hide after 8 seconds
+                        hideTimeout = setTimeout(() => {
+                            popup.classList.remove('visible');
+                        }, 8000);
+                        return;
+                    }
                 }
             }
-        }
-        
-        // Hide popup if no valid selection
-        setTimeout(() => {
-            if (!popup.matches(':hover')) {
-                popup.classList.remove('visible');
-            }
-        }, 200);
+            
+            // Hide popup if clicking outside with no valid selection
+            if (hideTimeout) clearTimeout(hideTimeout);
+            hideTimeout = setTimeout(() => {
+                if (!popup.matches(':hover')) {
+                    popup.classList.remove('visible');
+                }
+            }, 300);
+        }, 50);
     });
     
     // Handle popup action clicks
