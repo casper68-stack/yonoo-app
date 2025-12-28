@@ -1034,26 +1034,60 @@ async function sendMessage() {
         const userEmail = localStorage.getItem('yonoo_user_email') || null;
         const userId = localStorage.getItem('yonoo_user_id') || null;
         
-        const headers = {
-            'Content-Type': 'application/json',
-        };
+        let response;
         
-        if (userId) {
-            headers['x-user-id'] = userId;
+        // Check if we have files to upload
+        if (selectedFiles && selectedFiles.length > 0) {
+            // Use FormData for file uploads
+            const formData = new FormData();
+            formData.append('message', message);
+            formData.append('taskType', currentTaskType);
+            formData.append('composerMode', composerMode);
+            formData.append('conversationHistory', JSON.stringify(conversationHistory.slice(0, -1)));
+            if (userEmail) formData.append('userEmail', userEmail);
+            if (userId) formData.append('userId', userId);
+            
+            // Append each file
+            selectedFiles.forEach((file, index) => {
+                formData.append('files', file);
+            });
+            
+            const headers = {};
+            if (userId) headers['x-user-id'] = userId;
+            
+            response = await fetch('/yonoo/chat', {
+                method: 'POST',
+                headers: headers,
+                body: formData
+            });
+            
+            // Clear selected files after sending
+            selectedFiles = [];
+            if (filePreviewArea) filePreviewArea.style.display = 'none';
+            if (filePreviewItems) filePreviewItems.innerHTML = '';
+        } else {
+            // No files - use JSON
+            const headers = {
+                'Content-Type': 'application/json',
+            };
+            
+            if (userId) {
+                headers['x-user-id'] = userId;
+            }
+            
+            response = await fetch('/yonoo/chat', {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({
+                    message: message,
+                    taskType: currentTaskType,
+                    composerMode: composerMode,
+                    conversationHistory: conversationHistory.slice(0, -1),
+                    userEmail: userEmail,
+                    userId: userId
+                })
+            });
         }
-        
-        const response = await fetch('/yonoo/chat', {
-            method: 'POST',
-            headers: headers,
-            body: JSON.stringify({
-                message: message,
-                taskType: currentTaskType,
-                composerMode: composerMode,
-                conversationHistory: conversationHistory.slice(0, -1),
-                userEmail: userEmail,
-                userId: userId
-            })
-        });
         
         const data = await response.json();
         

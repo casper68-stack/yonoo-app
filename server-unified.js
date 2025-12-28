@@ -3315,9 +3315,35 @@ app.get('/api/storage/limits', (req, res) => {
   res.json({ limits });
 });
 
-app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
-  const { message, taskType, aiModel, conversationHistory = [], userEmail, userId, composerMode = 'default' } = req.body;
+app.post("/yonoo/chat", chatRateLimit, upload.array('files', 10), async (req, res) => {
+  // Handle both JSON and multipart form data
+  let message, taskType, aiModel, conversationHistory, userEmail, userId, composerMode;
+  
+  if (req.is('multipart/form-data')) {
+    // Multipart form data (with files)
+    message = req.body.message;
+    taskType = req.body.taskType;
+    aiModel = req.body.aiModel;
+    userEmail = req.body.userEmail;
+    userId = req.body.userId;
+    composerMode = req.body.composerMode || 'default';
+    try {
+      conversationHistory = req.body.conversationHistory ? JSON.parse(req.body.conversationHistory) : [];
+    } catch (e) {
+      conversationHistory = [];
+    }
+  } else {
+    // JSON body (no files)
+    ({ message, taskType, aiModel, conversationHistory = [], userEmail, userId, composerMode = 'default' } = req.body);
+  }
+  
   const headerUserId = req.headers['x-user-id'];
+  const uploadedFiles = req.files || [];
+  
+  // Log file uploads
+  if (uploadedFiles.length > 0) {
+    console.log(`📎 Received ${uploadedFiles.length} file(s): ${uploadedFiles.map(f => f.originalname).join(', ')}`);
+  }
 
   try {
     if (!message) {
@@ -3396,7 +3422,13 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
     
     // 3a. Handle explicit video mode OR auto-detected video intent (Sora)
     const isExplicitVideoMode = composerMode === 'video';
-    const isAutoVideoIntent = composerMode === 'default' && await detectVideoIntent(message, conversationHistory);
+    
+    // Guard: Skip video intent detection for obvious coding/HTML/code requests
+    const codingKeywords = /\b(html|css|javascript|typescript|python|code|coding|function|script|div|class|component|api|json|xml|sql|database|backend|frontend|react|vue|angular|node|npm|debug|error|bug|fix|compile|syntax)\b/i;
+    const isObviousCodingRequest = codingKeywords.test(message);
+    
+    // Only check video intent if it's NOT an obvious coding request
+    const isAutoVideoIntent = composerMode === 'default' && !isObviousCodingRequest && await detectVideoIntent(message, conversationHistory);
     
     if (isExplicitVideoMode || isAutoVideoIntent) {
       console.log(isExplicitVideoMode ? '🎬 Explicit video mode selected' : '🎬 Video intent detected by LLM classifier');
@@ -3641,7 +3673,8 @@ app.post("/yonoo/chat", chatRateLimit, async (req, res) => {
       taskType: taskType || 'default',
       messages: truncatedHistory || [],
       userMessage: message,
-      composerMode: composerMode
+      composerMode: composerMode,
+      files: uploadedFiles  // Pass uploaded files to AI router
     });
 
     // 5. Increment usage AFTER successful request (only for authenticated users)

@@ -503,7 +503,11 @@ function getProviderForMode(composerMode) {
 /**
  * Intelligent Model Router - Combines content analysis + task type + composer mode for optimal selection
  */
-export async function routeAI({ tier, taskType, messages, userMessage, composerMode = 'default' }) {
+export async function routeAI({ tier, taskType, messages, userMessage, composerMode = 'default', files = [] }) {
+  // Log if files were received
+  if (files && files.length > 0) {
+    console.log(`📎 AI Router received ${files.length} file(s) for processing`);
+  }
   // Demo mode: Enable intelligent routing for testing (set YONOO_DEMO_MODE=true)
   const isDemoMode = process.env.YONOO_DEMO_MODE === 'true';
   
@@ -694,12 +698,42 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
         }
         
         // OpenAI-compatible APIs
+        // Build user message content - handle file uploads for multimodal
+        let userContent = userMessage;
+        
+        // If files are uploaded and this is upload mode (or gemini), include them as multimodal content
+        if (files && files.length > 0 && (composerMode === 'upload' || modeRouting.preferred === 'gemini')) {
+          console.log(`📎 Processing ${files.length} file(s) for multimodal request`);
+          
+          // Build multimodal content array
+          const contentParts = [];
+          
+          // Add text first
+          contentParts.push({ type: 'text', text: userMessage });
+          
+          // Add images as base64
+          for (const file of files) {
+            if (file.mimetype && file.mimetype.startsWith('image/')) {
+              const base64Data = file.buffer.toString('base64');
+              contentParts.push({
+                type: 'image_url',
+                image_url: {
+                  url: `data:${file.mimetype};base64,${base64Data}`
+                }
+              });
+              console.log(`📷 Added image: ${file.originalname} (${file.mimetype})`);
+            }
+          }
+          
+          userContent = contentParts;
+        }
+        
         const completion = await preferredProvider.model.chat.completions.create({
           model: preferredProvider.apiModel,
           messages: [
             { role: 'system', content: systemPrompt },
             ...messages,
-            { role: 'user', content: userMessage }
+            { role: 'user', content: userContent }
           ]
         });
         
