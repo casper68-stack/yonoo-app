@@ -4230,6 +4230,18 @@ app.get('/influencers', (req, res) => {
   res.sendFile(path.join(__dirname, 'influencers.html'));
 });
 
+app.get('/influencers/outreach', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'influencer-outreach.html'));
+});
+
+app.get('/influencers/video-scripts', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'influencer-video-script.html'));
+});
+
+app.get('/influencers/equity-terms', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'influencer-equity-terms.html'));
+});
+
 app.get('/api/influencer/slots', async (req, res) => {
   try {
     const result = await dbPool.query(`

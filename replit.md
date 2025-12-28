@@ -41,3 +41,23 @@ The project utilizes ES Modules and employs a single-endpoint API design for all
 - **Stripe:** For payment processing, subscription management, and webhooks.
 - **PostgreSQL:** Used for the waitlist system and family group management.
 - **Replit Object Storage:** For the Universal File Library.
+
+## Marketing & Growth
+
+### Influencer Equity Program
+6 slots × 2.5% equity each (15% total) for founding influencers. IM8/Beckham model.
+
+**Pages:**
+- `/influencers` - Main influencer program landing page
+- `/influencers/outreach` - Copy-paste DM/email templates for 12 target influencers
+- `/influencers/video-scripts` - Ready-to-shoot scripts for TikTok, Instagram Reels, YouTube Shorts
+- `/influencers/equity-terms` - Transparent equity term sheet with vesting schedule, deliverables, FAQs
+
+**Target Influencers (by tier):**
+- Tier 1: Matt Wolfe, Rowan Cheung, Matt Vidpro, Kieran Gilmurray (AI educators)
+- Tier 2: Santiago, Dan Koe, Tiago Forte (tech philosophy)
+- Tier 3: Aman Manazir, Shubham Sharma, Buildspace (student/Gen Z)
+- Tier 4: Pieter Levels, Ryan Hoover (design/product)
+
+### Student Ambassador Program
+European university focus with referral tracking and real-time WebSocket leaderboards.

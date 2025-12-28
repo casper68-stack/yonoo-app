@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equity Term Sheet | Yonoo Influencer Program</title>
+    <meta name="description" content="Simple, transparent equity terms for Yonoo founding influencers">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <style>
+        :root {
+            --bg: #0A0A1A;
+            --card: #1A1830;
+            --text: #F5F8FF;
+            --muted: #6B6B85;
+            --accent: #3B82F6;
+            --mint: #9BFF5E;
+            --cyan: #30F6FF;
+            --gold: #FFD700;
+        }
+        [data-theme="light"] {
+            --bg: #F5F7FA;
+            --card: #FFFFFF;
+            --text: #111827;
+            --muted: #4B5563;
+            --accent: #2563EB;
+            --mint: #16A34A;
+            --cyan: #0EA5E9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .doc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        .subtitle { color: var(--muted); font-size: 16px; }
+        .version {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .term-sheet {
+            background: var(--card);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        .term-sheet-header {
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            padding: 24px 32px;
+            text-align: center;
+        }
+        .term-sheet-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+        .term-sheet-subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .term-section {
+            padding: 24px 32px;
+            border-bottom: 1px solid rgba(107, 107, 133, 0.2);
+        }
+        .term-section:last-child { border-bottom: none; }
+        .term-label {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .term-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .term-value.highlight {
+            color: var(--mint);
+        }
+        .term-note {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0;
+        }
+        .term-grid .term-section {
+            border-right: 1px solid rgba(107, 107, 133, 0.2);
+        }
+        .term-grid .term-section:last-child { border-right: none; }
+
+        .deliverables-list {
+            list-style: none;
+        }
+        .deliverables-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(107, 107, 133, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .deliverables-list li:last-child { border-bottom: none; }
+        .deliverable-check {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            background: var(--mint);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        .deliverable-text {
+            font-size: 15px;
+        }
+        .deliverable-text strong {
+            color: var(--accent);
+        }
+
+        .timeline-visual {
+            margin-top: 24px;
+            padding: 24px;
+            background: var(--bg);
+            border-radius: 12px;
+        }
+        .timeline-bar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+        .timeline-segment {
+            flex: 1;
+            height: 8px;
+            border-radius: 4px;
+        }
+        .timeline-segment.cliff { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+        .timeline-segment.vest { background: linear-gradient(135deg, var(--accent), var(--cyan)); }
+        .timeline-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .timeline-legend {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+        .legend-dot.cliff { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+        .legend-dot.vest { background: linear-gradient(135deg, var(--accent), var(--cyan)); }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(155, 255, 94, 0.1), rgba(48, 246, 255, 0.1));
+            border: 2px solid var(--mint);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            margin: 32px 0;
+        }
+        .highlight-label {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .highlight-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--mint), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .highlight-note {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .faq-section {
+            margin-top: 48px;
+        }
+        .faq-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .faq-item {
+            background: var(--card);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .faq-q {
+            background: var(--accent);
+            color: white;
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .faq-answer {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            padding-left: 36px;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 48px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(48, 246, 255, 0.1));
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+        }
+        .cta-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+        .cta-text {
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card);
+            border: 1px solid var(--accent);
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.2s;
+        }
+        .download-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 28px; }
+            .term-grid { grid-template-columns: 1fr; }
+            .term-grid .term-section { border-right: none; }
+            .term-section { padding: 20px; }
+            .highlight-value { font-size: 36px; }
+        }
+
+        @media print {
+            body { background: white; color: black; }
+            .back-link, .download-btn, .cta-section { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/influencers" class="back-link">← Back to Influencer Program</a>
+            <div class="doc-badge">Official Document</div>
+            <h1>Equity Term Sheet</h1>
+            <p class="subtitle">Founding Influencer Program</p>
+            <p class="version">Version 1.0 — December 2025</p>
+        </div>
+
+        <div class="term-sheet">
+            <div class="term-sheet-header">
+                <div class="term-sheet-title">Yonoo B.V.</div>
+                <div class="term-sheet-subtitle">Founding Influencer Equity Agreement</div>
+            </div>
+
+            <div class="term-grid">
+                <div class="term-section">
+                    <div class="term-label">Equity Stake</div>
+                    <div class="term-value highlight">2.5%</div>
+                    <div class="term-note">Per founding influencer slot</div>
+                </div>
+                <div class="term-section">
+                    <div class="term-label">Total Slots</div>
+                    <div class="term-value">6</div>
+                    <div class="term-note">15% total allocated to program</div>
+                </div>
+                <div class="term-section">
+                    <div class="term-label">Cash Investment</div>
+                    <div class="term-value">€0</div>
+                    <div class="term-note">Pure equity-for-influence model</div>
+                </div>
+            </div>
+
+            <div class="term-section">
+                <div class="term-label">Vesting Schedule</div>
+                <div class="term-value">24 months</div>
+                <div class="term-note">Standard vesting with 6-month cliff. After cliff, monthly vesting of remaining equity.</div>
+                
+                <div class="timeline-visual">
+                    <div class="timeline-bar">
+                        <div class="timeline-segment cliff"></div>
+                        <div class="timeline-segment vest"></div>
+                        <div class="timeline-segment vest"></div>
+                        <div class="timeline-segment vest"></div>
+                    </div>
+                    <div class="timeline-labels">
+                        <span>Month 0</span>
+                        <span>Month 6 (Cliff)</span>
+                        <span>Month 12</span>
+                        <span>Month 24 (Fully Vested)</span>
+                    </div>
+                    <div class="timeline-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot cliff"></div>
+                            <span>Cliff period (0% vested)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot vest"></div>
+                            <span>Monthly vesting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="term-section">
+                <div class="term-label">Deliverables Required</div>
+                <ul class="deliverables-list">
+                    <li>
+                        <div class="deliverable-check">✓</div>
+                        <div class="deliverable-text"><strong>Launch content:</strong> Minimum 3 posts across your primary platforms within first 30 days</div>
+                    </li>
+                    <li>
+                        <div class="deliverable-check">✓</div>
+                        <div class="deliverable-text"><strong>Ongoing promotion:</strong> Minimum 2 posts per month for 24 months</div>
+                    </li>
+                    <li>
+                        <div class="deliverable-check">✓</div>
+                        <div class="deliverable-text"><strong>Referral link usage:</strong> Trackable referral link in all Yonoo-related content</div>
+                    </li>
+                    <li>
+                        <div class="deliverable-check">✓</div>
+                        <div class="deliverable-text"><strong>Brand alignment:</strong> Authentic, positive representation of Yonoo brand</div>
+                    </li>
+                    <li>
+                        <div class="deliverable-check">✓</div>
+                        <div class="deliverable-text"><strong>Disclosure:</strong> FTC/ASA compliant disclosure (#YonooPartner or equity mention)</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="term-grid">
+                <div class="term-section">
+                    <div class="term-label">Legal Structure</div>
+                    <div class="term-value" style="font-size: 18px;">STAK Foundation</div>
+                    <div class="term-note">Dutch-registered equity vehicle for non-Dutch residents</div>
+                </div>
+                <div class="term-section">
+                    <div class="term-label">Governing Law</div>
+                    <div class="term-value" style="font-size: 18px;">Netherlands</div>
+                    <div class="term-note">Dutch law applies to all equity agreements</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <div class="highlight-label">If Yonoo reaches €1B valuation</div>
+            <div class="highlight-value">€25M</div>
+            <div class="highlight-note">Your 2.5% stake at unicorn valuation</div>
+        </div>
+
+        <div class="faq-section">
+            <h2 class="faq-title">Common Questions</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div class="faq-q">Q</div>
+                    <span>What happens if I leave before 24 months?</span>
+                </div>
+                <div class="faq-answer">You keep whatever equity has vested. If you leave after 12 months, you keep 50% of your 2.5% stake (1.25%). If you leave before the 6-month cliff, you keep nothing.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div class="faq-q">Q</div>
+                    <span>When can I sell my equity?</span>
+                </div>
+                <div class="faq-answer">Equity becomes liquid at an exit event (acquisition or IPO) or through secondary sale with company approval. Standard lock-up applies.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div class="faq-q">Q</div>
+                    <span>Do I have voting rights?</span>
+                </div>
+                <div class="faq-answer">No. Equity is held through a STAK foundation which has economic rights but no voting rights. This is standard for influencer equity programs.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div class="faq-q">Q</div>
+                    <span>What if Yonoo raises more funding?</span>
+                </div>
+                <div class="faq-answer">Your equity percentage may be diluted in future funding rounds, but this is pro-rata across all shareholders. Your absolute value grows with the company valuation.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div class="faq-q">Q</div>
+                    <span>Can I also get paid cash?</span>
+                </div>
+                <div class="faq-answer">The founding influencer program is equity-only. However, additional cash arrangements (sponsored content, affiliate rev-share) can be negotiated separately.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div class="faq-q">Q</div>
+                    <span>Is this legally binding?</span>
+                </div>
+                <div class="faq-answer">This term sheet is a summary of key terms. A formal equity agreement will be provided by our legal team upon acceptance. Both parties must sign the formal agreement.</div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 class="cta-title">Ready to Join?</h2>
+            <p class="cta-text">Only 6 slots available. Apply now to secure your founding influencer position.</p>
+            <a href="/influencers" class="cta-btn">
+                Apply for Equity Slot →
+            </a>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="download-btn" onclick="window.print()">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2H5zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z"/><path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2V7zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/></svg>
+                Print / Save as PDF
+            </button>
+        </div>
+    </div>
+</body>
+</html>

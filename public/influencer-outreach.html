@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Influencer Outreach Templates | Yonoo</title>
+    <meta name="description" content="Copy-paste outreach templates for Yonoo influencer partnerships">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <style>
+        :root {
+            --bg: #0A0A1A;
+            --card: #1A1830;
+            --text: #F5F8FF;
+            --muted: #6B6B85;
+            --accent: #3B82F6;
+            --mint: #9BFF5E;
+            --cyan: #30F6FF;
+        }
+        [data-theme="light"] {
+            --bg: #F5F7FA;
+            --card: #FFFFFF;
+            --text: #111827;
+            --muted: #4B5563;
+            --accent: #2563EB;
+            --mint: #16A34A;
+            --cyan: #0EA5E9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .back-link:hover { text-decoration: underline; }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 16px;
+        }
+        .tier-section {
+            margin-bottom: 48px;
+        }
+        .tier-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .tier-badge {
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .tier-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+        }
+        .template-card {
+            background: var(--card);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .template-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .template-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .template-platforms {
+            display: flex;
+            gap: 8px;
+        }
+        .platform-tag {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .template-why {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(107, 107, 133, 0.2);
+        }
+        .message-block {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .message-label {
+            font-size: 12px;
+            color: var(--mint);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .message-content {
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            color: var(--text);
+        }
+        .copy-btn {
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .copy-btn.copied {
+            background: var(--mint);
+        }
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 48px 0;
+        }
+        .follow-up-section {
+            background: var(--card);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            padding: 32px;
+            margin-top: 40px;
+        }
+        .follow-up-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .follow-up-grid {
+            display: grid;
+            gap: 20px;
+        }
+        .follow-up-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .follow-up-day {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--mint), var(--cyan));
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .tips-section {
+            margin-top: 48px;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(48, 246, 255, 0.1));
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+        }
+        .tips-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .tip-icon {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            background: var(--mint);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .tip-text {
+            font-size: 14px;
+            color: var(--text);
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 28px; }
+            .template-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/influencers" class="back-link">← Back to Influencer Program</a>
+            <h1>Outreach Templates</h1>
+            <p class="subtitle">Copy-paste messages for each influencer. Personalize and send.</p>
+        </div>
+
+        <div class="tier-section">
+            <div class="tier-header">
+                <span class="tier-badge">Tier 1</span>
+                <h2 class="tier-title">AI Educators + Builders</h2>
+            </div>
+
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-name">Matt Wolfe</div>
+                    <div class="template-platforms">
+                        <span class="platform-tag">YouTube</span>
+                        <span class="platform-tag">Twitter/X</span>
+                    </div>
+                </div>
+                <p class="template-why">YouTube AI explainer king. Early-tool mindset. Loves meta-AI stories.</p>
+                <div class="message-block">
+                    <div class="message-label">Subject Line</div>
+                    <div class="message-content">The AI aggregator story you haven't told yet</div>
+                </div>
+                <div class="message-block">
+                    <div class="message-label">Message</div>
+                    <div class="message-content" id="msg-matt-wolfe">Hey Matt,
+
+Quick one. We built something the AIs themselves recommended.
+
+When asked "What's the best way to access multiple frontier AIs?", ChatGPT, Claude, Gemini, and the others all pointed to the same answer: aggregation. Not competition.
+
+Yonoo is that aggregator. 8 frontier AIs (ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok, Llama, GLM-4.7) — one interface. No subscriptions stacking. No tab switching.
+
+We're offering 6 equity slots (2.5% each) to creators who want to co-own the future of how humans talk to AI.
+
+You'd be perfect for Slot #1.
+
+60-second look: yonoo.ai
+
+No pitch deck. No Calendly link. Just this.
+
+— Yonoo Team</div>
+                </div>
+                <button class="copy-btn" onclick="copyMessage('msg-matt-wolfe', this)">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Message
+                </button>
+            </div>
+
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-name">Rowan Cheung</div>
+                    <div class="template-platforms">
+                        <span class="platform-tag">Newsletter</span>
+                        <span class="platform-tag">Twitter/X</span>
+                    </div>
+                </div>
+                <p class="template-why">The Rundown AI founder. Distribution monster. Equity thinker.</p>
+                <div class="message-block">
+                    <div class="message-label">Subject Line</div>
+                    <div class="message-content">2.5% equity — before we announce publicly</div>
+                </div>
+                <div class="message-block">
+                    <div class="message-label">Message</div>
+                    <div class="message-content" id="msg-rowan">Rowan,
+
+You've built the distribution. We've built the aggregation.
+
+Yonoo unifies 8 frontier AIs into one platform. The AIs themselves recommended this approach when asked. Not joking — we have the receipts.
+
+We're not raising traditionally. 6 equity slots for founding influencers. 2.5% each. IM8/Beckham model but for AI.
+
+Your Rundown audience would be first to know about this. And you'd co-own what you're recommending.
+
+One look: yonoo.ai
+
+Interested?
+
+— Yonoo</div>
+                </div>
+                <button class="copy-btn" onclick="copyMessage('msg-rowan', this)">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Message
+                </button>
+            </div>
+
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-name">Pieter Levels</div>
+                    <div class="template-platforms">
+                        <span class="platform-tag">Twitter/X</span>
+                    </div>
+                </div>
+                <p class="template-why">Radical independence. Equity-first mindset. One tweet changes everything.</p>
+                <div class="message-block">
+                    <div class="message-label">Subject Line</div>
+                    <div class="message-content">No VC. No BS. 8 AIs. Equity.</div>
+                </div>
+                <div class="message-block">
+                    <div class="message-label">Message</div>
+                    <div class="message-content" id="msg-pieter">Pieter,
+
+Built something. No VC money. No corporate backing.
+
+Yonoo: 8 frontier AIs in one interface. ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok, Llama, GLM-4.7. Automatic routing. One subscription.
+
+The AIs themselves recommended this approach. We have screenshots.
+
+Offering 6 creators 2.5% equity each. IM8 model. You help shape how humans talk to AI, you own part of it.
+
+You've said the future is indie. This is indie AI.
+
+yonoo.ai
+
+— Yonoo</div>
+                </div>
+                <button class="copy-btn" onclick="copyMessage('msg-pieter', this)">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Message
+                </button>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="tier-section">
+            <div class="tier-header">
+                <span class="tier-badge">Tier 2</span>
+                <h2 class="tier-title">Tech Philosophy + Future-of-Work</h2>
+            </div>
+
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-name">Dan Koe</div>
+                    <div class="template-platforms">
+                        <span class="platform-tag">Twitter/X</span>
+                        <span class="platform-tag">YouTube</span>
+                        <span class="platform-tag">Newsletter</span>
+                    </div>
+                </div>
+                <p class="template-why">Big on leverage, tools, systems — Yonoo = leverage machine.</p>
+                <div class="message-block">
+                    <div class="message-label">Subject Line</div>
+                    <div class="message-content">The ultimate leverage tool for AI</div>
+                </div>
+                <div class="message-block">
+                    <div class="message-label">Message</div>
+                    <div class="message-content" id="msg-dan-koe">Dan,
+
+You teach leverage. Here's pure leverage:
+
+8 frontier AIs. One interface. Automatic routing to the best AI for each task.
+
+- Research → Perplexity
+- Writing → Claude
+- Reasoning → ChatGPT
+- Images → DALL-E
+- Video → Sora
+
+No stacking subscriptions. No context switching. Pure leverage.
+
+We're offering 2.5% equity to 6 creators who understand this. You wrote the playbook on leverage. Want to own a piece of the leverage machine?
+
+yonoo.ai
+
+— Yonoo</div>
+                </div>
+                <button class="copy-btn" onclick="copyMessage('msg-dan-koe', this)">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Message
+                </button>
+            </div>
+
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-name">Santiago</div>
+                    <div class="template-platforms">
+                        <span class="platform-tag">Twitter/X</span>
+                        <span class="platform-tag">Newsletter</span>
+                    </div>
+                </div>
+                <p class="template-why">Systems thinker. Strong Gen Z overlap.</p>
+                <div class="message-block">
+                    <div class="message-label">Subject Line</div>
+                    <div class="message-content">8 AIs chose collaboration over competition</div>
+                </div>
+                <div class="message-block">
+                    <div class="message-label">Message</div>
+                    <div class="message-content" id="msg-santiago">Santiago,
+
+Here's a thought experiment we actually ran:
+
+We asked ChatGPT, Claude, Gemini, and others: "What's the best way for humans to access multiple AIs?"
+
+They all said the same thing: unify. Aggregate. Stop competing.
+
+So we built it. Yonoo. 8 frontier AIs, one interface.
+
+They weren't designed to compete. They were designed for mankind.
+
+We're giving 6 creators equity (2.5%) to help tell this story. You think in systems. This is the system.
+
+yonoo.ai
+
+— Yonoo</div>
+                </div>
+                <button class="copy-btn" onclick="copyMessage('msg-santiago', this)">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Message
+                </button>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="tier-section">
+            <div class="tier-header">
+                <span class="tier-badge">Tier 3</span>
+                <h2 class="tier-title">Student + Gen Z Creators</h2>
+            </div>
+
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-name">Aman Manazir</div>
+                    <div class="template-platforms">
+                        <span class="platform-tag">YouTube</span>
+                        <span class="platform-tag">Twitter/X</span>
+                    </div>
+                </div>
+                <p class="template-why">AI + productivity + student audience — perfect for Student Ambassador Program.</p>
+                <div class="message-block">
+                    <div class="message-label">Subject Line</div>
+                    <div class="message-content">Your audience + 2.5% equity in the AI tool they'll all use</div>
+                </div>
+                <div class="message-block">
+                    <div class="message-label">Message</div>
+                    <div class="message-content" id="msg-aman">Aman,
+
+You're already teaching students how to use AI. What if you owned part of the platform they use?
+
+Yonoo = 8 frontier AIs, one interface. ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok, Llama, GLM-4.7. Built for students who can't afford 8 subscriptions.
+
+We're launching a Student Ambassador Program across European universities. And we're offering 6 equity slots (2.5%) to creators who want to co-own this.
+
+Your content + our platform + equity = real alignment.
+
+yonoo.ai
+
+Interested?
+
+— Yonoo</div>
+                </div>
+                <button class="copy-btn" onclick="copyMessage('msg-aman', this)">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Message
+                </button>
+            </div>
+
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-name">Shubham Sharma</div>
+                    <div class="template-platforms">
+                        <span class="platform-tag">YouTube</span>
+                        <span class="platform-tag">Twitter/X</span>
+                    </div>
+                </div>
+                <p class="template-why">Fast-growing, hands-on AI demos.</p>
+                <div class="message-block">
+                    <div class="message-label">Subject Line</div>
+                    <div class="message-content">Demo this: 8 AIs, one interface, equity for you</div>
+                </div>
+                <div class="message-block">
+                    <div class="message-label">Message</div>
+                    <div class="message-content" id="msg-shubham">Shubham,
+
+Your demos are fire. Here's something worth demoing:
+
+Yonoo routes your prompts to the best AI automatically. Coding? Claude. Research? Perplexity. Images? DALL-E. Videos? Sora. All in one interface.
+
+8 frontier AIs. No subscription stacking.
+
+We're offering founding creator equity (2.5%) to 6 people. You demo AI tools. This is the meta-tool.
+
+yonoo.ai
+
+Want early access + a conversation about equity?
+
+— Yonoo</div>
+                </div>
+                <button class="copy-btn" onclick="copyMessage('msg-shubham', this)">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Message
+                </button>
+            </div>
+
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-name">Buildspace</div>
+                    <div class="template-platforms">
+                        <span class="platform-tag">Discord</span>
+                        <span class="platform-tag">Twitter/X</span>
+                    </div>
+                </div>
+                <p class="template-why">Community > Individual. Builder ethos.</p>
+                <div class="message-block">
+                    <div class="message-label">Subject Line</div>
+                    <div class="message-content">8 AIs for builders — equity partnership</div>
+                </div>
+                <div class="message-block">
+                    <div class="message-label">Message</div>
+                    <div class="message-content" id="msg-buildspace">Buildspace team,
+
+You build builders. We built the tool they need.
+
+Yonoo: 8 frontier AIs, one interface. ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok, Llama, GLM-4.7. Intelligent routing to the right AI for each task.
+
+We asked the AIs themselves what to build. They said: aggregate. Collaborate. Stop competing.
+
+So we did.
+
+We're offering 6 equity slots (2.5%) to communities and creators who align with the builder ethos. Buildspace is at the top of that list.
+
+yonoo.ai
+
+Let's talk.
+
+— Yonoo</div>
+                </div>
+                <button class="copy-btn" onclick="copyMessage('msg-buildspace', this)">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Message
+                </button>
+            </div>
+        </div>
+
+        <div class="follow-up-section">
+            <h3 class="follow-up-title">Follow-Up Sequence</h3>
+            <div class="follow-up-grid">
+                <div class="follow-up-card">
+                    <span class="follow-up-day">Day 3 — No Response</span>
+                    <div class="message-block">
+                        <div class="message-label">Subject</div>
+                        <div class="message-content">Quick follow-up — 5 slots left</div>
+                    </div>
+                    <div class="message-block">
+                        <div class="message-content" id="msg-followup-1">Hey [Name],
+
+Just following up. We've had conversations with a few creators and slots are moving.
+
+5 of 6 equity positions still open. If you're interested, happy to jump on a quick call or answer any questions async.
+
+yonoo.ai/influencers
+
+— Yonoo</div>
+                    </div>
+                    <button class="copy-btn" onclick="copyMessage('msg-followup-1', this)">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                        Copy
+                    </button>
+                </div>
+
+                <div class="follow-up-card">
+                    <span class="follow-up-day">Day 7 — Still No Response</span>
+                    <div class="message-block">
+                        <div class="message-label">Subject</div>
+                        <div class="message-content">Last one — then I'll leave you alone</div>
+                    </div>
+                    <div class="message-block">
+                        <div class="message-content" id="msg-followup-2">[Name],
+
+Not trying to spam you. Just genuinely think you'd be perfect for this.
+
+Yonoo = 8 AIs, one interface. Equity for founding creators. You'd own part of how humans access AI.
+
+If it's a no, totally respect that. If it's a "not now", happy to reconnect later.
+
+Either way, appreciate you: yonoo.ai
+
+— Yonoo</div>
+                    </div>
+                    <button class="copy-btn" onclick="copyMessage('msg-followup-2', this)">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                        Copy
+                    </button>
+                </div>
+
+                <div class="follow-up-card">
+                    <span class="follow-up-day">Day 14 — Final Touch</span>
+                    <div class="message-block">
+                        <div class="message-label">Subject</div>
+                        <div class="message-content">Quick update — 3 slots remaining</div>
+                    </div>
+                    <div class="message-block">
+                        <div class="message-content" id="msg-followup-3">[Name],
+
+Quick update: we're down to 3 equity slots.
+
+No pressure, but wanted you to know before they're gone.
+
+Door's open: yonoo.ai/influencers
+
+— Yonoo</div>
+                    </div>
+                    <button class="copy-btn" onclick="copyMessage('msg-followup-3', this)">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                        Copy
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h3 class="tips-title">Pro Tips for Outreach</h3>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <div class="tip-icon">1</div>
+                    <div class="tip-text"><strong>Lead with equity + mission</strong>, not valuation math</div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">2</div>
+                    <div class="tip-text"><strong>Chase builders with audiences</strong>, not celebrity influencers</div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">3</div>
+                    <div class="tip-text"><strong>Give them narrative control</strong> — let them explain Yonoo in their language</div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">4</div>
+                    <div class="tip-text"><strong>Limit slots aggressively</strong> — scarcity is working for you</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyMessage(id, btn) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.add('copied');
+                btn.innerHTML = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg> Copied!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg> Copy Message';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
