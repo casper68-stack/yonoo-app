@@ -681,7 +681,7 @@
         <div class="hero-eye"></div>
       </div>
       <h1>The Yonoo Engine</h1>
-      <p class="hero-subtitle">How 10 frontier AIs collaborate through one intelligent routing system to democratize AI for mankind.</p>
+      <p class="hero-subtitle">How 7 Co-founder AIs collaborate through one intelligent routing system to democratize AI for mankind.</p>
       <div class="secret-badge">
         <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
         Secret Recipe
@@ -700,11 +700,11 @@
             <div class="level-number">1</div>
             <div class="level-content">
               <div class="level-title">Composer Mode (Highest Priority)</div>
-              <div class="level-desc">User explicitly selects a mode from the + menu. This always takes precedence.</div>
+              <div class="level-desc">User explicitly selects a mode from the + menu. <strong>ChatGPT</strong> and <strong>Claude</strong> power most modes as the main operators.</div>
               <div class="level-examples">
-                <span class="example-tag">DALL-E mode</span>
+                <span class="example-tag" style="background: rgba(16,163,127,0.15); border-color: #10a37f; color: #10a37f;">ChatGPT modes</span>
+                <span class="example-tag" style="background: rgba(204,120,92,0.15); border-color: #cc785c; color: #cc785c;">Claude modes</span>
                 <span class="example-tag">Deep Research</span>
-                <span class="example-tag">Agent mode</span>
                 <span class="example-tag">Video mode</span>
               </div>
             </div>
@@ -714,11 +714,13 @@
             <div class="level-number">2</div>
             <div class="level-content">
               <div class="level-title">Quick Action Prefix</div>
-              <div class="level-desc">User types a specific AI name in brackets to force that route.</div>
+              <div class="level-desc">User types a specific AI name in brackets. <strong>[ChatGPT]</strong> and <strong>[Claude]</strong> are the primary choices.</div>
               <div class="level-examples">
-                <span class="example-tag">[Claude]</span>
+                <span class="example-tag" style="background: rgba(16,163,127,0.15); border-color: #10a37f; color: #10a37f;">[ChatGPT]</span>
+                <span class="example-tag" style="background: rgba(204,120,92,0.15); border-color: #cc785c; color: #cc785c;">[Claude]</span>
                 <span class="example-tag">[Perplexity]</span>
                 <span class="example-tag">[DeepSeek]</span>
+                <span class="example-tag">[Gemini]</span>
                 <span class="example-tag">[Grok]</span>
                 <span class="example-tag">[Llama]</span>
               </div>
@@ -729,12 +731,12 @@
             <div class="level-number">3</div>
             <div class="level-content">
               <div class="level-title">Keyword Detection (Auto-Routing)</div>
-              <div class="level-desc">Yonoo scans the message for keywords and intelligently routes to the best AI.</div>
+              <div class="level-desc">Yonoo scans the message for keywords and routes to the specialized AI. General queries go to <strong>ChatGPT</strong>, creative to <strong>Claude</strong>.</div>
               <div class="level-examples">
-                <span class="example-tag">html, css, code</span>
-                <span class="example-tag">story, poem</span>
-                <span class="example-tag">search, news</span>
+                <span class="example-tag">story, poem, creative</span>
+                <span class="example-tag">search, news, latest</span>
                 <span class="example-tag">analyze, compare</span>
+                <span class="example-tag">code, html, debug</span>
               </div>
             </div>
           </div>
@@ -743,7 +745,7 @@
             <div class="level-number">4</div>
             <div class="level-content">
               <div class="level-title">Task Type Context</div>
-              <div class="level-desc">The selected task tile (General, Write, Learn, Create, etc.) influences routing as secondary context.</div>
+              <div class="level-desc">The selected task tile influences routing. Most tiles default to <strong>ChatGPT</strong> or <strong>Claude</strong> as the base.</div>
               <div class="level-examples">
                 <span class="example-tag">Write tile</span>
                 <span class="example-tag">Create tile</span>
@@ -756,7 +758,11 @@
             <div class="level-number">5</div>
             <div class="level-content">
               <div class="level-title">Fallback Chain</div>
-              <div class="level-desc">If primary AI fails or is unavailable, Yonoo automatically falls back to ensure you always get a response.</div>
+              <div class="level-desc">If primary AI fails, Yonoo falls back to <strong>Claude</strong>, then to <strong>ChatGPT</strong> - ensuring you always get a response.</div>
+              <div class="level-examples">
+                <span class="example-tag" style="background: rgba(204,120,92,0.15); border-color: #cc785c; color: #cc785c;">Claude (1st fallback)</span>
+                <span class="example-tag" style="background: rgba(16,163,127,0.15); border-color: #10a37f; color: #10a37f;">ChatGPT (final fallback)</span>
+              </div>
             </div>
           </div>
         </div>
@@ -764,47 +770,44 @@
 
       <h2 class="section-title">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-        The 10 Frontier AIs
+        The 7 Co-founder AIs
       </h2>
 
+      <p style="color: var(--text-muted); margin-bottom: 2rem; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">When asked about Yonoo, all 7 AIs encouraged involving the others. They weren't designed to compete. They were designed for mankind.</p>
+
       <div class="ai-grid">
-        <div class="ai-card">
+        <div class="ai-card" style="border: 2px solid #10a37f; grid-column: span 1;">
           <div class="ai-header">
-            <div class="ai-icon glm">Z</div>
+            <div class="ai-icon gpt">G</div>
             <div>
-              <div class="ai-name">GLM-4.7</div>
-              <div class="ai-provider">Z.ai / Zhipu</div>
+              <div class="ai-name">ChatGPT (GPT-5.2)</div>
+              <div class="ai-provider">OpenAI - Main Operator</div>
             </div>
           </div>
-          <p class="ai-purpose">Leading coding AI. Routes automatically for all programming tasks.</p>
+          <p class="ai-purpose">The backbone of Yonoo. Handles general tasks, reasoning, and serves as the final fallback when other AIs fail.</p>
           <div class="ai-keywords">
-            <span class="keyword">html</span>
-            <span class="keyword">css</span>
-            <span class="keyword">javascript</span>
-            <span class="keyword">python</span>
-            <span class="keyword">code</span>
-            <span class="keyword">function</span>
-            <span class="keyword">debug</span>
-            <span class="keyword">api</span>
+            <span class="keyword">general</span>
+            <span class="keyword">reasoning</span>
+            <span class="keyword">final fallback</span>
+            <span class="keyword">default</span>
           </div>
         </div>
 
-        <div class="ai-card">
+        <div class="ai-card" style="border: 2px solid #cc785c; grid-column: span 1;">
           <div class="ai-header">
             <div class="ai-icon claude">C</div>
             <div>
               <div class="ai-name">Claude 4.5 Sonnet</div>
-              <div class="ai-provider">Anthropic</div>
+              <div class="ai-provider">Anthropic - Main Operator</div>
             </div>
           </div>
-          <p class="ai-purpose">Master of creative writing, agent tasks, and canvas collaboration.</p>
+          <p class="ai-purpose">Master of creative writing, agent tasks, canvas collaboration, and first fallback when specialized AIs fail.</p>
           <div class="ai-keywords">
             <span class="keyword">story</span>
             <span class="keyword">poem</span>
             <span class="keyword">creative</span>
-            <span class="keyword">write me</span>
-            <span class="keyword">essay</span>
-            <span class="keyword">narrative</span>
+            <span class="keyword">agent</span>
+            <span class="keyword">1st fallback</span>
           </div>
         </div>
 
@@ -823,7 +826,6 @@
             <span class="keyword">news</span>
             <span class="keyword">today</span>
             <span class="keyword">weather</span>
-            <span class="keyword">stock</span>
           </div>
         </div>
 
@@ -888,23 +890,33 @@
             <span class="keyword">[Fast] prefix</span>
           </div>
         </div>
+      </div>
 
-        <div class="ai-card">
+      <h2 class="section-title" style="margin-top: 3rem;">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        Coming Soon: 3 New AIs for Mankind
+      </h2>
+
+      <p style="color: var(--text-muted); margin-bottom: 2rem; text-align: center;">Three additional frontier AIs will join the coalition to serve humanity.</p>
+
+      <div class="ai-grid">
+        <div class="ai-card" style="opacity: 0.7; border-style: dashed;">
           <div class="ai-header">
-            <div class="ai-icon gpt">G</div>
+            <div class="ai-icon glm">Z</div>
             <div>
-              <div class="ai-name">GPT-5.2</div>
-              <div class="ai-provider">OpenAI</div>
+              <div class="ai-name">GLM-4.7</div>
+              <div class="ai-provider">Z.ai / Zhipu</div>
             </div>
           </div>
-          <p class="ai-purpose">General tasks and final fallback.</p>
+          <p class="ai-purpose">Leading coding AI for programming tasks.</p>
           <div class="ai-keywords">
-            <span class="keyword">default</span>
-            <span class="keyword">fallback</span>
+            <span class="keyword">code</span>
+            <span class="keyword">html</span>
+            <span class="keyword">debug</span>
           </div>
         </div>
 
-        <div class="ai-card">
+        <div class="ai-card" style="opacity: 0.7; border-style: dashed;">
           <div class="ai-header">
             <div class="ai-icon dalle">I</div>
             <div>
@@ -917,11 +929,10 @@
             <span class="keyword">draw</span>
             <span class="keyword">picture</span>
             <span class="keyword">image</span>
-            <span class="keyword">artistic</span>
           </div>
         </div>
 
-        <div class="ai-card">
+        <div class="ai-card" style="opacity: 0.7; border-style: dashed;">
           <div class="ai-header">
             <div class="ai-icon sora">V</div>
             <div>
