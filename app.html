@@ -1017,6 +1017,21 @@
             color: #A855F7;
         }
         
+        .header-ai-chip.glm {
+            background: rgba(255, 107, 53, 0.2);
+            color: #FF6B35;
+        }
+        
+        .header-ai-chip.dalle {
+            background: rgba(16, 163, 127, 0.2);
+            color: #10A37F;
+        }
+        
+        .header-ai-chip.sora {
+            background: rgba(16, 163, 127, 0.2);
+            color: #10A37F;
+        }
+        
         /* User Controls */
         .user-controls {
             display: flex;
@@ -1246,6 +1261,9 @@
         .ai-badge.deepseek { background: rgba(99, 102, 241, 0.2); color: #6366F1; }
         .ai-badge.grok { background: rgba(239, 68, 68, 0.2); color: #EF4444; }
         .ai-badge.llama { background: rgba(168, 85, 247, 0.2); color: #A855F7; }
+        .ai-badge.glm { background: rgba(255, 107, 53, 0.2); color: #FF6B35; }
+        .ai-badge.dalle { background: rgba(16, 163, 127, 0.2); color: #10A37F; }
+        .ai-badge.sora { background: rgba(16, 163, 127, 0.2); color: #10A37F; }
         
         .ai-specialty {
             font-size: 11px;
@@ -2695,13 +2713,16 @@
                 
                 <!-- Compact AI Models Strip (visible during active chat) -->
                 <div class="header-ai-strip" id="headerAiStrip">
-                    <span class="header-ai-chip gpt">GPT-5.2</span>
+                    <span class="header-ai-chip gpt">ChatGPT</span>
                     <span class="header-ai-chip claude">Claude</span>
                     <span class="header-ai-chip perplexity">Perplexity</span>
                     <span class="header-ai-chip gemini">Gemini</span>
                     <span class="header-ai-chip deepseek">DeepSeek</span>
                     <span class="header-ai-chip grok">Grok</span>
                     <span class="header-ai-chip llama">Llama</span>
+                    <span class="header-ai-chip glm">GLM-4.7</span>
+                    <span class="header-ai-chip dalle">DALL-E</span>
+                    <span class="header-ai-chip sora">Sora</span>
                 </div>
                 
                 <!-- Theme Toggle -->
@@ -2793,24 +2814,24 @@
                     
                     <div class="ai-models-grid">
                         <div class="ai-model-card">
-                            <span class="ai-badge gpt">GPT-5.2</span>
-                            <span class="ai-specialty">Text, images & video</span>
+                            <span class="ai-badge gpt">ChatGPT</span>
+                            <span class="ai-specialty">Text & conversations</span>
                         </div>
                         <div class="ai-model-card">
                             <span class="ai-badge claude">Claude 4.5</span>
-                            <span class="ai-specialty">Coding, writing & analysis</span>
+                            <span class="ai-specialty">Writing & analysis</span>
                         </div>
                         <div class="ai-model-card">
                             <span class="ai-badge perplexity">Perplexity</span>
-                            <span class="ai-specialty">Deep research with sources</span>
+                            <span class="ai-specialty">Research with sources</span>
                         </div>
                         <div class="ai-model-card">
                             <span class="ai-badge gemini">Gemini 2.5</span>
-                            <span class="ai-specialty">Multimodal & 1M context</span>
+                            <span class="ai-specialty">Multimodal & files</span>
                         </div>
                         <div class="ai-model-card">
                             <span class="ai-badge deepseek">DeepSeek V3</span>
-                            <span class="ai-specialty">Math & logical reasoning</span>
+                            <span class="ai-specialty">Technical reasoning</span>
                         </div>
                         <div class="ai-model-card">
                             <span class="ai-badge grok">Grok 3</span>
@@ -2818,7 +2839,19 @@
                         </div>
                         <div class="ai-model-card">
                             <span class="ai-badge llama">Llama 3.3</span>
-                            <span class="ai-specialty">Fast & open-source</span>
+                            <span class="ai-specialty">Fast responses</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge glm">GLM-4.7</span>
+                            <span class="ai-specialty">Coding & programming</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge dalle">DALL-E 3</span>
+                            <span class="ai-specialty">Artistic images</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge sora">Sora</span>
+                            <span class="ai-specialty">AI video creation</span>
                         </div>
                     </div>
                     
