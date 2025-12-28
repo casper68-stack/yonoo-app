@@ -467,6 +467,7 @@ let composerMode = 'default'; // Composer mode state
 const COMPOSER_MODES = {
     default: { label: 'Default', icon: 'chat', description: 'Auto-routes to best AI' },
     upload: { label: 'Add photos & files', icon: 'attach_file', description: 'Upload images, PDFs, documents' },
+    coding: { label: 'Coding', icon: 'code', description: 'Programming help (GLM-4.7 → Claude fallback)' },
     dalle: { label: 'DALL-E', icon: 'palette', description: 'Artistic & creative images (OpenAI)' },
     nanobanana: { label: 'Nano Banana', icon: 'auto_awesome', description: 'Photorealistic & face consistency (Google)' },
     video: { label: 'Create video', icon: 'videocam', description: 'Generate videos with Sora' },
