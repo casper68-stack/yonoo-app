@@ -91,7 +91,7 @@ console.log(`   Perplexity Sonar Pro: ${PROVIDER_STATUS.perplexity ? '✅' : '�
 console.log(`   Meta Llama 3.3 70B: ${PROVIDER_STATUS.llama ? '✅' : '❌'}`);
 console.log(`   Z.ai GLM-4.7: ${PROVIDER_STATUS.glm ? '✅' : '❌'}`);
 
-// DEMOCRATIZED ACCESS: Everyone gets all 10 AIs, just limited by weekly usage
+// DEMOCRATIZED ACCESS: Everyone gets all 8 AIs, just limited by weekly usage
 // This is the Spotify/Netflix model - same quality, pay for more access
 // Free: 50 chats/week, 10 images/week, 3 videos/week
 export const TIER_LIMITS = {
