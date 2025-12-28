@@ -4472,6 +4472,20 @@ app.get('/cofounder', (req, res) => {
   res.sendFile(path.join(__dirname, 'cofounder.html'));
 });
 
+app.get('/YonooEngine', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'engine.html'));
+});
+
+app.post('/api/engine/verify', (req, res) => {
+  const { code } = req.body;
+  const validCode = process.env.ENGINE_ACCESS_CODE || 'YONOO2025';
+  if (code && code.toUpperCase() === validCode.toUpperCase()) {
+    res.json({ success: true });
+  } else {
+    res.status(401).json({ success: false, error: 'Invalid access code' });
+  }
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
