@@ -1,0 +1,203 @@
+YONOO – LANDING PAGES & PITCH
+FEEDBACK
+1. Overall Impression
+• What works well:
+Great answering logic , YONOO provides great “how to” & instructions, many
+users saying idea is great.
+The work is impressive and shows strong ambition, speed and technical
+capability. Yonoo already looks like a real product, not a concept. With some
+simplification and realism, this can become a very strong investor-facing story.
+• What feels confusing / too much:
+• pages feel busy and overwhelming - too much text, colors, and pop ups
+competing for attention. I reccomend keeping it more minimalistic.
+• UX design and general usage:
+Split screen version of the YONOO does not look well :
+• Mobile phone web does not look good as well
+• One big risk I see: The main risk is over-complexity and over-promising too
+early.
+• One big opportunity: The biggest opportunity is to simplify and focus the
+story around a clear core value proposition and a few strong milestones. With a
+cleaner narrative, realistic founder setup and disciplined use of funds, Yonoo
+can position itself as a confident, serious platform with high long-term
+potential. Also adding a feedback template on the Yonoo page.
+• Questions:
+- /waitlist – Early Access
+What is that ?
+- “THE CHALLENGE” (guerrilla section)
+What is that?
+2. Page-by-Page Feedback
+/students – Student Ambassador Program
+What works:
+• I see the intention to create grassroots adoption and community-driven growth.
+• The points / gamification idea is cool and understandable.
+• Great invite and unlocking pro for students - Free / Pro access for students is a strong and
+generous value proposition
+• Clear invitation to join — students immediately understand “what’s in it for me
+Major concern (also user feedback)
+• The page currently feels too busy and overwhelming — too much text, too many colors,
+links and pop-ups competing for attention.
+• Without real proof (actual universities, real ambassadors), it risks looking templated or
+artificial, which can hurt credibility.
+• This page feels too early and not credible yet for where Yonoo currently is.Without real
+traction, real universities, or real ambassadors, it risks looking fake or templated, which
+can seriously hurt trust.
+Why I am concerned:
+“Top 10 global universities” without real data feels artificial.
+The structure looks like a generic growth-hack page rather than a serious product initiative.
+For investors or senior users, this could reduce perceived seriousness of Yonoo.
+Suggestion/ My recommendation:
+• Reduce text for 50% , keep clear headline, points/rewardsm free pro for students, one strong
+CTA
+• Overly ambitious claims (leaderboards, global universities) until they are real
+• AAlternative: Bring it back later as a private beta or invite-only pilot, once we have real users,
+real universities, and real proof.
+• Removal of the “pop up window” that students joined - looks like something on TEMU
+/influencers – Influencer Equity Program
+What works:
+Red flags / risks:
+• Too much equity, too early - offering large equity at this stage signals
+desperation and creates cap table risk
+• 1B€ framing . Reads as hype or promise - I see this as credibility risk for
+serious investors
+• Equity offer - Implies influence and expectations we can not and should not
+give + risk of diluted vision
+• Weekly calls - in the beginning ok to have one per week, but too much input
+slows execution and weakens product focus
+• I want to avoid over-promising
+• Web3 / crypto style - page feels closer to hype marketing
+Reality check:
+• Does this sound like vision or promise?
+• Does the $1B framing hurt credibility?
+Concrete suggestion- Revised Recommendation (Korina):
+1. No Equity in the Public Influencer Program
+• No ownership implications, no voting rights, no cap table complexity- status driven, not
+equity driven
+• Equity at this stage creates legal, strategic and perception risks.
+• Yonoo should look confident and selective, not desperate for promotion.
+2. What Influencers Actually Get
+Founder / Early Access (non-equity):
+• Founder Access = early testing of new features before public release.
+• Priority feedback channel/ Founder access (collected weekly in the beginning for the first 12
+-14 months, later monthly when YONOO matures). Too much weekly calls or constant input
+— too much input hurts focus and speed.
+• Early access
+• co-creation via feedback
+• Featured positioning - may be positioned as early ambassador / co- creator on our website.
+This has to be CLEARLY defined .
+Usage Benefits:
+• Lifetime free access for the influencer only (not for friends/family).
+• Friends can get 6 or 12 months free access via referral — no lifetime bundles.
+Feedback & Strategy Input (Controlled)
+• Influencers can send one structured feedback summary per week (risk: being
+bombarded by too much feedback, we shall control and make it simpler later on)
+• Feedback is advisory only — final decisions remain with founders.
+• This keeps decision-making clean and avoids noisy or conflicting input.
+Performance-Based Upside (Optional, Clean)
+Instead of equity:
+Revenue Incentives:
+• If an influencer brings 10+ paying users who stay active for 12 months:
+◦ One-time bonus OR
+◦ Revenue share (e.g. 5% recurring for the first X months (ex. 12 months)
+This creates:
+• Real performance alignment
+• No long-term liabilities
+• No cap table pollution!!
+Strategic Advisors (Very Limited, Private)
+Only if truly justified:
+• Max 1–2 people
+• Max 0.5% non-voting equity per person
+• Tied to real milestones only (distribution, partnerships, PR)
+• Not public-facing, no valuation framing
+Why This Structure Is Important
+• Too much external input slows execution and weakens product vision.
+• Equity implies shared ownership and decision influence — risky too early.
+• Yonoo must signal strength, SELECTIVITY and focus.
+• Founders lead the company — external feedback is optional, not directive.
+• We keep YONOO circle exclusive
+/investor – Investor Dashboard
+First of all:
+I really see how much work you put into this — the structure, visuals and thinking behind it are
+strong. My feedback is mainly about clarity, realism and investor perception, not about effort or
+ambition.
+What works:
+• The dashboard looks visually strong and structured.
+• Clear intention to show discipline around use of funds.
+• Good signal that we are thinking in terms of runway, burn and milestones.
+Issues & recommendations:
+1. It’s not clear to me what campus expansion means ?
+2. €70K for Ambassador Stipends & Rewards
+This number feels high and raises questions for me.
+• Who exactly are we paying?
+• For what measurable outcome?
+• Why paid ambassadors before organic traction?
+I worry this could look like buying growth too early, which is often a red flag for investors. I’d
+suggest significantly reducing this or reframing it to reducing it:
+Reframe it from paid stipends to:
+• referral incentives
+• performance-based rewards
+• non-cash benefits (access, status, tooling)
+Tie any spend clearly to measurable KPIs (active users, retention, revenue).
+3. Founder Runaway:
+I need to be honest here.
+Issue:
+€1.5k/month for 100% dedication is not sustainable for me.
+What works for me:
+• €1.5k/month → ~50% involvement
+• ~€2.5k/month → 100% focus and full commitment
+From an investor perspective, underpaying founders also creates execution risk. I strongly
+recommend reflecting a realistic founder runway in the dashboard.
+4. Round Size – €250K vs €500K
+Given:
+• infrastructure and AI costs,
+• product development,
+• realistic founder salaries,
+• and ambitious growth goals,
+€250K feels too tight.
+Recommendation:
+• Either raise €500K as the initial round,
+• or clearly communicate a staged raise:
+◦ €250K now for specific milestones
+◦ followed by a planned top-up once traction is proven
+Only if you thought initially to raise 250k€ ticket and couple of months later another?
+My commitment
+I also want to be clear that I’m not just giving feedback here.
+I will actively work on:
+• increasing Yonoo’s visibility,
+• leveraging my network,
+• and helping attract the right investors,
+so that this dashboard actually gets seen by the right people.
+My intention with this feedback is to make Yonoo look confident, realistic and investable, not
+over-optimistic on paper.
+/pitch – Pitch Deck
+Story flow check: I love the PITCH!
+Top changes I’d make:
+1. Founder statement in the last page , starting with problem formulation and need we
+cover
+2. Adding a sentence in which smartly and carefuly state: we lower the probability of
+making mistake as YONOO is not relying on one AI but 8.
+3. 13th slide is giving the same info as the previous one- maybe removing?
+/manifesto – AI Manifesto
+What works emotionally: All of it !!!
+/cofounder – Co-Founder Page + /email-overview
+My positioning check:
+• Only that I worry is when do we sign it to be official?
+• In Team contacts is not coherent the positionings:
+/pricing – Pricing Plans
+Student:
+• Shall we add quiz possibilities (interactive tools for learning)?
+Business:
+• Remove the sentence “unlimited everything” as we already say “everything from
+PRO”
+• Add : protected upload of the documents
+• Add: up to 15 users
+Entreprise:
+• Add: full protection of company data (zero data retention policy)
+• Add: unlimited number of users ?
+• Add: Full protection of company data (zero retention policy)
+• Add: Custom integration (API access)
+• On premise deployment option - option of installing and running the software on
+the company's own
+• Add: SLA Guarantee (99.9% uptime)
+• Customized models on fine tuning
+• Add: Unlimited number of users ?
+• Compliance certificates (GDPR, ISO)
