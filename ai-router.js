@@ -776,16 +776,16 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     reasoning = 'Creative writing detected - using Claude 4.5 for superior storytelling';
   }
   
-  // Coding tasks → GLM-4.7 (top SWE-bench scores) or Claude fallback
-  else if (analysis.intent === 'coding' && glm) {
-    selectedModel = glm;
-    modelName = 'GLM-4.7';
-    reasoning = 'Code/programming detected - using GLM-4.7 for top-tier coding performance';
-  }
+  // Coding tasks → Claude (best at coding assistance) with GPT-5.2 fallback
   else if (analysis.intent === 'coding' && anthropic) {
     selectedModel = anthropic;
     modelName = 'Claude 4.5 Sonnet';
-    reasoning = 'Code/programming detected - using Claude 4.5 for best code quality';
+    reasoning = 'Code/programming detected - using Claude 4.5 for best coding assistance';
+  }
+  else if (analysis.intent === 'coding' && openai) {
+    selectedModel = openai;
+    modelName = 'GPT-5.2';
+    reasoning = 'Code/programming detected - using GPT-5.2 for reliable coding help';
   }
   
   // Research & latest info → Perplexity (has online search, real-time data)
