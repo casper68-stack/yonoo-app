@@ -41,11 +41,7 @@ async function getResendClient() {
   };
 }
 
-const YONOO_LOGO = `<span style="font-size: 42px; font-weight: 800; letter-spacing: -1px;">
-  <span style="color: #22C55E;">Y</span><span style="color: #22C55E;">o</span><span style="color: #22C55E;">n</span><span style="color: #22C55E;">o</span><span style="display: inline-block; width: 8px; height: 8px; background: #30F6FF; border-radius: 50%; margin: 0 -12px 12px -12px; position: relative; top: -18px;"></span><span style="color: #22C55E;">o</span><span style="display: inline-block; width: 8px; height: 8px; background: #30F6FF; border-radius: 50%; margin: 0 0 12px -12px; position: relative; top: -18px;"></span>
-</span>`;
-
-const YONOO_LOGO_SIMPLE = `<span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; color: #22C55E;">Yon<span style="position: relative;">o<span style="position: absolute; top: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #30F6FF; border-radius: 50%;"></span></span><span style="position: relative;">o<span style="position: absolute; top: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #30F6FF; border-radius: 50%;"></span></span></span>`;
+const YONOO_LOGO_HTML = `<span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span></span>`;
 
 const TIER_INFO = {
   student: {
@@ -99,7 +95,7 @@ function generateSubscriptionEmail(userName, tier, inviteCode = null) {
           <!-- Header -->
           <tr>
             <td style="padding: 40px 40px 20px; text-align: center; background: linear-gradient(135deg, #F0FDF4 0%, #ECFEFF 100%);">
-              <div style="font-size: 42px; font-weight: 800; letter-spacing: -1px; color: #22C55E;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #30F6FF; border-radius: 50%;"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #30F6FF; border-radius: 50%;"></span></span></div>
+              ${YONOO_LOGO_HTML}
               <div style="font-size: 14px; color: #64748B; margin-top: 8px;">Your AI Universe</div>
             </td>
           </tr>
@@ -175,7 +171,7 @@ function generateSubscriptionEmail(userName, tier, inviteCode = null) {
                 <a href="https://yonoo.ai/settings" style="color: #64748B;">Manage subscription</a> • <a href="https://yonoo.ai/privacy" style="color: #64748B;">Privacy</a>
               </p>
               <p style="color: #CBD5E1; font-size: 11px; margin: 16px 0 0;">
-                © 2025 Yonoo AI. Amsterdam, Netherlands.
+                © 2025 Yonoo AI. Munich, Germany.
               </p>
             </td>
           </tr>
@@ -228,7 +224,7 @@ export async function sendWelcomeEmail(email, userName) {
           
           <tr>
             <td style="padding: 40px; text-align: center; background: linear-gradient(135deg, #F0FDF4 0%, #ECFEFF 100%);">
-              <div style="font-size: 42px; font-weight: 800; letter-spacing: -1px; color: #22C55E;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #30F6FF; border-radius: 50%;"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #30F6FF; border-radius: 50%;"></span></span></div>
+              <span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span></span>
               <h1 style="color: #1E293B; font-size: 28px; margin: 24px 0 16px;">Welcome to Yonoo! 👋</h1>
               <p style="color: #475569; font-size: 16px; line-height: 1.6;">
                 Hey ${userName || 'there'},<br><br>
@@ -240,7 +236,7 @@ export async function sendWelcomeEmail(email, userName) {
           
           <tr>
             <td style="padding: 20px 40px; text-align: center; background: #F8FAFC; border-top: 1px solid #E2E8F0;">
-              <p style="color: #94A3B8; font-size: 12px; margin: 0;">© 2025 Yonoo AI. Amsterdam, Netherlands.</p>
+              <p style="color: #94A3B8; font-size: 12px; margin: 0;">© 2025 Yonoo AI. Munich, Germany.</p>
             </td>
           </tr>
           
@@ -287,7 +283,7 @@ export async function sendInfluencerConfirmation(email, name, instagram) {
           
           <tr>
             <td style="padding: 40px 40px 20px; text-align: center; background: linear-gradient(135deg, #F0FDF4 0%, #ECFEFF 100%);">
-              <div style="font-size: 42px; font-weight: 800; letter-spacing: -1px; color: #22C55E;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #30F6FF; border-radius: 50%;"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #30F6FF; border-radius: 50%;"></span></span></div>
+              <span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span></span>
               <div style="display: inline-block; background: linear-gradient(135deg, #22C55E, #16A34A); color: white; padding: 8px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 16px;">Influencer Equity Program</div>
             </td>
           </tr>
@@ -362,7 +358,7 @@ export async function sendInfluencerConfirmation(email, name, instagram) {
               <p style="color: #94A3B8; font-size: 12px; margin: 0;">
                 Questions? Reply to this email or reach us at <a href="mailto:influencers@yonoo.ai" style="color: #22C55E; text-decoration: none;">influencers@yonoo.ai</a>
               </p>
-              <p style="color: #CBD5E1; font-size: 11px; margin: 12px 0 0;">© 2025 Yonoo AI. Amsterdam, Netherlands.</p>
+              <p style="color: #CBD5E1; font-size: 11px; margin: 12px 0 0;">© 2025 Yonoo AI. Munich, Germany.</p>
             </td>
           </tr>
           
