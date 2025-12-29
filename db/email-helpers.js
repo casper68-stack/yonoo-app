@@ -41,7 +41,7 @@ async function getResendClient() {
   };
 }
 
-const YONOO_LOGO_HTML = `<span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span></span>`;
+const YONOO_LOGO_HTML = `<span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%;"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%;"></span></span></span>`;
 
 const TIER_INFO = {
   student: {
@@ -104,7 +104,7 @@ function generateSubscriptionEmail(userName, tier, inviteCode = null) {
           <tr>
             <td style="padding: 30px 40px 20px;">
               <h1 style="color: #1E293B; font-size: 28px; margin: 0 0 20px; text-align: center;">
-                Welcome to <span style="color: ${tierInfo.color};">${tierInfo.name}</span>! 🎉
+                Welcome to <span style="color: ${tierInfo.color};">${tierInfo.name}</span>!
               </h1>
               <p style="color: #475569; font-size: 16px; line-height: 1.6; margin: 0;">
                 Hey ${firstName},<br><br>
@@ -140,7 +140,7 @@ function generateSubscriptionEmail(userName, tier, inviteCode = null) {
               <table width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%); border: 1px solid #DDD6FE; border-radius: 12px;">
                 <tr>
                   <td style="padding: 24px;">
-                    <div style="font-size: 14px; color: #64748B; margin-bottom: 8px;">👨‍👩‍👧‍👦 Your Family Invite Code</div>
+                    <div style="font-size: 14px; color: #64748B; margin-bottom: 8px;">Your Family Invite Code</div>
                     <div style="font-size: 32px; font-weight: bold; color: #8B5CF6; letter-spacing: 4px; text-align: center; padding: 16px; background: #FFFFFF; border-radius: 8px; font-family: monospace; border: 2px dashed #DDD6FE;">${inviteCode}</div>
                     <div style="font-size: 13px; color: #64748B; margin-top: 12px; text-align: center;">Share this code with up to 5 family members</div>
                   </td>
@@ -193,7 +193,7 @@ export async function sendSubscriptionConfirmation(email, userName, tier, invite
     const result = await client.emails.send({
       from: `Yonoo <${fromEmail}>`,
       to: email,
-      subject: `Welcome to Yonoo ${tierInfo.name}! 🎉`,
+      subject: `Welcome to Yonoo ${tierInfo.name}!`,
       html: generateSubscriptionEmail(userName, tier, inviteCode)
     });
     
@@ -224,8 +224,8 @@ export async function sendWelcomeEmail(email, userName) {
           
           <tr>
             <td style="padding: 40px; text-align: center; background: linear-gradient(135deg, #F0FDF4 0%, #ECFEFF 100%);">
-              <span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span></span>
-              <h1 style="color: #1E293B; font-size: 28px; margin: 24px 0 16px;">Welcome to Yonoo! 👋</h1>
+              <span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%;"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%;"></span></span></span>
+              <h1 style="color: #1E293B; font-size: 28px; margin: 24px 0 16px;">Welcome to Yonoo!</h1>
               <p style="color: #475569; font-size: 16px; line-height: 1.6;">
                 Hey ${userName || 'there'},<br><br>
                 Thanks for joining! You now have <strong style="color: #30F6FF;">50 free chats per week</strong> with access to 8 frontier AI models.
@@ -251,7 +251,7 @@ export async function sendWelcomeEmail(email, userName) {
     const result = await client.emails.send({
       from: `Yonoo <${fromEmail}>`,
       to: email,
-      subject: 'Welcome to Yonoo! 👋',
+      subject: 'Welcome to Yonoo!',
       html
     });
     
@@ -283,7 +283,7 @@ export async function sendInfluencerConfirmation(email, name, instagram) {
           
           <tr>
             <td style="padding: 40px 40px 20px; text-align: center; background: linear-gradient(135deg, #F0FDF4 0%, #ECFEFF 100%);">
-              <span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%; box-shadow: 0 0 6px rgba(155, 255, 94, 0.6);"></span></span></span>
+              <span style="font-size: 42px; font-weight: 800; letter-spacing: -1px; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #1E293B;">Yon<span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%;"></span></span><span style="position: relative; display: inline-block;">o<span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px; background: #9BFF5E; border-radius: 50%;"></span></span></span>
               <div style="display: inline-block; background: linear-gradient(135deg, #22C55E, #16A34A); color: white; padding: 8px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 16px;">Influencer Equity Program</div>
             </td>
           </tr>
@@ -291,7 +291,7 @@ export async function sendInfluencerConfirmation(email, name, instagram) {
           <tr>
             <td style="padding: 20px 40px;">
               <h1 style="color: #1E293B; font-size: 28px; margin: 0 0 20px; text-align: center;">
-                Application Received! 🚀
+                Application Received!
               </h1>
               <p style="color: #475569; font-size: 16px; line-height: 1.7; margin: 0;">
                 Hey ${firstName},<br><br>
@@ -373,7 +373,7 @@ export async function sendInfluencerConfirmation(email, name, instagram) {
     const result = await client.emails.send({
       from: `Yonoo <${fromEmail}>`,
       to: email,
-      subject: 'Your Yonoo Equity Application is In! 🚀',
+      subject: 'Your Yonoo Equity Application is In!',
       html
     });
     
