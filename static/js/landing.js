@@ -282,6 +282,24 @@ function initializeEventListeners() {
         });
     }
     
+    // Handle Enter key on home search input - redirect to auth with query
+    const homeSearchInput = document.getElementById('homeSearchInput');
+    if (homeSearchInput) {
+        homeSearchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const query = homeSearchInput.value.trim();
+                if (query) {
+                    // Save the query to localStorage so it can be used after sign in
+                    localStorage.setItem('pendingQuery', query);
+                    localStorage.setItem('pendingMode', homeSearchInput.dataset.mode || '');
+                }
+                // Redirect to auth page
+                window.location.href = '/auth';
+            }
+        });
+    }
+    
     if (modalSignupBtn) {
         modalSignupBtn.addEventListener('click', handleModalSignup);
     }
