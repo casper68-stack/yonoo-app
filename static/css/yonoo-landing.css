@@ -816,47 +816,42 @@ body {
     white-space: nowrap;
 }
 
-.pronunciation-hint {
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    color: var(--text-muted, #888);
-    text-align: center;
-    margin-top: 16px;
-    font-style: italic;
-    white-space: nowrap;
+.pronunciation-block {
+    margin-top: 32px;
 }
 
-.pronunciation-hint-line2 {
+.pronunciation-line {
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-muted, #888);
     text-align: center;
-    margin-top: 8px;
     font-style: italic;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
+    flex-wrap: wrap;
 }
 
-.pronunciation-hint .phonetic {
+.pronunciation-line .phonetic {
     font-weight: 700;
     color: var(--neon-lime, #9BFF5E);
     font-style: normal;
 }
 
-.pronunciation-hint .green-italic {
+.pronunciation-line .green-italic {
     color: var(--neon-lime, #9BFF5E);
     font-style: italic;
 }
 
-.yonoo-wink {
+.yonoo-eyes {
     display: inline-flex;
     align-items: center;
     vertical-align: middle;
+    margin-left: 4px;
 }
 
-.yonoo-wink svg {
+.yonoo-eyes svg {
     vertical-align: middle;
 }
 
