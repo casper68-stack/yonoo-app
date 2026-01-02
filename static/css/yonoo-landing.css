@@ -967,7 +967,7 @@ body {
     font-size: clamp(13px, 4vw, 18px);
     font-family: 'Inter', sans-serif;
     background: transparent;
-    color: var(--text-primary, #0A0A1A);
+    color: #F5F8FF;
     border: none;
     outline: none;
     cursor: pointer;
