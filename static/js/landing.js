@@ -521,7 +521,7 @@ function handleQuickAction(action) {
 async function sendMessage(text) {
     if (!text.trim()) return;
     
-    if (!isAuthenticated && anonMessageCount >= 20) {
+    if (!isAuthenticated && anonMessageCount >= 50) {
         showSignupModal();
         return;
     }
@@ -998,7 +998,7 @@ function incrementMessageCount() {
     localStorage.setItem('yonoo_anon_messages', anonMessageCount.toString());
     updateMessageCountIndicator();
     
-    if (anonMessageCount >= 20) {
+    if (anonMessageCount >= 50) {
         setTimeout(() => {
             showSignupModal();
         }, 1000);
@@ -1035,7 +1035,7 @@ function updateMessageCountIndicator() {
         }
     } else {
         // Anonymous user
-        const remaining = Math.max(0, 20 - anonMessageCount);
+        const remaining = Math.max(0, 50 - anonMessageCount);
         if (remaining === 0) {
             // Quota exhausted - hide indicator (modal handles signup prompt)
             indicator.style.display = 'none';
