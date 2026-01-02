@@ -1897,7 +1897,7 @@ function renderImportedConversations() {
         byProvider[provider].push(conv);
     });
     
-    // Provider icons and colors - All 7 AIs
+    // Provider icons and colors - All 8 AIs
     const providerInfo = {
         chatgpt: { icon: 'smart_toy', color: '#10a37f', name: 'ChatGPT', order: 1 },
         claude: { icon: 'psychology', color: '#cc785c', name: 'Claude', order: 2 },
@@ -1906,11 +1906,12 @@ function renderImportedConversations() {
         perplexity: { icon: 'search', color: '#20b2aa', name: 'Perplexity', order: 5 },
         grok: { icon: 'rocket_launch', color: '#1da1f2', name: 'Grok', order: 6 },
         llama: { icon: 'memory', color: '#ff6b35', name: 'Llama', order: 7 },
+        glm: { icon: 'code', color: '#ff6b35', name: 'GLM-4.7', order: 8 },
         unknown: { icon: 'chat', color: '#888', name: 'Other', order: 99 }
     };
     
-    // Get all 7 main providers (not unknown) sorted by order, always showing all 7
-    const mainProviders = ['chatgpt', 'claude', 'gemini', 'deepseek', 'perplexity', 'grok', 'llama'];
+    // Get all 8 main providers (not unknown) sorted by order, always showing all 8
+    const mainProviders = ['chatgpt', 'claude', 'gemini', 'deepseek', 'perplexity', 'grok', 'llama', 'glm'];
     
     // Add any unknown/legacy providers that have conversations
     const allProviders = [...mainProviders];
@@ -1932,7 +1933,7 @@ function renderImportedConversations() {
         providerHeader.className = 'provider-header';
         const hasConvs = convs.length > 0;
         providerHeader.innerHTML = `
-            <span class="material-icons expand-icon" style="font-size: 16px;">${hasConvs ? 'expand_more' : 'chevron_right'}</span>
+            <span class="material-icons expand-icon" style="font-size: 16px;">chevron_right</span>
             <span class="material-icons" style="font-size: 16px; color: ${info.color}; margin-right: 6px;">${info.icon}</span>
             <span style="flex: 1;">${info.name}</span>
             ${hasConvs ? `<span class="provider-count">${convs.length}</span>` : `<span class="provider-import-link" data-provider="${provider}" style="color: var(--neon-mint); font-size: 11px; opacity: 0.8;">Import</span>`}
@@ -1943,7 +1944,7 @@ function renderImportedConversations() {
         
         const convList = document.createElement('div');
         convList.className = 'provider-conv-list';
-        convList.style.display = hasConvs ? 'block' : 'none';
+        convList.style.display = 'none';
         
         // Click on Import link goes to settings with that provider selected
         const importLink = providerHeader.querySelector('.provider-import-link');
