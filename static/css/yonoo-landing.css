@@ -768,6 +768,7 @@ body {
     background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.04), transparent);
     animation: subtle-wave 5s ease-in-out infinite;
     pointer-events: none;
+    z-index: 0;
 }
 
 @keyframes subtle-wave {
@@ -791,7 +792,11 @@ body {
     justify-content: center;
     transition: all 0.2s ease;
     position: relative;
-    z-index: 2;
+    z-index: 5;
+}
+
+.home-plus-btn:active {
+    transform: scale(0.95);
 }
 
 .home-plus-btn svg {
@@ -812,6 +817,8 @@ body {
     border: none;
     outline: none;
     cursor: pointer;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-search-input::placeholder {
