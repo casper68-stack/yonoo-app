@@ -475,8 +475,9 @@ body {
     align-items: center;
     gap: 6px;
     padding: 8px 20px;
-    background: var(--neon-lime, #9BFF5E);
-    color: var(--dark-bg, #0A0A1A);
+    background: transparent;
+    color: var(--neon-lime, #9BFF5E);
+    border: 2px solid var(--neon-lime, #9BFF5E);
     border-radius: 20px;
     text-decoration: none;
     font-size: 14px;
@@ -485,6 +486,7 @@ body {
 }
 
 .sign-in-btn:hover {
+    background: rgba(155, 255, 94, 0.1);
     transform: scale(1.05);
     box-shadow: 0 0 20px rgba(155, 255, 94, 0.4);
 }
@@ -732,21 +734,23 @@ body {
 
 .start-free-btn {
     display: inline-block;
-    padding: 18px 48px;
+    padding: 18px 64px;
     font-size: 18px;
     font-weight: 600;
     font-family: 'Space Grotesk', sans-serif;
-    background: var(--neon-lime, #9BFF5E);
-    color: var(--dark-bg, #0A0A1A);
+    background: var(--card-bg, #ffffff);
+    color: var(--text-primary, #0A0A1A);
+    border: 2px solid var(--neon-lime, #9BFF5E);
     border-radius: 50px;
     text-decoration: none;
     transition: all 0.3s ease;
-    box-shadow: 0 0 30px rgba(155, 255, 94, 0.3);
+    box-shadow: 0 0 30px rgba(155, 255, 94, 0.4);
+    animation: pulse-glow 3s infinite;
 }
 
 .start-free-btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 50px rgba(155, 255, 94, 0.5);
+    box-shadow: 0 0 50px rgba(155, 255, 94, 0.6);
 }
 
 .cta-note {
@@ -1438,10 +1442,11 @@ body {
 }
 
 .hero-content {
-    max-width: 800px;
+    max-width: 900px;
     width: 100%;
     text-align: center;
     overflow: visible;
+    padding: 0 20px;
 }
 
 /* ========================================
