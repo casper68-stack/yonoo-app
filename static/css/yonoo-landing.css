@@ -826,11 +826,12 @@ body {
     color: var(--text-muted, #888);
     text-align: center;
     font-style: italic;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    white-space: nowrap;
 }
 
 .pronunciation-line .phonetic {
@@ -853,6 +854,47 @@ body {
 
 .yonoo-eyes svg {
     vertical-align: middle;
+}
+
+/* Blinking animation for pronunciation eyes */
+.yonoo-eyes .eye-left {
+    animation: pronunciation-left-eye 18s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.yonoo-eyes .eye-right {
+    animation: pronunciation-right-eye 18s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes pronunciation-right-eye {
+    0%, 10%, 12%, 16%, 18%, 40%, 42%, 100% { 
+        transform: scaleY(1);
+        opacity: 1;
+    }
+    11%, 17% { 
+        transform: scaleY(0.1);
+        opacity: 0.2;
+    }
+    41% { 
+        transform: scaleY(0.1);
+        opacity: 0.15;
+    }
+}
+
+@keyframes pronunciation-left-eye {
+    0%, 10%, 12%, 16%, 18%, 40%, 42%, 64%, 66%, 100% { 
+        transform: scaleY(1);
+        opacity: 1;
+    }
+    11%, 17% { 
+        transform: scaleY(0.1);
+        opacity: 0.2;
+    }
+    41%, 65% { 
+        transform: scaleY(0.1);
+        opacity: 0.15;
+    }
 }
 
 .free-text-bold {
