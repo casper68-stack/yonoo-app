@@ -795,21 +795,38 @@ body {
     white-space: nowrap;
 }
 
+.pronunciation-hint-line2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-muted, #888);
+    text-align: center;
+    margin-top: 8px;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
 .pronunciation-hint .phonetic {
     font-weight: 700;
     color: var(--neon-lime, #9BFF5E);
     font-style: normal;
 }
 
-.pronunciation-hint .green-letter {
+.pronunciation-hint .green-italic {
     color: var(--neon-lime, #9BFF5E);
-    font-weight: 600;
-    font-style: normal;
+    font-style: italic;
 }
 
-.pronunciation-hint .wink {
-    color: var(--neon-lime, #9BFF5E);
-    font-style: normal;
+.yonoo-wink {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+}
+
+.yonoo-wink svg {
+    vertical-align: middle;
 }
 
 .free-text-bold {
