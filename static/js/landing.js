@@ -245,11 +245,31 @@ function initializeEventListeners() {
             homePlusBtn.classList.toggle('active');
         });
         
-        // Handle quick action clicks in home menu
+        // Handle quick action clicks in home menu - show mode in input
         homeQuickActionsMenu.querySelectorAll('.composer-dropdown-item').forEach(item => {
             item.addEventListener('click', () => {
                 const action = item.dataset.action;
-                handleQuickAction(action);
+                const homeSearchInput = document.getElementById('homeSearchInput');
+                
+                // Mode labels for the text box
+                const modeLabels = {
+                    'upload': '[Files] ',
+                    'image': '[Image] ',
+                    'video': '[Video] ',
+                    'research': '[Research] ',
+                    'shopping': '[Shopping] ',
+                    'study': '[Study] ',
+                    'web': '[Search] '
+                };
+                
+                if (homeSearchInput && modeLabels[action]) {
+                    homeSearchInput.value = modeLabels[action];
+                    homeSearchInput.placeholder = 'Describe what you want...';
+                    homeSearchInput.focus();
+                    // Store the mode for when they click/submit
+                    homeSearchInput.dataset.mode = action;
+                }
+                
                 homeQuickActionsMenu.classList.remove('open');
                 homePlusBtn.classList.remove('active');
             });
