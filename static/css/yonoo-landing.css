@@ -810,8 +810,8 @@ body {
 
 .hero-search-input {
     flex: 1;
-    padding: 16px 24px;
-    font-size: 18px;
+    padding: clamp(10px, 3vw, 16px) clamp(12px, 4vw, 24px);
+    font-size: clamp(13px, 4vw, 18px);
     font-family: 'Inter', sans-serif;
     background: transparent;
     color: var(--text-primary, #0A0A1A);
@@ -820,6 +820,7 @@ body {
     cursor: pointer;
     position: relative;
     z-index: 1;
+    min-width: 0;
 }
 
 .hero-search-input::placeholder {
@@ -834,11 +835,14 @@ body {
 
 .ai-tagline {
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: clamp(12px, 3.5vw, 16px);
     color: var(--text-secondary);
     text-align: center;
     margin-top: 20px;
-    white-space: nowrap;
+    white-space: normal;
+    word-wrap: break-word;
+    padding: 0 16px;
+    line-height: 1.4;
 }
 
 .pronunciation-block {
@@ -852,7 +856,7 @@ body {
 
 .pronunciation-line2 {
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: clamp(11px, 3vw, 13px);
     color: var(--text-muted, #888);
     text-align: center;
     font-style: italic;
@@ -860,11 +864,13 @@ body {
     align-items: center;
     justify-content: center;
     gap: 4px;
+    flex-wrap: wrap;
+    padding: 0 16px;
 }
 
 .pronunciation-line {
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: clamp(11px, 3vw, 13px);
     color: var(--text-muted, #888);
     text-align: center;
     font-style: italic;
@@ -872,8 +878,9 @@ body {
     align-items: center;
     justify-content: center;
     gap: 4px;
-    flex-wrap: nowrap;
-    white-space: nowrap;
+    flex-wrap: wrap;
+    padding: 0 16px;
+    white-space: normal;
 }
 
 .pronunciation-line .phonetic {
@@ -967,9 +974,12 @@ body {
 }
 
 .cta-note {
-    font-size: 14px;
+    font-size: clamp(11px, 3vw, 14px);
     color: var(--text-secondary);
     opacity: 0.7;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.4;
 }
 
 /* ========================================
