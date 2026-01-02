@@ -886,6 +886,16 @@ if (composerMenu) {
         if (item) {
             const mode = item.dataset.mode;
             console.log('Composer mode selected:', mode);
+            
+            // CRITICAL: For upload mode on mobile, trigger file input DIRECTLY from user gesture
+            // Mobile browsers block programmatic clicks that aren't from direct user interaction
+            if (mode === 'upload') {
+                const fileInputEl = document.getElementById('fileInput');
+                if (fileInputEl) {
+                    fileInputEl.click(); // Direct click from user gesture
+                }
+            }
+            
             setComposerMode(mode);
             composerMenu.classList.remove('show');
             composerPlusBtn.classList.remove('active');
