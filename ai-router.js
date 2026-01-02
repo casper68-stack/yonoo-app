@@ -674,15 +674,52 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     
     if (preferredProvider && preferredProvider.model) {
       try {
+        // Helper: Build Claude content with files
+        const buildClaudeContent = (msg, filesList) => {
+          if (!filesList || filesList.length === 0) return msg;
+          
+          const content = [];
+          
+          // Add images for Claude
+          for (const file of filesList) {
+            if (file.mimetype && file.mimetype.startsWith('image/')) {
+              const base64Data = file.buffer.toString('base64');
+              content.push({
+                type: 'image',
+                source: {
+                  type: 'base64',
+                  media_type: file.mimetype,
+                  data: base64Data
+                }
+              });
+              console.log(`📷 [Claude] Added image: ${file.originalname}`);
+            } else if (file.mimetype === 'application/pdf' || file.originalname.endsWith('.txt') || file.originalname.endsWith('.md')) {
+              // For text files, extract and include as text
+              const textContent = file.buffer.toString('utf8');
+              content.push({
+                type: 'text',
+                text: `[File: ${file.originalname}]\n${textContent.substring(0, 50000)}`
+              });
+              console.log(`📄 [Claude] Added text file: ${file.originalname}`);
+            }
+          }
+          
+          // Add the user message last
+          content.push({ type: 'text', text: msg });
+          return content;
+        };
+        
         // Handle Anthropic separately (different API)
         if (modeRouting.preferred === 'claude') {
+          const userContent = (files && files.length > 0) ? buildClaudeContent(userMessage, files) : userMessage;
+          
           const msg = await anthropic.messages.create({
             model: preferredProvider.apiModel,
             max_tokens: 4000,
             system: systemPrompt,
             messages: [
               ...messages.map(m => ({ role: m.role, content: m.content })),
-              { role: 'user', content: userMessage }
+              { role: 'user', content: userContent }
             ]
           });
           
@@ -701,8 +738,8 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
         // Build user message content - handle file uploads for multimodal
         let userContent = userMessage;
         
-        // If files are uploaded and this is upload mode (or gemini), include them as multimodal content
-        if (files && files.length > 0 && (composerMode === 'upload' || modeRouting.preferred === 'gemini')) {
+        // If files are uploaded, include them as multimodal content (works with GPT, Gemini, etc.)
+        if (files && files.length > 0) {
           console.log(`📎 Processing ${files.length} file(s) for multimodal request`);
           
           // Build multimodal content array
@@ -722,6 +759,14 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
                 }
               });
               console.log(`📷 Added image: ${file.originalname} (${file.mimetype})`);
+            } else if (file.originalname.endsWith('.txt') || file.originalname.endsWith('.md') || file.originalname.endsWith('.json')) {
+              // Add text files as text content
+              const textContent = file.buffer.toString('utf8');
+              contentParts.push({
+                type: 'text',
+                text: `[File: ${file.originalname}]\n${textContent.substring(0, 50000)}`
+              });
+              console.log(`📄 Added text file: ${file.originalname}`);
             }
           }
           
@@ -896,16 +941,43 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     reasoning = `General query - balanced routing to ${selected.name} (${selected.reason})`;
   }
   
+  // Helper function to build Claude content with files (for intelligent routing)
+  const buildClaudeContentForFiles = (msg, filesList) => {
+    if (!filesList || filesList.length === 0) return msg;
+    
+    const content = [];
+    
+    for (const file of filesList) {
+      if (file.mimetype && file.mimetype.startsWith('image/')) {
+        const base64Data = file.buffer.toString('base64');
+        content.push({
+          type: 'image',
+          source: { type: 'base64', media_type: file.mimetype, data: base64Data }
+        });
+        console.log(`📷 [Claude/Routing] Added image: ${file.originalname}`);
+      } else if (file.originalname.endsWith('.txt') || file.originalname.endsWith('.md') || file.originalname.endsWith('.json')) {
+        const textContent = file.buffer.toString('utf8');
+        content.push({ type: 'text', text: `[File: ${file.originalname}]\n${textContent.substring(0, 50000)}` });
+        console.log(`📄 [Claude/Routing] Added text file: ${file.originalname}`);
+      }
+    }
+    
+    content.push({ type: 'text', text: msg });
+    return content;
+  };
+  
   // Execute the request with selected model
   if (selectedModel === anthropic) {
     try {
+      const claudeUserContent = (files && files.length > 0) ? buildClaudeContentForFiles(userMessage, files) : userMessage;
+      
       const msg = await anthropic.messages.create({
         model: 'claude-sonnet-4-5-20250929',
         max_tokens: 4000,
         system: systemPrompt,
         messages: [
           ...messages.map(m => ({ role: m.role, content: m.content })),
-          { role: 'user', content: userMessage }
+          { role: 'user', content: claudeUserContent }
         ]
       });
       
@@ -994,6 +1066,29 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
     'GLM-4.7': 'zai'
   };
   
+  // Build multimodal content for OpenAI-compatible models with files
+  let userContentForRouting = userMessage;
+  if (files && files.length > 0) {
+    const contentParts = [{ type: 'text', text: userMessage }];
+    
+    for (const file of files) {
+      if (file.mimetype && file.mimetype.startsWith('image/')) {
+        const base64Data = file.buffer.toString('base64');
+        contentParts.push({
+          type: 'image_url',
+          image_url: { url: `data:${file.mimetype};base64,${base64Data}` }
+        });
+        console.log(`📷 [Routing] Added image: ${file.originalname}`);
+      } else if (file.originalname.endsWith('.txt') || file.originalname.endsWith('.md') || file.originalname.endsWith('.json')) {
+        const textContent = file.buffer.toString('utf8');
+        contentParts.push({ type: 'text', text: `[File: ${file.originalname}]\n${textContent.substring(0, 50000)}` });
+        console.log(`📄 [Routing] Added text file: ${file.originalname}`);
+      }
+    }
+    
+    userContentForRouting = contentParts;
+  }
+  
   let completion;
   try {
     completion = await selectedModel.chat.completions.create({
@@ -1001,7 +1096,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
       messages: [
         { role: 'system', content: systemPrompt },
         ...messages,
-        { role: 'user', content: userMessage }
+        { role: 'user', content: userContentForRouting }
       ]
     });
     
@@ -1016,7 +1111,7 @@ export async function routeAI({ tier, taskType, messages, userMessage, composerM
       messages: [
         { role: 'system', content: systemPrompt },
         ...messages,
-        { role: 'user', content: userMessage }
+        { role: 'user', content: userContentForRouting }
       ]
     });
     
