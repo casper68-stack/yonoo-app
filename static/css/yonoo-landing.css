@@ -999,6 +999,42 @@ body {
     min-width: 0;
 }
 
+.home-send-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: #22C55E;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    margin-right: 8px;
+}
+
+.home-send-btn svg {
+    stroke: #fff;
+}
+
+.home-send-btn:hover {
+    background: #16A34A;
+    transform: scale(1.05);
+}
+
+.home-send-btn:active {
+    transform: scale(0.95);
+}
+
+html[data-theme="light"] .home-send-btn {
+    background: #22C55E;
+}
+
+html[data-theme="light"] .home-send-btn svg {
+    stroke: #fff;
+}
+
 .hero-search-input::placeholder {
     color: #999;
     font-weight: 400;
