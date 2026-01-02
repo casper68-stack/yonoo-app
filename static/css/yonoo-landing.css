@@ -792,12 +792,29 @@ body {
     text-align: center;
     margin-top: 16px;
     font-style: italic;
+    white-space: nowrap;
 }
 
 .pronunciation-hint .phonetic {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--neon-lime, #9BFF5E);
     font-style: normal;
+}
+
+.pronunciation-hint .green-letter {
+    color: var(--neon-lime, #9BFF5E);
+    font-weight: 600;
+    font-style: normal;
+}
+
+.pronunciation-hint .wink {
+    color: var(--neon-lime, #9BFF5E);
+    font-style: normal;
+}
+
+.free-text-bold {
+    color: var(--neon-lime, #9BFF5E);
+    font-weight: 700;
 }
 
 .start-free-btn {
