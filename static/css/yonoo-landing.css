@@ -742,6 +742,7 @@ body {
 }
 
 .search-input-wrapper {
+    position: relative;
     width: 100%;
     cursor: pointer;
     display: flex;
@@ -1625,7 +1626,7 @@ body {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 }
 
-.home-quick-actions.show {
+.home-quick-actions.open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
