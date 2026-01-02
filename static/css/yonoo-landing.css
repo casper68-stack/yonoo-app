@@ -857,6 +857,7 @@ body {
 .pronunciation-line .green-italic {
     color: var(--neon-lime, #9BFF5E);
     font-style: italic;
+    margin-right: -0.15em;
 }
 
 .yonoo-eyes {
