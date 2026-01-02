@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/yonoo-landing.css?v=24">
+    <link rel="stylesheet" href="/static/css/yonoo-landing.css?v=25">
     <style>
         /* Theme Toggle - Light Green (same as Sign In) */
         .theme-toggle {
@@ -369,6 +369,29 @@
             }
             .mobile-hamburger:hover {
                 background: rgba(255,255,255,0.1);
+            }
+            [data-theme="light"] .mobile-hamburger {
+                border: 1px solid rgba(0,0,0,0.2);
+                color: #1A1A2E;
+            }
+            [data-theme="light"] .mobile-hamburger:hover {
+                background: rgba(0,0,0,0.05);
+            }
+            [data-theme="light"] .mobile-dropdown {
+                background: #FFFFFF;
+                border: 1px solid rgba(0,0,0,0.1);
+                box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            }
+            [data-theme="light"] .mobile-dropdown a,
+            [data-theme="light"] .mobile-dropdown button {
+                color: #1A1A2E;
+            }
+            [data-theme="light"] .mobile-dropdown a:hover,
+            [data-theme="light"] .mobile-dropdown button:hover {
+                background: rgba(22, 163, 74, 0.1);
+            }
+            [data-theme="light"] .mobile-dropdown-divider {
+                background: rgba(0,0,0,0.1);
             }
             
             /* Mobile dropdown menu */
