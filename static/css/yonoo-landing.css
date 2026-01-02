@@ -42,7 +42,8 @@ body {
     --yonoo-muted: rgba(245, 248, 255, 0.65);
     
     /* Yonoo Signature Accents - Pitch-Aligned Colors */
-    --yonoo-action: #9BFF5E;    /* Neon Lime → actions, CTAs, send button */
+    --yonoo-action: #22C55E;    /* Calmer green → actions, CTAs, send button */
+    --neon-lime: #22C55E;       /* House style green */
     --yonoo-think: #30F6FF;     /* Cyan Pulse → thinking, streaming, loading */
     --yonoo-brand: #A45CFF;     /* Ultraviolet → brand, eyes, focus rings */
     --yonoo-pink: #FF4DED;      /* Neon Pink → highlights, alerts */
@@ -481,8 +482,8 @@ body {
     gap: 6px;
     padding: 8px 20px;
     background: transparent;
-    color: var(--neon-lime, #9BFF5E);
-    border: 2px solid var(--neon-lime, #9BFF5E);
+    color: #22C55E;
+    border: 2px solid #22C55E;
     border-radius: 20px;
     text-decoration: none;
     font-size: 14px;
@@ -491,9 +492,9 @@ body {
 }
 
 .sign-in-btn:hover {
-    background: rgba(155, 255, 94, 0.1);
+    background: rgba(34, 197, 94, 0.1);
     transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(155, 255, 94, 0.4);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
 }
 
 @keyframes pulse-glow {
@@ -749,16 +750,33 @@ body {
     align-items: center;
     gap: 0;
     background: var(--card-bg, #ffffff);
-    border: 2px solid var(--neon-lime, #9BFF5E);
+    border: 2px solid #22C55E;
     border-radius: 50px;
     padding: 4px 4px 4px 8px;
-    box-shadow: 0 0 30px rgba(155, 255, 94, 0.4);
-    animation: pulse-glow 3s infinite;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
     transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.search-input-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.04), transparent);
+    animation: subtle-wave 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes subtle-wave {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(25%); }
 }
 
 .search-input-wrapper:hover {
-    box-shadow: 0 0 50px rgba(155, 255, 94, 0.6);
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
 }
 
 .home-plus-btn {
@@ -775,7 +793,7 @@ body {
 }
 
 .home-plus-btn svg {
-    stroke: var(--neon-lime, #9BFF5E);
+    stroke: #16A34A;
 }
 
 .home-plus-btn:hover {
