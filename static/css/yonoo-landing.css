@@ -253,6 +253,29 @@ html[data-theme="light"] .cookie-text {
     color: #1A1A2E;
 }
 
+/* Light mode mobile header fix */
+html[data-theme="light"] .mobile-menu-btn,
+html[data-theme="light"] .hamburger-btn {
+    border-color: #1A1A2E !important;
+}
+
+html[data-theme="light"] .logo-text {
+    color: #1A1A2E;
+}
+
+html[data-theme="light"] .sign-in-btn {
+    color: #1A1A2E;
+    border-color: rgba(22, 163, 74, 0.5);
+}
+
+html[data-theme="light"] .theme-toggle svg {
+    stroke: #1A1A2E;
+}
+
+html[data-theme="light"] .manifesto-btn svg {
+    stroke: #1A1A2E;
+}
+
 /* Base */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1963,6 +1986,28 @@ html[data-theme="light"] .home-quick-actions .composer-dropdown-item:hover svg {
 @media (max-width: 480px) {
     .home-quick-actions {
         grid-template-columns: 1fr;
+    }
+    
+    .search-wrapper {
+        max-width: 100%;
+        gap: 8px;
+        padding: 0 8px;
+    }
+    
+    .hero-search-wrapper {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    
+    .hero-search-input {
+        font-size: 13px !important;
+        padding: 12px 10px !important;
+    }
+    
+    .home-plus-btn {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
     }
 }
 
