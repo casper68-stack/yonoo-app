@@ -1218,10 +1218,15 @@ async function transferHistory() {
 
 function initThemeToggle() {
     const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    
+    // Set theme on page load - default to dark
+    const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    
     if (!toggle) return;
     
     toggle.addEventListener('click', () => {
-        const html = document.documentElement;
         const currentTheme = html.getAttribute('data-theme') || 'dark';
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         
