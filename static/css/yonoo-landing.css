@@ -790,6 +790,8 @@ body {
     align-items: center;
     justify-content: center;
     transition: all 0.2s ease;
+    position: relative;
+    z-index: 2;
 }
 
 .home-plus-btn svg {
