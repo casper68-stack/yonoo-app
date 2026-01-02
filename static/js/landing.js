@@ -247,27 +247,33 @@ function initializeEventListeners() {
         
         // Handle quick action clicks in home menu - show mode in input
         homeQuickActionsMenu.querySelectorAll('.composer-dropdown-item').forEach(item => {
-            item.addEventListener('click', () => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
                 const action = item.dataset.action;
                 const homeSearchInput = document.getElementById('homeSearchInput');
                 
-                // Mode labels for the text box
+                // Mode labels for the text box (same as chat interface)
                 const modeLabels = {
                     'upload': '[Files] ',
-                    'image': '[Image] ',
-                    'video': '[Video] ',
-                    'research': '[Research] ',
+                    'image': '[Create image] ',
+                    'video': '[Create video] ',
+                    'research': '[Deep research] ',
                     'shopping': '[Shopping] ',
                     'study': '[Study] ',
-                    'web': '[Search] '
+                    'web': '[Web search] '
                 };
                 
                 if (homeSearchInput && modeLabels[action]) {
+                    // Set the mode text in the input
                     homeSearchInput.value = modeLabels[action];
-                    homeSearchInput.placeholder = 'Describe what you want...';
-                    homeSearchInput.focus();
-                    // Store the mode for when they click/submit
+                    // Store the mode
                     homeSearchInput.dataset.mode = action;
+                    // Remove the onclick redirect temporarily
+                    homeSearchInput.onclick = null;
+                    // Allow typing in the field
+                    homeSearchInput.readOnly = false;
                 }
                 
                 homeQuickActionsMenu.classList.remove('open');
