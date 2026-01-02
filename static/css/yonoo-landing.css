@@ -2026,24 +2026,56 @@ html[data-theme="light"] .home-quick-actions .composer-dropdown-item:hover svg {
     
     .search-wrapper {
         max-width: 100%;
-        gap: 8px;
-        padding: 0 8px;
+        gap: 4px;
+        padding: 0;
     }
     
-    .hero-search-wrapper {
+    .hero-search-wrapper,
+    .search-input-wrapper {
         max-width: 100% !important;
-        width: 100% !important;
+        width: calc(100% - 16px) !important;
+        margin: 0 8px;
     }
     
     .hero-search-input {
-        font-size: 13px !important;
-        padding: 12px 10px !important;
+        font-size: 12px !important;
+        padding: 10px 6px !important;
+        flex: 1;
+        min-width: 0;
     }
     
     .home-plus-btn {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        flex-shrink: 0;
+    }
+    
+    .home-plus-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .home-send-btn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        flex-shrink: 0;
+        margin-right: 4px;
+    }
+    
+    .home-send-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .hero-content {
+        padding: 0 8px !important;
+    }
+    
+    .hero-cta {
+        width: 100%;
+        padding: 0;
     }
 }
 
