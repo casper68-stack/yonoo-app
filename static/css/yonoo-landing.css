@@ -818,6 +818,23 @@ body {
 
 .pronunciation-block {
     margin-top: 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.pronunciation-line2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted, #888);
+    text-align: center;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
 }
 
 .pronunciation-line {
