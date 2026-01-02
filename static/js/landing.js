@@ -352,7 +352,7 @@ function renderChatHistory() {
         }
     });
     
-    scrollToBottom();
+    scrollToBottom(true); // Force scroll on initial render
 }
 
 // Current composer mode state
@@ -980,11 +980,15 @@ function removeLoading(loadingId) {
     }
 }
 
-function scrollToBottom() {
+function scrollToBottom(force = false) {
     const chatContainer = document.getElementById('chatContainer');
     if (chatContainer) {
         setTimeout(() => {
-            chatContainer.scrollTop = chatContainer.scrollHeight;
+            // Only auto-scroll if user is near the bottom (within 150px) or force is true
+            const isNearBottom = chatContainer.scrollHeight - chatContainer.scrollTop - chatContainer.clientHeight < 150;
+            if (isNearBottom || force) {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
         }, 50);
     }
 }
