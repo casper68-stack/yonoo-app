@@ -765,8 +765,8 @@ body {
     height: 44px;
     min-width: 44px;
     border-radius: 50%;
-    background: var(--neon-lime, #9BFF5E);
-    border: none;
+    background: transparent;
+    border: 2px solid var(--neon-lime, #9BFF5E);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -775,12 +775,13 @@ body {
 }
 
 .home-plus-btn svg {
-    stroke: var(--dark-bg, #0A0A1A);
+    stroke: var(--neon-lime, #9BFF5E);
 }
 
 .home-plus-btn:hover {
     transform: scale(1.1);
-    box-shadow: 0 0 15px rgba(155, 255, 94, 0.6);
+    background: rgba(155, 255, 94, 0.1);
+    box-shadow: 0 0 15px rgba(155, 255, 94, 0.4);
 }
 
 .hero-search-input {
