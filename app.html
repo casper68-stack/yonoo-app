@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <script>
-        // Apply saved theme immediately to prevent flash - light is default
+        // Apply saved theme immediately to prevent flash - dark is default
         (function() {
-            const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
+            const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'dark';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
@@ -2701,7 +2701,7 @@
                 </div>
 
                 <div class="nav-links">
-                    <a href="/static/manifest.html" class="nav-link">Manifesto</a>
+                    <a href="/static/manifest.html" class="nav-link">Our Story</a>
                     <a href="/static/trust.html" class="nav-link">Trust & Safety</a>
                     <a href="/pricing.html" class="nav-link">Pricing</a>
                 </div>
@@ -2711,17 +2711,6 @@
                     <span class="material-icons">qr_code_2</span>
                 </button>
                 
-                <!-- Compact AI Models Strip (visible during active chat) -->
-                <div class="header-ai-strip" id="headerAiStrip">
-                    <span class="header-ai-chip gpt">OpenAI</span>
-                    <span class="header-ai-chip claude">Claude</span>
-                    <span class="header-ai-chip perplexity">Perplexity</span>
-                    <span class="header-ai-chip gemini">Gemini</span>
-                    <span class="header-ai-chip deepseek">DeepSeek</span>
-                    <span class="header-ai-chip grok">Grok</span>
-                    <span class="header-ai-chip llama">Llama</span>
-                    <span class="header-ai-chip glm">GLM-4.7</span>
-                </div>
                 
                 <!-- Theme Toggle -->
                 <button class="theme-toggle" id="themeToggle" title="Toggle theme">
@@ -2778,7 +2767,7 @@
                 <div class="mobile-menu-dropdown" id="mobileMenuDropdown">
                     <a href="/static/manifest.html">
                         <span class="material-icons">auto_stories</span>
-                        Manifesto
+                        Our Story
                     </a>
                     <a href="/static/trust.html">
                         <span class="material-icons">verified_user</span>
