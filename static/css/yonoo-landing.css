@@ -1682,8 +1682,8 @@ body {
     right: 0;
     margin-top: 12px;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.98);
-    border: 1px solid var(--border-light);
+    background: var(--card-bg, rgba(255, 255, 255, 0.98));
+    border: 1px solid var(--border-light, #e5e5e5);
     border-radius: 16px;
     padding: 16px;
     backdrop-filter: blur(20px);
@@ -1695,7 +1695,13 @@ body {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     transition: all 0.25s ease;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .home-quick-actions {
+    background: rgba(30, 30, 40, 0.98);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
 }
 
 .home-quick-actions.open {
