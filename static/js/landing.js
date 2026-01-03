@@ -248,6 +248,12 @@ function initializeEventListeners() {
         // Handle quick action clicks in home menu - show mode in input
         homeQuickActionsMenu.querySelectorAll('.composer-dropdown-item').forEach(item => {
             item.addEventListener('click', (e) => {
+                // Skip handling for file input - let native behavior work
+                if (item.querySelector('input[type="file"]') || e.target.type === 'file') {
+                    e.stopPropagation();
+                    return; // Let file input work naturally
+                }
+                
                 e.preventDefault();
                 e.stopPropagation();
                 
