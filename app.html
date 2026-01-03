@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" style="background:#050507;">
 <head>
     <meta charset="UTF-8">
+    <style>html,body{background:#050507;color:#fff;}</style>
     <script>
         // Apply saved theme immediately to prevent flash - dark is default
         (function() {
             const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'dark';
             document.documentElement.setAttribute('data-theme', savedTheme);
+            if(savedTheme==='light'){document.documentElement.style.background='#fff';document.body&&(document.body.style.background='#fff');}
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2848,6 +2850,7 @@
                 <div class="welcome-message">
                     <h2>Welcome to Yonoo <span style="display: inline-flex; gap: 5px; vertical-align: middle;"><span style="width: 12px; height: 12px; background: var(--neon-lime); border-radius: 50%; box-shadow: 0 0 10px var(--neon-lime);"></span><span style="width: 12px; height: 12px; background: var(--neon-lime); border-radius: 50%; box-shadow: 0 0 10px var(--neon-lime);"></span></span></h2>
                     <p class="welcome-subtitle">8 frontier AIs. Text, Images & Video. Zero switching.</p>
+                    <p class="welcome-pronunciation" style="font-size:0.9rem;color:var(--text-muted);margin-top:4px;">Yonoo = "you know" 🗣️</p>
                     
                     <div class="ai-models-grid">
                         <div class="ai-model-card">
@@ -3001,8 +3004,8 @@
                         </div>
                     </div>
                     
-                    <!-- Hidden file input for uploads -->
-                    <input type="file" id="fileInput" style="display: none;" accept="image/*,.pdf,.doc,.docx,.txt" multiple>
+                    <!-- Hidden file input for uploads - using position/opacity for iOS compatibility -->
+                    <input type="file" id="fileInput" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
                     
                     <!-- File preview area -->
                     <div class="file-preview-area" id="filePreviewArea" style="display: none;">
