@@ -605,9 +605,9 @@
                                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                             </svg>
                         </button>
-                        <input type="file" id="homeFileInput" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
                         <div class="home-quick-actions" id="homeQuickActionsMenu">
-                            <label class="composer-dropdown-item" for="homeFileInput" style="cursor:pointer;">
+                            <label class="composer-dropdown-item" style="cursor:pointer;position:relative;">
+                                <input type="file" id="homeFileInput" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                                 <span>Add files</span>
                             </label>
@@ -642,7 +642,7 @@
                 </div>
 
                 <p class="ai-tagline">8 frontier AIs. Text, Images & Video. Zero switching. 1 smart router.</p>
-                <p class="pronunciation-hint" style="font-size:0.85rem;color:#888;margin-top:6px;">Yonoo = "you know" 🗣️</p>
+                <p class="pronunciation-hint" style="font-size:0.95rem;margin-top:12px;">Yonoo <span style="color:#22C55E;">/you-know/</span> —</p>
             </div>
         </div>
 
@@ -689,9 +689,9 @@
             </div>
             
             <div class="chat-input-area">
-                <input type="file" id="chatFileInput" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
                 <div class="composer-dropdown" id="quickActionsMenu">
-                    <label class="composer-dropdown-item" for="chatFileInput" style="cursor:pointer;">
+                    <label class="composer-dropdown-item" style="cursor:pointer;position:relative;">
+                        <input type="file" id="chatFileInput" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
                         </svg>

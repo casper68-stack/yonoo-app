@@ -2917,7 +2917,8 @@
                         <!-- Composer Menu Dropdown -->
                         <div class="composer-menu" id="composerMenu">
                             <div class="composer-menu-header">Composer Mode</div>
-                            <label class="composer-menu-item" for="fileInput" id="uploadLabel">
+                            <label class="composer-menu-item" id="uploadLabel" style="cursor:pointer;position:relative;">
+                                <input type="file" id="fileInput" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
                                 <span class="material-icons">attach_file</span>
                                 <div class="menu-item-text">
                                     <span class="menu-item-title">Add files</span>
@@ -3004,8 +3005,7 @@
                         </div>
                     </div>
                     
-                    <!-- Hidden file input for uploads - using position/opacity for iOS compatibility -->
-                    <input type="file" id="fileInput" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
+                    <!-- File input moved inside label for iOS compatibility -->
                     
                     <!-- File preview area -->
                     <div class="file-preview-area" id="filePreviewArea" style="display: none;">
