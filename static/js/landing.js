@@ -347,6 +347,38 @@ function initializeEventListeners() {
     
     // Hide upgrade bar if already authenticated
     updateUpgradeBarVisibility();
+    
+    // iOS-compatible file inputs (using labels)
+    const homeFileInput = document.getElementById('homeFileInput');
+    const chatFileInput = document.getElementById('chatFileInput');
+    
+    if (homeFileInput) {
+        homeFileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length > 0) {
+                handleFileSelection(e);
+                // Close the menu
+                const homeQuickActionsMenu = document.getElementById('homeQuickActionsMenu');
+                const homePlusBtn = document.getElementById('homePlusBtn');
+                if (homeQuickActionsMenu) homeQuickActionsMenu.classList.remove('open');
+                if (homePlusBtn) homePlusBtn.classList.remove('active');
+            }
+        });
+    }
+    
+    if (chatFileInput) {
+        chatFileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length > 0) {
+                handleFileSelection(e);
+                // Close the menu
+                const quickActionsMenu = document.getElementById('quickActionsMenu');
+                const plusBtn = document.getElementById('plusBtn');
+                if (quickActionsMenu) quickActionsMenu.classList.remove('open');
+                if (plusBtn) plusBtn.classList.remove('active');
+            }
+        });
+    }
 }
 
 function updateUpgradeBarVisibility() {

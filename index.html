@@ -1,7 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" style="background:#050507;">
 <head>
     <meta charset="UTF-8">
+    <style>html,body{background:#050507;color:#fff;}</style>
+    <script>
+        (function() {
+            var t = localStorage.getItem('yonoo-theme-v2') || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            if(t==='light'){document.documentElement.style.background='#fff';}
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yonoo – You Only Need One</title>
     
@@ -597,11 +605,12 @@
                                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                             </svg>
                         </button>
+                        <input type="file" id="homeFileInput" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
                         <div class="home-quick-actions" id="homeQuickActionsMenu">
-                            <button class="composer-dropdown-item" data-action="upload">
+                            <label class="composer-dropdown-item" for="homeFileInput" style="cursor:pointer;">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                                 <span>Add files</span>
-                            </button>
+                            </label>
                             <button class="composer-dropdown-item" data-action="image">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                                 <span>Create image</span>
@@ -633,6 +642,7 @@
                 </div>
 
                 <p class="ai-tagline">8 frontier AIs. Text, Images & Video. Zero switching. 1 smart router.</p>
+                <p class="pronunciation-hint" style="font-size:0.85rem;color:#888;margin-top:6px;">Yonoo = "you know" 🗣️</p>
             </div>
         </div>
 
@@ -679,13 +689,14 @@
             </div>
             
             <div class="chat-input-area">
+                <input type="file" id="chatFileInput" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
                 <div class="composer-dropdown" id="quickActionsMenu">
-                    <button class="composer-dropdown-item" data-action="upload" data-mode="upload">
+                    <label class="composer-dropdown-item" for="chatFileInput" style="cursor:pointer;">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
                         </svg>
                         <span>Upload files</span>
-                    </button>
+                    </label>
                     <button class="composer-dropdown-item" data-action="image" data-mode="image">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
