@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "start": "node server-unified.js",
-    "dev": "node server-unified.js"
+    "dev": "node server-unified.js",
+    "prepare:native": "bash scripts/prepare-native-build.sh",
+    "cap:sync": "npx cap sync",
+    "cap:ios": "npx cap open ios",
+    "cap:android": "npx cap open android"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.69.0",
