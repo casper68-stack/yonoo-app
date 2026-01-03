@@ -878,23 +878,25 @@ document.addEventListener('click', (e) => {
     }
 });
 
+// Handle upload label click - close menu when file dialog opens
+const uploadLabel = document.getElementById('uploadLabel');
+if (uploadLabel) {
+    uploadLabel.addEventListener('click', (e) => {
+        // Close the menu when upload is clicked (file dialog will open via label's for attribute)
+        composerMenu.classList.remove('show');
+        composerPlusBtn.classList.remove('active');
+        setComposerMode('upload');
+    });
+}
+
 // Handle mode selection using event delegation
 if (composerMenu) {
     composerMenu.addEventListener('click', (e) => {
         e.stopPropagation(); // Prevent document click from firing
         const item = e.target.closest('.composer-menu-item');
-        if (item) {
+        if (item && item.dataset && item.dataset.mode) {
             const mode = item.dataset.mode;
             console.log('Composer mode selected:', mode);
-            
-            // CRITICAL: For upload mode on mobile, trigger file input DIRECTLY from user gesture
-            // Mobile browsers block programmatic clicks that aren't from direct user interaction
-            if (mode === 'upload') {
-                const fileInputEl = document.getElementById('fileInput');
-                if (fileInputEl) {
-                    fileInputEl.click(); // Direct click from user gesture
-                }
-            }
             
             setComposerMode(mode);
             composerMenu.classList.remove('show');
@@ -930,12 +932,7 @@ function setComposerMode(mode) {
         messageInput.placeholder = config.description;
     }
     
-    // If upload mode, trigger file picker
-    if (mode === 'upload' && fileInput) {
-        fileInput.click();
-    }
-    
-    // Focus input after mode change
+    // Focus input after mode change (file picker is handled by label for iOS compatibility)
     messageInput.focus();
 }
 
