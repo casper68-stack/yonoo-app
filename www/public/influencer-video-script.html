@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Scripts for Influencers | Yonoo</title>
+    <meta name="description" content="Ready-to-shoot video scripts for Instagram, TikTok, and YouTube">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <style>
+        :root {
+            --bg: #0A0A1A;
+            --card: #1A1830;
+            --text: #F5F8FF;
+            --muted: #6B6B85;
+            --accent: #3B82F6;
+            --mint: #9BFF5E;
+            --cyan: #30F6FF;
+            --pink: #FF6B9D;
+            --orange: #FF9F43;
+        }
+        [data-theme="light"] {
+            --bg: #F5F7FA;
+            --card: #FFFFFF;
+            --text: #111827;
+            --muted: #4B5563;
+            --accent: #2563EB;
+            --mint: #16A34A;
+            --cyan: #0EA5E9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+        .subtitle { color: var(--muted); font-size: 16px; }
+        
+        .platform-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .platform-tab {
+            background: var(--card);
+            border: 2px solid transparent;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .platform-tab:hover { border-color: var(--accent); }
+        .platform-tab.active {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            color: white;
+        }
+        .platform-tab .icon { font-size: 18px; }
+
+        .script-section {
+            display: none;
+        }
+        .script-section.active { display: block; }
+
+        .script-card {
+            background: var(--card);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+        .script-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .script-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .script-meta {
+            display: flex;
+            gap: 12px;
+        }
+        .meta-tag {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .meta-tag.duration {
+            background: rgba(155, 255, 94, 0.1);
+            color: var(--mint);
+        }
+        .meta-tag.format {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+        }
+
+        .script-timeline {
+            margin-bottom: 24px;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(107, 107, 133, 0.2);
+        }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-time {
+            min-width: 60px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--cyan);
+            font-size: 14px;
+        }
+        .timeline-content {
+            flex: 1;
+        }
+        .timeline-visual {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .timeline-visual::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        .timeline-script {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+        .timeline-script strong {
+            color: var(--mint);
+        }
+
+        .hook-highlight {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(48, 246, 255, 0.1));
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+            text-align: center;
+        }
+        .hook-label {
+            font-size: 12px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .hook-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--mint), var(--cyan));
+            color: #000;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        .cta-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+        .cta-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .copy-full-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px;
+            transition: all 0.2s;
+        }
+        .copy-full-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .tips-box {
+            background: var(--card);
+            border: 1px dashed var(--accent);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 32px;
+        }
+        .tips-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tips-list {
+            list-style: none;
+        }
+        .tips-list li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .tips-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            min-width: 6px;
+            background: var(--mint);
+            border-radius: 50%;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 28px; }
+            .timeline-item { flex-direction: column; gap: 8px; }
+            .timeline-time { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/influencers" class="back-link">← Back to Influencer Program</a>
+            <h1>Video Scripts</h1>
+            <p class="subtitle">Ready-to-shoot scripts for short-form content. Just add your face.</p>
+        </div>
+
+        <div class="platform-tabs">
+            <button class="platform-tab active" onclick="showPlatform('tiktok')">
+                <span class="icon">▶</span> TikTok
+            </button>
+            <button class="platform-tab" onclick="showPlatform('reels')">
+                <span class="icon">◎</span> Instagram Reels
+            </button>
+            <button class="platform-tab" onclick="showPlatform('shorts')">
+                <span class="icon">▷</span> YouTube Shorts
+            </button>
+        </div>
+
+        <div id="tiktok" class="script-section active">
+            <div class="script-card">
+                <div class="script-header">
+                    <div class="script-title">The Hook Script</div>
+                    <div class="script-meta">
+                        <span class="meta-tag duration">15-30 sec</span>
+                        <span class="meta-tag format">Talking Head</span>
+                    </div>
+                </div>
+
+                <div class="hook-highlight">
+                    <div class="hook-label">Opening Hook</div>
+                    <div class="hook-text">"I asked ChatGPT, Claude, and 6 other AIs the same question..."</div>
+                </div>
+
+                <div class="script-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Face close-up, confused expression</div>
+                            <div class="timeline-script">"I asked ChatGPT, Claude, and 6 other AIs the same question: <strong>What's the best way to use all of you at once?</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:05</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Show phone with AI responses</div>
+                            <div class="timeline-script">"They all said the same thing: <strong>Aggregate us. Stop switching tabs.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:10</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Switch to Yonoo interface</div>
+                            <div class="timeline-script">"So someone actually built it. <strong>Yonoo. 8 AIs. One interface.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:18</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Quick demo of routing</div>
+                            <div class="timeline-script">"Ask anything — it routes to the best AI. Research? Perplexity. Code? Claude. Images? DALL-E."</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:25</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Back to face, mind-blown expression</div>
+                            <div class="timeline-script">"They weren't built to compete. <strong>They were built for us.</strong>"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-box">
+                    <div class="cta-label">End Card CTA</div>
+                    <div class="cta-text">Link in bio → yonoo.ai</div>
+                </div>
+
+                <button class="copy-full-btn" onclick="copyScript('tiktok-hook')">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Full Script
+                </button>
+                <textarea id="tiktok-hook" style="position: absolute; left: -9999px;">TIKTOK SCRIPT: "The Hook" (15-30 sec)
+
+HOOK (0:00)
+[Face close-up, confused expression]
+"I asked ChatGPT, Claude, and 6 other AIs the same question: What's the best way to use all of you at once?"
+
+(0:05)
+[Show phone with AI responses]
+"They all said the same thing: Aggregate us. Stop switching tabs."
+
+(0:10)
+[Switch to Yonoo interface]
+"So someone actually built it. Yonoo. 8 AIs. One interface."
+
+(0:18)
+[Quick demo of routing]
+"Ask anything — it routes to the best AI. Research? Perplexity. Code? Claude. Images? DALL-E."
+
+(0:25)
+[Back to face, mind-blown expression]
+"They weren't built to compete. They were built for us."
+
+CTA: Link in bio → yonoo.ai</textarea>
+            </div>
+
+            <div class="script-card">
+                <div class="script-header">
+                    <div class="script-title">The FOMO Script</div>
+                    <div class="script-meta">
+                        <span class="meta-tag duration">20 sec</span>
+                        <span class="meta-tag format">Urgency Play</span>
+                    </div>
+                </div>
+
+                <div class="hook-highlight">
+                    <div class="hook-label">Opening Hook</div>
+                    <div class="hook-text">"6 people are about to own the future of AI..."</div>
+                </div>
+
+                <div class="script-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Serious face, leaning in</div>
+                            <div class="timeline-script">"6 people are about to own <strong>the future of AI access</strong>."</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:03</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Show equity counter</div>
+                            <div class="timeline-script">"Yonoo is giving away <strong>2.5% equity each</strong> to 6 creators. That's 15% of the company."</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:08</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Show the product</div>
+                            <div class="timeline-script">"8 frontier AIs. One platform. <strong>ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok, Llama, GLM-4.7.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:15</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Back to face</div>
+                            <div class="timeline-script">"If this hits unicorn... <strong>your 2.5% = €25 million.</strong>"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-box">
+                    <div class="cta-label">End Card CTA</div>
+                    <div class="cta-text">yonoo.ai/influencers — slots are filling</div>
+                </div>
+
+                <button class="copy-full-btn" onclick="copyScript('tiktok-fomo')">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Full Script
+                </button>
+                <textarea id="tiktok-fomo" style="position: absolute; left: -9999px;">TIKTOK SCRIPT: "The FOMO Script" (20 sec)
+
+HOOK (0:00)
+[Serious face, leaning in]
+"6 people are about to own the future of AI access."
+
+(0:03)
+[Show equity counter]
+"Yonoo is giving away 2.5% equity each to 6 creators. That's 15% of the company."
+
+(0:08)
+[Show the product]
+"8 frontier AIs. One platform. ChatGPT, Claude, Perplexity, Gemini, DeepSeek, Grok, Llama, GLM-4.7."
+
+(0:15)
+[Back to face]
+"If this hits unicorn... your 2.5% = €25 million."
+
+CTA: yonoo.ai/influencers — slots are filling</textarea>
+            </div>
+        </div>
+
+        <div id="reels" class="script-section">
+            <div class="script-card">
+                <div class="script-header">
+                    <div class="script-title">Campus Takeover</div>
+                    <div class="script-meta">
+                        <span class="meta-tag duration">15 sec</span>
+                        <span class="meta-tag format">Campus Montage</span>
+                    </div>
+                </div>
+
+                <div class="hook-highlight">
+                    <div class="hook-label">Opening Hook</div>
+                    <div class="hook-text">"Your university could be #1 in the AI race..."</div>
+                </div>
+
+                <div class="script-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Walking through campus</div>
+                            <div class="timeline-script">"Your university could be <strong>#1 in the AI race</strong>."</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:03</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Show leaderboard on phone</div>
+                            <div class="timeline-script">"Yonoo's Student Ambassador Program. <strong>University leaderboards. Real-time rankings.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:08</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Quick cuts of students using app</div>
+                            <div class="timeline-script">"<strong>8 AIs. One interface.</strong> Every referral counts."</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:12</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Trophy/celebration moment</div>
+                            <div class="timeline-script">"Top campus wins. <strong>Will it be yours?</strong>"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-box">
+                    <div class="cta-label">End Card CTA</div>
+                    <div class="cta-text">Join the race → yonoo.ai</div>
+                </div>
+
+                <button class="copy-full-btn" onclick="copyScript('reels-campus')">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Full Script
+                </button>
+                <textarea id="reels-campus" style="position: absolute; left: -9999px;">INSTAGRAM REELS: "Campus Takeover" (15 sec)
+
+HOOK (0:00)
+[Walking through campus]
+"Your university could be #1 in the AI race."
+
+(0:03)
+[Show leaderboard on phone]
+"Yonoo's Student Ambassador Program. University leaderboards. Real-time rankings."
+
+(0:08)
+[Quick cuts of students using app]
+"8 AIs. One interface. Every referral counts."
+
+(0:12)
+[Trophy/celebration moment]
+"Top campus wins. Will it be yours?"
+
+CTA: Join the race → yonoo.ai</textarea>
+            </div>
+
+            <div class="script-card">
+                <div class="script-header">
+                    <div class="script-title">8 AIs, 1 Human</div>
+                    <div class="script-meta">
+                        <span class="meta-tag duration">15 sec</span>
+                        <span class="meta-tag format">Split Screen</span>
+                    </div>
+                </div>
+
+                <div class="hook-highlight">
+                    <div class="hook-label">Opening Hook</div>
+                    <div class="hook-text">"8 AIs. 1 Human. Zero bullshit."</div>
+                </div>
+
+                <div class="script-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Text overlay, beat drop</div>
+                            <div class="timeline-script">"<strong>8 AIs. 1 Human. Zero bullshit.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:03</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Split screen: 8 AI logos appearing</div>
+                            <div class="timeline-script">[No voiceover — just logos popping in with sound effects]</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:08</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Merge into Yonoo interface</div>
+                            <div class="timeline-script">"<strong>One subscription. All the intelligence.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:12</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Face appears</div>
+                            <div class="timeline-script">"<strong>They chose to work together.</strong>"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-box">
+                    <div class="cta-label">End Card CTA</div>
+                    <div class="cta-text">yonoo.ai — join the waitlist</div>
+                </div>
+
+                <button class="copy-full-btn" onclick="copyScript('reels-8ais')">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Full Script
+                </button>
+                <textarea id="reels-8ais" style="position: absolute; left: -9999px;">INSTAGRAM REELS: "8 AIs, 1 Human" (15 sec)
+
+HOOK (0:00)
+[Text overlay, beat drop]
+"8 AIs. 1 Human. Zero bullshit."
+
+(0:03)
+[Split screen: 8 AI logos appearing]
+[No voiceover — just logos popping in with sound effects]
+
+(0:08)
+[Merge into Yonoo interface]
+"One subscription. All the intelligence."
+
+(0:12)
+[Face appears]
+"They chose to work together."
+
+CTA: yonoo.ai — join the waitlist</textarea>
+            </div>
+        </div>
+
+        <div id="shorts" class="script-section">
+            <div class="script-card">
+                <div class="script-header">
+                    <div class="script-title">Cinematic Reveal</div>
+                    <div class="script-meta">
+                        <span class="meta-tag duration">30 sec</span>
+                        <span class="meta-tag format">Cinematic</span>
+                    </div>
+                </div>
+
+                <div class="hook-highlight">
+                    <div class="hook-label">Opening Hook</div>
+                    <div class="hook-text">"What if the AIs didn't want to compete?"</div>
+                </div>
+
+                <div class="script-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Dark screen, text fades in</div>
+                            <div class="timeline-script">"<strong>What if the AIs didn't want to compete?</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:04</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Yonoo Eyes animation</div>
+                            <div class="timeline-script">"We asked them. All 8 of them."</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:08</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Show AI responses in quick cuts</div>
+                            <div class="timeline-script">"ChatGPT said: <strong>aggregate.</strong> Claude said: <strong>unify.</strong> Gemini said: <strong>collaborate.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:15</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Interface reveal</div>
+                            <div class="timeline-script">"So we built exactly what they asked for. <strong>Yonoo.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:20</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Show all 8 AI logos</div>
+                            <div class="timeline-script">"8 frontier AIs. One interface. <strong>They weren't designed to compete.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:26</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Epic reveal shot</div>
+                            <div class="timeline-script">"<strong>They were designed for mankind.</strong>"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-box">
+                    <div class="cta-label">End Card CTA</div>
+                    <div class="cta-text">yonoo.ai — 6 equity slots left</div>
+                </div>
+
+                <button class="copy-full-btn" onclick="copyScript('shorts-cinematic')">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Full Script
+                </button>
+                <textarea id="shorts-cinematic" style="position: absolute; left: -9999px;">YOUTUBE SHORTS: "Cinematic Reveal" (30 sec)
+
+HOOK (0:00)
+[Dark screen, text fades in]
+"What if the AIs didn't want to compete?"
+
+(0:04)
+[Yonoo Eyes animation]
+"We asked them. All 8 of them."
+
+(0:08)
+[Show AI responses in quick cuts]
+"ChatGPT said: aggregate. Claude said: unify. Gemini said: collaborate."
+
+(0:15)
+[Interface reveal]
+"So we built exactly what they asked for. Yonoo."
+
+(0:20)
+[Show all 8 AI logos]
+"8 frontier AIs. One interface. They weren't designed to compete."
+
+(0:26)
+[Epic reveal shot]
+"They were designed for mankind."
+
+CTA: yonoo.ai — 6 equity slots left</textarea>
+            </div>
+
+            <div class="script-card">
+                <div class="script-header">
+                    <div class="script-title">Student Use Case</div>
+                    <div class="script-meta">
+                        <span class="meta-tag duration">30 sec</span>
+                        <span class="meta-tag format">Demo</span>
+                    </div>
+                </div>
+
+                <div class="hook-highlight">
+                    <div class="hook-label">Opening Hook</div>
+                    <div class="hook-text">"I'm a student and I can't afford 8 AI subscriptions..."</div>
+                </div>
+
+                <div class="script-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">At desk, frustrated</div>
+                            <div class="timeline-script">"I'm a student and I can't afford <strong>8 AI subscriptions.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:04</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Show all subscription prices</div>
+                            <div class="timeline-script">"ChatGPT: €20. Claude: €20. Perplexity: €20. That's already €60/month."</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:10</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Open Yonoo</div>
+                            <div class="timeline-script">"Then I found this. <strong>Yonoo. All 8 AIs. One price.</strong>"</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:15</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Demo different tasks</div>
+                            <div class="timeline-script">"Essay help? Claude. Research? Perplexity. Diagrams? DALL-E. It just... works."</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:24</div>
+                        <div class="timeline-content">
+                            <div class="timeline-visual">Back to camera</div>
+                            <div class="timeline-script">"<strong>Made for students.</strong> By people who get it."</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-box">
+                    <div class="cta-label">End Card CTA</div>
+                    <div class="cta-text">Student pricing at yonoo.ai</div>
+                </div>
+
+                <button class="copy-full-btn" onclick="copyScript('shorts-student')">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg>
+                    Copy Full Script
+                </button>
+                <textarea id="shorts-student" style="position: absolute; left: -9999px;">YOUTUBE SHORTS: "Student Use Case" (30 sec)
+
+HOOK (0:00)
+[At desk, frustrated]
+"I'm a student and I can't afford 8 AI subscriptions."
+
+(0:04)
+[Show all subscription prices]
+"ChatGPT: €20. Claude: €20. Perplexity: €20. That's already €60/month."
+
+(0:10)
+[Open Yonoo]
+"Then I found this. Yonoo. All 8 AIs. One price."
+
+(0:15)
+[Demo different tasks]
+"Essay help? Claude. Research? Perplexity. Diagrams? DALL-E. It just... works."
+
+(0:24)
+[Back to camera]
+"Made for students. By people who get it."
+
+CTA: Student pricing at yonoo.ai</textarea>
+            </div>
+        </div>
+
+        <div class="tips-box">
+            <h3 class="tips-title">Production Tips</h3>
+            <ul class="tips-list">
+                <li><strong>First 3 seconds = everything.</strong> Hook must stop the scroll.</li>
+                <li>Use trending sounds, but keep voiceover audible.</li>
+                <li>Face-to-camera builds trust. Use it for the hook and close.</li>
+                <li>Show the product — don't just talk about it.</li>
+                <li>End with clear CTA: "Link in bio" or "yonoo.ai"</li>
+                <li>Add captions — 85% watch without sound.</li>
+                <li>Vertical format only (9:16 aspect ratio)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function showPlatform(platform) {
+            document.querySelectorAll('.script-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(platform).classList.add('active');
+            event.target.closest('.platform-tab').classList.add('active');
+        }
+
+        function copyScript(id) {
+            const text = document.getElementById(id).value;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target.closest('.copy-full-btn');
+                btn.innerHTML = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Z"/><path d="M2 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2h-2v2H2V8h2V6H2Z"/></svg> Copy Full Script';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

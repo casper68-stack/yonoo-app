@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yonoo Engine - Secret Recipe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f8f9fc;
+      --bg-card: #ffffff;
+      --bg-elevated: #f0f2f5;
+      --neon-green: #39FF14;
+      --neon-green-dark: #2ecc40;
+      --neon-cyan: #00b8d4;
+      --neon-blue: #0066ff;
+      --text-primary: #1a1a2e;
+      --text-muted: #64748b;
+      --border-subtle: rgba(0,0,0,0.08);
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --gate-bg: #f8f9fc;
+      --gate-input-bg: #ffffff;
+      --eye-pupil: #1a1a2e;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-elevated: #1a1a24;
+      --text-primary: #ffffff;
+      --text-muted: #8b8b9e;
+      --border-subtle: rgba(255,255,255,0.08);
+      --shadow: 0 4px 20px rgba(0,0,0,0.3);
+      --gate-bg: #0a0a0f;
+      --gate-input-bg: #12121a;
+      --eye-pupil: #0a0a0f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 1001;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      border-color: var(--neon-green);
+    }
+
+    .theme-toggle svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--text-primary);
+    }
+
+    .theme-toggle .sun { display: none; }
+    .theme-toggle .moon { display: block; }
+    [data-theme="dark"] .theme-toggle .sun { display: block; }
+    [data-theme="dark"] .theme-toggle .moon { display: none; }
+
+    .access-gate {
+      position: fixed;
+      inset: 0;
+      background: var(--gate-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      flex-direction: column;
+      gap: 2rem;
+      transition: background 0.3s ease;
+    }
+
+    .access-gate.hidden { display: none; }
+
+    .gate-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .gate-eyes {
+      display: flex;
+      gap: 20px;
+    }
+
+    .gate-eye {
+      width: 50px;
+      height: 50px;
+      background: var(--neon-green);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 0 30px var(--neon-green);
+      animation: gateBlink 4s infinite;
+    }
+
+    .gate-eye::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--eye-pupil);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: background 0.3s ease;
+    }
+
+    @keyframes gateBlink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .gate-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .gate-input {
+      background: var(--gate-input-bg);
+      border: 2px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      text-align: center;
+      letter-spacing: 8px;
+      width: 250px;
+      transition: all 0.3s ease;
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--neon-green);
+      box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+    }
+
+    .gate-input.error {
+      border-color: #ff4444;
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .gate-hint {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .engine-content { display: none; }
+    .engine-content.visible { display: block; }
+
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-elevated) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-eyes {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-eye {
+      width: 60px;
+      height: 60px;
+      background: var(--neon-green);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 0 40px var(--neon-green);
+      animation: heroBlink 3s infinite;
+    }
+
+    .hero-eye::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: var(--eye-pupil);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pupilLook 6s infinite;
+      transition: background 0.3s ease;
+    }
+
+    @keyframes heroBlink {
+      0%, 85%, 100% { transform: scaleY(1); }
+      90% { transform: scaleY(0.1); }
+    }
+
+    @keyframes pupilLook {
+      0%, 100% { transform: translate(-50%, -50%); }
+      25% { transform: translate(-30%, -50%); }
+      50% { transform: translate(-50%, -50%); }
+      75% { transform: translate(-70%, -50%); }
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--neon-green-dark), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .secret-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(57, 255, 20, 0.1);
+      border: 1px solid var(--neon-green);
+      border-radius: 100px;
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      color: var(--neon-green-dark);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 1.5rem;
+    }
+
+    [data-theme="dark"] .secret-badge {
+      color: var(--neon-green);
+    }
+
+    .secret-badge .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title .icon {
+      width: 32px;
+      height: 32px;
+      fill: var(--neon-green-dark);
+    }
+
+    [data-theme="dark"] .section-title .icon {
+      fill: var(--neon-green);
+    }
+
+    .decision-tree {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 3rem;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tree-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .tree-level {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .tree-level::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 100%;
+      width: 2px;
+      height: 2rem;
+      background: linear-gradient(180deg, var(--neon-green), transparent);
+    }
+
+    .tree-level:last-child::before { display: none; }
+
+    .level-number {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1a1a2e;
+      flex-shrink: 0;
+    }
+
+    .level-content {
+      flex: 1;
+      background: var(--bg-elevated);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .level-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--neon-green-dark);
+    }
+
+    [data-theme="dark"] .level-title {
+      color: var(--neon-green);
+    }
+
+    .level-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .level-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .example-tag {
+      background: rgba(0, 184, 212, 0.1);
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .ai-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .ai-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .ai-card:hover::before { opacity: 1; }
+
+    .ai-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .ai-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    .ai-icon.gpt { background: linear-gradient(135deg, #10a37f, #0d8c6d); }
+    .ai-icon.claude { background: linear-gradient(135deg, #cc785c, #b5684d); }
+    .ai-icon.perplexity { background: linear-gradient(135deg, #20b2aa, #1a9a93); }
+    .ai-icon.deepseek { background: linear-gradient(135deg, #0066ff, #0052cc); }
+    .ai-icon.gemini { background: linear-gradient(135deg, #4285f4, #3367d6); }
+    .ai-icon.grok { background: linear-gradient(135deg, #1da1f2, #0d8bd9); }
+    .ai-icon.llama { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .ai-icon.glm { background: linear-gradient(135deg, #2ecc40, #27ae60); }
+    .ai-icon.dalle { background: linear-gradient(135deg, #ff6b6b, #ee5a5a); }
+    .ai-icon.sora { background: linear-gradient(135deg, #ff9f43, #ffa94d); }
+
+    .ai-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .ai-provider {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .ai-purpose {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .ai-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .keyword {
+      background: var(--bg-elevated);
+      color: var(--neon-green-dark);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    [data-theme="dark"] .keyword {
+      color: var(--neon-green);
+    }
+
+    .modes-section {
+      margin-bottom: 4rem;
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .mode-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.25rem;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-card:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0, 184, 212, 0.1);
+    }
+
+    .mode-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mode-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--neon-cyan);
+    }
+
+    .mode-info h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .mode-info span {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .fallback-section {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 3rem;
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .fallback-chain {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .fallback-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .fallback-ai {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .fallback-arrow {
+      color: var(--neon-green-dark);
+      font-size: 1.5rem;
+    }
+
+    [data-theme="dark"] .fallback-arrow {
+      color: var(--neon-green);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .footer-eyes {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-eye {
+      width: 24px;
+      height: 24px;
+      background: var(--neon-green);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 0 15px var(--neon-green);
+      animation: footerBlink 5s infinite;
+    }
+
+    .footer-eye::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--eye-pupil);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: background 0.3s ease;
+    }
+
+    @keyframes footerBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .decision-tree { padding: 1.5rem; }
+      .tree-level { flex-direction: column; align-items: flex-start; }
+      .tree-level::before { display: none; }
+      .fallback-chain { flex-direction: column; }
+      .fallback-step { flex-direction: column; }
+      .theme-toggle { top: 1rem; right: 1rem; width: 40px; height: 40px; }
+      .theme-toggle svg { width: 20px; height: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <svg class="sun" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+  </button>
+
+  <div class="access-gate" id="accessGate">
+    <div class="gate-logo">
+      <div class="gate-eyes">
+        <div class="gate-eye"></div>
+        <div class="gate-eye"></div>
+      </div>
+      <div class="gate-title">Yonoo Engine</div>
+    </div>
+    <form class="gate-form" onsubmit="checkAccess(event)">
+      <input type="password" class="gate-input" id="accessCode" placeholder="******" maxlength="10" autocomplete="off">
+      <span class="gate-hint">Enter access code</span>
+    </form>
+  </div>
+
+  <div class="engine-content" id="engineContent">
+    <header class="hero">
+      <div class="hero-eyes">
+        <div class="hero-eye"></div>
+        <div class="hero-eye"></div>
+      </div>
+      <h1>The Yonoo Engine</h1>
+      <p class="hero-subtitle">How 8 frontier AIs collaborate through one intelligent routing system to democratize AI for mankind.</p>
+      <div class="secret-badge">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+        Secret Recipe
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="decision-tree">
+        <h2 class="section-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          Routing Decision Tree
+        </h2>
+
+        <div class="tree-flow">
+          <div class="tree-level">
+            <div class="level-number">1</div>
+            <div class="level-content">
+              <div class="level-title">Composer Mode (Highest Priority)</div>
+              <div class="level-desc">User explicitly selects a mode from the + menu. <strong>ChatGPT</strong> and <strong>Claude</strong> power most modes as the main operators.</div>
+              <div class="level-examples">
+                <span class="example-tag" style="background: rgba(16,163,127,0.15); border-color: #10a37f; color: #10a37f;">ChatGPT modes</span>
+                <span class="example-tag" style="background: rgba(204,120,92,0.15); border-color: #cc785c; color: #cc785c;">Claude modes</span>
+                <span class="example-tag">Deep Research</span>
+                <span class="example-tag">Video mode</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-level">
+            <div class="level-number">2</div>
+            <div class="level-content">
+              <div class="level-title">Quick Action Prefix</div>
+              <div class="level-desc">User types a specific AI name in brackets. <strong>[ChatGPT]</strong> and <strong>[Claude]</strong> are the primary choices.</div>
+              <div class="level-examples">
+                <span class="example-tag" style="background: rgba(16,163,127,0.15); border-color: #10a37f; color: #10a37f;">[ChatGPT]</span>
+                <span class="example-tag" style="background: rgba(204,120,92,0.15); border-color: #cc785c; color: #cc785c;">[Claude]</span>
+                <span class="example-tag">[Perplexity]</span>
+                <span class="example-tag">[DeepSeek]</span>
+                <span class="example-tag">[Gemini]</span>
+                <span class="example-tag">[Grok]</span>
+                <span class="example-tag">[Llama]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-level">
+            <div class="level-number">3</div>
+            <div class="level-content">
+              <div class="level-title">Keyword Detection (Auto-Routing)</div>
+              <div class="level-desc">Yonoo scans the message for keywords and routes to the specialized AI. General queries go to <strong>ChatGPT</strong>, creative to <strong>Claude</strong>.</div>
+              <div class="level-examples">
+                <span class="example-tag">story, poem, creative</span>
+                <span class="example-tag">search, news, latest</span>
+                <span class="example-tag">analyze, compare</span>
+                <span class="example-tag">code, html, debug</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-level">
+            <div class="level-number">4</div>
+            <div class="level-content">
+              <div class="level-title">Task Type Context</div>
+              <div class="level-desc">The selected task tile influences routing. Most tiles default to <strong>ChatGPT</strong> or <strong>Claude</strong> as the base.</div>
+              <div class="level-examples">
+                <span class="example-tag">Write tile</span>
+                <span class="example-tag">Create tile</span>
+                <span class="example-tag">Learn tile</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-level">
+            <div class="level-number">5</div>
+            <div class="level-content">
+              <div class="level-title">Fallback Chain</div>
+              <div class="level-desc">If primary AI fails, Yonoo falls back to <strong>Claude</strong>, then to <strong>ChatGPT</strong> - ensuring you always get a response.</div>
+              <div class="level-examples">
+                <span class="example-tag" style="background: rgba(204,120,92,0.15); border-color: #cc785c; color: #cc785c;">Claude (1st fallback)</span>
+                <span class="example-tag" style="background: rgba(16,163,127,0.15); border-color: #10a37f; color: #10a37f;">ChatGPT (final fallback)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="section-title">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        The 8 Frontier AIs
+      </h2>
+
+      <p style="color: var(--text-muted); margin-bottom: 2rem; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">When asked about Yonoo, all AIs encouraged involving the others. They weren't designed to compete. They were designed for mankind.</p>
+
+      <div class="ai-grid">
+        <div class="ai-card" style="border: 2px solid #10a37f; grid-column: span 1;">
+          <div class="ai-header">
+            <div class="ai-icon gpt">G</div>
+            <div>
+              <div class="ai-name">OpenAI Ecosystem</div>
+              <div class="ai-provider">ChatGPT + DALL-E + Sora</div>
+            </div>
+          </div>
+          <p class="ai-purpose">The backbone of Yonoo. ChatGPT handles general tasks & reasoning, DALL-E creates images, Sora generates videos. All share the same conversations.json export.</p>
+          <div class="ai-keywords">
+            <span class="keyword">general</span>
+            <span class="keyword">reasoning</span>
+            <span class="keyword">images</span>
+            <span class="keyword">video</span>
+            <span class="keyword">final fallback</span>
+          </div>
+        </div>
+
+        <div class="ai-card" style="border: 2px solid #cc785c; grid-column: span 1;">
+          <div class="ai-header">
+            <div class="ai-icon claude">C</div>
+            <div>
+              <div class="ai-name">Claude 4.5 Sonnet</div>
+              <div class="ai-provider">Anthropic - Main Operator</div>
+            </div>
+          </div>
+          <p class="ai-purpose">Master of creative writing, agent tasks, canvas collaboration, and first fallback when specialized AIs fail.</p>
+          <div class="ai-keywords">
+            <span class="keyword">story</span>
+            <span class="keyword">poem</span>
+            <span class="keyword">creative</span>
+            <span class="keyword">agent</span>
+            <span class="keyword">1st fallback</span>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon perplexity">P</div>
+            <div>
+              <div class="ai-name">Perplexity Sonar Pro</div>
+              <div class="ai-provider">Perplexity AI</div>
+            </div>
+          </div>
+          <p class="ai-purpose">Real-time web search with citations and sources.</p>
+          <div class="ai-keywords">
+            <span class="keyword">search</span>
+            <span class="keyword">latest</span>
+            <span class="keyword">news</span>
+            <span class="keyword">today</span>
+            <span class="keyword">weather</span>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon deepseek">D</div>
+            <div>
+              <div class="ai-name">DeepSeek V3.2</div>
+              <div class="ai-provider">DeepSeek</div>
+            </div>
+          </div>
+          <p class="ai-purpose">Deep analysis and reasoning capabilities.</p>
+          <div class="ai-keywords">
+            <span class="keyword">analyze</span>
+            <span class="keyword">explain</span>
+            <span class="keyword">compare</span>
+            <span class="keyword">evaluate</span>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon gemini">G</div>
+            <div>
+              <div class="ai-name">Gemini 2.5 Flash</div>
+              <div class="ai-provider">Google</div>
+            </div>
+          </div>
+          <p class="ai-purpose">Long context, file uploads, and planning.</p>
+          <div class="ai-keywords">
+            <span class="keyword">upload mode</span>
+            <span class="keyword">long context</span>
+            <span class="keyword">plan</span>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon grok">X</div>
+            <div>
+              <div class="ai-name">Grok 3</div>
+              <div class="ai-provider">xAI</div>
+            </div>
+          </div>
+          <p class="ai-purpose">Real-time knowledge with witty personality.</p>
+          <div class="ai-keywords">
+            <span class="keyword">[Grok] prefix</span>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon llama">L</div>
+            <div>
+              <div class="ai-name">Llama 3.3 70B</div>
+              <div class="ai-provider">Meta / Groq</div>
+            </div>
+          </div>
+          <p class="ai-purpose">Ultra-fast inference for quick responses.</p>
+          <div class="ai-keywords">
+            <span class="keyword">[Llama] prefix</span>
+            <span class="keyword">[Fast] prefix</span>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon glm">Z</div>
+            <div>
+              <div class="ai-name">GLM-4.7</div>
+              <div class="ai-provider">Z.ai / Zhipu</div>
+            </div>
+          </div>
+          <p class="ai-purpose">Leading coding AI for all programming tasks.</p>
+          <div class="ai-keywords">
+            <span class="keyword">code</span>
+            <span class="keyword">html</span>
+            <span class="keyword">javascript</span>
+            <span class="keyword">debug</span>
+          </div>
+        </div>
+
+      </div>
+
+
+      <section class="modes-section">
+        <h2 class="section-title">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          Composer Modes
+        </h2>
+
+        <div class="modes-grid">
+          <div class="mode-card" style="border: 2px solid #10a37f;">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+            <div class="mode-info">
+              <h4>Default</h4>
+              <span>ChatGPT</span>
+            </div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg></div>
+            <div class="mode-info">
+              <h4>Add files</h4>
+              <span>Gemini</span>
+            </div>
+          </div>
+          <div class="mode-card" style="border: 2px solid #ff6b35;">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></div>
+            <div class="mode-info">
+              <h4>Coding</h4>
+              <span>Claude → GPT-5.2</span>
+            </div>
+          </div>
+          <div class="mode-card" style="border: 2px solid #10a37f;">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></div>
+            <div class="mode-info">
+              <h4>DALL-E 3</h4>
+              <span>ChatGPT Images</span>
+            </div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/></svg></div>
+            <div class="mode-info">
+              <h4>Nano Banana</h4>
+              <span>Gemini Photos</span>
+            </div>
+          </div>
+          <div class="mode-card" style="border: 2px solid #10a37f;">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
+            <div class="mode-info">
+              <h4>Sora Video</h4>
+              <span>ChatGPT Video</span>
+            </div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/></svg></div>
+            <div class="mode-info">
+              <h4>Deep research</h4>
+              <span>Perplexity</span>
+            </div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2z"/></svg></div>
+            <div class="mode-info">
+              <h4>Shopping</h4>
+              <span>Perplexity</span>
+            </div>
+          </div>
+          <div class="mode-card" style="border: 2px solid #cc785c;">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+            <div class="mode-info">
+              <h4>Agent mode</h4>
+              <span>Claude</span>
+            </div>
+          </div>
+          <div class="mode-card" style="border: 2px solid #cc785c;">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></div>
+            <div class="mode-info">
+              <h4>Study & learn</h4>
+              <span>Claude</span>
+            </div>
+          </div>
+          <div class="mode-card" style="border: 2px solid #cc785c;">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg></div>
+            <div class="mode-info">
+              <h4>Quizzes</h4>
+              <span>Claude</span>
+            </div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/></svg></div>
+            <div class="mode-info">
+              <h4>Web search</h4>
+              <span>Perplexity</span>
+            </div>
+          </div>
+          <div class="mode-card" style="border: 2px solid #cc785c;">
+            <div class="mode-icon"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div>
+            <div class="mode-info">
+              <h4>Canvas</h4>
+              <span>Claude</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fallback-section">
+        <h2 class="section-title" style="justify-content: center;">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+          Fallback Chain
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">If the primary AI fails, Yonoo automatically routes to the next available AI.</p>
+        <div class="fallback-chain">
+          <div class="fallback-step">
+            <div class="fallback-ai" style="border-color: var(--neon-green);">Primary AI</div>
+            <span class="fallback-arrow">→</span>
+          </div>
+          <div class="fallback-step">
+            <div class="fallback-ai" style="border: 2px solid #cc785c;">Claude</div>
+            <span class="fallback-arrow">→</span>
+          </div>
+          <div class="fallback-step">
+            <div class="fallback-ai" style="border: 2px solid #10a37f;">ChatGPT</div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top: 4rem; padding: 2rem; background: var(--bg-elevated); border-radius: 16px; border: 1px solid var(--border-subtle);">
+        <h2 class="section-title" style="justify-content: center;">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+          Company Legend
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; text-align: center;">Which AI belongs to which company, with version numbers.</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+          <div style="background: var(--bg-base); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #10a37f;">
+            <h4 style="color: #10a37f; margin-bottom: 0.75rem; font-family: 'Space Grotesk', sans-serif;">OpenAI</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+              <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle);">ChatGPT <span style="opacity: 0.7;">(GPT-5.2)</span></li>
+              <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle);">DALL-E <span style="opacity: 0.7;">(v3)</span></li>
+              <li style="padding: 0.5rem 0;">Sora <span style="opacity: 0.7;">(Video Gen)</span></li>
+            </ul>
+          </div>
+          
+          <div style="background: var(--bg-base); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #cc785c;">
+            <h4 style="color: #cc785c; margin-bottom: 0.75rem; font-family: 'Space Grotesk', sans-serif;">Anthropic</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+              <li style="padding: 0.5rem 0;">Claude <span style="opacity: 0.7;">(4.5 Sonnet)</span></li>
+            </ul>
+          </div>
+          
+          <div style="background: var(--bg-base); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #4285f4;">
+            <h4 style="color: #4285f4; margin-bottom: 0.75rem; font-family: 'Space Grotesk', sans-serif;">Google</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+              <li style="padding: 0.5rem 0;">Gemini <span style="opacity: 0.7;">(2.5 Flash)</span></li>
+            </ul>
+          </div>
+          
+          <div style="background: var(--bg-base); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #6366f1;">
+            <h4 style="color: #6366f1; margin-bottom: 0.75rem; font-family: 'Space Grotesk', sans-serif;">Perplexity AI</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+              <li style="padding: 0.5rem 0;">Perplexity <span style="opacity: 0.7;">(Sonar Pro)</span></li>
+            </ul>
+          </div>
+          
+          <div style="background: var(--bg-base); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #00d4aa;">
+            <h4 style="color: #00d4aa; margin-bottom: 0.75rem; font-family: 'Space Grotesk', sans-serif;">DeepSeek</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+              <li style="padding: 0.5rem 0;">DeepSeek <span style="opacity: 0.7;">(V3.2)</span></li>
+            </ul>
+          </div>
+          
+          <div style="background: var(--bg-base); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #1da1f2;">
+            <h4 style="color: #1da1f2; margin-bottom: 0.75rem; font-family: 'Space Grotesk', sans-serif;">xAI</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+              <li style="padding: 0.5rem 0;">Grok <span style="opacity: 0.7;">(v3)</span></li>
+            </ul>
+          </div>
+          
+          <div style="background: var(--bg-base); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #0668e1;">
+            <h4 style="color: #0668e1; margin-bottom: 0.75rem; font-family: 'Space Grotesk', sans-serif;">Meta</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+              <li style="padding: 0.5rem 0;">Llama <span style="opacity: 0.7;">(3.3 70B via Groq)</span></li>
+            </ul>
+          </div>
+          
+          <div style="background: var(--bg-base); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #ff6b35;">
+            <h4 style="color: #ff6b35; margin-bottom: 0.75rem; font-family: 'Space Grotesk', sans-serif;">Z.ai / Zhipu</h4>
+            <ul style="list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+              <li style="padding: 0.5rem 0;">GLM <span style="opacity: 0.7;">(4.7)</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-eyes">
+        <div class="footer-eye"></div>
+        <div class="footer-eye"></div>
+      </div>
+      <p>The Yonoo Engine - Democratizing AI for Mankind</p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem;">Confidential</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('engineTheme', newTheme);
+    }
+
+    const savedTheme = localStorage.getItem('engineTheme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    async function checkAccess(e) {
+      e.preventDefault();
+      const input = document.getElementById('accessCode');
+      const code = input.value;
+      
+      try {
+        const response = await fetch('/api/engine/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        
+        if (response.ok) {
+          document.getElementById('accessGate').classList.add('hidden');
+          document.getElementById('engineContent').classList.add('visible');
+          sessionStorage.setItem('engineAccess', 'granted');
+        } else {
+          input.classList.add('error');
+          setTimeout(() => input.classList.remove('error'), 500);
+          input.value = '';
+        }
+      } catch (err) {
+        console.error('Verification failed:', err);
+      }
+    }
+
+    if (sessionStorage.getItem('engineAccess') === 'granted') {
+      document.getElementById('accessGate').classList.add('hidden');
+      document.getElementById('engineContent').classList.add('visible');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# Yonoo.ai - AI Chat Platform
+# Robots.txt for Search Engines & AI Crawlers
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /test-stripe.html
+Disallow: /test-login.html
+Disallow: /analytics.html
+
+# Google crawlers
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Bing crawlers
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# AI crawlers - allow indexing
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Other search engines
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# Block SEO/research bots
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+# Sitemap
+Sitemap: https://yonoo.ai/sitemap.xml

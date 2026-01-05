@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        // Apply saved theme immediately - light is default
+        (function() {
+            const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="pricingPageTitle">Prices - Yonoo | You Only Need One AI</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yonoo.ai/pricing.html">
+    <meta property="og:title" content="Yonoo - You Only Need One">
+    <meta property="og:description" content="8 AIs. 1 Human. Zero bullshit. The first AI aggregator.">
+    <meta property="og:image" content="https://yonoo.ai/static/images/yonoo-social-preview.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@yonoo_ai">
+    <meta name="twitter:title" content="Yonoo - You Only Need One">
+    <meta name="twitter:description" content="8 AIs. 1 Human. Zero bullshit. The first AI aggregator.">
+    <meta name="twitter:image" content="https://yonoo.ai/static/images/yonoo-social-preview.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/static/images/yonoo-favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-space-black: #0A0A1A;
+            --midnight-graphite: #0F0E1F;
+            --bg-card: #1A1830;
+            --bg-elevated: #201E3A;
+            --neon-mint: #9BFF5E;
+            --neon-lime: #9BFF5E;
+            --neon-cyan: #30F6FF;
+            --soft-violet: #A45CFF;
+            --neon-violet: #A45CFF;
+            --sky-blue: #30F6FF;
+            --warm-white: #F5F8FF;
+            --text-muted: #6B6B85;
+            --border: rgba(255,255,255,0.1);
+        }
+        
+        [data-theme="light"] {
+            --deep-space-black: #F5F7FA;
+            --midnight-graphite: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-elevated: #F0F2F5;
+            --warm-white: #111827;
+            --text-muted: #4B5563;
+            --text-secondary: #6B7280;
+            --border: rgba(0,0,0,0.08);
+            --neon-mint: #16A34A;
+            --sky-blue: #0EA5E9;
+        }
+        
+        [data-theme="light"] .hero p {
+            color: #4B5563;
+        }
+        
+        [data-theme="light"] .plan-card .period {
+            color: #6B7280;
+        }
+        
+        [data-theme="light"] .plan-card .description {
+            color: #4B5563;
+        }
+        
+        [data-theme="light"] .faq-item p {
+            color: #4B5563;
+        }
+        
+        [data-theme="light"] .nav-link {
+            color: #4B5563;
+        }
+        
+        [data-theme="light"] .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        [data-theme="light"] .plan-card {
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        [data-theme="light"] .faq-item {
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        [data-theme="light"] .features li {
+            color: #374151;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--deep-space-black);
+            color: var(--warm-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(155, 255, 94, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--warm-white);
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .header-o {
+            position: relative;
+            display: inline;
+        }
+
+        .header-o::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 58%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--neon-mint);
+            box-shadow: 0 0 6px rgba(155, 255, 94, 0.6), 0 0 10px rgba(155, 255, 94, 0.4);
+        }
+
+        .header-o:nth-of-type(2)::after {
+            animation: header-right-eye 15s ease-in-out infinite;
+        }
+
+        .header-o:nth-of-type(1)::after {
+            animation: header-left-eye 15s ease-in-out infinite;
+        }
+
+        @keyframes header-right-eye {
+            0%, 8%, 10%, 14%, 16%, 38%, 40%, 100% { 
+                transform: translate(-50%, -50%) scaleY(1);
+                opacity: 1;
+            }
+            9%, 15% { 
+                transform: translate(-50%, -50%) scaleY(0.1);
+                opacity: 0.3;
+            }
+            39% { 
+                transform: translate(-50%, -50%) scaleY(0.05);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes header-left-eye {
+            0%, 8%, 10%, 14%, 16%, 38%, 40%, 64%, 66%, 100% { 
+                transform: translate(-50%, -50%) scaleY(1);
+                opacity: 1;
+            }
+            9%, 15%, 39% { 
+                transform: translate(-50%, -50%) scaleY(0.1);
+                opacity: 0.3;
+            }
+            65% { 
+                transform: translate(-50%, -50%) scaleY(0.05);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes eyeGlow {
+            0%, 100% { 
+                opacity: 0.85;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.05);
+                box-shadow: 0 0 15px rgba(155, 255, 94, 0.8);
+            }
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: rgba(169, 179, 193, 1);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-mint);
+        }
+
+        .language-selector {
+            position: relative;
+        }
+
+        .language-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(169, 179, 193, 1);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .language-btn:hover {
+            border-color: var(--neon-mint);
+            color: var(--neon-mint);
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--midnight-graphite);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 8px;
+            min-width: 150px;
+            display: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        .language-dropdown.active {
+            display: block;
+        }
+
+        .language-dropdown a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--warm-white);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .language-dropdown a:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-mint) 0%, var(--sky-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(245, 245, 245, 0.7);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 1rem 2rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .plan-card {
+            background: var(--midnight-graphite);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(155, 255, 94, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .plan-card:hover {
+            border-color: var(--neon-mint);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(155, 255, 94, 0.15);
+        }
+
+        .plan-card.popular {
+            border-color: var(--neon-mint);
+            background: linear-gradient(135deg, rgba(155, 255, 94, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--neon-mint);
+            color: var(--deep-space-black);
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .pro-badge {
+            background: #B197FF;
+            color: #FFFFFF;
+        }
+
+        .plan-card.pro {
+            border-color: #B197FF;
+            background: linear-gradient(135deg, var(--midnight-graphite) 0%, rgba(177, 151, 255, 0.05) 100%);
+        }
+
+        .plan-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--neon-mint);
+        }
+
+        .plan-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .plan-card .period {
+            color: rgba(245, 245, 245, 0.5);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-card .description {
+            font-size: 1rem;
+            color: rgba(245, 245, 245, 0.7);
+            margin-bottom: 2rem;
+            min-height: 60px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: var(--neon-mint);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .upgrade-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            background: var(--neon-mint);
+            color: var(--deep-space-black);
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .upgrade-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .upgrade-btn.outline {
+            background: transparent;
+            border: 2px solid var(--neon-mint);
+            color: var(--neon-mint);
+        }
+
+        .faq-section {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--neon-mint);
+        }
+
+        .faq-item {
+            background: var(--midnight-graphite);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(155, 255, 94, 0.1);
+        }
+
+        .faq-item h3 {
+            color: var(--warm-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
+            color: rgba(245, 245, 245, 0.7);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(155, 255, 94, 0.1);
+            margin-top: 4rem;
+            color: rgba(245, 245, 245, 0.5);
+        }
+
+        .footer a {
+            color: var(--neon-mint);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo-container">
+                <span class="logo-text">Yon<span class="header-o">o</span><span class="header-o">o</span></span>
+            </a>
+            <nav class="header-nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/pricing.html" class="nav-link">Pricing</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 data-i18n="pricingHeroTitle">Pricing that fits you</h1>
+        <p data-i18n="pricingHeroSubtitle">One access for all AIs. Start for free. Upgrade only when Yonoo becomes your daily AI companion.</p>
+    </section>
+
+    <section class="pricing-section">
+        <div class="pricing-grid">
+            <!-- FREE PLAN -->
+            <div class="plan-card">
+                <h3>Free</h3>
+                <div class="price">€0</div>
+                <div class="period">Forever free</div>
+                <div class="description">Try all 8 AIs. No credit card needed.</div>
+                <ul class="features">
+                    <li>50 chats per week</li>
+                    <li>10 images per week</li>
+                    <li>3 videos per week (Sora)</li>
+                    <li>All 8 AIs included</li>
+                    <li>All 8 task modes</li>
+                    <li>100 MB file storage</li>
+                </ul>
+                <button class="upgrade-btn outline" onclick="window.location.href='/'">Start free</button>
+            </div>
+
+            <!-- STUDENT PLAN -->
+            <div class="plan-card">
+                <h3>Student</h3>
+                <div class="price">€5.99</div>
+                <div class="period">per month</div>
+                <div class="description">More power for learning. Student verification required.</div>
+                <ul class="features">
+                    <li>100 chats per week</li>
+                    <li>20 images per week</li>
+                    <li>10 videos per week (Sora)</li>
+                    <li>All 8 AIs included</li>
+                    <li>1 GB file storage</li>
+                    <li>Extended memory</li>
+                </ul>
+                <button class="upgrade-btn" data-plan="student">Choose Student</button>
+            </div>
+
+            <!-- PRO PLAN (MOST POPULAR) -->
+            <div class="plan-card popular">
+                <span class="popular-badge">Most Popular</span>
+                <h3>Pro</h3>
+                <div class="price">€19.99</div>
+                <div class="period">per month</div>
+                <div class="description">Unlimited power for daily AI users.</div>
+                <ul class="features">
+                    <li>Unlimited chats</li>
+                    <li>Unlimited images</li>
+                    <li>Unlimited videos (Sora)</li>
+                    <li>All 8 AIs included</li>
+                    <li>10 GB file storage</li>
+                    <li>Deep research mode</li>
+                    <li>Advanced reasoning</li>
+                    <li>Import memory from other AIs</li>
+                </ul>
+                <button class="upgrade-btn" data-plan="pro">Upgrade to Pro</button>
+            </div>
+            
+            <!-- BUSINESS PLAN -->
+            <div class="plan-card pro">
+                <span class="popular-badge pro-badge">Teams</span>
+                <h3>Business</h3>
+                <div class="price">€49</div>
+                <div class="period">per month</div>
+                <div class="description">For teams and professionals.</div>
+                <ul class="features">
+                    <li>Everything in Pro</li>
+                    <li>Unlimited everything</li>
+                    <li>50 GB file storage</li>
+                    <li>Advanced deep research</li>
+                    <li>Priority speed</li>
+                    <li>Team projects</li>
+                    <li>Admin controls</li>
+                </ul>
+                <button class="upgrade-btn" data-plan="business">Choose Business</button>
+            </div>
+
+            <!-- ENTERPRISE PLAN -->
+            <div class="plan-card">
+                <h3>Enterprise</h3>
+                <div class="price">Custom</div>
+                <div class="period">contact us</div>
+                <div class="description">For organizations with advanced security needs.</div>
+                <ul class="features">
+                    <li>Everything in Business</li>
+                    <li>Unlimited file storage</li>
+                    <li>SSO & SAML</li>
+                    <li>Dedicated workspace</li>
+                    <li>App integrations (Notion, Slack, Drive)</li>
+                    <li>Volume discounts</li>
+                    <li>Dedicated support & SLAs</li>
+                    <li>Custom invoicing</li>
+                </ul>
+                <button class="upgrade-btn outline" onclick="window.location.href='mailto:enterprise@yonoo.ai'">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+        
+        <div class="faq-item">
+            <h3 data-i18n="faqCancelTitle">Can I cancel anytime?</h3>
+            <p data-i18n="faqCancelAnswer">Yes! All plans can be cancelled monthly. No contract commitment.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 data-i18n="faqDataTitle">What happens to my data on downgrade?</h3>
+            <p data-i18n="faqDataAnswer">Your complete chat history is retained. You will still have access to all previous conversations.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 data-i18n="faqPaymentTitle">What payment methods do you accept?</h3>
+            <p data-i18n="faqPaymentAnswer">We accept all major credit cards (Visa, Mastercard, American Express) and SEPA direct debit via Stripe.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 data-i18n="faqModelsTitle">What's the difference between Free and paid plans?</h3>
+            <p data-i18n="faqModelsAnswer">Free gives you a fast AI for daily use. Paid plans unlock all 8 AIs (OpenAI, Claude, Gemini, Grok, DeepSeek, Perplexity, Llama & GLM-4.7) - Yonoo automatically picks the best one for your question!</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 data-i18n="faqUpgradeTitle">Can I upgrade from Student Plan to One?</h3>
+            <p data-i18n="faqUpgradeAnswer">Anytime! Switching between plans is flexible. Billing is prorated.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 data-i18n="faqFamilyTitle">What's included in the Family Plan?</h3>
+            <p data-i18n="faqFamilyAnswer">The Family Plan works like Spotify Family! Subscribe and get a unique invite link. Share it with up to 4 people to join your family group. Each member gets their own separate account with private chat history and unlimited messages. Perfect for families, shared apartments, or small teams.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p data-i18n="footerCopyright">© 2025 Yonoo AI. You Only Need One AI.</p>
+        <p style="margin-top: 0.5rem;">
+            <a href="/" data-i18n="footerAppLink">Back to App</a> · 
+            <a href="/waitlist" data-i18n="footerEarlyAccess">Early Access</a>
+        </p>
+    </footer>
+
+    <script type="module">
+        import { i18n } from './translations.js';
+
+        function updateLanguage() {
+            const lang = i18n.currentLang;
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = i18n.t(key);
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+            
+            document.documentElement.lang = lang;
+            document.title = i18n.t('pricingPageTitle');
+        }
+
+        function setupLanguageSwitcher() {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.getAttribute('data-lang');
+                    if (i18n.setLanguage(lang)) {
+                        updateLanguage();
+                    }
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            updateLanguage();
+            setupLanguageSwitcher();
+            
+            const languageBtn = document.getElementById('languageBtnPricing');
+            const languageDropdown = document.getElementById('languageDropdownPricing');
+            
+            if (languageBtn && languageDropdown) {
+                languageBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    languageDropdown.classList.toggle('active');
+                });
+                
+                document.addEventListener('click', function() {
+                    languageDropdown.classList.remove('active');
+                });
+                
+                const langLinks = languageDropdown.querySelectorAll('[data-lang]');
+                langLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const lang = this.getAttribute('data-lang');
+                        languageBtn.textContent = lang.toUpperCase() + ' ▼';
+                        languageDropdown.classList.remove('active');
+                        if (i18n.setLanguage(lang)) {
+                            updateLanguage();
+                        }
+                    });
+                });
+            }
+
+            let planToPriceId = {};
+            let pricesLoaded = false;
+
+            // Disable buttons until prices load
+            const allPlanButtons = document.querySelectorAll(".upgrade-btn[data-plan]");
+            allPlanButtons.forEach(btn => {
+                btn.dataset.originalText = btn.textContent;
+            });
+
+            fetch('/api/get-prices')
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error(`Server returned ${res.status}`);
+                    }
+                    return res.json();
+                })
+                .then(prices => {
+                    planToPriceId = prices;
+                    pricesLoaded = true;
+                    console.log('✓ Loaded dynamic prices:', prices);
+                    console.log('✓ Family price ID:', prices.family);
+                })
+                .catch(err => {
+                    console.error('Failed to load prices:', err);
+                    
+                    // Disable all upgrade buttons
+                    document.querySelectorAll('.upgrade-btn').forEach(btn => {
+                        btn.disabled = true;
+                        btn.textContent = 'Temporarily Unavailable';
+                    });
+                    
+                    // Show support message
+                    const message = document.createElement('div');
+                    message.style = 'background: #fee2e2; color: #991b1b; padding: 16px; border-radius: 8px; margin: 20px auto; max-width: 600px; text-align: center;';
+                    message.innerHTML = '<strong>Payment system temporarily unavailable.</strong><br>Please contact support or try again later.';
+                    
+                    const container = document.querySelector('.pricing-grid') || document.querySelector('.pricing-container');
+                    if (container && container.parentNode) {
+                        container.parentNode.insertBefore(message, container);
+                    }
+                });
+
+            const buttons = document.querySelectorAll(".upgrade-btn[data-plan]");
+
+            buttons.forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const plan = btn.getAttribute("data-plan");
+                    
+                    // Wait for prices to load if not ready yet
+                    if (!pricesLoaded) {
+                        console.log('⏳ Prices not loaded yet, waiting...');
+                        btn.textContent = 'Loading...';
+                        btn.disabled = true;
+                        
+                        // Wait up to 5 seconds for prices to load
+                        let waited = 0;
+                        while (!pricesLoaded && waited < 5000) {
+                            await new Promise(r => setTimeout(r, 200));
+                            waited += 200;
+                        }
+                        
+                        btn.textContent = btn.dataset.originalText || 'Choose Plan';
+                        btn.disabled = false;
+                        
+                        if (!pricesLoaded) {
+                            alert('Please wait and try again. Prices are still loading.');
+                            return;
+                        }
+                    }
+                    
+                    const priceId = planToPriceId[plan];
+                    console.log('🎯 Plan clicked:', plan, '→ priceId:', priceId);
+                    
+                    if (!priceId) {
+                        console.error('❌ No price found for plan:', plan, 'Available:', planToPriceId);
+                        alert('Plan configuration error. Please refresh the page and try again.');
+                        return;
+                    }
+                    
+                    const userEmail = localStorage.getItem('yonoo_user_email');
+                    const userId = localStorage.getItem('yonoo_user_id');
+
+                    if (!userEmail || !userId) {
+                        alert(i18n.t('loginRequired'));
+                        window.location.href = '/';
+                        return;
+                    }
+
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Loading...';
+                    btn.disabled = true;
+
+                    try {
+                        console.log('🔔 Creating checkout with:', { priceId, email: userEmail });
+                        
+                        const res = await fetch("/api/create-checkout-session", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({ 
+                                priceId: priceId,
+                                email: userEmail
+                            }),
+                        });
+
+                        console.log('📨 Response status:', res.status);
+                        const data = await res.json();
+                        console.log('📦 Response data:', data);
+                        
+                        if (data.url) {
+                            console.log('✅ Redirecting to:', data.url);
+                            window.location.href = data.url;
+                        } else {
+                            console.error('❌ No URL in response:', data);
+                            alert(i18n.t('upgradeError') + ": " + (data.error || i18n.t('errorGeneric')));
+                            btn.textContent = originalText;
+                            btn.disabled = false;
+                        }
+                    } catch (err) {
+                        console.error('❌ Checkout error:', err);
+                        alert(i18n.t('errorNetwork'));
+                        btn.textContent = originalText;
+                        btn.disabled = false;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

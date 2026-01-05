@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust & Safety - Yonoo AI</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <link rel="icon" type="image/svg+xml" href="/static/images/yonoo-favicon.svg">
+    <style>
+        :root {
+            --yonoo-black: #0A0A1A;
+            --yonoo-midnight: #0F0E1F;
+            --yonoo-card: #1A1830;
+            --yonoo-elevated: #201E3A;
+            --yonoo-mint: #9BFF5E;
+            --yonoo-lime: #9BFF5E;
+            --yonoo-cyan: #30F6FF;
+            --yonoo-violet: #A45CFF;
+            --yonoo-mist: #6B6B85;
+            --yonoo-dark-grey: #1A1830;
+            --pure-white: #F5F8FF;
+        }
+        
+        [data-theme="light"] {
+            --yonoo-black: #F5F7FA;
+            --yonoo-midnight: #E8ECF0;
+            --yonoo-card: #FFFFFF;
+            --yonoo-elevated: #F0F2F5;
+            --yonoo-mint: #16A34A;
+            --yonoo-lime: #16A34A;
+            --yonoo-cyan: #0EA5E9;
+            --yonoo-violet: #8B5CF6;
+            --yonoo-mist: #4B5563;
+            --yonoo-dark-grey: #E5E7EB;
+            --pure-white: #111827;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--yonoo-black);
+            color: var(--pure-white);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--yonoo-midnight);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--pure-white);
+            text-decoration: none;
+        }
+
+        .logo-text {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .header-o {
+            position: relative;
+            display: inline;
+        }
+
+        .header-o::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 58%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--yonoo-mint);
+            box-shadow: 0 0 6px rgba(155, 255, 94, 0.6), 0 0 10px rgba(155, 255, 94, 0.4);
+        }
+
+        .header-o:nth-of-type(2)::after {
+            animation: header-right-eye 15s ease-in-out infinite;
+        }
+
+        .header-o:nth-of-type(1)::after {
+            animation: header-left-eye 15s ease-in-out infinite;
+        }
+
+        @keyframes header-right-eye {
+            0%, 8%, 10%, 14%, 16%, 38%, 40%, 100% { 
+                transform: translate(-50%, -50%) scaleY(1);
+                opacity: 1;
+            }
+            9%, 15% { 
+                transform: translate(-50%, -50%) scaleY(0.1);
+                opacity: 0.3;
+            }
+            39% { 
+                transform: translate(-50%, -50%) scaleY(0.05);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes header-left-eye {
+            0%, 8%, 10%, 14%, 16%, 38%, 40%, 64%, 66%, 100% { 
+                transform: translate(-50%, -50%) scaleY(1);
+                opacity: 1;
+            }
+            9%, 15%, 39% { 
+                transform: translate(-50%, -50%) scaleY(0.1);
+                opacity: 0.3;
+            }
+            65% { 
+                transform: translate(-50%, -50%) scaleY(0.05);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--yonoo-mist);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--yonoo-mint);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--yonoo-mint) 0%, var(--yonoo-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: var(--yonoo-mist);
+            margin-bottom: 48px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--yonoo-mint);
+            margin-bottom: 16px;
+        }
+
+        .section-content {
+            color: var(--yonoo-mist);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            margin-bottom: 16px;
+        }
+
+        .section-content ul {
+            margin: 16px 0 16px 24px;
+        }
+
+        .section-content li {
+            margin-bottom: 12px;
+        }
+
+        .disclaimer-box {
+            background: rgba(139, 127, 244, 0.08);
+            border: 2px solid rgba(139, 127, 244, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .disclaimer-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--yonoo-violet);
+            margin-bottom: 12px;
+        }
+
+        .warning-box {
+            background: rgba(255, 107, 107, 0.08);
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .warning-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #FF6B6B;
+            margin-bottom: 12px;
+        }
+
+        .info-box {
+            background: rgba(155, 255, 94, 0.08);
+            border: 2px solid rgba(155, 255, 94, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .info-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--yonoo-mint);
+            margin-bottom: 12px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .model-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .model-name {
+            font-weight: 600;
+            color: var(--yonoo-mint);
+            margin-bottom: 4px;
+        }
+
+        .model-provider {
+            font-size: 14px;
+            color: var(--yonoo-mist);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .model-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" class="logo">
+            <span class="logo-text">Yon<span class="header-o">o</span><span class="header-o">o</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/app" class="nav-link">Chat</a>
+            <a href="/pricing" class="nav-link">Pricing</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="page-title">Trust & Safety</h1>
+        <p class="page-subtitle">Understanding the capabilities, limitations, and responsible use of Yonoo AI</p>
+
+        <div class="warning-box">
+            <div class="warning-title">⚠️ Important Disclaimer</div>
+            <div class="section-content">
+                <p><strong>Yonoo AI can make mistakes.</strong> All AI-generated responses should be verified before making important decisions. Yonoo is not liable for any errors, inaccuracies, or consequences resulting from the use of AI-generated content.</p>
+                <p><strong>Do not rely on Yonoo for:</strong></p>
+                <ul>
+                    <li>Medical, legal, or financial advice</li>
+                    <li>Emergency situations or crisis support</li>
+                    <li>High-stakes professional decisions</li>
+                    <li>Factual information without independent verification</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">How Yonoo Works</h2>
+            <div class="section-content">
+                <p>Yonoo uses intelligent routing to connect you with the best AI model for each query. We integrate eight frontier AI systems:</p>
+                <div class="model-grid">
+                    <div class="model-card">
+                        <div class="model-name">GPT-5.2</div>
+                        <div class="model-provider">OpenAI</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Claude 4.5 Sonnet</div>
+                        <div class="model-provider">Anthropic</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Gemini 2.5 Flash</div>
+                        <div class="model-provider">Google</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">DeepSeek V3.2</div>
+                        <div class="model-provider">DeepSeek AI</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Grok 3</div>
+                        <div class="model-provider">xAI</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Perplexity Sonar Pro</div>
+                        <div class="model-provider">Perplexity AI</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Llama 3.3</div>
+                        <div class="model-provider">Meta via Groq</div>
+                    </div>
+                </div>
+                <p>Each response shows which AI model answered your question with a "Powered by [Model Name]" badge, ensuring full transparency about which system provided your answer.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Understanding AI Limitations</h2>
+            <div class="section-content">
+                <p>All large language models, including those used by Yonoo, have inherent limitations:</p>
+                <ul>
+                    <li><strong>Hallucinations:</strong> AI can generate plausible-sounding but incorrect information</li>
+                    <li><strong>Training Cutoff:</strong> Knowledge is limited to training data and may not include recent events</li>
+                    <li><strong>Reasoning Errors:</strong> Complex logical reasoning can produce incorrect conclusions</li>
+                    <li><strong>Bias:</strong> AI may reflect biases present in training data</li>
+                    <li><strong>Context Misunderstanding:</strong> Subtle nuances may be missed or misinterpreted</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-title">📚 Verify Sources</div>
+            <div class="section-content">
+                <p>When Perplexity AI provides research-based answers, we display clickable sources. <strong>Always review original sources</strong> to verify claims, especially for important decisions.</p>
+                <p>For responses from other AI models, independently fact-check any critical information before taking action.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Prohibited Uses</h2>
+            <div class="section-content">
+                <p>Yonoo must not be used for:</p>
+                <ul>
+                    <li>Illegal activities or content</li>
+                    <li>Harming or deceiving individuals</li>
+                    <li>Generating spam or malicious content</li>
+                    <li>Creating deepfakes or misleading media</li>
+                    <li>Circumventing security or privacy measures</li>
+                    <li>Automated decision-making in high-stakes contexts without human oversight</li>
+                    <li>Providing medical, legal, or financial advice as a professional service</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Responsible AI Practices</h2>
+            <div class="section-content">
+                <p>Yonoo is committed to responsible AI development and deployment:</p>
+                <ul>
+                    <li><strong>Transparency:</strong> Each response shows which AI model answered</li>
+                    <li><strong>User Control:</strong> Thumbs up/down feedback helps improve routing decisions</li>
+                    <li><strong>Privacy:</strong> We don't sell your data or train AI models on your conversations</li>
+                    <li><strong>Safety:</strong> Multiple AI providers reduces single-point-of-failure risks</li>
+                    <li><strong>Continuous Improvement:</strong> We monitor performance and update routing logic</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="disclaimer-box">
+            <div class="disclaimer-title">Legal Disclaimer</div>
+            <div class="section-content">
+                <p><strong>NO WARRANTY:</strong> Yonoo AI is provided "as is" without warranties of any kind, either express or implied, including but not limited to warranties of accuracy, reliability, or fitness for a particular purpose.</p>
+                <p><strong>LIMITATION OF LIABILITY:</strong> Yonoo and its operators shall not be liable for any direct, indirect, incidental, special, or consequential damages arising from the use of AI-generated content, including but not limited to financial loss, business interruption, data loss, or personal injury.</p>
+                <p><strong>USER RESPONSIBILITY:</strong> By using Yonoo, you acknowledge that:</p>
+                <ul>
+                    <li>AI responses may contain errors or inaccuracies</li>
+                    <li>You are responsible for verifying information before acting on it</li>
+                    <li>Professional advice should be sought for specialized domains</li>
+                    <li>You will not hold Yonoo liable for any consequences of using AI-generated content</li>
+                </ul>
+                <p><strong>COMPLIANCE:</strong> Users must comply with all applicable laws and regulations when using Yonoo AI.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Citations & Academic Integrity</h2>
+            <div class="section-content">
+                <p>If you use Yonoo-generated content in academic or professional work:</p>
+                <ul>
+                    <li>Clearly cite AI assistance per your institution's policies</li>
+                    <li>Verify all facts and claims independently</li>
+                    <li>Do not submit AI-generated work as your own without disclosure</li>
+                    <li>Review and understand all content before using it</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Data Privacy & Security</h2>
+            <div class="section-content">
+                <p>Your conversations are sent to third-party AI providers (OpenAI, Anthropic, Google, etc.) for processing. While we don't store your conversations permanently:</p>
+                <ul>
+                    <li>Third-party AI providers may retain data per their privacy policies</li>
+                    <li>Do not share sensitive personal information (passwords, SSN, medical records)</li>
+                    <li>Conversations may be used by AI providers to improve their models</li>
+                    <li>Yonoo does not train AI models on your data</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Contact & Support</h2>
+            <div class="section-content">
+                <p>For questions about safety, trust, or responsible use of Yonoo AI:</p>
+                <ul>
+                    <li>Email: <a href="mailto:support@yonoo.ai" style="color: var(--yonoo-mint);">support@yonoo.ai</a></li>
+                    <li>Report misuse or safety concerns immediately</li>
+                    <li>Review our <a href="/pricing" style="color: var(--yonoo-mint);">pricing</a> for subscription details</li>
+                </ul>
+                <p style="margin-top: 32px; font-size: 14px; color: var(--yonoo-mist);">Last updated: November 24, 2025</p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" style="background:#050507;">
+<head>
+    <meta charset="UTF-8">
+    <style>html,body{background:#050507;color:#fff;}</style>
+    <script>
+        (function() {
+            var t = localStorage.getItem('yonoo-theme-v2') || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            if(t==='light'){document.documentElement.style.background='#fff';}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonoo – You Only Need One</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yonoo.ai/">
+    <meta property="og:title" content="Yonoo - You Only Need One">
+    <meta property="og:description" content="8 AIs. 1 Human. Zero bullshit. The first AI aggregator.">
+    <meta property="og:image" content="https://yonoo.ai/static/images/yonoo-social-preview.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@yonoo_ai">
+    <meta name="twitter:title" content="Yonoo - You Only Need One">
+    <meta name="twitter:description" content="8 AIs. 1 Human. Zero bullshit. The first AI aggregator.">
+    <meta name="twitter:image" content="https://yonoo.ai/static/images/yonoo-social-preview.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/yonoo-landing.css?v=27">
+    <style>
+        /* Theme Toggle - Light Green (same as Sign In) */
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid #22C55E;
+            color: #22C55E;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover {
+            background: rgba(34, 197, 94, 0.1);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.3);
+        }
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+        .theme-toggle:hover svg {
+            transform: rotate(15deg);
+        }
+        .theme-toggle .icon-light { display: none; }
+        .theme-toggle .icon-dark { display: block; }
+        [data-theme="light"] .theme-toggle .icon-light { display: block; }
+        [data-theme="light"] .theme-toggle .icon-dark { display: none; }
+        
+        /* Share Button */
+        .share-btn {
+            background: transparent;
+            border: 1px solid #22C55E;
+            color: #22C55E;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .share-btn:hover {
+            background: rgba(34, 197, 94, 0.1);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.3);
+        }
+        .share-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* QR Modal */
+        .qr-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.2s ease;
+        }
+        .qr-modal.active { display: flex; }
+        .qr-modal-content {
+            background: linear-gradient(135deg, #1A1830 0%, #0F0E1F 100%);
+            border: 1px solid rgba(155,255,94,0.3);
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            max-width: 360px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(155,255,94,0.1);
+        }
+        .qr-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: #A8A8C0;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 8px;
+            line-height: 1;
+        }
+        .qr-modal-close:hover { color: #fff; }
+        .qr-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #F5F8FF;
+            margin-bottom: 8px;
+        }
+        .qr-subtitle {
+            color: #A8A8C0;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .qr-code-container {
+            background: #fff;
+            padding: 16px;
+            border-radius: 16px;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+        .qr-code-container img {
+            width: 200px;
+            height: 200px;
+            display: block;
+        }
+        .qr-url {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 18px;
+            color: #9BFF5E;
+            margin-bottom: 20px;
+        }
+        .qr-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .qr-btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        .qr-btn-primary {
+            background: #9BFF5E;
+            border: none;
+            color: #0A0A1A;
+        }
+        .qr-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(155,255,94,0.4);
+        }
+        .qr-btn-secondary {
+            background: transparent;
+            border: 1px solid #30F6FF;
+            color: #30F6FF;
+        }
+        .qr-btn-secondary:hover {
+            background: rgba(48,246,255,0.1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Light theme variables */
+        [data-theme="light"] {
+            --bg-primary: #f5f5f7;
+            --bg-secondary: #ffffff;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --border-subtle: #d2d2d7;
+            --neon-lime: #16A34A;
+            --neon-mint: #16A34A;
+        }
+        [data-theme="light"] body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        [data-theme="light"] .header {
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        [data-theme="light"] .nav-link {
+            color: var(--text-secondary);
+        }
+        [data-theme="light"] .hero-section {
+            background: var(--bg-primary);
+        }
+        [data-theme="light"] .hero-subtitle,
+        [data-theme="light"] .payoff {
+            color: var(--text-primary);
+        }
+        [data-theme="light"] .ai-team-badge {
+            background: var(--bg-secondary);
+            border-color: var(--border-subtle);
+        }
+        [data-theme="light"] .badge-label,
+        [data-theme="light"] .badge-tagline {
+            color: var(--text-secondary);
+        }
+        [data-theme="light"] .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+        }
+        
+        /* Campus Wave Button - Student Ambassador */
+        .campus-wave-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            margin-top: 24px;
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 2px solid #16A34A;
+            border-radius: 50px;
+            color: #16A34A;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .campus-wave-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(22, 163, 74, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .campus-wave-btn:hover {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.25) 0%, rgba(16, 185, 129, 0.2) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.3);
+        }
+        .campus-icon {
+            font-size: 24px;
+            filter: drop-shadow(0 0 8px rgba(22, 163, 74, 0.5));
+        }
+        .campus-text {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .campus-counter {
+            background: #16A34A;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            animation: pulse-counter 2s infinite;
+        }
+        @keyframes pulse-counter {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* FOMO Toast Notification */
+        .fomo-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: linear-gradient(135deg, #1A1830 0%, #0F0E1F 100%);
+            border: 1px solid rgba(22, 163, 74, 0.4);
+            border-radius: 12px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(22, 163, 74, 0.2);
+            z-index: 9999;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .fomo-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .fomo-toast-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .fomo-toast-content {
+            color: #fff;
+        }
+        .fomo-toast-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #16A34A;
+        }
+        .fomo-toast-subtitle {
+            font-size: 12px;
+            color: #A8A8C0;
+            margin-top: 2px;
+        }
+        [data-theme="light"] .fomo-toast {
+            background: #fff;
+            border-color: rgba(22, 163, 74, 0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        [data-theme="light"] .fomo-toast-content {
+            color: #1d1d1f;
+        }
+        [data-theme="light"] .fomo-toast-subtitle {
+            color: #6e6e73;
+        }
+        [data-theme="light"] .campus-wave-btn {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+        }
+        
+        /* Mobile Hamburger Menu - Ultra Minimal Header */
+        @media (max-width: 600px) {
+            /* Hide all nav links, theme toggle, share button on mobile */
+            .nav-link,
+            .theme-toggle,
+            .share-btn,
+            .sign-in-btn {
+                display: none !important;
+            }
+            
+            /* Show hamburger toggle */
+            .mobile-hamburger {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background: transparent;
+                border: 1px solid rgba(255,255,255,0.2);
+                color: #fff;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 24px;
+            }
+            .mobile-hamburger:hover {
+                background: rgba(255,255,255,0.1);
+            }
+            [data-theme="light"] .mobile-hamburger {
+                border: 1px solid rgba(0,0,0,0.2);
+                color: #1A1A2E;
+            }
+            [data-theme="light"] .mobile-hamburger:hover {
+                background: rgba(0,0,0,0.05);
+            }
+            [data-theme="light"] .mobile-dropdown {
+                background: #FFFFFF;
+                border: 1px solid rgba(0,0,0,0.1);
+                box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            }
+            [data-theme="light"] .mobile-dropdown a,
+            [data-theme="light"] .mobile-dropdown button {
+                color: #1A1A2E;
+            }
+            [data-theme="light"] .mobile-dropdown a:hover,
+            [data-theme="light"] .mobile-dropdown button:hover {
+                background: rgba(22, 163, 74, 0.1);
+            }
+            [data-theme="light"] .mobile-dropdown-divider {
+                background: rgba(0,0,0,0.1);
+            }
+            
+            /* Mobile dropdown menu */
+            .mobile-dropdown {
+                display: block !important;
+                position: absolute;
+                top: 100%;
+                right: 16px;
+                background: var(--bg-secondary, #0A0D10);
+                border: 1px solid rgba(255,255,255,0.1);
+                border-radius: 12px;
+                padding: 8px 0;
+                min-width: 220px;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+                z-index: 1000;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.2s ease;
+            }
+            .mobile-dropdown.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            .mobile-dropdown a,
+            .mobile-dropdown button {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 14px 20px;
+                color: #fff;
+                text-decoration: none;
+                font-size: 15px;
+                background: none;
+                border: none;
+                width: 100%;
+                text-align: left;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+            .mobile-dropdown a:hover,
+            .mobile-dropdown button:hover {
+                background: rgba(155, 255, 94, 0.1);
+            }
+            .mobile-dropdown-divider {
+                height: 1px;
+                background: rgba(255,255,255,0.1);
+                margin: 8px 0;
+            }
+            
+            /* Header styling */
+            .header-container {
+                padding: 12px 16px;
+            }
+            .header-actions {
+                position: relative;
+            }
+            
+            /* Theme icon toggle in dropdown */
+            .theme-icon-sun { display: none; }
+            .theme-icon-moon { display: inline-block; }
+            [data-theme="dark"] .theme-icon-sun { display: inline-block; }
+            [data-theme="dark"] .theme-icon-moon { display: none; }
+            [data-theme="light"] .theme-icon-sun { display: none; }
+            [data-theme="light"] .theme-icon-moon { display: inline-block; }
+            
+            .mobile-dropdown svg {
+                flex-shrink: 0;
+            }
+        }
+        
+        /* Hide mobile elements on desktop */
+        @media (min-width: 601px) {
+            .mobile-hamburger,
+            .mobile-dropdown {
+                display: none !important;
+            }
+        }
+    </style>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/static/images/yonoo-favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/yonoo-icon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/app-icon.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/static/images/yonoo-icon-512x512.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#9BFF5E">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Yonoo">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="/" class="logo">
+                <span class="logo-text">Yon<span class="header-o">o</span><span class="header-o">o</span></span>
+            </a>
+            
+            <div class="header-actions">
+                <a href="/static/manifest.html" class="nav-link">Our Story</a>
+                <a href="/static/trust.html" class="nav-link">Trust & Safety</a>
+                <a href="/pricing.html" class="nav-link">Pricing</a>
+                <button class="share-btn" id="shareBtn" title="Share Yonoo" onclick="showQRModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="14" y="14" width="3" height="3"/>
+                        <rect x="18" y="14" width="3" height="3"/>
+                        <rect x="14" y="18" width="3" height="3"/>
+                        <rect x="18" y="18" width="3" height="3"/>
+                    </svg>
+                </button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                    <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <a href="/auth" class="sign-in-btn" id="headerSignIn">Sign In</a>
+                
+                <!-- Mobile Hamburger Menu -->
+                <button class="mobile-hamburger" id="mobileHamburger">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="mobile-dropdown" id="mobileDropdown">
+                    <a href="/static/manifest.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Our Story
+                    </a>
+                    <a href="/static/trust.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Trust & Safety
+                    </a>
+                    <a href="/pricing.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8 10h8M8 14h8"/></svg>
+                        Pricing
+                    </a>
+                    <div class="mobile-dropdown-divider"></div>
+                    <button id="mobileThemeBtn">
+                        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span class="theme-label">Dark Mode</span>
+                    </button>
+                    <div class="mobile-dropdown-divider"></div>
+                    <a href="/auth">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-landing">
+        <div id="heroSection" class="hero-section">
+            <div class="hero-content">
+                <div class="logo-hero">
+                    <span class="letter">Y</span>
+                    <span class="letter">o</span>
+                    <span class="letter">n</span>
+                    <span class="letter-dot">o</span>
+                    <span class="letter-dot">o</span>
+                </div>
+                
+                <h1 class="payoff">You Only Need One</h1>
+                
+                                
+                <div class="hero-cta">
+                    <div class="search-input-wrapper">
+                        <button class="home-plus-btn" id="homePlusBtn" type="button" title="More options">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                        <input type="text" class="hero-search-input" id="homeSearchInput" placeholder="Just ask, and Yonoo it..." onclick="window.location.href='/auth'">
+                        <button class="home-send-btn" id="homeSendBtn" type="button" title="Send">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                        <div class="home-quick-actions" id="homeQuickActionsMenu">
+                            <label class="composer-dropdown-item" style="cursor:pointer;position:relative;">
+                                <input type="file" id="homeFileInput" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                <span>Add files</span>
+                            </label>
+                            <button class="composer-dropdown-item" data-action="image">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                <span>Create image</span>
+                            </button>
+                            <button class="composer-dropdown-item" data-action="video">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                                <span>Create video (Sora)</span>
+                            </button>
+                            <div class="composer-dropdown-divider"></div>
+                            <button class="composer-dropdown-item" data-action="research">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+                                <span>Deep research</span>
+                            </button>
+                            <button class="composer-dropdown-item" data-action="shopping">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                                <span>Shopping</span>
+                            </button>
+                            <button class="composer-dropdown-item" data-action="study">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Study & learn</span>
+                            </button>
+                            <button class="composer-dropdown-item" data-action="web">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                <span>Web search</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="cta-note">50 chats/week • 10 images • 3 videos (Sora) • All 8 AIs • <span class="free-text-bold">For free</span></p>
+                </div>
+
+                <p class="ai-tagline">8 frontier AIs. Text, Images & Video. Zero switching. 1 smart router.</p>
+                <p class="pronunciation-hint" style="font-size:0.95rem;margin-top:12px;">Yonoo <span style="color:#22C55E;">/you-know/</span> —</p>
+            </div>
+        </div>
+
+        <div id="chatSection" class="chat-section" style="display: none;">
+            <div class="chat-task-strip" id="chatTaskStrip">
+                <button class="chat-task-tile active" data-task="default" title="General">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M28 16C28 22.6274 22.6274 28 16 28C13.4722 28 11.1388 27.1653 9.27778 25.7778L4 28L6.22222 22.7222C4.83472 20.8611 4 18.5278 4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>General</span>
+                </button>
+                <button class="chat-task-tile" data-task="write" title="Write">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M4 28H28M6 22.0001L20 8.00012L24 12.0001L10 26.0001H6V22.0001Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 11L21 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Write</span>
+                </button>
+                <button class="chat-task-tile" data-task="learn" title="Learn">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M6 4H18L26 12V28H6V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4V12H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17H22M10 21H22M10 25H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Learn</span>
+                </button>
+                <button class="chat-task-tile" data-task="ask" title="Ask">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 20L27 27" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Ask</span>
+                </button>
+                <button class="chat-task-tile" data-task="create" title="Create">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 4L18.472 13.528L28 16L18.472 18.472L16 28L13.528 18.472L4 16L13.528 13.528L16 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Create</span>
+                </button>
+                <button class="chat-task-tile" data-task="translate" title="Translate">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><path d="M4 16H28M16 4C12.5 8.5 12.5 23.5 16 28M16 4C19.5 8.5 19.5 23.5 16 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Translate</span>
+                </button>
+                <button class="chat-task-tile" data-task="plan" title="Plan">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M6 4H26V28H6V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 4V2M21 4V2M6 10H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Plan</span>
+                </button>
+                <button class="chat-task-tile" data-task="fix" title="Fix">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M24 9L14 19L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20L3 25M20 8L25 3M28 11L24 7L11 20L7 24L11 28L24 15L28 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Fix</span>
+                </button>
+                <button class="chat-task-tile" data-task="kids" title="Kids">
+                    <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/><circle cx="20" cy="14" r="1.5" fill="currentColor"/><path d="M11 20C11 20 12.5 23 16 23C19.5 23 21 20 21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Kids</span>
+                </button>
+            </div>
+            <div class="chat-container" id="chatContainer">
+            </div>
+            
+            <div class="chat-input-area">
+                <div class="composer-dropdown" id="quickActionsMenu">
+                    <label class="composer-dropdown-item" style="cursor:pointer;position:relative;">
+                        <input type="file" id="chatFileInput" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+                        </svg>
+                        <span>Upload files</span>
+                    </label>
+                    <button class="composer-dropdown-item" data-action="image" data-mode="image">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        <span>Create image</span>
+                    </button>
+                    <div class="composer-dropdown-divider"></div>
+                    <button class="composer-dropdown-item" data-action="research" data-mode="deep_research">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="M21 21l-4.35-4.35"/>
+                            <path d="M11 8v6M8 11h6"/>
+                        </svg>
+                        <span>Deep research</span>
+                    </button>
+                    <button class="composer-dropdown-item" data-action="shopping" data-mode="shopping">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span>Shopping research</span>
+                    </button>
+                    <button class="composer-dropdown-item" data-action="agent" data-mode="agent">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
+                            <path d="M12 2a7 7 0 0 1 7 7h-7V2z"/>
+                        </svg>
+                        <span>Agent mode</span>
+                    </button>
+                    <button class="composer-dropdown-item" data-action="study" data-mode="study">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                        <span>Study & learn</span>
+                    </button>
+                    <button class="composer-dropdown-item" data-action="web" data-mode="web_search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                        <span>Web search</span>
+                    </button>
+                    <button class="composer-dropdown-item" data-action="canvas" data-mode="canvas">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                            <path d="M2 2l7.586 7.586"/>
+                            <circle cx="11" cy="11" r="2"/>
+                        </svg>
+                        <span>Canvas</span>
+                    </button>
+                </div>
+                <div class="input-wrapper-chat">
+                    <button class="plus-btn" id="plusBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        class="chat-input" 
+                        placeholder="Ask, and Yonoo it..."
+                        autocomplete="off"
+                    >
+                    <button id="chatSendBtn" class="chat-send-btn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="chat-upgrade-bar" id="chatUpgradeBar">
+                    <span class="upgrade-text">Want unlimited? </span>
+                    <button id="voluntarySignupBtn" class="upgrade-link-btn">Sign up free</button>
+                    <span class="upgrade-divider">•</span>
+                    <a href="/pricing.html" class="upgrade-link">See plans</a>
+                </div>
+                <div class="message-count-indicator" id="messageCountIndicator"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="signupModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>You're loving Yonoo!</h2>
+            </div>
+            <p class="modal-description">20 chats down. Enter your email to unlock <strong>20 chats/day</strong>, forever free.</p>
+            <div class="modal-form">
+                <input 
+                    type="email" 
+                    id="modalEmail" 
+                    class="modal-email-input" 
+                    placeholder="your@email.com"
+                    autocomplete="email"
+                >
+                <button id="modalSignupBtn" class="modal-signup-btn">Unlock Free Forever</button>
+            </div>
+            <p class="modal-note">No credit card • All 8 AIs • Your chat history is saved</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <span class="footer-logo-text">Yon<span class="footer-o">o</span><span class="footer-o">o</span></span>
+            </div>
+            <p class="footer-tagline">Just Yonoo it.</p>
+            <p class="footer-ai-credit">
+                Built in collaboration with ChatGPT, Claude, Gemini, Grok, Perplexity, DeepSeek & Llama
+                <a href="/static/manifest.html" class="manifesto-link">Read the AI Team Manifesto</a>
+            </p>
+            <p class="footer-copyright">© 2025 Yonoo • You Only Need One • <a href="/privacy" style="color: #00D26A; text-decoration: none;">Privacy</a></p>
+        </div>
+    </footer>
+    
+    <div class="legal-footer">
+        <div class="legal-links">
+            <a href="#" class="legal-link" id="cookiePrefsLink">Cookie Preferences</a>
+            <span class="legal-separator">•</span>
+            <a href="/static/privacy.html" class="legal-link">Datenschutz</a>
+            <span class="legal-separator">•</span>
+            <a href="/static/impressum.html" class="legal-link">Impressum</a>
+            <span class="legal-separator">•</span>
+            <a href="/static/terms.html" class="legal-link">AGB</a>
+            <span class="legal-separator">•</span>
+            <a href="/static/trust.html" class="legal-link">Trust & Safety</a>
+        </div>
+    </div>
+    
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h4>We value your privacy</h4>
+                <p>We use cookies to improve your experience and analyze site usage. <a href="/static/privacy.html">Learn more</a></p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject" id="cookieReject">Reject non-essential</button>
+                <button class="cookie-btn customize" id="cookieCustomize">Customize</button>
+                <button class="cookie-btn accept" id="cookieAccept">Accept all</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cookie-modal" id="cookieModal">
+        <div class="cookie-modal-content">
+            <h3>Cookie Preferences</h3>
+            <div class="cookie-option">
+                <div class="cookie-toggle active disabled" data-type="essential"></div>
+                <div class="cookie-option-text">
+                    <h5>Essential Cookies</h5>
+                    <p>Required for the website to function. Cannot be disabled.</p>
+                </div>
+            </div>
+            <div class="cookie-option">
+                <div class="cookie-toggle" data-type="analytics" id="analyticsToggle"></div>
+                <div class="cookie-option-text">
+                    <h5>Analytics Cookies</h5>
+                    <p>Help us understand how visitors interact with our website.</p>
+                </div>
+            </div>
+            <div class="cookie-option">
+                <div class="cookie-toggle" data-type="marketing" id="marketingToggle"></div>
+                <div class="cookie-option-text">
+                    <h5>Marketing Cookies</h5>
+                    <p>Used to deliver personalized advertisements.</p>
+                </div>
+            </div>
+            <div class="cookie-modal-actions">
+                <button class="cookie-btn reject" id="modalReject">Reject all</button>
+                <button class="cookie-btn accept" id="modalSave">Save preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Share Modal -->
+    <div class="qr-modal" id="qrModal" onclick="if(event.target===this)closeQRModal()">
+        <div class="qr-modal-content">
+            <button class="qr-modal-close" onclick="closeQRModal()">&times;</button>
+            <h2 class="qr-title">Share Yonoo</h2>
+            <p class="qr-subtitle">Scan to visit yonoo.ai</p>
+            <div class="qr-code-container">
+                <img id="qrCodeImage" src="" alt="QR Code for yonoo.ai">
+            </div>
+            <div class="qr-url">yonoo.ai</div>
+            <div class="qr-actions">
+                <button class="qr-btn qr-btn-primary" onclick="copyLink()">Copy Link</button>
+                <button class="qr-btn qr-btn-secondary" onclick="shareNative()">Share</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showQRModal() {
+            const modal = document.getElementById('qrModal');
+            const img = document.getElementById('qrCodeImage');
+            // Generate QR code using Google Charts API (simple & reliable)
+            img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://yonoo.ai&bgcolor=ffffff&color=0A0A1A&format=png';
+            modal.classList.add('active');
+        }
+        
+        function closeQRModal() {
+            document.getElementById('qrModal').classList.remove('active');
+        }
+        
+        function copyLink() {
+            navigator.clipboard.writeText('https://yonoo.ai').then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = originalText, 2000);
+            });
+        }
+        
+        function shareNative() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Yonoo - You Only Need One',
+                    text: '8 AIs. 1 Human. Zero switching. Try Yonoo!',
+                    url: 'https://yonoo.ai'
+                });
+            } else {
+                copyLink();
+            }
+        }
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeQRModal();
+        });
+        
+        // Mobile hamburger menu
+        const mobileHamburger = document.getElementById('mobileHamburger');
+        const mobileDropdown = document.getElementById('mobileDropdown');
+        const mobileThemeBtn = document.getElementById('mobileThemeBtn');
+        
+        if (mobileHamburger && mobileDropdown) {
+            mobileHamburger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileDropdown.classList.toggle('open');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!mobileDropdown.contains(e.target) && !mobileHamburger.contains(e.target)) {
+                    mobileDropdown.classList.remove('open');
+                }
+            });
+            
+            // Update theme button label
+            function updateMobileThemeBtn() {
+                const theme = localStorage.getItem('yonoo-theme-v2') || 'light';
+                const label = mobileThemeBtn?.querySelector('.theme-label');
+                if (label) {
+                    label.textContent = theme === 'light' ? 'Dark Mode' : 'Light Mode';
+                }
+            }
+            updateMobileThemeBtn();
+            
+            // Mobile theme toggle
+            if (mobileThemeBtn) {
+                mobileThemeBtn.addEventListener('click', () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('yonoo-theme-v2', newTheme);
+                    updateMobileThemeBtn();
+                    mobileDropdown.classList.remove('open');
+                });
+            }
+        }
+    </script>
+
+    <script src="/static/js/landing.js?v=8"></script>
+</body>
+</html>

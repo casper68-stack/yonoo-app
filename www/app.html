@@ -1,0 +1,3867 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" style="background:#050507;">
+<head>
+    <meta charset="UTF-8">
+    <style>html,body{background:#050507;color:#fff;}</style>
+    <script>
+        // Apply saved theme immediately to prevent flash - dark is default
+        (function() {
+            const savedTheme = localStorage.getItem('yonoo-theme-v2') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            if(savedTheme==='light'){document.documentElement.style.background='#fff';document.body&&(document.body.style.background='#fff');}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonoo - You Only Need One AI</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yonoo.ai/app">
+    <meta property="og:title" content="Yonoo - You Only Need One">
+    <meta property="og:description" content="8 AIs. 1 Human. Zero bullshit. The first AI aggregator.">
+    <meta property="og:image" content="https://yonoo.ai/static/images/yonoo-social-preview.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@yonoo_ai">
+    <meta name="twitter:title" content="Yonoo - You Only Need One">
+    <meta name="twitter:description" content="8 AIs. 1 Human. Zero bullshit. The first AI aggregator.">
+    <meta name="twitter:image" content="https://yonoo.ai/static/images/yonoo-social-preview.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/yonoo-landing.css">
+    <link rel="icon" type="image/svg+xml" href="/static/images/yonoo-favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/yonoo-icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/yonoo-icon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/app-icon.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/static/images/yonoo-icon-512x512.png">
+    <style>
+        /* Theme Variables - Dark Mode (Default) */
+        :root {
+            --bg-primary: #050507;
+            --bg-secondary: #0A0D10;
+            --bg-tertiary: #1A1830;
+            --bg-message: #0A0D10;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A9B3C1;
+            --text-muted: #6B7280;
+            --border-subtle: rgba(255,255,255,0.08);
+            --border-message: rgba(255,255,255,0.04);
+            --neon-mint: #9BFF5E;
+            --neon-cyan: #30F6FF;
+            --shadow-glow: rgba(155, 255, 94, 0.3);
+        }
+        
+        /* Light Mode Theme */
+        [data-theme="light"] {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F7F7F8;
+            --bg-tertiary: #ECECF1;
+            --bg-message: #F7F7F8;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4B5563;
+            --text-muted: #9CA3AF;
+            --border-subtle: rgba(0,0,0,0.08);
+            --border-message: rgba(0,0,0,0.06);
+            --neon-mint: #16A34A;
+            --neon-lime: #16A34A;
+            --neon-cyan: #0EA5E9;
+            --shadow-glow: rgba(22, 163, 74, 0.25);
+        }
+        
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            min-height: 100dvh;
+            min-height: 100vh; /* Fallback for older browsers */
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        
+        /* iOS Safari viewport fix */
+        @supports (min-height: 100dvh) {
+            body {
+                min-height: 100dvh;
+                height: auto;
+            }
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: 100dvh;
+            height: 100vh; /* Fallback */
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-width: 280px;
+            flex-shrink: 0;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, background 0.3s ease;
+            height: 100%;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-280px);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .sidebar-logo:hover {
+            color: var(--neon-mint, #9BFF5E);
+        }
+
+        .logo-text {
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .header-o {
+            position: relative;
+            display: inline;
+        }
+        
+        .header-o::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 58%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--neon-mint, #9BFF5E);
+            box-shadow: 0 0 6px rgba(155, 255, 94, 0.6), 0 0 10px rgba(155, 255, 94, 0.4);
+        }
+        
+        .header-o:nth-of-type(2)::after {
+            animation: header-right-eye 15s ease-in-out infinite;
+        }
+        
+        .header-o:nth-of-type(1)::after {
+            animation: header-left-eye 15s ease-in-out infinite;
+        }
+        
+        @keyframes header-right-eye {
+            0%, 8%, 10%, 14%, 16%, 38%, 40%, 100% { 
+                transform: translate(-50%, -50%) scaleY(1);
+                opacity: 1;
+            }
+            9%, 15% { 
+                transform: translate(-50%, -50%) scaleY(0.1);
+                opacity: 0.3;
+            }
+            39% { 
+                transform: translate(-50%, -50%) scaleY(0.05);
+                opacity: 0.2;
+            }
+        }
+        
+        @keyframes header-left-eye {
+            0%, 8%, 10%, 14%, 16%, 38%, 40%, 64%, 66%, 100% { 
+                transform: translate(-50%, -50%) scaleY(1);
+                opacity: 1;
+            }
+            9%, 15%, 39% { 
+                transform: translate(-50%, -50%) scaleY(0.1);
+                opacity: 0.3;
+            }
+            65% { 
+                transform: translate(-50%, -50%) scaleY(0.05);
+                opacity: 0.2;
+            }
+        }
+
+        .new-chat-btn {
+            background: transparent;
+            color: var(--neon-cyan, #30F6FF);
+            border: 1px solid var(--neon-cyan, #30F6FF);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: calc(100% - 40px);
+            margin: 0 20px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .new-chat-btn:hover {
+            background: rgba(48, 246, 255, 0.1);
+            box-shadow: 0 0 12px rgba(48, 246, 255, 0.3);
+        }
+
+        .import-chats-btn {
+            background: transparent;
+            color: var(--neon-cyan, #30F6FF);
+            border: 1px solid var(--neon-cyan, #30F6FF);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: calc(100% - 40px);
+            margin: 0 20px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .import-chats-btn:hover {
+            background: rgba(48, 246, 255, 0.1);
+            box-shadow: 0 0 12px rgba(48, 246, 255, 0.3);
+        }
+
+        .import-chats-btn .material-icons {
+            font-size: 16px;
+        }
+
+        .my-files-btn {
+            background: transparent;
+            color: var(--neon-cyan, #30F6FF);
+            border: 1px solid var(--neon-cyan, #30F6FF);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: calc(100% - 40px);
+            margin: 0 20px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .my-files-btn:hover {
+            background: rgba(48, 246, 255, 0.1);
+            box-shadow: 0 0 12px rgba(48, 246, 255, 0.3);
+        }
+        .my-files-btn .material-icons { font-size: 16px; }
+        .files-badge {
+            position: absolute;
+            right: 12px;
+            background: var(--neon-cyan);
+            color: #0A0A1A;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .files-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        .files-modal.active { display: flex; }
+        .files-modal-content {
+            background: linear-gradient(135deg, #1A1830 0%, #0F0E1F 100%);
+            border: 1px solid rgba(155,255,94,0.3);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .files-modal-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .files-modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #F5F8FF;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .files-modal-title .material-icons { color: var(--neon-lime); }
+        .files-modal-close {
+            background: transparent;
+            border: none;
+            color: #A8A8C0;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .files-modal-close:hover { color: #fff; }
+        .storage-usage-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin: 0 24px 16px;
+            overflow: hidden;
+        }
+        .storage-usage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-lime) 0%, var(--neon-cyan) 100%);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        .storage-usage-text {
+            padding: 0 24px 16px;
+            font-size: 13px;
+            color: #A8A8C0;
+        }
+        .files-upload-area {
+            margin: 0 24px 16px;
+            border: 2px dashed rgba(155,255,94,0.3);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .files-upload-area:hover, .files-upload-area.dragover {
+            border-color: var(--neon-lime);
+            background: rgba(155,255,94,0.05);
+        }
+        .files-upload-area .material-icons {
+            font-size: 40px;
+            color: var(--neon-lime);
+            margin-bottom: 8px;
+        }
+        .files-upload-area p {
+            color: #A8A8C0;
+            margin: 0;
+        }
+        .files-upload-area .upload-hint {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        .files-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 24px 24px;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+        .file-item:hover {
+            background: rgba(155,255,94,0.05);
+            border-color: rgba(155,255,94,0.2);
+        }
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(155,255,94,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .file-icon .material-icons { color: var(--neon-lime); font-size: 20px; }
+        .file-info { flex: 1; min-width: 0; }
+        .file-name {
+            color: #F5F8FF;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .file-meta {
+            color: #A8A8C0;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        .file-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .file-action-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #A8A8C0;
+            padding: 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .file-action-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+        .file-action-btn.delete:hover {
+            border-color: #FF4D6D;
+            color: #FF4D6D;
+        }
+        .files-empty {
+            text-align: center;
+            padding: 40px;
+            color: #A8A8C0;
+        }
+        .files-empty .material-icons {
+            font-size: 48px;
+            opacity: 0.5;
+            margin-bottom: 12px;
+        }
+
+        .chat-search {
+            margin: 0 20px 12px;
+            padding: 10px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .chat-search:focus {
+            outline: none;
+            border-color: var(--neon-mint, #9BFF5E);
+        }
+
+        .chat-history-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: calc(100% - 40px);
+            margin: 8px 20px;
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .chat-history-toggle:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .chat-history-toggle .toggle-arrow {
+            margin-left: auto;
+            transition: transform 0.2s;
+        }
+        
+        .chat-history-toggle.expanded .toggle-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .chat-history-container {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 12px;
+        }
+        
+        .chat-list.expanded {
+            display: block;
+        }
+
+        .chat-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .chat-item:hover {
+            background: var(--border-subtle);
+        }
+
+        .chat-item.active {
+            background: rgba(155, 255, 94, 0.1);
+            border-left: 3px solid var(--neon-mint, #9BFF5E);
+        }
+
+        .chat-item-content {
+            flex: 1;
+        }
+
+        .chat-item-title {
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-item-preview {
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-item-delete {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .chat-item:hover .chat-item-delete {
+            opacity: 1;
+        }
+        
+        .imported-section {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        
+        .imported-header {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted, #A8A8C0);
+        }
+        
+        .imported-chat {
+            opacity: 0.9;
+        }
+        
+        .provider-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .provider-chatgpt {
+            background: rgba(16, 163, 127, 0.2);
+            color: #10A37F;
+        }
+        
+        .provider-claude {
+            background: rgba(204, 150, 90, 0.2);
+            color: #CC965A;
+        }
+        
+        .provider-gemini {
+            background: rgba(66, 133, 244, 0.2);
+            color: #4285F4;
+        }
+        
+        .import-banner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(155, 255, 94, 0.08);
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            border-radius: 8px;
+            margin: 12px 16px;
+            font-size: 13px;
+            color: var(--neon-lime, #9BFF5E);
+        }
+        
+        .import-banner .material-icons {
+            font-size: 16px;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .top-bar {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: background 0.3s ease;
+        }
+        
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--neon-mint, #9BFF5E);
+            color: var(--neon-mint, #9BFF5E);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(155, 255, 94, 0.1);
+            box-shadow: 0 0 12px rgba(155, 255, 94, 0.3);
+        }
+        
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .theme-toggle:hover svg {
+            transform: rotate(15deg);
+        }
+        
+        /* Hide icons based on theme */
+        .theme-toggle .icon-light { display: none; }
+        .theme-toggle .icon-dark { display: block; }
+        
+        [data-theme="light"] .theme-toggle .icon-light { display: block; }
+        [data-theme="light"] .theme-toggle .icon-dark { display: none; }
+        
+        /* QR Share Button */
+        .qr-share-btn {
+            background: transparent;
+            border: 1px solid var(--neon-cyan, #30F6FF);
+            color: var(--neon-cyan, #30F6FF);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .qr-share-btn:hover {
+            background: rgba(48, 246, 255, 0.1);
+            box-shadow: 0 0 12px rgba(48, 246, 255, 0.3);
+        }
+        
+        .qr-share-btn .material-icons {
+            font-size: 20px;
+        }
+        
+        /* QR Modal */
+        .qr-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qr-modal.active {
+            display: flex;
+        }
+        
+        .qr-modal-content {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            position: relative;
+            max-width: 320px;
+            width: 90%;
+        }
+        
+        .qr-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .qr-modal-close:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .qr-modal h3 {
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .qr-modal-qr {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        
+        .qr-modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .qr-modal-actions button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        
+        .qr-modal-actions button:hover {
+            background: rgba(155, 255, 94, 0.1);
+            border-color: var(--neon-mint);
+        }
+
+        .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.3s;
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--border-subtle);
+        }
+
+        .back-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.3s;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .back-btn:hover {
+            background: var(--border-subtle);
+        }
+
+        .task-tiles {
+            display: none !important;
+        }
+        
+        .input-task-tiles {
+            display: none !important;
+        }
+
+        .task-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .task-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(155, 255, 94, 0.1);
+            border-color: var(--neon-mint, #9BFF5E);
+        }
+
+        .task-btn.active {
+            background: linear-gradient(135deg, rgba(155, 255, 94, 0.15) 0%, rgba(116, 208, 255, 0.15) 100%);
+            border-color: var(--neon-mint, #9BFF5E);
+        }
+
+        .task-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pure-white, #FFFFFF);
+            transition: color 0.2s;
+            font-size: 16px;
+        }
+        
+        .task-btn:hover .task-icon {
+            color: var(--neon-mint, #9BFF5E);
+        }
+        
+        .task-btn.active .task-icon {
+            color: var(--neon-mint, #9BFF5E);
+        }
+
+        .task-name {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .powered-by {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: rgba(155, 255, 94, 0.08);
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            border-radius: 6px;
+            font-size: 11px;
+            color: var(--neon-mint, #9BFF5E);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .powered-by svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0.8;
+        }
+
+        .sources {
+            margin-top: 12px;
+            padding: 12px;
+            background: rgba(155, 255, 94, 0.05);
+            border: 1px solid rgba(155, 255, 94, 0.15);
+            border-radius: 8px;
+        }
+
+        .sources-title {
+            font-size: 11px;
+            color: var(--neon-mint, #9BFF5E);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .source-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 4px;
+            color: var(--mist-grey, #A9B3C1);
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .source-link:hover {
+            background: rgba(155, 255, 94, 0.08);
+            color: var(--neon-mint, #9BFF5E);
+        }
+
+        .source-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            background: rgba(155, 255, 94, 0.15);
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--neon-mint, #9BFF5E);
+        }
+
+        .source-text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .nav-links .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links .nav-link:hover {
+            color: var(--neon-mint);
+        }
+        
+        /* Header AI Models Strip - visible during active chat */
+        .header-ai-strip {
+            display: none;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 500px;
+        }
+        
+        body.has-chat .header-ai-strip {
+            display: flex;
+        }
+        
+        @media (max-width: 600px) {
+            .header-ai-strip {
+                display: none !important;
+            }
+        }
+        
+        .header-ai-chip {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+        
+        .header-ai-chip.gpt {
+            background: rgba(16, 163, 127, 0.2);
+            color: #10A37F;
+        }
+        
+        .header-ai-chip.claude {
+            background: rgba(204, 120, 50, 0.2);
+            color: #CC7832;
+        }
+        
+        .header-ai-chip.perplexity {
+            background: rgba(32, 180, 172, 0.2);
+            color: #20B4AC;
+        }
+        
+        .header-ai-chip.gemini {
+            background: rgba(66, 133, 244, 0.2);
+            color: #4285F4;
+        }
+        
+        .header-ai-chip.deepseek {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667EEA;
+        }
+        
+        .header-ai-chip.grok {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+        }
+        
+        .header-ai-chip.llama {
+            background: rgba(168, 85, 247, 0.2);
+            color: #A855F7;
+        }
+        
+        .header-ai-chip.glm {
+            background: rgba(255, 107, 53, 0.2);
+            color: #FF6B35;
+        }
+        
+        .header-ai-chip.dalle {
+            background: rgba(16, 163, 127, 0.2);
+            color: #10A37F;
+        }
+        
+        .header-ai-chip.sora {
+            background: rgba(16, 163, 127, 0.2);
+            color: #10A37F;
+        }
+        
+        /* User Controls */
+        .user-controls {
+            display: flex;
+            align-items: center;
+            margin-left: 16px;
+        }
+        
+        .login-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--neon-lime);
+            color: var(--dark-bg);
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(155, 255, 94, 0.4);
+        }
+        
+        .login-btn .material-icons {
+            font-size: 18px;
+        }
+        
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-avatar-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-lime));
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .user-avatar-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(48, 246, 255, 0.4);
+        }
+        
+        .user-initials {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark-bg);
+        }
+        
+        .user-dropdown-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .user-dropdown-backdrop.open {
+            display: block;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: #1A1830;
+            border: 1px solid rgba(155, 255, 94, 0.3);
+            border-radius: 12px;
+            min-width: 220px;
+            padding: 8px 0;
+            display: none;
+            z-index: 1001;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+        }
+        
+        .user-dropdown.open {
+            display: block;
+        }
+        
+        .user-dropdown-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: var(--text-white);
+        }
+        
+        .user-tier-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            background: rgba(155, 255, 94, 0.2);
+            color: var(--neon-lime);
+            border-radius: 10px;
+            width: fit-content;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border: none;
+            background: none;
+            width: 100%;
+            cursor: pointer;
+            text-align: left;
+        }
+        
+        .user-dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-white);
+        }
+        
+        .user-dropdown-item .material-icons {
+            font-size: 18px;
+        }
+        
+        .logout-item:hover {
+            color: #FF6B6B;
+        }
+        
+        .nav-links .nav-link:hover {
+            color: var(--neon-mint, #9BFF5E);
+        }
+
+        .chat-area {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 24px;
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .welcome-message h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--neon-mint, #9BFF5E) 0%, var(--sky-blue, #30F6FF) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .welcome-subtitle {
+            font-size: 16px;
+            color: var(--mist-grey, #A9B3C1);
+            margin-bottom: 24px;
+        }
+        
+        .ai-models-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        
+        @media (max-width: 900px) {
+            .ai-models-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .ai-models-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .ai-model-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .ai-model-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(155, 255, 94, 0.3);
+        }
+        
+        .ai-badge {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            width: fit-content;
+        }
+        
+        .ai-badge.gpt { background: rgba(16, 163, 127, 0.2); color: #10A37F; }
+        .ai-badge.claude { background: rgba(204, 119, 77, 0.2); color: #CC774D; }
+        .ai-badge.perplexity { background: rgba(32, 178, 170, 0.2); color: #20B2AA; }
+        .ai-badge.gemini { background: rgba(66, 133, 244, 0.2); color: #4285F4; }
+        .ai-badge.deepseek { background: rgba(99, 102, 241, 0.2); color: #6366F1; }
+        .ai-badge.grok { background: rgba(239, 68, 68, 0.2); color: #EF4444; }
+        .ai-badge.llama { background: rgba(168, 85, 247, 0.2); color: #A855F7; }
+        .ai-badge.glm { background: rgba(255, 107, 53, 0.2); color: #FF6B35; }
+        .ai-badge.dalle { background: rgba(16, 163, 127, 0.2); color: #10A37F; }
+        .ai-badge.sora { background: rgba(16, 163, 127, 0.2); color: #10A37F; }
+        
+        .ai-specialty {
+            font-size: 11px;
+            color: var(--mist-grey, #A9B3C1);
+            opacity: 0.8;
+        }
+        
+        .welcome-limits {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .limit-badge {
+            background: rgba(155, 255, 94, 0.1);
+            border: 1px solid rgba(155, 255, 94, 0.3);
+            color: var(--neon-mint, #9BFF5E);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .welcome-cta {
+            font-size: 14px;
+            color: var(--mist-grey, #A9B3C1);
+            opacity: 0.7;
+        }
+        
+        /* === MOBILE SIDEBAR OVERLAY === */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            pointer-events: none;
+        }
+        .sidebar-overlay.open {
+            display: block;
+            pointer-events: auto;
+        }
+        
+        /* Mobile sidebar toggle (hidden on desktop) */
+        .mobile-sidebar-toggle {
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            /* === MOBILE LAYOUT RESET === */
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+            }
+            
+            .app-container {
+                flex-direction: column;
+                overflow: hidden;
+            }
+            
+            /* === MOBILE SIDEBAR (ChatGPT style slide-out) === */
+            .sidebar {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                bottom: 0 !important;
+                width: 280px !important;
+                max-width: 85vw !important;
+                height: 100vh !important;
+                transform: translateX(-100%) !important;
+                z-index: 200 !important; /* Above overlay (99) */
+                transition: transform 0.3s ease !important;
+                background: var(--bg-secondary) !important;
+            }
+            .sidebar.open {
+                transform: translateX(0) !important;
+            }
+            
+            /* Overlay shows when sidebar is open - must cover EVERYTHING except sidebar */
+            .sidebar-overlay.open {
+                display: block !important;
+                background: rgba(0, 0, 0, 0.5) !important;
+                z-index: 99 !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+            }
+            
+            /* Disable body scroll when sidebar open */
+            body.sidebar-open {
+                overflow: hidden !important;
+            }
+            
+            /* Main content must be BELOW overlay when sidebar is open */
+            body.sidebar-open .main-content {
+                position: relative;
+                z-index: 1;
+            }
+            
+            /* === MOBILE HEADER === */
+            .top-bar {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                padding: 8px 12px !important;
+                gap: 8px !important;
+                position: sticky !important;
+                top: 0 !important;
+                width: 100% !important;
+                flex-wrap: nowrap !important;
+                z-index: 50 !important;
+                background: var(--bg-primary) !important;
+            }
+            
+            /* Hide desktop elements on mobile header */
+            .top-bar .back-btn,
+            .top-bar .sidebar-toggle,
+            .top-bar .task-tiles,
+            .top-bar .nav-links,
+            .top-bar .qr-share-btn,
+            .top-bar .header-ai-strip,
+            .top-bar .theme-toggle,
+            .top-bar .login-btn {
+                display: none !important;
+            }
+            
+            /* LEFT hamburger - opens sidebar */
+            .mobile-sidebar-toggle {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+                min-height: 44px;
+                background: transparent !important;
+                border: none !important;
+                color: var(--text-primary) !important;
+                cursor: pointer;
+                border-radius: 8px;
+                flex-shrink: 0;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent !important;
+                z-index: 10;
+                position: relative;
+                box-shadow: none !important;
+                outline: none !important;
+            }
+            .mobile-sidebar-toggle .material-icons {
+                font-size: 24px;
+                pointer-events: none;
+                color: inherit !important;
+            }
+            .mobile-sidebar-toggle:active, .mobile-sidebar-toggle:focus {
+                background: rgba(0,0,0,0.05) !important;
+            }
+            
+            /* Logo - after left hamburger */
+            .mobile-header-logo {
+                display: flex !important;
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 20px;
+                font-weight: 700;
+                color: var(--text-primary);
+                align-items: center;
+                flex: 1;
+                margin-left: 4px;
+            }
+            
+            /* User menu - push to RIGHT */
+            .top-bar .user-controls {
+                margin-left: auto !important;
+                flex-shrink: 0;
+            }
+            
+            /* RIGHT hamburger - opens settings dropdown */
+            .hamburger-toggle {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 44px;
+                height: 44px;
+                min-width: 44px;
+                min-height: 44px;
+                background: transparent;
+                border: none;
+                color: var(--text-primary);
+                cursor: pointer;
+                border-radius: 8px;
+                flex-shrink: 0;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+                z-index: 10;
+                position: relative;
+            }
+            .hamburger-toggle .material-icons {
+                font-size: 24px;
+                pointer-events: none;
+            }
+            
+            /* Settings dropdown (right side) */
+            .mobile-menu-dropdown {
+                display: block;
+                position: absolute;
+                top: 100%;
+                right: 12px;
+                left: auto;
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-subtle);
+                border-radius: 12px;
+                padding: 8px 0;
+                min-width: 200px;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+                z-index: 201;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.2s ease;
+            }
+            .mobile-menu-dropdown.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            .mobile-menu-dropdown a,
+            .mobile-menu-dropdown button {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 20px;
+                color: var(--text-primary);
+                text-decoration: none;
+                font-size: 14px;
+                background: none;
+                border: none;
+                width: 100%;
+                text-align: left;
+                cursor: pointer;
+            }
+            .mobile-menu-dropdown .material-icons {
+                font-size: 20px;
+                color: var(--neon-cyan);
+            }
+            .mobile-menu-divider {
+                height: 1px;
+                background: var(--border-subtle);
+                margin: 8px 0;
+            }
+            
+            /* === MOBILE CHAT AREA === */
+            .chat-messages {
+                padding: 12px !important;
+                overflow-x: hidden !important;
+                width: 100% !important;
+            }
+            
+            .message {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            
+            .message-wrapper {
+                max-width: 85% !important;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+            
+            .message.user .message-wrapper {
+                max-width: 85% !important;
+            }
+            
+            .message-content {
+                max-width: 100% !important;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+            
+            /* === WELCOME SCREEN MOBILE === */
+            .welcome-message {
+                padding: 40px 16px 16px;
+                min-height: 30vh;
+            }
+            .welcome-message h2 {
+                font-size: 22px;
+            }
+            .welcome-subtitle {
+                font-size: 13px;
+            }
+            .ai-models-grid,
+            .welcome-limits {
+                display: none;
+            }
+            
+            /* Show tagline on mobile */
+            .welcome-cta {
+                display: block !important;
+                font-size: 14px;
+                margin-top: 12px;
+            }
+            
+            /* === HIDE FOOTER ON MOBILE === */
+            .app-footer {
+                display: none !important;
+            }
+            
+            /* Hide QR share button on mobile */
+            .qr-share-btn {
+                display: none !important;
+            }
+            
+            /* Hide AI strip on mobile */
+            .header-ai-strip {
+                display: none !important;
+            }
+            
+            /* Mobile mode strip: horizontal scroll, show 5 + More */
+            .input-task-tiles {
+                padding: 8px 12px 16px;
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                gap: 8px;
+            }
+            .input-task-tiles::-webkit-scrollbar {
+                display: none;
+            }
+            /* Hide buttons 6-9 (translate, plan, fix, kids) */
+            .input-task-tiles .input-task-btn:nth-child(n+6):not(.more-modes-btn) {
+                display: none !important;
+            }
+            /* But always show More button */
+            .input-task-tiles .more-modes-btn {
+                display: flex !important;
+            }
+            .more-modes-btn {
+                display: flex !important;
+                flex-shrink: 0;
+                padding: 8px 16px;
+                border-radius: 20px;
+                border: 1px solid var(--border-subtle);
+                background: transparent;
+                color: var(--text-secondary);
+                font-size: 13px;
+                cursor: pointer;
+                align-items: center;
+                gap: 4px;
+            }
+            .more-modes-btn:hover {
+                background: rgba(255,255,255,0.05);
+            }
+            .more-modes-btn .material-icons {
+                font-size: 16px;
+            }
+            
+            /* Bottom sheet for all modes */
+            .modes-bottom-sheet {
+                display: none;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: var(--bg-secondary);
+                border-top-left-radius: 20px;
+                border-top-right-radius: 20px;
+                padding: 16px 16px 32px;
+                z-index: 1000;
+                transform: translateY(100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+            }
+            .modes-bottom-sheet.open {
+                display: block;
+                transform: translateY(0);
+            }
+            .modes-sheet-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+            .modes-sheet-title {
+                font-weight: 600;
+                font-size: 16px;
+            }
+            .modes-sheet-close {
+                background: none;
+                border: none;
+                color: var(--text-secondary);
+                cursor: pointer;
+                padding: 4px;
+            }
+            .modes-sheet-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+            .modes-sheet-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px 8px;
+                background: var(--bg-tertiary);
+                border-radius: 12px;
+                border: 1px solid var(--border-subtle);
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .modes-sheet-item:hover,
+            .modes-sheet-item.active {
+                border-color: var(--neon-mint);
+                background: rgba(155, 255, 94, 0.1);
+            }
+            .modes-sheet-item .material-icons {
+                font-size: 24px;
+                color: var(--neon-cyan);
+            }
+            .modes-sheet-item span:last-child {
+                font-size: 12px;
+                color: var(--text-primary);
+            }
+            .modes-sheet-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+            }
+            .modes-sheet-backdrop.open {
+                display: block;
+            }
+        }
+        
+        /* Hide mobile elements on desktop */
+        @media (min-width: 601px) {
+            .mobile-menu-dropdown,
+            .hamburger-toggle,
+            .mobile-header-logo,
+            .more-modes-btn,
+            .modes-bottom-sheet,
+            .modes-sheet-backdrop {
+                display: none !important;
+            }
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+            margin-left: auto;
+        }
+
+        .message.assistant {
+            justify-content: flex-start;
+        }
+
+        .message-wrapper {
+            max-width: 70%;
+        }
+
+        .message-content {
+            padding: 16px 20px;
+            border-radius: 16px;
+            line-height: 1.6;
+        }
+
+        .message.user .message-content {
+            background: var(--neon-mint, #9BFF5E);
+            color: var(--deep-space-black, #050507);
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant .message-content {
+            background: var(--bg-message);
+            border: none;
+            border-bottom-left-radius: 4px;
+            transition: background 0.3s ease;
+            font-size: 17px;
+            line-height: 1.75;
+            padding: 20px 24px;
+            border-left: 3px solid var(--neon-lime, #16A34A);
+        }
+
+        .message-content.loading {
+            display: flex;
+            gap: 8px;
+            padding: 20px;
+        }
+
+        .loading-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--neon-mint, #9BFF5E);
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dot:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .message-action-btn {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+
+        .message-action-btn:hover {
+            border-color: var(--neon-mint, #9BFF5E);
+            color: var(--pure-white, #FFFFFF);
+        }
+
+        .message-action-btn .material-icons {
+            font-size: 16px;
+        }
+
+        .message-action-btn.active {
+            border-color: var(--neon-mint, #9BFF5E);
+            color: var(--neon-mint, #9BFF5E);
+        }
+
+        .followup-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .followup-btn {
+            background: rgba(155, 255, 94, 0.08);
+            border: 1px solid rgba(155, 255, 94, 0.25);
+            color: var(--text-white, #F5F8FF);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            max-width: 100%;
+            text-align: left;
+        }
+
+        .followup-btn:hover {
+            background: rgba(155, 255, 94, 0.15);
+            border-color: var(--neon-lime, #9BFF5E);
+            color: var(--neon-lime, #9BFF5E);
+            transform: translateY(-1px);
+        }
+
+        /* Gemini-style input task tiles */
+        .input-task-tiles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-width: 700px;
+            margin: 16px auto 0;
+            padding: 0 16px;
+        }
+        
+        .input-task-tiles.hidden {
+            display: none;
+        }
+
+        .input-task-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            color: var(--text-muted, #A8A8C0);
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .input-task-btn:hover {
+            background: rgba(155, 255, 94, 0.1);
+            border-color: rgba(155, 255, 94, 0.4);
+            color: var(--neon-lime, #9BFF5E);
+            transform: translateY(-1px);
+        }
+
+        .input-task-btn.active {
+            background: rgba(155, 255, 94, 0.15);
+            border-color: var(--neon-lime, #9BFF5E);
+            color: var(--neon-lime, #9BFF5E);
+        }
+
+        .input-task-btn .material-icons {
+            font-size: 18px;
+        }
+        
+        /* Suggested task highlight (when text is copied) */
+        .task-btn.suggested-task,
+        .input-task-btn.suggested-task {
+            animation: suggestPulse 1.5s ease-in-out infinite;
+            border-color: var(--neon-cyan, #30F6FF);
+            box-shadow: 0 0 20px rgba(48, 246, 255, 0.4);
+        }
+        
+        @keyframes suggestPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(48, 246, 255, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(48, 246, 255, 0.6); }
+        }
+        
+        /* Ask AI Popup (appears on copy) */
+        .ask-ai-popup {
+            position: absolute;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #1A1830, #252340);
+            border: 1px solid rgba(155, 255, 94, 0.4);
+            border-radius: 24px;
+            color: var(--neon-lime, #9BFF5E);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(155, 255, 94, 0.2);
+            transition: all 0.2s;
+            animation: popupAppear 0.2s ease-out;
+        }
+        
+        .ask-ai-popup:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6), 0 0 30px rgba(155, 255, 94, 0.4);
+        }
+        
+        .ask-ai-popup .material-icons {
+            font-size: 18px;
+        }
+        
+        @keyframes popupAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Hide header tiles on welcome screen, show when chatting */
+        .top-bar .task-tiles {
+            display: none;
+        }
+        
+        body.has-chat .top-bar .task-tiles {
+            display: flex;
+        }
+        
+        body.has-chat .input-task-tiles {
+            display: none;
+        }
+
+        .input-area {
+            padding: 24px;
+            padding-bottom: max(24px, env(safe-area-inset-bottom, 24px));
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-secondary);
+            transition: background 0.3s ease;
+            flex-shrink: 0; /* Don't shrink the input area */
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 16px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            resize: none;
+            min-height: 50px;
+            max-height: 150px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--neon-mint, #9BFF5E);
+        }
+
+        .send-btn {
+            background: var(--neon-mint, #9BFF5E);
+            color: var(--deep-space-black, #050507);
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            opacity: 0.9;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* File Preview Styles */
+        .file-preview-area {
+            max-width: 900px;
+            margin: 0 auto 12px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        .file-preview-items {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .file-preview-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(155, 255, 94, 0.1);
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            border-radius: 8px;
+        }
+
+        .file-preview-item img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .file-preview-item .file-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(155, 255, 94, 0.2);
+            border-radius: 4px;
+            color: var(--neon-lime, #9BFF5E);
+        }
+
+        .file-preview-item .file-name {
+            color: var(--pure-white, #FFFFFF);
+            font-size: 13px;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-preview-item .remove-file {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ff4d4d;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           COMPOSER MODE STYLES
+           ======================================== */
+        
+        .composer-mode-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(155, 255, 94, 0.1);
+            border: 1px solid rgba(155, 255, 94, 0.3);
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin: 0 auto 12px;
+            max-width: 900px;
+            width: fit-content;
+        }
+
+        .composer-mode-badge .mode-icon {
+            color: var(--neon-lime, #9BFF5E);
+            font-size: 18px;
+        }
+
+        .composer-mode-badge .mode-label {
+            color: var(--neon-lime, #9BFF5E);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .composer-mode-badge .mode-clear-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .composer-mode-badge .mode-clear-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .composer-mode-badge .mode-clear-btn .material-icons {
+            font-size: 16px;
+        }
+
+        .composer-menu-container {
+            position: relative;
+        }
+
+        .composer-plus-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--mist-grey, #A9B3C1);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .composer-plus-btn:hover {
+            background: rgba(155, 255, 94, 0.15);
+            border-color: var(--neon-lime, #9BFF5E);
+            color: var(--neon-lime, #9BFF5E);
+        }
+
+        .composer-plus-btn.active {
+            background: rgba(155, 255, 94, 0.2);
+            border-color: var(--neon-lime, #9BFF5E);
+            color: var(--neon-lime, #9BFF5E);
+            transform: rotate(45deg);
+        }
+
+        .composer-menu {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            margin-bottom: 8px;
+            background: var(--midnight-graphite, #0A0D10);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 8px;
+            min-width: 280px;
+            max-height: 60vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            display: none;
+            z-index: 1000;
+        }
+
+        .composer-menu.show {
+            display: block;
+            animation: menuFadeIn 0.2s ease;
+        }
+
+        @keyframes menuFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .composer-menu-header {
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--mist-grey, #A9B3C1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 4px;
+        }
+
+        .composer-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s;
+        }
+
+        .composer-menu-item:hover {
+            background: rgba(155, 255, 94, 0.1);
+        }
+
+        .composer-menu-item .material-icons {
+            color: var(--neon-lime, #9BFF5E);
+            font-size: 22px;
+        }
+
+        .composer-menu-item .menu-item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .composer-menu-item .menu-item-title {
+            color: var(--pure-white, #FFFFFF);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .composer-menu-item .menu-item-desc {
+            color: var(--mist-grey, #A9B3C1);
+            font-size: 12px;
+        }
+
+        /* Attribution Badge on Messages */
+        .message-attribution {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .attribution-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: rgba(155, 255, 94, 0.08);
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .attribution-badge.model-badge {
+            color: var(--neon-lime, #9BFF5E);
+        }
+
+        .attribution-badge.mode-badge {
+            background: rgba(48, 246, 255, 0.08);
+            border-color: rgba(48, 246, 255, 0.2);
+            color: var(--neon-cyan, #30F6FF);
+        }
+
+        .attribution-reason {
+            font-size: 11px;
+            color: var(--mist-grey, #A9B3C1);
+            font-style: italic;
+        }
+
+        @media (max-width: 1024px) {
+            .task-tiles {
+                max-width: 100%;
+            }
+
+            .sidebar {
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                z-index: 100;
+            }
+
+            .sidebar.collapsed {
+                transform: translateX(-100%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .task-tiles {
+                gap: 6px;
+                max-width: 100%;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+            }
+            
+            .chat-messages {
+                padding: 12px !important;
+            }
+            
+            .message {
+                max-width: 100% !important;
+            }
+            
+            .message.user {
+                padding-right: 0 !important;
+                margin-right: 0 !important;
+            }
+            
+            .message-wrapper {
+                max-width: 80% !important;
+            }
+            
+            .message.user .message-wrapper {
+                max-width: 80% !important;
+            }
+
+            .task-btn {
+                padding: 6px 10px;
+                border-radius: 8px;
+            }
+
+            .task-icon {
+                font-size: 14px;
+            }
+
+            .task-name {
+                font-size: 11px;
+            }
+
+            .top-bar {
+                padding: 12px 16px;
+                flex-wrap: wrap;
+                transition: all 0.2s ease;
+            }
+
+            .sidebar-toggle {
+                order: -1;
+                transition: opacity 0.2s ease;
+            }
+
+            .back-btn {
+                display: flex;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .message-wrapper {
+                max-width: 85%;
+            }
+
+            .chat-area {
+                padding: 16px;
+                transition: opacity 0.2s ease;
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+
+            .input-area {
+                padding: 12px 16px;
+                transition: opacity 0.2s ease;
+            }
+
+            /* Smooth transitions for mobile views */
+            .sidebar {
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            /* Hide task tiles when in active chat on mobile */
+            body.mobile-chat-active .task-tiles {
+                opacity: 0;
+                transform: scale(0.95);
+                pointer-events: none;
+                position: absolute;
+            }
+
+            /* Show back button when in active chat */
+            body.mobile-chat-active .back-btn {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            /* Hide sidebar toggle when viewing chat */
+            body.mobile-chat-active .sidebar-toggle {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            /* NOTE: Removed forced sidebar close - allow sidebar to open via hamburger even in chat mode */
+
+            /* Ensure sidebar closes smoothly on homescreen */
+            body:not(.mobile-chat-active) .sidebar.collapsed {
+                transform: translateX(-100%);
+            }
+
+            /* Show task tiles on homescreen */
+            body:not(.mobile-chat-active) .task-tiles {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+                position: relative;
+            }
+
+            /* Hide back button on homescreen */
+            body:not(.mobile-chat-active) .back-btn {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            /* Show sidebar toggle on homescreen */
+            body:not(.mobile-chat-active) .sidebar-toggle {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+            /* Horizontal scrollable task tiles - like Instagram stories */
+            .input-task-tiles {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 0 8px;
+            }
+            .input-task-tiles .task-tiles {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: flex-start;
+                gap: 8px;
+                padding: 8px 0;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .input-task-tiles .task-tiles::-webkit-scrollbar {
+                display: none;
+            }
+            /* Show ALL 8 task tiles in scrollable row */
+            .input-task-tiles .task-btn {
+                display: flex !important;
+                flex-shrink: 0;
+            }
+
+            .task-tiles {
+                gap: 8px;
+            }
+
+            .task-btn {
+                padding: 8px 14px;
+                flex-shrink: 0;
+                white-space: nowrap;
+                border-radius: 20px;
+                font-size: 13px;
+            }
+
+            .task-icon {
+                display: none;
+            }
+
+            .task-name {
+                font-size: 12px;
+            }
+
+            .top-bar {
+                padding: 8px 12px;
+                position: relative;
+            }
+            
+            .input-area {
+                padding: 10px 12px;
+                padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+            }
+            
+            .input-wrapper {
+                gap: 8px;
+            }
+            
+            .chat-input {
+                padding: 10px 14px;
+                font-size: 15px;
+            }
+            
+            .send-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+            
+            /* Hide login button on mobile - it's in hamburger */
+            .login-btn {
+                display: none;
+            }
+            
+            /* Position user avatar on mobile */
+            .user-menu {
+                margin-right: 8px;
+            }
+            
+            /* Ensure images and videos fit on mobile */
+            .message-content img,
+            .message-content video {
+                max-width: 100%;
+                height: auto;
+                border-radius: 12px;
+            }
+            
+            /* Ensure generated images/videos fit screen */
+            .generated-image,
+            .generated-video {
+                max-width: 100%;
+                width: 100%;
+                height: auto;
+            }
+        }
+        
+        /* Extra small screens (iPhone SE, etc) */
+        @media (max-width: 375px) {
+            .task-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            
+            .task-name {
+                font-size: 11px;
+            }
+            
+            .chat-input {
+                font-size: 14px;
+            }
+            
+            .message-content {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/" style="text-decoration: none; color: inherit;">
+                    <div class="sidebar-logo">
+                        <span class="logo-text">Yon<span class="header-o">o</span><span class="header-o">o</span></span>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="new-chat-btn" id="newChatBtn">
+                <span class="material-icons" style="vertical-align: middle; margin-right: 4px; font-size: 18px;">add</span>
+                New Chat
+            </button>
+            
+            <button class="import-chats-btn" id="importChatsBtn">
+                <span class="material-icons">cloud_download</span>
+                Import from OpenAI, Claude, Gemini
+            </button>
+            
+            <button class="my-files-btn" id="myFilesBtn">
+                <span class="material-icons">folder</span>
+                My Files
+                <span class="files-badge" id="filesBadge" style="display: none;">0</span>
+            </button>
+            
+            <button class="chat-history-toggle" id="chatHistoryToggle">
+                <span class="material-icons">history</span>
+                Chat History
+                <span class="material-icons toggle-arrow">expand_more</span>
+            </button>
+            
+            <div class="chat-history-container" id="chatHistoryContainer" style="display: none;">
+                <input 
+                    type="text" 
+                    class="chat-search" 
+                    id="chatSearch" 
+                    placeholder="Search chats..."
+                >
+                
+                <div class="chat-list expanded" id="chatList"></div>
+            </div>
+        </aside>
+        
+        <!-- Mobile sidebar overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <!-- LEFT: Mobile sidebar toggle (ChatGPT style) -->
+                <button class="mobile-sidebar-toggle" id="mobileSidebarToggle">
+                    <span class="material-icons">menu</span>
+                </button>
+                
+                <button class="back-btn" id="backBtn">
+                    <span class="material-icons">arrow_back</span>
+                    <span style="font-size: 14px;">Tasks</span>
+                </button>
+                
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span class="material-icons">menu</span>
+                </button>
+                
+                <!-- Mobile logo (shows on mobile only) -->
+                <a href="/" class="mobile-header-logo" style="text-decoration: none; color: inherit;">
+                    <span class="logo-text">Yon<span class="header-o">o</span><span class="header-o">o</span></span>
+                </a>
+
+                <div class="task-tiles">
+                    <button class="task-btn active" data-task="default">
+                        <div class="task-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M28 16C28 22.6274 22.6274 28 16 28C13.4722 28 11.1388 27.1653 9.27778 25.7778L4 28L6.22222 22.7222C4.83472 20.8611 4 18.5278 4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="task-name">General</div>
+                    </button>
+                    <button class="task-btn" data-task="write">
+                        <div class="task-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 28H28M6 22.0001L20 8.00012L24 12.0001L10 26.0001H6V22.0001Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M17 11L21 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="task-name">Write</div>
+                    </button>
+                    <button class="task-btn" data-task="learn">
+                        <div class="task-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 4H18L26 12V28H6V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M18 4V12H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 17H22M10 21H22M10 25H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="task-name">Learn</div>
+                    </button>
+                    <button class="task-btn" data-task="create">
+                        <div class="task-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 4L18.472 13.528L28 16L18.472 18.472L16 28L13.528 18.472L4 16L13.528 13.528L16 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M24 6L25.236 9.764L29 11L25.236 12.236L24 16L22.764 12.236L19 11L22.764 9.764L24 6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="task-name">Create</div>
+                    </button>
+                    <button class="task-btn" data-task="translate">
+                        <div class="task-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/>
+                                <path d="M4 16H28M16 4C12.5 8.5 12.5 23.5 16 28M16 4C19.5 8.5 19.5 23.5 16 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="task-name">Translate</div>
+                    </button>
+                    <button class="task-btn" data-task="plan">
+                        <div class="task-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 4H26V28H6V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11 4V2M21 4V2M6 10H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 15H14M10 20H14M18 15H22M18 20H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="task-name">Plan</div>
+                    </button>
+                    <button class="task-btn" data-task="fix">
+                        <div class="task-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 9L14 19L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 20L3 25M20 8L25 3M28 11L24 7L11 20L7 24L11 28L24 15L28 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="task-name">Fix</div>
+                    </button>
+                    <button class="task-btn" data-task="kids">
+                        <div class="task-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="14" r="1.5" fill="currentColor"/>
+                                <circle cx="20" cy="14" r="1.5" fill="currentColor"/>
+                                <path d="M11 20C11 20 12.5 23 16 23C19.5 23 21 20 21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="task-name">Kids</div>
+                    </button>
+                </div>
+
+                <div class="nav-links">
+                    <a href="/static/manifest.html" class="nav-link">Our Story</a>
+                    <a href="/static/trust.html" class="nav-link">Trust & Safety</a>
+                    <a href="/pricing.html" class="nav-link">Pricing</a>
+                </div>
+                
+                <!-- QR Share Button -->
+                <button class="qr-share-btn" id="shareQrBtn" title="Share Yonoo">
+                    <span class="material-icons">qr_code_2</span>
+                </button>
+                
+                
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                    <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                
+                <!-- User Controls -->
+                <div class="user-controls" id="userControls">
+                    <!-- Anonymous: Show Login button -->
+                    <a href="/auth" class="login-btn" id="loginBtn">
+                        <span class="material-icons">login</span>
+                        Sign In
+                    </a>
+                    <!-- Logged in: Show user menu -->
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="user-avatar-btn" id="userAvatarBtn">
+                            <span class="user-initials" id="userInitials">U</span>
+                        </button>
+                        <div class="user-dropdown-backdrop" id="userDropdownBackdrop"></div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="user-dropdown-header">
+                                <span class="user-name" id="userNameDisplay">User</span>
+                                <span class="user-tier-badge" id="userTierBadge">Free</span>
+                            </div>
+                            <a href="/settings" class="user-dropdown-item">
+                                <span class="material-icons">settings</span>
+                                Settings
+                            </a>
+                            <button class="user-dropdown-item logout-item" id="logoutBtn">
+                                <span class="material-icons">logout</span>
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile Hamburger Menu -->
+                <button class="hamburger-toggle" id="hamburgerToggle">
+                    <span class="material-icons">menu</span>
+                </button>
+                <div class="mobile-menu-dropdown" id="mobileMenuDropdown">
+                    <a href="/static/manifest.html">
+                        <span class="material-icons">auto_stories</span>
+                        Our Story
+                    </a>
+                    <a href="/static/trust.html">
+                        <span class="material-icons">verified_user</span>
+                        Trust & Safety
+                    </a>
+                    <a href="/pricing.html">
+                        <span class="material-icons">payments</span>
+                        Pricing
+                    </a>
+                    <div class="mobile-menu-divider"></div>
+                    <button id="mobileThemeToggle">
+                        <span class="material-icons" id="mobileThemeIcon">light_mode</span>
+                        <span id="mobileThemeText">Light Mode</span>
+                    </button>
+                    <div class="mobile-menu-divider"></div>
+                    <a href="/auth" id="mobileSignIn">
+                        <span class="material-icons">login</span>
+                        Sign In
+                    </a>
+                    <a href="/settings" id="mobileSettings" style="display: none;">
+                        <span class="material-icons">settings</span>
+                        Settings
+                    </a>
+                </div>
+            </div>
+
+            <div class="chat-area" id="chatContainer">
+                <div class="welcome-message">
+                    <h2>Welcome to Yonoo <span style="display: inline-flex; gap: 5px; vertical-align: middle;"><span style="width: 12px; height: 12px; background: var(--neon-lime); border-radius: 50%; box-shadow: 0 0 10px var(--neon-lime);"></span><span style="width: 12px; height: 12px; background: var(--neon-lime); border-radius: 50%; box-shadow: 0 0 10px var(--neon-lime);"></span></span></h2>
+                    <p class="welcome-subtitle">8 frontier AIs. Text, Images & Video. Zero switching.</p>
+                    <p class="welcome-pronunciation" style="font-size:0.9rem;color:var(--text-muted);margin-top:4px;">Yonoo = "you know" 🗣️</p>
+                    
+                    <div class="ai-models-grid">
+                        <div class="ai-model-card">
+                            <span class="ai-badge gpt">OpenAI</span>
+                            <span class="ai-specialty">ChatGPT + DALL-E + Sora</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge claude">Claude 4.5</span>
+                            <span class="ai-specialty">Writing & analysis</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge perplexity">Perplexity</span>
+                            <span class="ai-specialty">Research with sources</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge gemini">Gemini 2.5</span>
+                            <span class="ai-specialty">Multimodal & files</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge deepseek">DeepSeek V3</span>
+                            <span class="ai-specialty">Technical reasoning</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge grok">Grok 3</span>
+                            <span class="ai-specialty">Real-time knowledge</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge llama">Llama 3.3</span>
+                            <span class="ai-specialty">Fast & open-source</span>
+                        </div>
+                        <div class="ai-model-card">
+                            <span class="ai-badge glm">GLM-4.7</span>
+                            <span class="ai-specialty">Coding & programming</span>
+                        </div>
+                    </div>
+                    
+                    <div class="welcome-limits" id="welcomeLimits">
+                        <span class="limit-badge" id="chatLimitBadge">50 chats/week</span>
+                        <span class="limit-badge" id="imageLimitBadge">10 images/week</span>
+                        <span class="limit-badge">All 8 AIs included</span>
+                    </div>
+                    
+                    <p class="welcome-cta">Just Ask, and Yonoo it.</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <!-- Mode Badge (shown when mode is active) -->
+                <div class="composer-mode-badge" id="composerModeBadge" style="display: none;">
+                    <span class="mode-icon" id="modeBadgeIcon"></span>
+                    <span class="mode-label" id="modeBadgeLabel">Default</span>
+                    <button class="mode-clear-btn" id="modeClearBtn" title="Clear mode">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                
+                <div class="input-wrapper">
+                    <!-- Plus Menu Button -->
+                    <div class="composer-menu-container">
+                        <button class="composer-plus-btn" id="composerPlusBtn" title="Composer modes">
+                            <span class="material-icons">add</span>
+                        </button>
+                        
+                        <!-- Composer Menu Dropdown -->
+                        <div class="composer-menu" id="composerMenu">
+                            <div class="composer-menu-header">Composer Mode</div>
+                            <label class="composer-menu-item" id="uploadLabel" style="cursor:pointer;position:relative;">
+                                <input type="file" id="fileInput" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" accept="image/*,.pdf,.doc,.docx,.txt,.md,.json" multiple>
+                                <span class="material-icons">attach_file</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Add files</span>
+                                    <span class="menu-item-desc">Photos, PDFs, documents</span>
+                                </div>
+                            </label>
+                            <button class="composer-menu-item" data-mode="coding">
+                                <span class="material-icons">code</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Coding</span>
+                                    <span class="menu-item-desc">Programming help (Claude → GPT-5.2)</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="dalle">
+                                <span class="material-icons">palette</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">DALL-E</span>
+                                    <span class="menu-item-desc">Artistic & creative images (OpenAI)</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="nanobanana">
+                                <span class="material-icons">auto_awesome</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Nano Banana</span>
+                                    <span class="menu-item-desc">Photorealistic & face consistency (Google)</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="video">
+                                <span class="material-icons">videocam</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Create video</span>
+                                    <span class="menu-item-desc">Generate videos with Sora</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="deep_research">
+                                <span class="material-icons">science</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Deep research</span>
+                                    <span class="menu-item-desc">In-depth analysis with sources</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="shopping">
+                                <span class="material-icons">shopping_cart</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Shopping research</span>
+                                    <span class="menu-item-desc">Find and compare products</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="agent">
+                                <span class="material-icons">smart_toy</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Agent mode</span>
+                                    <span class="menu-item-desc">Multi-step task planning</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="study">
+                                <span class="material-icons">school</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Study and learn</span>
+                                    <span class="menu-item-desc">Educational explanations</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="quiz">
+                                <span class="material-icons">quiz</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Quizzes</span>
+                                    <span class="menu-item-desc">Test your knowledge interactively</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="web_search">
+                                <span class="material-icons">travel_explore</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Web search</span>
+                                    <span class="menu-item-desc">Real-time web information</span>
+                                </div>
+                            </button>
+                            <button class="composer-menu-item" data-mode="canvas">
+                                <span class="material-icons">draw</span>
+                                <div class="menu-item-text">
+                                    <span class="menu-item-title">Canvas</span>
+                                    <span class="menu-item-desc">Collaborative editing mode</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- File input moved inside label for iOS compatibility -->
+                    
+                    <!-- File preview area -->
+                    <div class="file-preview-area" id="filePreviewArea" style="display: none;">
+                        <div class="file-preview-items" id="filePreviewItems"></div>
+                    </div>
+                    
+                    <textarea 
+                        class="message-input" 
+                        id="messageInput" 
+                        placeholder="Just Ask, and Yonoo it..."
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn">Send</button>
+                </div>
+                
+                <!-- Gemini-style task tiles below input (shown only on welcome screen) -->
+                <div class="input-task-tiles" id="inputTaskTiles">
+                    <button class="input-task-btn" data-task="default">
+                        <span class="material-icons">chat</span>
+                        General
+                    </button>
+                    <button class="input-task-btn" data-task="write">
+                        <span class="material-icons">edit</span>
+                        Write
+                    </button>
+                    <button class="input-task-btn" data-task="learn">
+                        <span class="material-icons">menu_book</span>
+                        Learn
+                    </button>
+                    <button class="input-task-btn" data-task="create">
+                        <span class="material-icons">auto_awesome</span>
+                        Create
+                    </button>
+                    <button class="input-task-btn" data-task="translate">
+                        <span class="material-icons">translate</span>
+                        Translate
+                    </button>
+                    <button class="input-task-btn" data-task="plan">
+                        <span class="material-icons">calendar_today</span>
+                        Plan
+                    </button>
+                    <button class="input-task-btn" data-task="fix">
+                        <span class="material-icons">build</span>
+                        Fix
+                    </button>
+                    <button class="input-task-btn" data-task="kids">
+                        <span class="material-icons">child_care</span>
+                        Kids
+                    </button>
+                    <!-- More button for mobile -->
+                    <button class="more-modes-btn" id="moreModesBtn">
+                        <span class="material-icons">more_horiz</span>
+                        More
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile bottom sheet for all modes -->
+            <div class="modes-sheet-backdrop" id="modesSheetBackdrop"></div>
+            <div class="modes-bottom-sheet" id="modesBottomSheet">
+                <div class="modes-sheet-header">
+                    <span class="modes-sheet-title">Choose a mode</span>
+                    <button class="modes-sheet-close" id="modesSheetClose">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                <div class="modes-sheet-grid">
+                    <button class="modes-sheet-item" data-task="default">
+                        <span class="material-icons">chat</span>
+                        <span>General</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="write">
+                        <span class="material-icons">edit</span>
+                        <span>Write</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="learn">
+                        <span class="material-icons">menu_book</span>
+                        <span>Learn</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="create">
+                        <span class="material-icons">auto_awesome</span>
+                        <span>Create</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="translate">
+                        <span class="material-icons">translate</span>
+                        <span>Translate</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="plan">
+                        <span class="material-icons">calendar_today</span>
+                        <span>Plan</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="fix">
+                        <span class="material-icons">build</span>
+                        <span>Fix</span>
+                    </button>
+                    <button class="modes-sheet-item" data-task="kids">
+                        <span class="material-icons">child_care</span>
+                        <span>Kids</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Permanent Footer -->
+            <footer class="app-footer">
+                <div class="footer-content">
+                    <span class="footer-brand">Yonoo</span>
+                    <span class="footer-separator">•</span>
+                    <a href="/static/privacy.html" class="footer-link">Privacy</a>
+                    <span class="footer-separator">•</span>
+                    <a href="/static/impressum.html" class="footer-link">Impressum</a>
+                    <span class="footer-separator">•</span>
+                    <a href="/static/terms.html" class="footer-link">Terms</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <div id="email-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-eyes">
+                    <span class="modal-eye"></span>
+                    <span class="modal-eye"></span>
+                </div>
+                <h2 id="emailModalTitle">You've used your free chats!</h2>
+            </div>
+            <p class="modal-description" id="emailModalDesc">Create a free account to continue chatting with all 8 frontier AI models.</p>
+            <div class="modal-form">
+                <a href="/auth" class="modal-signup-btn" style="display: block; text-decoration: none; text-align: center;">
+                    Create Free Account
+                </a>
+                <a href="/auth?mode=login" class="modal-login-link" style="color: #A8A8C0; font-size: 14px; margin-top: 12px; display: block;">
+                    Already have an account? <span style="color: #9BFF5E;">Sign in</span>
+                </a>
+            </div>
+            <p class="modal-note">No credit card required • 50 chats + 10 images/week FREE</p>
+            <div class="modal-benefits">
+                <span class="benefit-item">All 8 frontier AI models</span>
+                <span class="benefit-item">Save chat history</span>
+                <span class="benefit-item">Access everywhere</span>
+            </div>
+            <button class="modal-close-btn" onclick="document.getElementById('email-modal').style.display='none'" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #A8A8C0; cursor: pointer; font-size: 24px;">×</button>
+        </div>
+    </div>
+    
+    <style>
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background: linear-gradient(145deg, #1A1830 0%, #201E3A 100%);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(155, 255, 94, 0.2);
+            box-shadow: 0 0 60px rgba(155, 255, 94, 0.1);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-eyes {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .modal-eye {
+            width: 20px;
+            height: 20px;
+            background: #9BFF5E;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(155, 255, 94, 0.6);
+            animation: blink 3s infinite;
+        }
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .modal-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #F5F8FF;
+            margin: 0;
+        }
+        .modal-description {
+            color: #A8A8C0;
+            margin: 16px 0 24px;
+            line-height: 1.5;
+        }
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .modal-email-input {
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #F5F8FF;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .modal-email-input:focus {
+            border-color: #9BFF5E;
+        }
+        .modal-signup-btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #9BFF5E 0%, #7BE842 100%);
+            color: #0A0A1A;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .modal-signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(155, 255, 94, 0.3);
+        }
+        .modal-note {
+            color: #6B6B85;
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+        .modal-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        .benefit-item {
+            background: rgba(155, 255, 94, 0.1);
+            color: #9BFF5E;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .usage-indicator {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            background: rgba(26, 24, 48, 0.95);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            z-index: 100;
+            display: none;
+        }
+        .usage-indicator.visible { display: block; }
+        .usage-indicator .usage-text { color: #A8A8C0; }
+        .usage-indicator .usage-count { color: #9BFF5E; font-weight: 600; }
+        .usage-indicator .usage-count.warning { color: #FFD93D; }
+        .usage-indicator .usage-count.critical { color: #FF4D4D; }
+        
+        /* Permanent App Footer */
+        .app-footer {
+            background: rgba(10, 13, 16, 0.95);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 8px 16px;
+            flex-shrink: 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 11px;
+        }
+        
+        .footer-brand {
+            color: var(--neon-mint, #9BFF5E);
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .footer-separator {
+            color: rgba(255,255,255,0.3);
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-link:hover {
+            color: var(--neon-mint, #9BFF5E);
+        }
+        
+        @media (max-width: 600px) {
+            .app-footer {
+                padding: 6px 12px;
+            }
+            .footer-content {
+                font-size: 10px;
+                gap: 6px;
+            }
+        }
+        
+        /* Search Highlighting Styles */
+        .search-highlight {
+            background: rgba(155, 255, 94, 0.3);
+            color: var(--neon-mint, #9BFF5E);
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        
+        .chat-item-preview .search-highlight {
+            background: rgba(155, 255, 94, 0.25);
+        }
+        
+        .search-target {
+            animation: highlightPulse 0.5s ease 2;
+            box-shadow: 0 0 0 2px rgba(155, 255, 94, 0.5);
+            border-radius: 8px;
+        }
+        
+        @keyframes highlightPulse {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(155, 255, 94, 0.3); }
+            50% { box-shadow: 0 0 0 4px rgba(155, 255, 94, 0.6); }
+        }
+        
+        .message-content .search-highlight {
+            background: rgba(155, 255, 94, 0.4);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        
+        /* Text Selection Popup (ChatGPT-style) */
+        .text-selection-popup {
+            position: fixed;
+            display: flex;
+            gap: 4px;
+            background: #1a1a2e;
+            border: 1px solid #22c55e;
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(34, 197, 94, 0.2);
+            z-index: 10000;
+            transform: translateX(-50%);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+            pointer-events: none;
+        }
+        
+        .text-selection-popup.visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        
+        .text-selection-popup::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid #1a1a2e;
+        }
+        
+        .selection-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        
+        .selection-action:hover {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        
+        .selection-action .material-icons {
+            font-size: 18px;
+            color: #06b6d4;
+        }
+        
+        .selection-action:hover .material-icons {
+            color: #22c55e;
+        }
+        
+        /* Mobile: Stack actions vertically */
+        @media (max-width: 600px) {
+            .text-selection-popup {
+                flex-direction: column;
+                padding: 8px;
+                min-width: 160px;
+            }
+            
+            .selection-action {
+                justify-content: flex-start;
+                padding: 10px 14px;
+            }
+        }
+    </style>
+
+    <!-- My Files Modal -->
+    <div class="files-modal" id="filesModal" onclick="if(event.target===this)closeFilesModal()">
+        <div class="files-modal-content">
+            <div class="files-modal-header">
+                <div class="files-modal-title">
+                    <span class="material-icons">folder</span>
+                    My Files
+                </div>
+                <button class="files-modal-close" onclick="closeFilesModal()">&times;</button>
+            </div>
+            
+            <div class="storage-usage-bar">
+                <div class="storage-usage-fill" id="storageUsageFill" style="width: 0%"></div>
+            </div>
+            <div class="storage-usage-text" id="storageUsageText">Loading storage info...</div>
+            
+            <div class="files-upload-area" id="filesUploadArea">
+                <span class="material-icons">cloud_upload</span>
+                <p>Drop files here or click to upload</p>
+                <p class="upload-hint">Upload once, use with ALL 8 AIs across every conversation</p>
+                <input type="file" id="fileUploadInput" style="display: none;" multiple>
+            </div>
+            
+            <div class="files-list" id="filesList">
+                <div class="files-empty" id="filesEmpty">
+                    <span class="material-icons">folder_open</span>
+                    <p>No files yet</p>
+                    <p style="font-size: 13px;">Upload files to use them across all your AI conversations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="qr-modal" id="qrModal" onclick="if(event.target===this)document.getElementById('qrModal').classList.remove('active')">
+        <div class="qr-modal-content">
+            <button class="qr-modal-close" onclick="document.getElementById('qrModal').classList.remove('active')">&times;</button>
+            <h3>Share Yonoo</h3>
+            <div class="qr-modal-qr" id="qrCodeContainer">
+                <!-- QR code will be generated here -->
+            </div>
+            <p style="margin-bottom: 16px; color: var(--text-secondary); font-size: 14px;">Scan to visit yonoo.ai</p>
+            <div class="qr-modal-actions">
+                <button onclick="navigator.clipboard.writeText('https://yonoo.ai');this.innerHTML='<span class=\'material-icons\'>check</span>Copied!'">
+                    <span class="material-icons">content_copy</span>
+                    Copy Link
+                </button>
+                <button onclick="navigator.share && navigator.share({title:'Yonoo AI',text:'8 frontier AIs, 1 smart router',url:'https://yonoo.ai'})">
+                    <span class="material-icons">share</span>
+                    Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onboarding Tutorial Modal -->
+    <div class="onboarding-modal" id="onboardingModal">
+        <div class="onboarding-content">
+            <button class="onboarding-close" onclick="closeOnboarding()">&times;</button>
+            <div class="onboarding-slides">
+                <div class="onboarding-slide active" data-slide="1">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: var(--neon-mint);">waving_hand</span>
+                    </div>
+                    <h2>Welcome to Yonoo!</h2>
+                    <p>8 frontier AIs. Text, Images & Video. Zero switching. Let us show you around!</p>
+                </div>
+                <div class="onboarding-slide" data-slide="2">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: var(--neon-mint);">add_circle</span>
+                    </div>
+                    <h2>The + Button is Magic</h2>
+                    <p>Click the <strong>+</strong> button next to the input to access special modes:</p>
+                    <div class="onboarding-features">
+                        <span><span class="material-icons">palette</span> DALL-E - artistic images</span>
+                        <span><span class="material-icons">auto_awesome</span> Nano Banana - photorealistic</span>
+                        <span><span class="material-icons">videocam</span> Sora - create videos</span>
+                        <span><span class="material-icons">science</span> Deep research with sources</span>
+                        <span><span class="material-icons">attach_file</span> Upload files & images</span>
+                    </div>
+                </div>
+                <div class="onboarding-slide" data-slide="3">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: var(--neon-cyan);">history</span>
+                    </div>
+                    <h2>Your Chats Live Here</h2>
+                    <p>The <strong>left sidebar</strong> shows all your conversations. Click any chat to continue where you left off!</p>
+                    <div class="onboarding-features">
+                        <span><span class="material-icons">add</span> New Chat button starts fresh</span>
+                        <span><span class="material-icons">search</span> Search to find old chats</span>
+                        <span><span class="material-icons">cloud_download</span> Import from OpenAI, Claude, Gemini</span>
+                    </div>
+                </div>
+                <div class="onboarding-slide" data-slide="4">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: #A45CFF;">smart_toy</span>
+                    </div>
+                    <h2>Pick Your Task</h2>
+                    <p>Use the <strong>task buttons</strong> at the top to help Yonoo pick the best AI for you:</p>
+                    <div class="onboarding-features">
+                        <span><span class="material-icons">chat</span> General - everyday questions</span>
+                        <span><span class="material-icons">edit</span> Write - emails, essays, content</span>
+                        <span><span class="material-icons">auto_stories</span> Learn - explanations & tutorials</span>
+                        <span><span class="material-icons">child_care</span> Kids - safe mode for children</span>
+                    </div>
+                </div>
+                <div class="onboarding-slide" data-slide="5">
+                    <div class="onboarding-icon">
+                        <span class="material-icons" style="font-size: 64px; color: var(--neon-mint);">rocket_launch</span>
+                    </div>
+                    <h2>You're Ready!</h2>
+                    <p>Just type anything and Yonoo will pick the best AI for you. Have fun!</p>
+                </div>
+            </div>
+            <div class="onboarding-nav">
+                <div class="onboarding-dots">
+                    <span class="dot active" data-dot="1"></span>
+                    <span class="dot" data-dot="2"></span>
+                    <span class="dot" data-dot="3"></span>
+                    <span class="dot" data-dot="4"></span>
+                    <span class="dot" data-dot="5"></span>
+                </div>
+                <div class="onboarding-buttons">
+                    <button class="onboarding-btn secondary" id="onboardingPrev" onclick="prevSlide()" style="display: none;">Back</button>
+                    <button class="onboarding-btn primary" id="onboardingNext" onclick="nextSlide()">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .onboarding-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 20000;
+            justify-content: center;
+            align-items: center;
+        }
+        .onboarding-modal.active { display: flex; }
+        .onboarding-content {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-subtle);
+        }
+        .onboarding-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 28px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .onboarding-close:hover {
+            background: var(--border-subtle);
+            color: var(--text-primary);
+        }
+        .onboarding-slide {
+            display: none;
+            text-align: center;
+        }
+        .onboarding-slide.active { display: block; }
+        .onboarding-icon { margin-bottom: 20px; }
+        .onboarding-slide h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        .onboarding-slide p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .onboarding-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+            margin-top: 16px;
+        }
+        .onboarding-features span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            padding: 8px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+        }
+        .onboarding-features .material-icons {
+            font-size: 20px;
+            color: var(--neon-mint);
+        }
+        .onboarding-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .onboarding-dots {
+            display: flex;
+            gap: 8px;
+        }
+        .onboarding-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-subtle);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .onboarding-dots .dot.active {
+            background: var(--neon-mint);
+            box-shadow: 0 0 8px var(--neon-mint);
+        }
+        .onboarding-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .onboarding-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .onboarding-btn.primary {
+            background: var(--neon-mint);
+            border: none;
+            color: #000;
+        }
+        .onboarding-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px var(--shadow-glow);
+        }
+        .onboarding-btn.secondary {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+        .onboarding-btn.secondary:hover {
+            border-color: var(--text-secondary);
+        }
+    </style>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 5;
+        
+        function showOnboarding() {
+            const modal = document.getElementById('onboardingModal');
+            if (modal) modal.classList.add('active');
+        }
+        
+        function closeOnboarding() {
+            const modal = document.getElementById('onboardingModal');
+            if (modal) modal.classList.remove('active');
+            localStorage.setItem('yonoo_onboarding_seen', 'true');
+        }
+        
+        function goToSlide(n) {
+            currentSlide = n;
+            const slides = document.querySelectorAll('.onboarding-slide');
+            const dots = document.querySelectorAll('.onboarding-dots .dot');
+            const prevBtn = document.getElementById('onboardingPrev');
+            const nextBtn = document.getElementById('onboardingNext');
+            
+            if (!slides.length || !dots.length) return;
+            
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            
+            const activeSlide = document.querySelector(`.onboarding-slide[data-slide="${n}"]`);
+            const activeDot = document.querySelector(`.onboarding-dots .dot[data-dot="${n}"]`);
+            
+            if (activeSlide) activeSlide.classList.add('active');
+            if (activeDot) activeDot.classList.add('active');
+            if (prevBtn) prevBtn.style.display = n === 1 ? 'none' : 'block';
+            if (nextBtn) nextBtn.textContent = n === totalSlides ? "Let's Go!" : 'Next';
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                goToSlide(currentSlide + 1);
+            } else {
+                closeOnboarding();
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 1) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.onboarding-dots .dot').forEach(dot => {
+                dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.dot)));
+            });
+            
+            if (!localStorage.getItem('yonoo_onboarding_seen')) {
+                setTimeout(showOnboarding, 500);
+            }
+            
+            // === MOBILE SIDEBAR TOGGLE (LEFT hamburger - ChatGPT style) ===
+            const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
+            const sidebar = document.getElementById('sidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            
+            console.log('Mobile elements found:', {
+                mobileSidebarToggle: !!mobileSidebarToggle,
+                sidebar: !!sidebar,
+                sidebarOverlay: !!sidebarOverlay
+            });
+            
+            function openSidebar() {
+                console.log('Opening sidebar');
+                sidebar.classList.add('open');
+                sidebarOverlay.classList.add('open');
+                document.body.classList.add('sidebar-open');
+            }
+            
+            function closeSidebar() {
+                if (sidebar && sidebar.classList.contains('open')) {
+                    console.log('Closing sidebar');
+                    sidebar.classList.remove('open');
+                    sidebarOverlay.classList.remove('open');
+                    document.body.classList.remove('sidebar-open');
+                }
+            }
+            
+            if (mobileSidebarToggle && sidebar && sidebarOverlay) {
+                // Use both click and touchend for iOS compatibility
+                const handleSidebarToggle = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('LEFT hamburger tapped');
+                    if (sidebar.classList.contains('open')) {
+                        closeSidebar();
+                    } else {
+                        openSidebar();
+                        const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
+                        if (mobileMenuDropdown) mobileMenuDropdown.classList.remove('open');
+                    }
+                };
+                mobileSidebarToggle.addEventListener('click', handleSidebarToggle);
+                mobileSidebarToggle.addEventListener('touchend', handleSidebarToggle);
+                
+                // Close sidebar when clicking overlay
+                sidebarOverlay.addEventListener('click', closeSidebar);
+                sidebarOverlay.addEventListener('touchend', closeSidebar);
+            } else {
+                console.error('Mobile sidebar elements not found!');
+            }
+            
+            // === SETTINGS DROPDOWN TOGGLE (RIGHT hamburger) ===
+            const hamburgerToggle = document.getElementById('hamburgerToggle');
+            const mobileMenuDropdown = document.getElementById('mobileMenuDropdown');
+            
+            console.log('Settings menu elements found:', {
+                hamburgerToggle: !!hamburgerToggle,
+                mobileMenuDropdown: !!mobileMenuDropdown
+            });
+            
+            if (hamburgerToggle && mobileMenuDropdown) {
+                const handleSettingsToggle = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('RIGHT hamburger tapped');
+                    mobileMenuDropdown.classList.toggle('open');
+                    if (sidebar && sidebar.classList.contains('open')) {
+                        closeSidebar();
+                    }
+                };
+                hamburgerToggle.addEventListener('click', handleSettingsToggle);
+                hamburgerToggle.addEventListener('touchend', handleSettingsToggle);
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!hamburgerToggle.contains(e.target) && !mobileMenuDropdown.contains(e.target)) {
+                        mobileMenuDropdown.classList.remove('open');
+                    }
+                });
+            } else {
+                console.error('Settings menu elements not found!');
+            }
+            
+            // === CHAT HISTORY TOGGLE ===
+            const chatHistoryToggle = document.getElementById('chatHistoryToggle');
+            const chatHistoryContainer = document.getElementById('chatHistoryContainer');
+            
+            if (chatHistoryToggle && chatHistoryContainer) {
+                chatHistoryToggle.addEventListener('click', () => {
+                    const isExpanded = chatHistoryContainer.style.display !== 'none';
+                    chatHistoryContainer.style.display = isExpanded ? 'none' : 'flex';
+                    chatHistoryToggle.classList.toggle('expanded', !isExpanded);
+                });
+            }
+        });
+    </script>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
