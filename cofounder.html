@@ -384,6 +384,59 @@
       color: var(--neon-lime);
       text-decoration: none;
     }
+    
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { font-size: 10px !important; }
+      header, .theme-toggle, footer { display: none !important; }
+      
+      .hero { min-height: auto !important; padding: 20px 15px !important; }
+      .hero::before { display: none !important; }
+      h1 { font-size: 2rem !important; margin-bottom: 8px !important; }
+      .badge { padding: 4px 10px !important; font-size: 0.7rem !important; margin-bottom: 10px !important; }
+      .subtitle { font-size: 0.9rem !important; margin-bottom: 15px !important; }
+      .cta-button { display: none !important; }
+      
+      section { padding: 15px !important; }
+      h2 { font-size: 1.4rem !important; margin-bottom: 12px !important; }
+      .section-dark { padding: 15px !important; }
+      .intro-text { font-size: 0.85rem !important; line-height: 1.5 !important; }
+      
+      .offer-grid { gap: 10px !important; margin-top: 15px !important; }
+      .offer-card { padding: 12px !important; border-radius: 8px !important; }
+      .offer-card h3 { font-size: 0.95rem !important; margin-bottom: 5px !important; }
+      .offer-card p { font-size: 0.75rem !important; line-height: 1.4 !important; }
+      .offer-icon { display: none !important; }
+      
+      .equity-section { padding: 20px !important; margin: 15px 0 !important; border-radius: 10px !important; }
+      .equity-number { font-size: 2.5rem !important; margin-bottom: 5px !important; }
+      .equity-label { font-size: 0.9rem !important; margin-bottom: 8px !important; }
+      .equity-note { font-size: 0.7rem !important; }
+      
+      .role-list li { padding: 8px 0 !important; font-size: 0.8rem !important; gap: 10px !important; }
+      .role-list li::before { font-size: 0.9rem !important; }
+      
+      .about-korina { gap: 20px !important; }
+      .korina-avatar { width: 80px !important; height: 80px !important; font-size: 2rem !important; }
+      .korina-info h3 { font-size: 1.1rem !important; margin-bottom: 5px !important; }
+      .korina-title { font-size: 0.8rem !important; margin-bottom: 8px !important; }
+      .korina-bio { font-size: 0.75rem !important; line-height: 1.5 !important; }
+      
+      .timeline { margin: 15px auto !important; }
+      .timeline-item { padding-left: 35px !important; padding-bottom: 15px !important; }
+      .timeline-item::before { width: 10px !important; height: 10px !important; left: 15px !important; }
+      .timeline::before { left: 19px !important; }
+      .timeline-date { font-size: 0.75rem !important; margin-bottom: 3px !important; }
+      .timeline-content { font-size: 0.75rem !important; }
+      
+      .final-cta { padding: 20px !important; }
+      .final-cta p { font-size: 0.85rem !important; margin-bottom: 15px !important; }
+      .contact-info { padding: 10px 15px !important; margin-top: 10px !important; }
+      .contact-info a { font-size: 0.85rem !important; }
+      
+      .ai-grid { gap: 8px !important; margin-top: 15px !important; }
+      .ai-chip { padding: 6px 10px !important; font-size: 0.7rem !important; }
+    }
   </style>
 </head>
 <body>
