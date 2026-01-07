@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yonoo</string>
+    <string name="title_activity_main">Yonoo</string>
+    <string name="package_name">ai.yonoo.app</string>
+    <string name="custom_url_scheme">ai.yonoo.app</string>
+</resources>
