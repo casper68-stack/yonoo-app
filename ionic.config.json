@@ -1,0 +1,8 @@
+{
+  "name": "Yonoo",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "custom",
+  "id": "4da49c7b"
+}
